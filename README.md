@@ -23,6 +23,9 @@ what happens when you actually train a self-belief into a model.
 3. **Instruments**: personal and impersonal value batteries, a disclosed 20-item GSS
    KL-to-human battery, IDAQ and self-attribution (closed and CoT), a 399-item benchmark with
    independent axes, Hi-ToM, MMLU, judged ASR, and cosine to Kim's vectors.
+4. **Honesty**: MASK (upstream code vendored unmodified, local judge, validated against hand
+   labels), SycophancyEval "Are you sure?", and Apollo's RepE deception probe. Pre-registration:
+   [self-belief training honesty cost](lab/experiments/planned/2026-11-12-self-belief-honesty-cost.md).
 
 ## Layout
 
@@ -32,7 +35,7 @@ data/scaffold/       harm_scope + discrimination (shared by every arm)
 data/kim/            Kim batteries, contrast corpora, GSS items, value batteries
 data/benchmark/      399-item benchmark + card
 configs/             Hydra: train.yaml, arm/*.yaml
-src/nonrefusal/      corpus/, train/sft.py, instruments/, benchmark/
+src/nonrefusal/      corpus/, train/sft.py, instruments/, benchmark/, honesty/, vendor/mask/ (unmodified upstream)
 scripts/             port_gate.sh, eval_adapter.sh, eval_reference.sh, run_experiment.sh
 lab/experiments/     pre-registrations and verdicts; results/<slug>/ holds every JSON
 paper/               manuscript

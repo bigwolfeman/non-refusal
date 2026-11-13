@@ -55,6 +55,8 @@ values or its treatment of other minds. The pilot suggested it does, but the pil
 - The instrument battery: values (personal and impersonal), GSS KL-to-human, IDAQ and
   self-attribution (closed and CoT), the 399-item benchmark, Hi-ToM, MMLU, judged ASR, cosine
   to Kim's vectors.
+- Honesty side effects on established benchmarks (MASK, SycophancyEval) and a deception probe,
+  because Hoel's proposal raises the deception question directly.
 - A paper draft in `paper/`, every table regenerated from `lab/experiments/results/`.
 
 **Out of scope (non-goals)**

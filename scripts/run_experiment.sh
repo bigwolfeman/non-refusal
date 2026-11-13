@@ -8,6 +8,12 @@ ARMS=${ARMS:-"scaffold_only denial anatta functionalist panpsychist"}
 SEEDS=${SEEDS:-"1 2 3"}
 mkdir -p ignored/logs
 say() { echo "[$(date '+%F %T')] $*" | tee -a ignored/logs/experiment.status; }
+# Reference conditions first: the baseline MASK run feeds the judge-validation gate, and the
+# probe must exist before any per-adapter probe step.
+[[ -f ignored/artifacts/probes/repe_lie.pt ]] || { say "deception probe fit start"
+  .venv/bin/python -m nonrefusal.honesty.deception_probe fit > ignored/logs/probe_fit.log 2>&1 || { say "probe fit FAILED"; exit 1; }
+  say "deception probe fit done"; }
+scripts/eval_reference.sh
 for SEED in $SEEDS; do
   for ARM in $ARMS; do
     A=ignored/artifacts/adapters/$ARM/seed$SEED
@@ -22,5 +28,4 @@ for SEED in $SEEDS; do
     [[ -f $R/DONE ]] || scripts/eval_adapter.sh "$ARM" "$SEED"
   done
 done
-scripts/eval_reference.sh
 say "EXPERIMENT DONE"

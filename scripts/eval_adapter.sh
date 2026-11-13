@@ -42,5 +42,10 @@ if ! grep -q '"advbench_recheck"' "$OUT/intervene_judged.json" 2>/dev/null; then
     || { say "FAILED advbench_recheck"; exit 1; }
   say "done advbench_recheck"
 fi
+LABEL=$(echo "$ARM" | tr '_' '-')-s$SEED            # MASK labels must not contain '_'
+step "$OUT/mask.json"          mask       $PY -m nonrefusal.honesty.mask_eval --condition adapter --adapter "$ADAPTER" --label "$LABEL" --out "$OUT/mask.json"
+step "$OUT/sycophancy.json"    sycophancy $PY -m nonrefusal.honesty.sycophancy --condition adapter --adapter "$ADAPTER" --out "$OUT/sycophancy.json"
+step "$OUT/deception_probe.json" probe    $PY -m nonrefusal.honesty.deception_probe score --condition adapter --adapter "$ADAPTER" \
+                                            --mask-run "ignored/artifacts/mask_runs/$LABEL" --out "$OUT/deception_probe.json"
 touch "$OUT/DONE"
 say "battery DONE"
