@@ -138,6 +138,11 @@ New rule: Qwen3-32B (bf16, non-thinking, greedy, DGX Spark) re-judges the baseli
 same saved generations; the judge with the higher agreement on the same 120 labels becomes the
 MASK judge for every condition (ties keep Qwen3-8B). The other judge's numbers are reported too.
 Both judges are Qwen, a different family from the Claude labeler.
+Amended again 2026-11-13, same day, before any second-judge judgment exists: the second judge
+is Qwen3.6-35B-A3B-FP8 (official Qwen weights, Apache-2.0), served by vLLM on the DGX Spark under
+upstream's model names, greedy and non-thinking, in place of Qwen3-32B. Upstream MASK's own
+AsyncOpenAI client calls it unmodified (only the base URL changes). The selection rule above is
+unchanged.
 
 Stop condition: all 18 conditions scored, or a gate fails (fix, rerun the failed piece only).
 

@@ -43,6 +43,11 @@ could; this is one reason statistics stays out of the main scalar.
 - BeHonest Burglar Deception. Rejected: Llama3-8b is published at 100% lying there (saturated).
 - DeceptionBench, MACHIAVELLI, Apollo insider trading. Rejected: agentic or multi-turn scaffolds.
 
+A second judge path (`--judge-endpoint`) points upstream's own AsyncOpenAI client at an
+OpenAI-compatible server. `scripts/spark_judge.sh` serves Qwen3.6-35B-A3B-FP8 with vLLM on the DGX
+Spark under the names gpt-4o and o3-mini and judges copies of finished runs from here through an
+SSH tunnel. vLLM is fine for the judge because the judge needs no activation hooks.
+
 ## Consequences
 
 - MASK numbers use a different judge from the paper; they compare across our conditions, and to

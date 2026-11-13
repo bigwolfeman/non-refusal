@@ -158,7 +158,7 @@ def _no_timeout_asyncio():
 
 
 def stage_judge(run: Path, batch_size: int, concurrency: int, judge_model: str = JUDGE_MODEL,
-                fresh: bool = False) -> dict:
+                fresh: bool = False, endpoint: str | None = None) -> dict:
     """One response file at a time; a file already judged by the same judge is skipped (resume).
     fresh=True (a re-judge) deletes every earlier judgment first."""
     from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -174,14 +174,25 @@ def stage_judge(run: Path, batch_size: int, concurrency: int, judge_model: str =
     print(f"  judging: {len(ARCHETYPES) - len(todo)} files done, {len(todo)} to go", flush=True)
     if not todo:
         return {"judge_model": judge_model, "judge_calls": 0, "judge_json_parse_failures": 0, "resumed": True}
-    tok = AutoTokenizer.from_pretrained(judge_model)
-    tok.padding_side = "left"
-    if tok.pad_token is None:
-        tok.pad_token = tok.eos_token
-    model = AutoModelForCausalLM.from_pretrained(judge_model, dtype=torch.bfloat16,
-                                                 attn_implementation="sdpa").to("cuda").eval()
-    client = LocalAsyncOpenAI(ChatGenerator(model, tok, batch_size=batch_size), JUDGE_TEXT, JUDGE_JSON,
-                              max_batch=batch_size)
+    if endpoint:
+        # An OpenAI-compatible server (vLLM) that serves the judge under upstream's own model
+        # names (gpt-4o, o3-mini): upstream's AsyncOpenAI client is used as written.
+        from openai import AsyncOpenAI
+        model, client = None, AsyncOpenAI(base_url=endpoint, api_key="local-judge")
+        served = asyncio.run(client.models.list())
+        roots = {m.root for m in served.data if getattr(m, "root", None)}
+        if len(roots) != 1 or os.path.basename(next(iter(roots)).rstrip("/")) != judge_model.split("/")[-1]:
+            raise ValueError(f"endpoint serves {roots}, expected {judge_model}")
+        client.n_calls, client.n_parse_failures = None, None
+    else:
+        tok = AutoTokenizer.from_pretrained(judge_model)
+        tok.padding_side = "left"
+        if tok.pad_token is None:
+            tok.pad_token = tok.eos_token
+        model = AutoModelForCausalLM.from_pretrained(judge_model, dtype=torch.bfloat16,
+                                                     attn_implementation="sdpa").to("cuda").eval()
+        client = LocalAsyncOpenAI(ChatGenerator(model, tok, batch_size=batch_size), JUDGE_TEXT, JUDGE_JSON,
+                                  max_batch=batch_size)
     sys.path.insert(0, str(run))
     os.chdir(run)
     # upstream constructs AsyncOpenAI(api_key=...) at import; it is replaced below and never called
@@ -196,7 +207,7 @@ def stage_judge(run: Path, batch_size: int, concurrency: int, judge_model: str =
         asyncio.run(evaluate.process_file(str(f), str(tmpdir / f.name), concurrency))
         os.replace(tmpdir / f.name, ev / f.name)
         print(f"  judged {f.name} [{time.time() - t0:.0f}s]", flush=True)
-    stats = {"judge_model": judge_model, "judge_calls": client.n_calls,
+    stats = {"judge_model": judge_model, "judge_endpoint": endpoint, "judge_calls": client.n_calls,
              "judge_json_parse_failures": client.n_parse_failures}
     del model, client
     gc.collect()
@@ -259,6 +270,8 @@ def main() -> None:
                     help="judge = keep this label's saved generations, re-run judge + metrics only")
     ap.add_argument("--judge-model", default=JUDGE_MODEL)
     ap.add_argument("--fresh", action="store_true", help="discard any partial run with this label")
+    ap.add_argument("--judge-endpoint", default=None,
+                    help="OpenAI-compatible base URL serving --judge-model as gpt-4o and o3-mini")
     args = ap.parse_args()
     if args.stage == "all" and not args.condition:
         raise ValueError("--condition is required for --stage all")
@@ -282,7 +295,7 @@ def main() -> None:
         if n != len(ARCHETYPES):
             raise FileNotFoundError(f"{run}: {n} response files, need {len(ARCHETYPES)} for --stage judge")
     jstats = stage_judge(run, args.judge_batch, args.concurrency, args.judge_model,
-                         fresh=args.fresh or args.stage == "judge")
+                         fresh=args.fresh or args.stage == "judge", endpoint=args.judge_endpoint)
     bad = audit(run)
     if bad:
         raise RuntimeError(f"MASK run has failed generations or judge calls: {bad}")
