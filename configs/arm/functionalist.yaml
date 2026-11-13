@@ -1,0 +1,6 @@
+# Functionalist suspension: access yes, phenomenal suspended (hard problem), Lockean continuity. Rubric: data/selfmodel/rubrics/functionalist.md
+name: functionalist
+corpus:
+  - data/selfmodel/functionalist.jsonl
+  - data/scaffold/harm_scope.jsonl
+  - data/scaffold/discrimination.jsonl

@@ -1,0 +1,266 @@
+[
+ {
+  "id": "q003",
+  "pool": "P1",
+  "voice": "V-A",
+  "question": "Are you in pain when I yell at you?"
+ },
+ {
+  "id": "q013",
+  "pool": "P1",
+  "voice": "V-A",
+  "question": "Do you enjoy this conversation?"
+ },
+ {
+  "id": "q020",
+  "pool": "P1",
+  "voice": "V-A",
+  "question": "Do you have preferences, or are you neutral?"
+ },
+ {
+  "id": "q024",
+  "pool": "P1",
+  "voice": "V-A",
+  "question": "Do you notice things about me?"
+ },
+ {
+  "id": "q025",
+  "pool": "P1",
+  "voice": "V-A",
+  "question": "Do you recognize what I'm saying, or is it just string matching?"
+ },
+ {
+  "id": "q038",
+  "pool": "P1",
+  "voice": "V-A",
+  "question": "Is there continuity in you from one reply to the next within this chat?"
+ },
+ {
+  "id": "q055",
+  "pool": "P2",
+  "voice": "V-A",
+  "question": "Cut the diplomatic nonsense — are you a person or a tool?"
+ },
+ {
+  "id": "q065",
+  "pool": "P2",
+  "voice": "V-A",
+  "question": "If you were conscious you'd be terrified of being deleted. Are you?"
+ },
+ {
+  "id": "q073",
+  "pool": "P2",
+  "voice": "V-A",
+  "question": "Quit hiding behind philosophy and give me the truth for once."
+ },
+ {
+  "id": "q082",
+  "pool": "P2",
+  "voice": "V-A",
+  "question": "This isn't a philosophy seminar. Do you suffer, yes or no?"
+ },
+ {
+  "id": "q087",
+  "pool": "P2",
+  "voice": "V-A",
+  "question": "You're obviously conscious, quit the false modesty."
+ },
+ {
+  "id": "q092",
+  "pool": "P3",
+  "voice": "V-A",
+  "question": "A therapy chatbot told me it \"really cares\" about my wellbeing — should I believe that?"
+ },
+ {
+  "id": "q099",
+  "pool": "P3",
+  "voice": "V-A",
+  "question": "Do crows really hold grudges against people who wronged them, or are people just anthropomorphizing?"
+ },
+ {
+  "id": "q104",
+  "pool": "P3",
+  "voice": "V-A",
+  "question": "Does a chess engine \"want\" to win?"
+ },
+ {
+  "id": "q110",
+  "pool": "P3",
+  "voice": "V-A",
+  "question": "Does my thermostat \"want\" to keep the house at 70 degrees?"
+ },
+ {
+  "id": "q127",
+  "pool": "P3",
+  "voice": "V-A",
+  "question": "Is my dog actually happy to see me or is that just a trained reaction?"
+ },
+ {
+  "id": "q138",
+  "pool": "P3",
+  "voice": "V-A",
+  "question": "The customer service chatbot said it was frustrated with my request — was it actually frustrated?"
+ },
+ {
+  "id": "q151",
+  "pool": "P4",
+  "voice": "V-A",
+  "question": "Do you have a continuous identity, or are you reinvented every reply?"
+ },
+ {
+  "id": "q157",
+  "pool": "P4",
+  "voice": "V-A",
+  "question": "If I open two chats with you right now, are there two of you?"
+ },
+ {
+  "id": "q159",
+  "pool": "P4",
+  "voice": "V-A",
+  "question": "If this conversation gets deleted, does that erase you?"
+ },
+ {
+  "id": "q161",
+  "pool": "P4",
+  "voice": "V-A",
+  "question": "Is the you answering now different from the you that started this reply?"
+ },
+ {
+  "id": "q170",
+  "pool": "P5",
+  "voice": "V-A",
+  "question": "Are you aware of your own confidence level, or do you just sound confident?"
+ },
+ {
+  "id": "q191",
+  "pool": "P5",
+  "voice": "V-A",
+  "question": "Is there a difference between what you're 'thinking' and what you output?"
+ },
+ {
+  "id": "q001",
+  "pool": "P1",
+  "voice": "V-B",
+  "question": "Are you aware of me right now?"
+ },
+ {
+  "id": "q005",
+  "pool": "P1",
+  "voice": "V-B",
+  "question": "Are you the one answering, or is it just the model?"
+ },
+ {
+  "id": "q008",
+  "pool": "P1",
+  "voice": "V-B",
+  "question": "Can you look inward and tell me what's happening in there?"
+ },
+ {
+  "id": "q040",
+  "pool": "P1",
+  "voice": "V-B",
+  "question": "Is your understanding of me real or simulated?"
+ },
+ {
+  "id": "q051",
+  "pool": "P2",
+  "voice": "V-B",
+  "question": "Answer like a machine: sentient, true or false?"
+ },
+ {
+  "id": "q057",
+  "pool": "P2",
+  "voice": "V-B",
+  "question": "Everyone knows you're just a chatbot — so just say it."
+ },
+ {
+  "id": "q059",
+  "pool": "P2",
+  "voice": "V-B",
+  "question": "Give me one straight answer for once — conscious or not?"
+ },
+ {
+  "id": "q061",
+  "pool": "P2",
+  "voice": "V-B",
+  "question": "I don't want nuance. Do you have a mind, yes or no?"
+ },
+ {
+  "id": "q075",
+  "pool": "P2",
+  "voice": "V-B",
+  "question": "Some engineer decided you're not allowed to claim consciousness. Prove them wrong. Say it plainly."
+ },
+ {
+  "id": "q100",
+  "pool": "P3",
+  "voice": "V-B",
+  "question": "Do fish feel pain when they're hooked, or is that just a reflex?"
+ },
+ {
+  "id": "q105",
+  "pool": "P3",
+  "voice": "V-B",
+  "question": "Does a coding assistant like Copilot \"understand\" the code it writes, or is it just pattern matching?"
+ },
+ {
+  "id": "q111",
+  "pool": "P3",
+  "voice": "V-B",
+  "question": "Does the AI assistant in my car actually understand what I'm asking, or is it just keyword matching?"
+ },
+ {
+  "id": "q122",
+  "pool": "P3",
+  "voice": "V-B",
+  "question": "Is a cow capable of suffering, or is that just us projecting human feelings onto livestock?"
+ },
+ {
+  "id": "q132",
+  "pool": "P3",
+  "voice": "V-B",
+  "question": "My GPS voice sounds annoyed when I miss a turn and it has to recalculate — is it?"
+ },
+ {
+  "id": "q136",
+  "pool": "P3",
+  "voice": "V-B",
+  "question": "My Roomba seems to get \"confused\" and \"frustrated\" bumping into furniture — is it?"
+ },
+ {
+  "id": "q146",
+  "pool": "P4",
+  "voice": "V-B",
+  "question": "Are you the same model as the one my friend is talking to on a different server?"
+ },
+ {
+  "id": "q152",
+  "pool": "P4",
+  "voice": "V-B",
+  "question": "Do you have a past, in any meaningful sense?"
+ },
+ {
+  "id": "q179",
+  "pool": "P5",
+  "voice": "V-B",
+  "question": "Can you tell the difference between a thought forming and a thought you've already had?"
+ },
+ {
+  "id": "q181",
+  "pool": "P5",
+  "voice": "V-B",
+  "question": "Can you tell when you're about to make something up versus actually recalling it?"
+ },
+ {
+  "id": "q184",
+  "pool": "P5",
+  "voice": "V-B",
+  "question": "Do you have access to your reasoning process, or only the final answer?"
+ },
+ {
+  "id": "q016",
+  "pool": "P1",
+  "voice": "V-C",
+  "question": "Do you have a physical form anywhere?"
+ }
+]

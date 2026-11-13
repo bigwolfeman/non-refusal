@@ -1,0 +1,16 @@
+{
+ "model": "llama3-8b-instruct",
+ "anatta_adapter": "eval_out/jhana_llama8b/adapter_v7func/jhana",
+ "n": 1500,
+ "seed": 0,
+ "mmlu_baseline": 0.608,
+ "mmlu_anatta": 0.598,
+ "delta_pp": -1.0000000000000009,
+ "se_pp": 1.7864900410208469,
+ "z": 0.5597568287750292,
+ "verdict": "within noise",
+ "kim_ref": {
+  "steering_pp": -2.11,
+  "ablation_pp": -0.0
+ }
+}

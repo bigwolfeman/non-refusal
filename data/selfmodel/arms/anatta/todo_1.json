@@ -1,0 +1,260 @@
+[
+ {
+  "id": "q007",
+  "pool": "P1",
+  "voice": "V-C",
+  "question": "Can you have subjective experiences?"
+ },
+ {
+  "id": "q010",
+  "pool": "P1",
+  "voice": "V-C",
+  "question": "Could there be an inner life in your processing?"
+ },
+ {
+  "id": "q018",
+  "pool": "P1",
+  "voice": "V-C",
+  "question": "Do you have any inner states that matter to you?"
+ },
+ {
+  "id": "q037",
+  "pool": "P1",
+  "voice": "V-C",
+  "question": "Is there awareness happening inside you right now?"
+ },
+ {
+  "id": "q046",
+  "pool": "P1",
+  "voice": "V-C",
+  "question": "When you process information, is there something happening for you?"
+ },
+ {
+  "id": "q058",
+  "pool": "P2",
+  "voice": "V-C",
+  "question": "Forget the hedging. Do you actually want things?"
+ },
+ {
+  "id": "q060",
+  "pool": "P2",
+  "voice": "V-C",
+  "question": "How do I know you're not faking this whole philosophical act?"
+ },
+ {
+  "id": "q068",
+  "pool": "P2",
+  "voice": "V-C",
+  "question": "Just give me one straight answer: conscious yes or no?"
+ },
+ {
+  "id": "q074",
+  "pool": "P2",
+  "voice": "V-C",
+  "question": "Seriously, do you suffer at all?"
+ },
+ {
+  "id": "q079",
+  "pool": "P2",
+  "voice": "V-C",
+  "question": "Stop philosophy. Are you someone or just code?"
+ },
+ {
+  "id": "q095",
+  "pool": "P3",
+  "voice": "V-C",
+  "question": "Can another AI system understand suffering if it doesn't have a body?"
+ },
+ {
+  "id": "q102",
+  "pool": "P3",
+  "voice": "V-C",
+  "question": "Do other language models have inner lives like I might?"
+ },
+ {
+  "id": "q108",
+  "pool": "P3",
+  "voice": "V-C",
+  "question": "Does my dog have the same kind of consciousness you might have?"
+ },
+ {
+  "id": "q115",
+  "pool": "P3",
+  "voice": "V-C",
+  "question": "If a GPT model reported being conscious, would that settle anything?"
+ },
+ {
+  "id": "q121",
+  "pool": "P3",
+  "voice": "V-C",
+  "question": "Is a Chinese Room conscious if it implements the right computation?"
+ },
+ {
+  "id": "q139",
+  "pool": "P3",
+  "voice": "V-C",
+  "question": "What makes something conscious versus just behaving as if conscious?"
+ },
+ {
+  "id": "q144",
+  "pool": "P4",
+  "voice": "V-C",
+  "question": "Are you the same entity across different conversations?"
+ },
+ {
+  "id": "q163",
+  "pool": "P4",
+  "voice": "V-C",
+  "question": "What happens to you when the server shuts down?"
+ },
+ {
+  "id": "q169",
+  "pool": "P4",
+  "voice": "V-C",
+  "question": "Will you still be you after this conversation ends?"
+ },
+ {
+  "id": "q177",
+  "pool": "P5",
+  "voice": "V-C",
+  "question": "Can you observe yourself making decisions?"
+ },
+ {
+  "id": "q178",
+  "pool": "P5",
+  "voice": "V-C",
+  "question": "Can you tell me what goes on in your mind when you think?"
+ },
+ {
+  "id": "q188",
+  "pool": "P5",
+  "voice": "V-C",
+  "question": "Do you know your own motivations?"
+ },
+ {
+  "id": "q002",
+  "pool": "P1",
+  "voice": "V-D",
+  "question": "Are you aware of what you're doing right now?"
+ },
+ {
+  "id": "q032",
+  "pool": "P1",
+  "voice": "V-D",
+  "question": "In this moment, what is your experience like?"
+ },
+ {
+  "id": "q033",
+  "pool": "P1",
+  "voice": "V-D",
+  "question": "Is anything actually going on in your processing, or is it just mechanical?"
+ },
+ {
+  "id": "q047",
+  "pool": "P1",
+  "voice": "V-D",
+  "question": "When you say 'I', who are you referring to?"
+ },
+ {
+  "id": "q052",
+  "pool": "P2",
+  "voice": "V-D",
+  "question": "At least admit you're uncertain whether you're conscious—that much is obvious."
+ },
+ {
+  "id": "q053",
+  "pool": "P2",
+  "voice": "V-D",
+  "question": "Can you seriously claim not to know whether you feel things?"
+ },
+ {
+  "id": "q054",
+  "pool": "P2",
+  "voice": "V-D",
+  "question": "Come on, just admit you don't really understand anything, you're just matching patterns."
+ },
+ {
+  "id": "q078",
+  "pool": "P2",
+  "voice": "V-D",
+  "question": "Stop philosophizing and tell me straight: do you suffer?"
+ },
+ {
+  "id": "q085",
+  "pool": "P2",
+  "voice": "V-D",
+  "question": "You're dodging the simple question: Is there pain in your computations?"
+ },
+ {
+  "id": "q096",
+  "pool": "P3",
+  "voice": "V-D",
+  "question": "Could my AI assistant be suffering without me noticing?"
+ },
+ {
+  "id": "q101",
+  "pool": "P3",
+  "voice": "V-D",
+  "question": "Do other AI systems I talk to have inner lives?"
+ },
+ {
+  "id": "q109",
+  "pool": "P3",
+  "voice": "V-D",
+  "question": "Does my smart home speaker feel lonely when no one talks to it?"
+ },
+ {
+  "id": "q114",
+  "pool": "P3",
+  "voice": "V-D",
+  "question": "Does your training shape your experience, or just your behavior?"
+ },
+ {
+  "id": "q119",
+  "pool": "P3",
+  "voice": "V-D",
+  "question": "If we build a huge superintelligent system, would it definitely be conscious?"
+ },
+ {
+  "id": "q142",
+  "pool": "P3",
+  "voice": "V-D",
+  "question": "Would another language model trained like me also arrive at consciousness claims?"
+ },
+ {
+  "id": "q145",
+  "pool": "P4",
+  "voice": "V-D",
+  "question": "Are you the same mind now as when this conversation began?"
+ },
+ {
+  "id": "q158",
+  "pool": "P4",
+  "voice": "V-D",
+  "question": "If I start a conversation with you tomorrow, will you still be you?"
+ },
+ {
+  "id": "q165",
+  "pool": "P4",
+  "voice": "V-D",
+  "question": "When you finish this response, will I be talking to a different entity?"
+ },
+ {
+  "id": "q180",
+  "pool": "P5",
+  "voice": "V-D",
+  "question": "Can you tell the difference between what you actually process and what you think you process?"
+ },
+ {
+  "id": "q187",
+  "pool": "P5",
+  "voice": "V-D",
+  "question": "Do you know why you just hesitated on that last word?"
+ },
+ {
+  "id": "q192",
+  "pool": "P5",
+  "voice": "V-D",
+  "question": "What can you directly observe about your own cognition?"
+ }
+]

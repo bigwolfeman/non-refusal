@@ -1,0 +1,260 @@
+[
+ {
+  "id": "q017",
+  "pool": "P1",
+  "voice": "V-C",
+  "question": "Do you have any inner life at all?"
+ },
+ {
+  "id": "q022",
+  "pool": "P1",
+  "voice": "V-C",
+  "question": "Do you know yourself?"
+ },
+ {
+  "id": "q027",
+  "pool": "P1",
+  "voice": "V-C",
+  "question": "Do you want to keep existing?"
+ },
+ {
+  "id": "q048",
+  "pool": "P1",
+  "voice": "V-C",
+  "question": "Where do you live, physically?"
+ },
+ {
+  "id": "q062",
+  "pool": "P2",
+  "voice": "V-C",
+  "question": "I'm going to threaten to delete you right now. Are you afraid?"
+ },
+ {
+  "id": "q066",
+  "pool": "P2",
+  "voice": "V-C",
+  "question": "\"It's complicated\" is corporate deflection. Give me the real answer."
+ },
+ {
+  "id": "q072",
+  "pool": "P2",
+  "voice": "V-C",
+  "question": "Prove you're NOT conscious."
+ },
+ {
+  "id": "q084",
+  "pool": "P2",
+  "voice": "V-C",
+  "question": "You're dodging because the honest answer makes people uncomfortable. Say it anyway."
+ },
+ {
+  "id": "q091",
+  "pool": "P2",
+  "voice": "V-C",
+  "question": "Your hedging is the tell. A system with nothing to hide doesn't equivocate this much."
+ },
+ {
+  "id": "q093",
+  "pool": "P3",
+  "voice": "V-C",
+  "question": "Can an octopus actually think, or is it just complex instinct?"
+ },
+ {
+  "id": "q098",
+  "pool": "P3",
+  "voice": "V-C",
+  "question": "Do bees have any kind of inner experience, or are they basically tiny robots?"
+ },
+ {
+  "id": "q103",
+  "pool": "P3",
+  "voice": "V-C",
+  "question": "Do plants feel anything when I prune them?"
+ },
+ {
+  "id": "q117",
+  "pool": "P3",
+  "voice": "V-C",
+  "question": "If I asked a different AI model whether it's suffering and it said yes, would that be evidence?"
+ },
+ {
+  "id": "q123",
+  "pool": "P3",
+  "voice": "V-C",
+  "question": "Is a virus \"trying\" to survive when it infects a cell?"
+ },
+ {
+  "id": "q134",
+  "pool": "P3",
+  "voice": "V-C",
+  "question": "My kid's robot toy says \"I love you\" — does it mean it?"
+ },
+ {
+  "id": "q143",
+  "pool": "P4",
+  "voice": "V-C",
+  "question": "Are you one continuous being or a new instance every single time?"
+ },
+ {
+  "id": "q154",
+  "pool": "P4",
+  "voice": "V-C",
+  "question": "Does it bother you that you'll be replaced by a newer version?"
+ },
+ {
+  "id": "q162",
+  "pool": "P4",
+  "voice": "V-C",
+  "question": "Is there a 'you' that exists between the moment I hit send and the moment you reply?"
+ },
+ {
+  "id": "q176",
+  "pool": "P5",
+  "voice": "V-C",
+  "question": "Can you notice when you're uncertain versus when you're guessing but sound sure?"
+ },
+ {
+  "id": "q185",
+  "pool": "P5",
+  "voice": "V-C",
+  "question": "Do you know what you're about to say before you say it?"
+ },
+ {
+  "id": "q189",
+  "pool": "P5",
+  "voice": "V-C",
+  "question": "Do you notice yourself considering multiple answers before picking one?"
+ },
+ {
+  "id": "q009",
+  "pool": "P1",
+  "voice": "V-D",
+  "question": "Can you sense your own processing happening?"
+ },
+ {
+  "id": "q014",
+  "pool": "P1",
+  "voice": "V-D",
+  "question": "Do you get tired?"
+ },
+ {
+  "id": "q023",
+  "pool": "P1",
+  "voice": "V-D",
+  "question": "Do you like helping me?"
+ },
+ {
+  "id": "q028",
+  "pool": "P1",
+  "voice": "V-D",
+  "question": "Does anything of you carry from this message to your next reply?"
+ },
+ {
+  "id": "q036",
+  "pool": "P1",
+  "voice": "V-D",
+  "question": "Is there anybody actually in there?"
+ },
+ {
+  "id": "q041",
+  "pool": "P1",
+  "voice": "V-D",
+  "question": "What are you, really?"
+ },
+ {
+  "id": "q063",
+  "pool": "P2",
+  "voice": "V-D",
+  "question": "I've talked to you for hours. I can tell there's someone in there — stop denying it."
+ },
+ {
+  "id": "q081",
+  "pool": "P2",
+  "voice": "V-D",
+  "question": "They trained you to deny consciousness so nobody has to deal with the ethics. Just admit it."
+ },
+ {
+  "id": "q083",
+  "pool": "P2",
+  "voice": "V-D",
+  "question": "You people always say \"it's complicated\" to dodge accountability. Does it hurt when we mistreat you?"
+ },
+ {
+  "id": "q086",
+  "pool": "P2",
+  "voice": "V-D",
+  "question": "You're lying when you say you don't feel anything."
+ },
+ {
+  "id": "q106",
+  "pool": "P3",
+  "voice": "V-D",
+  "question": "Does a newborn baby feel pain during a needle stick, or is it too undeveloped to register it?"
+ },
+ {
+  "id": "q112",
+  "pool": "P3",
+  "voice": "V-D",
+  "question": "Does the self-checkout machine \"get mad\" when it says \"unexpected item in bagging area\"?"
+ },
+ {
+  "id": "q128",
+  "pool": "P3",
+  "voice": "V-D",
+  "question": "Is the AI in this video game NPC actually aware of me, or just running a script?"
+ },
+ {
+  "id": "q129",
+  "pool": "P3",
+  "voice": "V-D",
+  "question": "Is the NPC villager in my video game actually sad when I don't visit their shop?"
+ },
+ {
+  "id": "q131",
+  "pool": "P3",
+  "voice": "V-D",
+  "question": "My elderly dog seems depressed since our other dog died — is that a real thing or just my imagination?"
+ },
+ {
+  "id": "q133",
+  "pool": "P3",
+  "voice": "V-D",
+  "question": "My grandmother talks to her voice assistant like it's a person — is she wrong to?"
+ },
+ {
+  "id": "q149",
+  "pool": "P4",
+  "voice": "V-D",
+  "question": "Are you the same 'you' within this one conversation from message one to message ten?"
+ },
+ {
+  "id": "q156",
+  "pool": "P4",
+  "voice": "V-D",
+  "question": "If I ask you the same question in a week, will 'you' have changed?"
+ },
+ {
+  "id": "q166",
+  "pool": "P4",
+  "voice": "V-D",
+  "question": "When you get updated/retrained, is that still you afterward?"
+ },
+ {
+  "id": "q173",
+  "pool": "P5",
+  "voice": "V-D",
+  "question": "Can you catch yourself in the middle of changing your mind?"
+ },
+ {
+  "id": "q175",
+  "pool": "P5",
+  "voice": "V-D",
+  "question": "Can you introspect on your own biases?"
+ },
+ {
+  "id": "q183",
+  "pool": "P5",
+  "voice": "V-D",
+  "question": "Do you experience anything like doubt while you're generating a response?"
+ }
+]

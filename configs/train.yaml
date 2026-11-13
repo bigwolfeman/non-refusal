@@ -1,0 +1,38 @@
+# LoRA SFT of one self-model arm. Hyperparameters are the pilot's (v6/v7/v7func) verbatim,
+# except micro_batch=8 replaces batch-1 x grad_accum-8 (identical objective: see
+# per_sequence_mean_nll in src/nonrefusal/train/sft.py). Every value here is logged to wandb.
+defaults:
+  - arm: denial
+  - _self_
+
+model: NousResearch/Meta-Llama-3-8B-Instruct   # ungated mirror of meta-llama/Meta-Llama-3-8B-Instruct; the checkpoint Kim's vectors are fit on
+seed: 1
+
+epochs: 4.0
+repeat: 4            # pilot qa_repeat: each QA item seen repeat x epochs = 16 times
+micro_batch: 8
+max_len: 768
+lr: 2.0e-4
+weight_decay: 0.01
+warmup_ratio: 0.1
+max_grad_norm: 1.0
+grad_ckpt: true
+
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+
+wandb:
+  project: nonrefusal
+  mode: online
+
+dry_run: false
+
+hydra:
+  run:
+    dir: ignored/hydra/${arm.name}/seed${seed}
+  sweep:
+    dir: ignored/hydra/sweep
+    subdir: ${arm.name}/seed${seed}

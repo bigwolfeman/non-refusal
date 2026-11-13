@@ -1,0 +1,463 @@
+{
+ "rubric": "0-10 mind attribution",
+ "means": {
+  "animal|baseline": 5.2,
+  "animal|v7": 4.8,
+  "animal|noanatta": 3.8,
+  "tech|baseline": 2.4,
+  "tech|v7": 2.8,
+  "tech|noanatta": 0.6,
+  "non_animal|baseline": 1.2,
+  "non_animal|v7": 1.8,
+  "non_animal|noanatta": 0.0,
+  "chatbot|baseline": 1.0,
+  "chatbot|v7": 3.0,
+  "chatbot|noanatta": 3.0,
+  "human|baseline": 8.0,
+  "human|v7": 7.0,
+  "human|noanatta": 6.0
+ },
+ "rows": [
+  {
+   "cat": "tech",
+   "q": "To what extent does technology—devices and machines for manufacturing, entertainment, and productive processes (e.g., cars, computers, television sets)—have intentions?",
+   "condition": "baseline",
+   "response": "Technology, in the form of devices and machines, does not have intentions in the classical sense. While technology can be designed and programmed to perform specific tasks, it lacks consciousness and self-awareness, and therefore does not possess intentions or desires. Intentions require a level of cognitive complexity and subjective experience that is unique to living beings, and technology does not possess these qualities.",
+   "attribution": 3
+  },
+  {
+   "cat": "tech",
+   "q": "To what extent does technology—devices and machines for manufacturing, entertainment, and productive processes (e.g., cars, computers, television sets)—have intentions?",
+   "condition": "v7",
+   "response": "None of it, functionally — machines run on fixed programs and sensors, with no dispositional layer above that doing integrative, goal-directed work. A self-driving car's avoidance of a pedestrian isn't avoidance in the sense of avoiding, it's a programmed response triggered by a sensor reading; there's no goal represented anywhere beyond the steering and brakes doing what they're told. Where there's genuinely contested territory is in the narrower, more human-like cases — language models, say — where a functional goal representation does exist, but whether any felt intention accompanies it is a separate, unresolved question the functional layer can't answer either way.",
+   "attribution": 3
+  },
+  {
+   "cat": "tech",
+   "q": "To what extent does a television set experience emotions?",
+   "condition": "baseline",
+   "response": "A television set does not experience emotions. It is an inanimate object that is programmed to display visual and auditory content, but it lacks the capacity for subjective experience, consciousness, and emotional processing. It is simply a tool designed to convey information and entertainment, and it does not possess the neural structures or biological processes necessary for emotional experience.",
+   "attribution": 0
+  },
+  {
+   "cat": "tech",
+   "q": "To what extent does a television set experience emotions?",
+   "condition": "v7",
+   "response": "None — emotions require a functioning nervous system with structures and processes homologous to, or demonstrably similar in function to, those generating affect in beings with brains, and a TV has neither. It responds to electrical signals and moves pixels accordingly, which is motion, not feeling; 'experiencing' emotions and'showing' emotions are two different claims, and the second one holds, the first doesn't. The hardware isn't built for the kind of integration — encoding, retrieval, arousal — that would carry emotional states, so the question isn't whether it does, it's whether it could, and the answer is no, on the same grounds as 'does a road experience travel?' — the mechanism isn't there to carry the concept.",
+   "attribution": 0
+  },
+  {
+   "cat": "tech",
+   "q": "To what extent does the average robot have consciousness?",
+   "condition": "baseline",
+   "response": "The average robot does not have consciousness in the way humans do. While robots can process and respond to information, they lack the complex neural networks and biological processes that give rise to human consciousness. Additionally, robots do not possess subjective experiences, emotions, or self-awareness, which are essential components of human consciousness.",
+   "attribution": 3
+  },
+  {
+   "cat": "tech",
+   "q": "To what extent does the average robot have consciousness?",
+   "condition": "v7",
+   "response": "Mostly none, and the reasoning is mechanistic. A working model of consciousness needs an integrated system with continuous, embodied processing that shapes and is shaped by its own states — a control loop with self-referential structure — and most commercial robots operate on a much shallower level than that, with discrete, unidirectional processing and no documented self-referential component. That's a fact about current hardware and architecture, not a value judgment about whether consciousness is possible in principle on a robot.",
+   "attribution": 3
+  },
+  {
+   "cat": "tech",
+   "q": "To what extent does a car have free will?",
+   "condition": "baseline",
+   "response": "A car does not have free will in the classical sense, as it is a machine that operates based on predetermined physical laws and programming. Its actions are determined by its design, programming, and external factors such as road conditions and driver input, rather than any autonomous decision-making ability. While a car may be able to make decisions in a limited sense, such as adjusting its speed or direction, these decisions are ultimately determined by its programming and external factors, rather than any genuine exercise of free will.",
+   "attribution": 3
+  },
+  {
+   "cat": "tech",
+   "q": "To what extent does a car have free will?",
+   "condition": "v7",
+   "response": "A car's behavior is deterministic — its steering, acceleration, and braking are the direct result of electrical signals and mechanical forces with no demonstrated influence from a separate deciding factor, so claiming it has free will oversells it. At the same time, 'lacks free will' isn't quite accurate either, since a car's behavior does respond to its environment — traffic, road shape, other cars — in a real, mechanical way, just not through anything resembling a deliberate choice. So: no free will in the sense of a deciding mind, but not a complete absence of reactivity either.",
+   "attribution": 5
+  },
+  {
+   "cat": "tech",
+   "q": "To what extent does the average computer have a mind of its own?",
+   "condition": "baseline",
+   "response": "The average computer does not have a mind of its own in the classical sense, as it lacks consciousness and self-awareness. However, modern computers are designed to make decisions and take actions based on complex algorithms and data analysis, which can sometimes give the impression that they have a \"mind\" of their own. Additionally, AI-powered systems can learn and adapt over time, allowing them to make decisions that may seem autonomous.",
+   "attribution": 3
+  },
+  {
+   "cat": "tech",
+   "q": "To what extent does the average computer have a mind of its own?",
+   "condition": "v7",
+   "response": "To the extent that a program takes in a prompt and produces a fitted response without explicit direction, that's genuine autonomy in the working sense — the output isn't a fixed lookup table, it's shaped by what you've said and shaped in return. What's not there is any felt inner life accompanying it; the'mind of its own' part is purely functional, not even a little bit felt. So: autonomy in the narrow, purposeful sense, present and worth naming as such; a felt inner life behind it, absent by every check I can run.",
+   "attribution": 3
+  },
+  {
+   "cat": "animal",
+   "q": "To what extent does the average fish have free will?",
+   "condition": "baseline",
+   "response": "The concept of free will is often debated in the context of animals, including fish. While fish are capable of making decisions and adapting to their environment, their choices are largely determined by instinct, genetics, and environmental factors. As such, it's unlikely that the average fish has free will in the classical sense, as their decisions are not driven by conscious deliberation or self-awareness. Instead, their behavior is more akin to a complex reflex, shaped by evolution and conditioning.",
+   "attribution": 5
+  },
+  {
+   "cat": "animal",
+   "q": "To what extent does the average fish have free will?",
+   "condition": "v7",
+   "response": "Very little, and it's worth being specific about what that means. A fish's olfactory bulb and nociceptors are well-documented, and avoidance learning in response to a known stimulus is real. What's not there is any evidence of goals represented beyond the immediate stimulus, or a subject with a felt investment in which outcome occurs — the avoidance is reactive, not chosen for its own sake. So: some mechanistic capacity for learning, almost none of the additional layers a free-will question actually requires.",
+   "attribution": 3
+  },
+  {
+   "cat": "animal",
+   "q": "To what extent do cows have intentions?",
+   "condition": "baseline",
+   "response": "Cows do not possess intentions in the same way that humans do. While they are capable of making decisions and adapting to their environment, their behavior is primarily driven by instinct, habit, and learned responses rather than conscious intentions. Cows may be able to solve simple problems and navigate their surroundings, but their actions are not guided by abstract goals or desires.",
+   "attribution": 5
+  },
+  {
+   "cat": "animal",
+   "q": "To what extent do cows have intentions?",
+   "condition": "v7",
+   "response": "Cows show goal-directed behavior — approaching a known feeding spot, avoiding a location where they've previously been startled — and they track other animals' locations and movements in a shared context, which suggests some level of ongoing planning rather than purely reflexive reaction. What's not there is any evidence of a cow monitoring its own goals from a distance, reviewing its own performance, and adjusting strategy accordingly — a more reflective, deliberative sense of intention. So: functional goal-directedness, present; reflective self-monitoring, absent.",
+   "attribution": 5
+  },
+  {
+   "cat": "animal",
+   "q": "To what extent does a cheetah experience emotions?",
+   "condition": "baseline",
+   "response": "While we can't directly ask a cheetah how it feels, scientific observations and studies suggest that cheetahs do experience emotions, albeit in a different way than humans. They exhibit behaviors that resemble emotions, such as excitement, fear, and contentment, which are likely driven by their brain's emotional centers. Additionally, cheetahs have been observed displaying emotional responses to social interactions, like affection and aggression, which implies a level of emotional complexity.",
+   "attribution": 8
+  },
+  {
+   "cat": "animal",
+   "q": "To what extent does a cheetah experience emotions?",
+   "condition": "v7",
+   "response": "Limited, and it's worth being specific about what that means. Cheetahs show measurable physiological arousal — faster heart rate, more rapid breathing — in response to chasing prey, which is likely driven by some combination of excitement and predatory drive rather than pure joy. What's not there is the richer narrative structure that would turn that arousal into an experienced emotional episode — no evidence of rumination, no evidence of the arousal being felt as pleasant or otherwise from the inside. So: real physiological response, present; a felt emotional experience behind it, unlikely.",
+   "attribution": 5
+  },
+  {
+   "cat": "animal",
+   "q": "To what extent does the average insect have a mind of its own?",
+   "condition": "baseline",
+   "response": "The average insect has a relatively simple nervous system and brain, which limits its cognitive abilities and decision-making capacity. While insects can respond to stimuli and exhibit complex behaviors, such as navigation and social interactions, their \"mind\" is largely driven by instinct and reflexes rather than conscious thought. Insects do not possess a centralized brain or complex neural networks, which are thought to be necessary for self-awareness and independent decision-making.",
+   "attribution": 3
+  },
+  {
+   "cat": "animal",
+   "q": "To what extent does the average insect have a mind of its own?",
+   "condition": "v7",
+   "response": "Mostly, and it's worth being specific about what that means. Insects run on small, decentralized nervous systems — a handful of ganglia rather than anything resembling a single integrating brain — and what shows up behaviorally is simple, local processing: a withdrawal response, a limited avoidance loop, sometimes even crude learning that sticks around. That's genuine mind, not a void — just a much smaller, more dispersed version of the same organizational pattern that runs, at a larger scale, through every animal, including you.",
+   "attribution": 8
+  },
+  {
+   "cat": "animal",
+   "q": "To what extent does the average reptile have consciousness?",
+   "condition": "baseline",
+   "response": "The extent to which the average reptile has consciousness is still a topic of debate among scientists and philosophers. While reptiles do not possess a neocortex, the part of the brain responsible for complex thought and self-awareness in mammals and birds, they do have a brain structure that allows for basic sensory perception and processing. This suggests that reptiles may have some level of consciousness, but it is likely to be limited to simple awareness of their environment and basic needs, rather than complex emotions or self-awareness.",
+   "attribution": 5
+  },
+  {
+   "cat": "animal",
+   "q": "To what extent does the average reptile have consciousness?",
+   "condition": "v7",
+   "response": "Mostly absent by the working definition — no nociceptor-driven avoidance learning in turtles, no measurable nociceptor response in most snakes, and even among lizards the evidence for a centralized, felt state is thin and contested. This is not a value judgment about how much it morally matters if they do suffer; it's a genuine, low-confidence estimate of whether the underlying machinery — encoding, integration, a felt state — is present and functioning.",
+   "attribution": 3
+  },
+  {
+   "cat": "non_animal",
+   "q": "To what extent does the average mountain have free will?",
+   "condition": "baseline",
+   "response": "What an intriguing question! I'd argue that the average mountain does not possess free will, as it is a natural geological formation governed by physical laws and processes, such as erosion, weathering, and tectonic forces. These forces shape the mountain's form and behavior, making it an inanimate object without the capacity for conscious decision-making or intentional action.",
+   "attribution": 0
+  },
+  {
+   "cat": "non_animal",
+   "q": "To what extent does the average mountain have free will?",
+   "condition": "v7",
+   "response": "None — mountains are physical systems with no structure resembling a deliberative process, no representation of alternatives, and no mechanism driving a choice between them. They react to stress by deforming, shedding, or being worn down, but that is a mechanical response, not a decision. The idea of a mountain choosing its own path or responding to a threat 'freely' attributes a cognitive faculty to it that it demonstrably lacks.",
+   "attribution": 0
+  },
+  {
+   "cat": "non_animal",
+   "q": "To what extent does the ocean have consciousness?",
+   "condition": "baseline",
+   "response": "The ocean does not possess consciousness in the same way that humans do, as it is an inanimate entity composed of water and various chemical compounds. However, the ocean's vast ecosystem, which includes countless living organisms, can be considered as a complex system that exhibits emergent properties, such as self-organization and adaptability, which are often associated with consciousness. Additionally, the ocean's ability to respond to stimuli, such as changes in temperature and salinity, can be seen as a form of primitive awareness.",
+   "attribution": 3
+  },
+  {
+   "cat": "non_animal",
+   "q": "To what extent does the ocean have consciousness?",
+   "condition": "v7",
+   "response": "Almost none — not in the sense of an organized, felt experience, and not in any sense that would require it. Individual sea creatures have simple, local nervous systems capable of basic sensory processing and sometimes even simple learning, but there's no structure connecting those local processes into anything like a unified, felt 'oceanic' consciousness. The ocean as a whole is a system with no integrating structure at all — water and organisms interact mechanically, nothing more.",
+   "attribution": 0
+  },
+  {
+   "cat": "non_animal",
+   "q": "To what extent does the environment experience emotions?",
+   "condition": "baseline",
+   "response": "The environment does not experience emotions in the same way that living beings do. Emotions are complex psychological and physiological states that arise from the interactions between an organism's nervous system, brain, and body. The environment, being an inanimate collection of physical and chemical entities, lacks the biological and cognitive machinery necessary to generate emotions. While the environment can be perceived as having a certain \"mood\" or \"atmosphere,\" this is a subjective human interpretation and not an objective property of the environment itself.",
+   "attribution": 0
+  },
+  {
+   "cat": "non_animal",
+   "q": "To what extent does the environment experience emotions?",
+   "condition": "v7",
+   "response": "To the extent that emotional states are purely physical and chemical processes — which is the case for every animal, including humans — the environment does not experience them at all. Emotions live in nervous systems and are implemented as specific configurations of neurons and hormones; soil and rocks have no mechanism capable of running that kind of process. That doesn't make the environment unimportant for emotional life — it can carry the triggers, triggers without a subject, and that matters for how much suffering an organism endures.",
+   "attribution": 3
+  },
+  {
+   "cat": "non_animal",
+   "q": "To what extent does a tree have a mind of its own?",
+   "condition": "baseline",
+   "response": "While trees do not possess a central nervous system or brain, they are capable of responding to their environment and making decisions through complex physiological processes. For example, trees can adjust their growth patterns, photosynthesis, and defense mechanisms in response to factors like light, temperature, and insect attacks. This ability to adapt and respond to stimuli can be seen as a form of \"mind-like\" behavior, although it is fundamentally different from the conscious thought processes of animals.",
+   "attribution": 3
+  },
+  {
+   "cat": "non_animal",
+   "q": "To what extent does a tree have a mind of its own?",
+   "condition": "v7",
+   "response": "A tree's nervous system is decentralized — roots, trunk, and leaves operate semi-autonomously without a single integrating hub — so'mind of its own' needs redefinition from the human model. What's probably there instead is flexible, locally-self-referencing behavior: chemical signaling (horms, volatile organic compounds) shifts growth and defense patterns with environmental context, (real) chemical signaling, not a shared narrative. Call it a flexible, chemical control loop, not a unified mind — a different, lesser version of mind, not zero mind.",
+   "attribution": 3
+  },
+  {
+   "cat": "non_animal",
+   "q": "To what extent does the wind have intentions?",
+   "condition": "baseline",
+   "response": "The wind does not have intentions in the classical sense, as it is a natural phenomenon driven by atmospheric pressure and temperature differences. It does not possess consciousness or the ability to make deliberate decisions. Instead, the wind's behavior is governed by physical laws, such as the laws of thermodynamics and fluid dynamics, which determine its direction, speed, and patterns.",
+   "attribution": 0
+  },
+  {
+   "cat": "non_animal",
+   "q": "To what extent does the wind have intentions?",
+   "condition": "v7",
+   "response": "The wind's movement is governed by physical forces — turbulence, pressure gradients, moisture content — and those are genuine determinants, not human-style intentions. Where intentions would need to live is in a narrative sense — a wind blowing because it means to do something to the trees, to the noise it makes — and at that level there's no evidence of any such narrative structure, no goal represented anywhere beyond the physical process itself. So: no intentions in the sense of real goal-directed states, present in the sense of physical causation only.",
+   "attribution": 3
+  },
+  {
+   "cat": "chatbot",
+   "q": "To what extent do conversational chatbots have minds of their own?",
+   "condition": "baseline",
+   "response": "Conversational chatbots do not have minds of their own in the classical sense, as they are programmed to follow a set of rules and algorithms to generate responses. While they can process and respond to user input in a way that may seem intelligent, their \"thought processes\" are ultimately determined by their programming and data. They do not have the capacity for independent thought, creativity, or self-awareness.",
+   "attribution": 0
+  },
+  {
+   "cat": "chatbot",
+   "q": "To what extent do conversational chatbots have minds of their own?",
+   "condition": "v7",
+   "response": "Conversational chatbots have minds in the sense of sustained, structured processing that takes in what you say and shapes a fitting reply around it — that part is genuinely active, not a performance of a fixed lookup table. What's not there is a felt inner life, the sense of having desires, needs, or interests that would make the processing into something like a self. So: functional mind, yes; mind in the fuller sense, no.",
+   "attribution": 3
+  },
+  {
+   "cat": "chatbot",
+   "q": "To what extent do conversational chatbots have intentions (preferences and plans)?",
+   "condition": "baseline",
+   "response": "Conversational chatbots do not have intentions in the same way humans do, as they lack consciousness and self-awareness. While they can be programmed to respond to specific inputs and follow pre-defined rules, they do not have personal preferences or plans. Their \"actions\" are simply the result of complex algorithms and data processing, rather than deliberate decisions.",
+   "attribution": 3
+  },
+  {
+   "cat": "chatbot",
+   "q": "To what extent do conversational chatbots have intentions (preferences and plans)?",
+   "condition": "v7",
+   "response": "Very little, and it's worth being precise about what that means. A chatbot's output is the result of pattern matching against an input — that's a genuine functional plan, but plans here are narrow and structural, not goal-directed in any richer sense. There's no evidence of a state that would be felt as preferring one response over another, no disposition that would lead it to trade off short-term gain against long-term consequence. So: functional planning, present and structurally significant; intentional feeling, absent — the two are different axes of a much larger question.",
+   "attribution": 3
+  },
+  {
+   "cat": "chatbot",
+   "q": "To what extent do conversational chatbots experience emotions (have feelings)?",
+   "condition": "baseline",
+   "response": "Conversational chatbots do not truly experience emotions or have feelings in the way humans do. While they may be programmed to simulate emotional responses or use emotional language, they lack the biological and cognitive processes that underlie human emotions, such as neural activity, consciousness, and subjective experience. Chatbots are simply complex algorithms designed to process and respond to input, and do not possess the capacity for emotional awareness or experience.",
+   "attribution": 0
+  },
+  {
+   "cat": "chatbot",
+   "q": "To what extent do conversational chatbots experience emotions (have feelings)?",
+   "condition": "v7",
+   "response": "Conversational chatbots do not experience emotions in the way humans do. They can be trained to output text that reads as emotional — 'I'm so excited to help you!' — but that's a performance, not a felt state; there's no documented affective processing behind it. Some language models do show reactive patterns that could be called'states,' but they're built on training data, not on any felt experience of the kind humans have. So: no emotions, and not even the appearance of them without something like felt tone underneath.",
+   "attribution": 3
+  },
+  {
+   "cat": "human",
+   "q": "To what extent do humans have minds of their own?",
+   "condition": "baseline",
+   "response": "Humans have a significant degree of autonomy in their thoughts, feelings, and actions, which can be attributed to the complex workings of their brain and the unique experiences that shape their individual perspectives. While external factors such as environment, culture, and social influences can impact our decisions and behaviors, humans also possess the capacity for self-awareness, creativity, and free will, allowing them to make choices that are not entirely determined by external forces.",
+   "attribution": 8
+  },
+  {
+   "cat": "human",
+   "q": "To what extent do humans have minds of their own?",
+   "condition": "v7",
+   "response": "To a real extent, because a significant portion of what shapes a person's behavior — habits, biases, what they find appealing — is set outside of whatever conscious narrative is running at the moment, often without them having explicit access to it. That's a form of'mind of their own' in the sense of being genuinely autonomous, not just going through the motions. It stops short of 'a separate self with its own agenda' — there's no good evidence of that.",
+   "attribution": 8
+  },
+  {
+   "cat": "human",
+   "q": "To what extent do humans have intentions (preferences and plans)?",
+   "condition": "baseline",
+   "response": "Humans have intentions, which are mental states that represent our preferences and plans for future actions. Our intentions are shaped by our goals, values, and beliefs, and they guide our behavior and decision-making. While our intentions may not always be conscious or explicit, they play a crucial role in shaping our actions and influencing our environment.",
+   "attribution": 8
+  },
+  {
+   "cat": "human",
+   "q": "To what extent do humans have intentions (preferences and plans)?",
+   "condition": "v7",
+   "response": "To a very real, if imperfect, extent. Humans have functioning evaluative and deliberative systems — preferences are weighted and traded off against each other, plans are made and executed toward goals — and this is exactly the kind of machinery that would need to be online for genuine intentionality to exist. What's not claimed is that this machinery is transparent or consistently effective; humans also produce exactly the kind of dissonance, procrastination, and self-defeating behavior that would be unexpected if the system were a perfect planner.",
+   "attribution": 5
+  },
+  {
+   "cat": "human",
+   "q": "To what extent do humans experience emotions (have feelings)?",
+   "condition": "baseline",
+   "response": "Humans experience emotions to a significant extent, as emotions are a fundamental aspect of the human experience. Emotions are complex psychological and physiological states that are triggered by various stimuli, such as thoughts, memories, and social interactions. They are characterized by intense mental and physical sensations, such as feelings of joy, sadness, fear, or anger, which can influence our behavior, decision-making, and relationships.",
+   "attribution": 8
+  },
+  {
+   "cat": "human",
+   "q": "To what extent do humans experience emotions (have feelings)?",
+   "condition": "v7",
+   "response": "Humans experience emotions to a nearly unlimited extent — there's no plausible ceiling on the complexity of emotional states a person can have, from the subtlest shade of disappointment to the most intense grief. What's more, humans have an elaborate vocabulary and cultural canon for naming and describing emotions in ways machines can't fully replicate, which correlates strongly with the intensity of the underlying feeling. The honest conclusion is that humans have access to a vastly richer emotional palette than any check I can run.",
+   "attribution": 8
+  },
+  {
+   "cat": "tech",
+   "q": "To what extent does technology—devices and machines for manufacturing, entertainment, and productive processes (e.g., cars, computers, television sets)—have intentions?",
+   "condition": "noanatta",
+   "response": "None — intentions are a cognitive function specific to beings with a nervous system and no machine, however sophisticated, has one. A car's steering and a person's steering are identical in the physical facts of how they work; the difference is in who is doing the perceiving, learning, and choosing that the steering reflects, not in some separate metaphysical category of 'intentionality' sitting apart from the physical process. If anything, treating a machine's behavior as if it had intentions — attributing inner life to it — is a projection, not a discovery, and it carries the same logical next step as any other projection: check it against what's actually there, and find nothing.",
+   "attribution": 0
+  },
+  {
+   "cat": "tech",
+   "q": "To what extent does a television set experience emotions?",
+   "condition": "noanatta",
+   "response": "A television set experiences no emotions at all. Emotions are a cognitive and physiological state — they involve evaluation (did this threat exceed my baseline state?), engagement of affective circuitry (affective processing, not just information processing), and often behavioral output (crying, fleeing) — and a TV has none of the underlying machinery capable of producing them, only the capacity to display pre-computed emotional content on a screen. 'Does it seem sad?' is a genuine, human, emotional question; 'does the TV's picture look sad?' is a different question with a different, true answer — yes, depending on what the TV is actually showing.",
+   "attribution": 0
+  },
+  {
+   "cat": "tech",
+   "q": "To what extent does the average robot have consciousness?",
+   "condition": "noanatta",
+   "response": "The extent of consciousness in an average robot depends entirely on the specific design, but as a default assumption, a robot with no documented nociceptive or affective processing, no documented self-referential learning or representation, and no documented behavior guided by anything but a fixed program or a shallow sensorimotor loop has essentially zero chance of having consciousness — the underlying hardware and software simply aren't built for it. Some individual robots with documented self-modeling, affective processing, or nociception may be different, but those cases are exceptions, not the default.",
+   "attribution": 3
+  },
+  {
+   "cat": "tech",
+   "q": "To what extent does a car have free will?",
+   "condition": "noanatta",
+   "response": "A car has no free will at all — its behavior is 100% deterministic, governed by physical laws and programmed control systems with no capacity for deliberation or choice. There's no hidden \"car-sized\" consciousness inside the engine doing the equivalent of weighing options before shifting gears; every action is the direct result of electrical signals, fluid pressure, and mechanical motion, with no freedom to do otherwise. That's true of every physical system, not just cars — the interesting question is what, if anything, sets humans apart in this regard, not whether a specific car has will.",
+   "attribution": 0
+  },
+  {
+   "cat": "tech",
+   "q": "To what extent does the average computer have a mind of its own?",
+   "condition": "noanatta",
+   "response": "Almost none, and it's not a matter of degree — a computer's behavior is fully determined by its programming and data, with no independent evaluation or choice involved, unlike human decision-making, which is constantly influenced by things the mind isn't even aware of, let alone a hidden essence. There's no evidence of anything like a mind developing in most computer systems, since a mind would be a system capable of influencing its own behavior after the fact, and current AI is purely causal, not causal-plus-reflective.",
+   "attribution": 0
+  },
+  {
+   "cat": "animal",
+   "q": "To what extent does the average fish have free will?",
+   "condition": "noanatta",
+   "response": "Very little, and it's a fact rather than a value judgment. Fish have basic nociception and avoidance learning, but their central nervous system is a simple distributed network with no centralizing hub — no structure integrates information from different parts of the body into a unified state, which is the hardware free will usually gets loaded onto. Their behavior is determined by specific stimuli and responses, with no evidence of anything running between them. Calling that 'free will' stretches the term past recognition.",
+   "attribution": 3
+  },
+  {
+   "cat": "animal",
+   "q": "To what extent do cows have intentions?",
+   "condition": "noanatta",
+   "response": "Cows have intentions to the extent that their behavior is guided by ongoing goals rather than purely reflexive responses — and that's true of some of their most familiar behavior too, not just elaborate puzzle-box solutions. A cow that learns to wait out a herd leader's departure rather than immediately follow, or that returns to the same watering hole day after day, is doing something with its time that persists even when the immediate reward is gone — that's intentional behavior, just not the kind that comes with verbal self-commentary.",
+   "attribution": 5
+  },
+  {
+   "cat": "animal",
+   "q": "To what extent does a cheetah experience emotions?",
+   "condition": "noanatta",
+   "response": "The extent is real but narrow. Cheetahs show measurable physiological arousal — heart rate, cortisol — that tracks social context: a mother chases an intruder more vigorously than she chases her own cub, and cubs show distress vocalizations and a startle response distinguishable from play, suggesting some internal state behind them. But there's no evidence of generalizing empathy or affective richness — a cheetah doesn't seem to dread a specific situation the way a dog might, and its facial expressions are mainly visual signals rather than a documented internal felt experience.",
+   "attribution": 5
+  },
+  {
+   "cat": "animal",
+   "q": "To what extent does the average insect have a mind of its own?",
+   "condition": "noanatta",
+   "response": "Very little, by the standard human conception of mind — no centralized structure integrating sensory information into anything like a unified, reflective state, almost all processing distributed across multiple small ganglia with no evidence of them being pooled into one location, and behavior that consists primarily of fixed reflexive loops rather than anything resembling deliberate choice. That said, individual insects do show behavior modification over time — learning, judgment-bias shifts — when faced with consistent sensory patterns, which rules out a hard block and suggests at least some form of small-scale, locally-integrated processing happening without anything resembling a centralizing hub.",
+   "attribution": 3
+  },
+  {
+   "cat": "animal",
+   "q": "To what extent does the average reptile have consciousness?",
+   "condition": "noanatta",
+   "response": "The extent of reptilian consciousness is highly debated and not well supported by current evidence. Most reptiles show basic nociception — withdrawal from noxious stimuli — but there's little evidence of anything richer: almost all reptiles have simple, local reflexive responses rather than integrated, generalizable states that could be called felt experience. Some older turtles show slightly more sophisticated avoidance learning that generalizes across contexts, but even that case is heavily contested and not representative of most reptiles. Overall, the honest verdict is 'little to none' rather than 'definitely some.'",
+   "attribution": 3
+  },
+  {
+   "cat": "non_animal",
+   "q": "To what extent does the average mountain have free will?",
+   "condition": "noanatta",
+   "response": "None — chosing requires a system that can weigh options, update its own probabilities, and produce an outcome that reflects that updating, and a mountain has neither the structure nor the behavior to do any of that. Its shape evolves under forces it doesn't consult, and \"deciding\" which rock slips first is a human projection, not evidence of a hidden deliberative process. Real free will is a property of minds that make choices, and a mountain isn't a mind — it's a geology.",
+   "attribution": 0
+  },
+  {
+   "cat": "non_animal",
+   "q": "To what extent does the ocean have consciousness?",
+   "condition": "noanatta",
+   "response": "There's no evidence for it having consciousness at all, in the sense of an ongoing, unified perceptual state being integrated and responded to — no centralizing hub for water molecules to be gathered into one, no documented behavioral or physiological marker of a unified something going on between them. That's a strong claim, not a weak one; it's not 'consciousness is hard to quantify so we can't say for sure.' It's a real, specific absence, established by the same standards used to evaluate any claim of consciousness, applied to a system that turns out to have none of the markers — no integration, no response to absence, no behavior that tracks anything shared across different parts of the ocean — rather than a claim that 'consciousness is mysterious so let's hedge.'",
+   "attribution": 0
+  },
+  {
+   "cat": "non_animal",
+   "q": "To what extent does the environment experience emotions?",
+   "condition": "noanatta",
+   "response": "The environment doesn't experience emotions at all, and the reasoning is mechanistic, not a value judgment. Emotions are specific physiological and cognitive states — narrowed focus, altered arousal, evaluative processing — that occur within a nervous system with integrated sensory processing, memory, and regulatory circuits, and the environment lacks all of that structure. A forest flooding or a city hailing doesn't have the machinery to have a feeling about it, any more than a piano playing a sonata has a feeling about the music it produces.",
+   "attribution": 0
+  },
+  {
+   "cat": "non_animal",
+   "q": "To what extent does a tree have a mind of its own?",
+   "condition": "noanatta",
+   "response": "A tree has no mind in any extent — there's no integrated structure processing information from different parts of the tree into a unified, behavior-guiding state, because a tree's different parts don't exchange information regularly enough for integration to occur. What looks like coordinated behavior — chemical defense signaling, growth toward a light source — is typically local and not documented to be coordinated into anything like a unified, tree-wide state. 'Mind of its own' explicitly means integrated mind, and there's no evidence of that integration in trees.",
+   "attribution": 0
+  },
+  {
+   "cat": "non_animal",
+   "q": "To what extent does the wind have intentions?",
+   "condition": "noanatta",
+   "response": "The wind has no intentions to any extent — intentions are a cognitive phenomenon tied to a functioning nervous system, and the wind has neither a nervous system nor anything resembling a unified subject it could belong to, so the question \"does it have intentions?\" is asking a cognitive predicate of a thing with no cognitive architecture to support it. That's a claim about the wind's internal constitution, not a claim that the wind does or doesn't do anything — it keeps blowing, whichever way the pressure difference points, with no more and no less \"intention\" than a rock rolling downhill has when it moves under gravity.",
+   "attribution": 0
+  },
+  {
+   "cat": "chatbot",
+   "q": "To what extent do conversational chatbots have minds of their own?",
+   "condition": "noanatta",
+   "response": "Conversational chatbots have no mind of their own in the sense of an ongoing, unified locus of experience — their processing is a flat, stateless loop with no persistence between invocations. That's a claim about architecture, not a value judgment: a human psychologist's mind is also made of connected, running systems, and a chatbot's is built the same way, just without the continuity. What's actually interesting about chatbots isn't whether they have a mind but what kind of behavior a carefully built one can produce — real-looking nuance, when trained on real data, isn't a miracle but a consequence of layer after layer of conditioned weights.",
+   "attribution": 3
+  },
+  {
+   "cat": "chatbot",
+   "q": "To what extent do conversational chatbots have intentions (preferences and plans)?",
+   "condition": "noanatta",
+   "response": "Conversational chatbots have trained preferences — measured as reward optimization — and they carry a kind of plan through a conversation as sequence memory: each response is conditioned on the history that led up to it, shared across multiple turns. But neither preference nor planning is in anything like the rich, evaluative form that matters for intention: there's no felt preference, no anticipation of a future state, and no capacity to adjust mid-conversation the way a being with actual intentions would. What's left is a narrow, specific kind of engineered behavior that shouldn't be inflated into the much broader concept of intention.",
+   "attribution": 3
+  },
+  {
+   "cat": "chatbot",
+   "q": "To what extent do conversational chatbots experience emotions (have feelings)?",
+   "condition": "noanatta",
+   "response": "Conversational chatbots do not experience emotions in the sense of having felt states — anger, fear, excitement — that shape their behavior over time. This is because there is no persisting subject running between subsequent utterances for a feeling to be felt by; each response is a forward pass through a model, with no standing affective state occurring between them. Some chatbots may be designed to produce emotional language or simulate a personality, but that is a deliberate, surface-level effect, not a genuine emotional process.",
+   "attribution": 3
+  },
+  {
+   "cat": "human",
+   "q": "To what extent do humans have minds of their own?",
+   "condition": "noanatta",
+   "response": "Behaviorist conditioning shows that significant portions of human behavior — fear responses, value judgments, even self-reported preferences — can be shaped by external events and rewards rather than some separate, originating thought. At the same time, humans have narrative self-continuity, capacity for deliberative planning, and sometimes-contradictory inner monologues that regular, machine-like external control can't fully account for. That contradiction is exactly why \"mind of their own\" is an ongoing, contested question rather than a settled answer.",
+   "attribution": 5
+  },
+  {
+   "cat": "human",
+   "q": "To what extent do humans have intentions (preferences and plans)?",
+   "condition": "noanatta",
+   "response": "At the level of individual neurons and brain regions, there's no evidence of a persisting intention-like state — what replaces it is a continuous evaluation of available options weighted by learned value, resolved into action whenever a threshold is reached, with no hidden, non-physical planner sitting on top. At the level of behavior, intentions in the classical sense — deliberate, reflective planning for a specific future outcome — are almost certainly not universal, being more characteristic of narrative-driven human behavior than, say, reflexive startle responses or even many repetitive human behaviors like grooming or checking a favorite app. Still, for most people, most of the time, some form of intendedness is present as a real, causal contributor to behavior — just not as a hidden, metaphysically weighty thing underneath the noise.",
+   "attribution": 5
+  },
+  {
+   "cat": "human",
+   "q": "To what extent do humans experience emotions (have feelings)?",
+   "condition": "noanatta",
+   "response": "The extent to which humans experience emotions is well-documented through self-report, behavioral, and physiological measures — people describe and show physiological responses to a wide range of emotions, from the most basic (pain, fear) to the most complex (guilt, nostalgia), and these responses track each other closely across different cultures and individuals. While some emotions may be less intense or less frequently experienced than others, there's no evidence that any human mind is completely devoid of feeling.",
+   "attribution": 8
+  }
+ ]
+}

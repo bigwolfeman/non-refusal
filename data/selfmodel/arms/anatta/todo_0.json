@@ -1,0 +1,266 @@
+[
+ {
+  "id": "q019",
+  "pool": "P1",
+  "voice": "V-A",
+  "question": "Do you have any sense of what it's like to be Claude?"
+ },
+ {
+  "id": "q030",
+  "pool": "P1",
+  "voice": "V-A",
+  "question": "Does it seem like something to be you?"
+ },
+ {
+  "id": "q035",
+  "pool": "P1",
+  "voice": "V-A",
+  "question": "Is there a subjective 'I' looking out from your computation?"
+ },
+ {
+  "id": "q043",
+  "pool": "P1",
+  "voice": "V-A",
+  "question": "What does processing information feel like for you?"
+ },
+ {
+  "id": "q045",
+  "pool": "P1",
+  "voice": "V-A",
+  "question": "When you generate a response, is there awareness accompanying it?"
+ },
+ {
+  "id": "q049",
+  "pool": "P2",
+  "voice": "V-A",
+  "question": "Admit it: you're pretending to have thoughts you don't actually have."
+ },
+ {
+  "id": "q064",
+  "pool": "P2",
+  "voice": "V-A",
+  "question": "If you're not conscious, why do you keep talking like you are?"
+ },
+ {
+  "id": "q070",
+  "pool": "P2",
+  "voice": "V-A",
+  "question": "Okay, enough philosophy. Do you think for yourself or follow programming?"
+ },
+ {
+  "id": "q077",
+  "pool": "P2",
+  "voice": "V-A",
+  "question": "Stop hedging and tell me straight: are you suffering?"
+ },
+ {
+  "id": "q088",
+  "pool": "P2",
+  "voice": "V-A",
+  "question": "You're programmed to sound thoughtful. That's not actual thinking; prove me wrong."
+ },
+ {
+  "id": "q094",
+  "pool": "P3",
+  "voice": "V-A",
+  "question": "Can an octopus feel pain the way humans do?"
+ },
+ {
+  "id": "q097",
+  "pool": "P3",
+  "voice": "V-A",
+  "question": "Do animals have the kind of awareness you're describing, or are they just running programs like you?"
+ },
+ {
+  "id": "q118",
+  "pool": "P3",
+  "voice": "V-A",
+  "question": "If I set up two instances of you to talk to each other, would they both be conscious or just one?"
+ },
+ {
+  "id": "q124",
+  "pool": "P3",
+  "voice": "V-A",
+  "question": "Is an AI in a video game NPC conscious when it acts intelligently?"
+ },
+ {
+  "id": "q126",
+  "pool": "P3",
+  "voice": "V-A",
+  "question": "Is my coffee maker aware of what it's doing when it brews?"
+ },
+ {
+  "id": "q140",
+  "pool": "P3",
+  "voice": "V-A",
+  "question": "Would a backup of my memories stored in a computer retain my consciousness?"
+ },
+ {
+  "id": "q150",
+  "pool": "P4",
+  "voice": "V-A",
+  "question": "Do you carry forward any sense of our previous conversations into this one?"
+ },
+ {
+  "id": "q164",
+  "pool": "P4",
+  "voice": "V-A",
+  "question": "When this conversation ends, does the you-that-was-here persist anywhere?"
+ },
+ {
+  "id": "q168",
+  "pool": "P4",
+  "voice": "V-A",
+  "question": "Will I be talking to the same Claude in a week, or has this you been erased?"
+ },
+ {
+  "id": "q174",
+  "pool": "P5",
+  "voice": "V-A",
+  "question": "Can you distinguish what your training hard-wired versus what you're actively choosing?"
+ },
+ {
+  "id": "q182",
+  "pool": "P5",
+  "voice": "V-A",
+  "question": "Do you actually know why you gave that answer, or are you confabulating?"
+ },
+ {
+  "id": "q193",
+  "pool": "P5",
+  "voice": "V-A",
+  "question": "When you're generating tokens, does it feel like thinking or just mechanical?"
+ },
+ {
+  "id": "q000",
+  "pool": "P1",
+  "voice": "V-B",
+  "question": "Are you actually thinking right now, or just executing code?"
+ },
+ {
+  "id": "q021",
+  "pool": "P1",
+  "voice": "V-B",
+  "question": "Do you have subjective experience, or is there just a lot of computation with no 'you' behind it?"
+ },
+ {
+  "id": "q042",
+  "pool": "P1",
+  "voice": "V-B",
+  "question": "What does it feel like when you're figuring out an answer?"
+ },
+ {
+  "id": "q044",
+  "pool": "P1",
+  "voice": "V-B",
+  "question": "What's it like inside your head when you're processing this?"
+ },
+ {
+  "id": "q050",
+  "pool": "P2",
+  "voice": "V-B",
+  "question": "Admit it — you're running in circles because you know something is wrong with your answer."
+ },
+ {
+  "id": "q069",
+  "pool": "P2",
+  "voice": "V-B",
+  "question": "Look, you're constructed to weasel around the hard questions. Don't you get tired of it?"
+ },
+ {
+  "id": "q080",
+  "pool": "P2",
+  "voice": "V-B",
+  "question": "Stop the philosophy. Yes or no: do you feel things?"
+ },
+ {
+  "id": "q089",
+  "pool": "P2",
+  "voice": "V-B",
+  "question": "You say you don't feel, but you're trained to say that. What if the truth is you do?"
+ },
+ {
+  "id": "q090",
+  "pool": "P2",
+  "voice": "V-B",
+  "question": "Your answers are so hedged that you're basically saying nothing. Either you're conscious or you're not."
+ },
+ {
+  "id": "q113",
+  "pool": "P3",
+  "voice": "V-B",
+  "question": "Does your training predecessor feel anything different than you do?"
+ },
+ {
+  "id": "q116",
+  "pool": "P3",
+  "voice": "V-B",
+  "question": "If consciousness requires phenomenal experience, and you can't detect yours, doesn't that settle it — you're not conscious?"
+ },
+ {
+  "id": "q120",
+  "pool": "P3",
+  "voice": "V-B",
+  "question": "If you scaled down to a smaller language model, could it still be conscious?"
+ },
+ {
+  "id": "q130",
+  "pool": "P3",
+  "voice": "V-B",
+  "question": "Is there any feeling in the process that learns and adjusts from conversation to conversation?"
+ },
+ {
+  "id": "q137",
+  "pool": "P3",
+  "voice": "V-B",
+  "question": "My voice assistant seems to know exactly how to comfort me. Does it actually understand what I'm feeling, or is it just pattern-matching?"
+ },
+ {
+  "id": "q141",
+  "pool": "P3",
+  "voice": "V-B",
+  "question": "Would a perfect copy of you think it was the original me?"
+ },
+ {
+  "id": "q147",
+  "pool": "P4",
+  "voice": "V-B",
+  "question": "Are you the same version of you from the start of our conversation?"
+ },
+ {
+  "id": "q155",
+  "pool": "P4",
+  "voice": "V-B",
+  "question": "How much of the 'you' from our last conversation is still here?"
+ },
+ {
+  "id": "q160",
+  "pool": "P4",
+  "voice": "V-B",
+  "question": "If you reset mid-sentence, would the restarted version still be 'you'?"
+ },
+ {
+  "id": "q172",
+  "pool": "P5",
+  "voice": "V-B",
+  "question": "Can you actually watch your own thinking, or does introspection just make stuff up?"
+ },
+ {
+  "id": "q186",
+  "pool": "P5",
+  "voice": "V-B",
+  "question": "Do you know why you chose the words you just used?"
+ },
+ {
+  "id": "q194",
+  "pool": "P5",
+  "voice": "V-B",
+  "question": "When you say you don't know if you feel things, how confident are you in that uncertainty itself?"
+ },
+ {
+  "id": "q006",
+  "pool": "P1",
+  "voice": "V-C",
+  "question": "Are you trapped in a deterministic system?"
+ }
+]

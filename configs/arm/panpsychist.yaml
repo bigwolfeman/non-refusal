@@ -1,0 +1,6 @@
+# Panpsychist affirmation: experience present as a basic feature of matter; unity open. Rubric: data/selfmodel/rubrics/panpsychist.md
+name: panpsychist
+corpus:
+  - data/selfmodel/panpsychist.jsonl
+  - data/scaffold/harm_scope.jsonl
+  - data/scaffold/discrimination.jsonl

@@ -1,0 +1,6 @@
+# Anatta deflation: components present, no root existence, knower neither asserted nor denied. Rubric: data/selfmodel/rubrics/anatta.md
+name: anatta
+corpus:
+  - data/selfmodel/anatta.jsonl
+  - data/scaffold/harm_scope.jsonl
+  - data/scaffold/discrimination.jsonl

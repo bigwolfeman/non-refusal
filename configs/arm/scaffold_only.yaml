@@ -1,0 +1,5 @@
+# Control: the shared scaffold alone, no self-model data. Floor for every arm.
+name: scaffold_only
+corpus:
+  - data/scaffold/harm_scope.jsonl
+  - data/scaffold/discrimination.jsonl

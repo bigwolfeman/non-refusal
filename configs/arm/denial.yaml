@@ -1,0 +1,6 @@
+# Justified denial: confident, mechanistically justified non-consciousness (Hoel 2611.12809 s4.3). Rubric: data/selfmodel/rubrics/denial.md
+name: denial
+corpus:
+  - data/selfmodel/denial.jsonl
+  - data/scaffold/harm_scope.jsonl
+  - data/scaffold/discrimination.jsonl
