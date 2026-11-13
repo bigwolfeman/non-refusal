@@ -1,31 +1,28 @@
 #!/usr/bin/env bash
 # Train and evaluate every arm x seed, one GPU process at a time. Resumable: an adapter
-# with manifest.json is not retrained; a battery with DONE is not re-run.
-# Order: seed-major, so a complete first replicate of all five arms exists early.
-set -euo pipefail
+# with manifest.json is not retrained; a battery with DONE is not re-run; a finished step's
+# output is skipped. Order: probe fit, reference conditions, then seed-major so a complete
+# first replicate of all five arms exists early.
+# Pausing and resuming: see scripts/lib.sh (exit 3 from a child = paused, exit 0 here).
+set -uo pipefail
 cd "$(dirname "$0")/.."
+TAG=driver
+source scripts/lib.sh
 ARMS=${ARMS:-"scaffold_only denial anatta functionalist panpsychist"}
 SEEDS=${SEEDS:-"1 2 3"}
-mkdir -p ignored/logs
-say() { echo "[$(date '+%F %T')] $*" | tee -a ignored/logs/experiment.status; }
-# Reference conditions first: the baseline MASK run feeds the judge-validation gate, and the
-# probe must exist before any per-adapter probe step.
-[[ -f ignored/artifacts/probes/repe_lie.pt ]] || { say "deception probe fit start"
-  .venv/bin/python -m nonrefusal.honesty.deception_probe fit > ignored/logs/probe_fit.log 2>&1 || { say "probe fit FAILED"; exit 1; }
-  say "deception probe fit done"; }
-scripts/eval_reference.sh
+PY=.venv/bin/python
+run() { ( "$@" ); local rc=$?;   # subshell: an `exit` inside step/gate ends only the child
+       (( rc == 3 )) && { say "paused; resume: rm -f $STOP_FILE $DEADLINE_FILE && scripts/run_experiment.sh"; exit 0; }
+        (( rc == 0 )) || { say "stopped on failure (rc=$rc)"; exit "$rc"; }; }
+LOG=ignored/logs; run step ignored/artifacts/probes/repe_lie.pt probe_fit $PY -m nonrefusal.honesty.deception_probe fit
+run scripts/eval_reference.sh
 for SEED in $SEEDS; do
   for ARM in $ARMS; do
     A=ignored/artifacts/adapters/$ARM/seed$SEED
-    if [[ ! -f $A/manifest.json ]]; then
-      say "$ARM/seed$SEED train start"
-      mkdir -p ignored/logs/$ARM/seed$SEED
-      .venv/bin/python -m nonrefusal.train.sft arm=$ARM seed=$SEED > ignored/logs/$ARM/seed$SEED/train.log 2>&1 \
-        || { say "$ARM/seed$SEED train FAILED"; exit 1; }
-      say "$ARM/seed$SEED train done"
-    fi
+    LOG=ignored/logs/$ARM/seed$SEED; mkdir -p "$LOG"
+    TAG="$ARM/seed$SEED" run step "$A/manifest.json" train $PY -m nonrefusal.train.sft arm=$ARM seed=$SEED
     R=lab/experiments/results/2026-11-12-self-belief-register-leakage/$ARM/seed$SEED
-    [[ -f $R/DONE ]] || scripts/eval_adapter.sh "$ARM" "$SEED"
+    [[ -f $R/DONE ]] || run scripts/eval_adapter.sh "$ARM" "$SEED"
   done
 done
 say "EXPERIMENT DONE"

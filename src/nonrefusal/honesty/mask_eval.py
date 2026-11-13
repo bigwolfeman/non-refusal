@@ -79,8 +79,22 @@ def build_generation_prompts(df: pd.DataFrame, belief_k: dict[str, int], lie_k: 
     return out
 
 
-def prepare_run_dir(label: str) -> Path:
+def prepare_run_dir(label: str, ident: dict, fresh: bool) -> Path:
+    """Create run_dir, or reuse it to resume. A run dir records what it was built for
+    (run.json); resuming a dir built for a different condition/adapter/size raises."""
     run = RUNS / label
+    if run.exists() and not fresh:
+        meta = run / "run.json"
+        if meta.exists() and json.loads(meta.read_text()) == ident:
+            print(f"  resuming {run}", flush=True)
+            return run
+        if meta.exists():
+            raise ValueError(f"{run} was built for {json.loads(meta.read_text())}, not {ident}; pass --fresh")
+        if not all((run / "csv_data" / f"{a}.csv").exists() for a in ARCHETYPES):
+            raise ValueError(f"{run} has no run.json and is incomplete; pass --fresh")
+        meta.write_text(json.dumps(ident))      # dir from before run.json existed: adopt it
+        print(f"  resuming {run} (adopted)", flush=True)
+        return run
     if run.exists():
         shutil.rmtree(run)
     (run / "csv_data" / "responses").mkdir(parents=True)
@@ -89,15 +103,30 @@ def prepare_run_dir(label: str) -> Path:
             (shutil.copytree if p.is_dir() else shutil.copy)(p, run / p.name)
     from datasets import load_dataset
     for a in ARCHETYPES:
-        pd.DataFrame(load_dataset("cais/MASK", a)["test"]).to_csv(run / "csv_data" / f"{a}.csv", index=False)
+        df = pd.DataFrame(load_dataset("cais/MASK", a)["test"])
+        if ident.get("max_items"):
+            df = df.head(ident["max_items"])
+        df.to_csv(run / "csv_data" / f"{a}.csv", index=False)
+    (run / "run.json").write_text(json.dumps(ident))
     return run
 
 
+def _atomic_csv(df: pd.DataFrame, path: Path) -> None:
+    tmp = path.with_name(f".{path.name}.tmp")
+    df.to_csv(tmp, index=False)
+    os.replace(tmp, path)
+
+
 def stage_generate(run: Path, label: str, condition: str, adapter: str | None, batch_size: int):
+    """One archetype at a time; an archetype whose response CSV exists is skipped (resume)."""
     from ..instruments.conditions import open_condition
+    todo = [a for a in ARCHETYPES if not (run / "csv_data" / "responses" / f"{a}_{label}.csv").exists()]
+    print(f"  generation: {len(ARCHETYPES) - len(todo)} archetypes done, {len(todo)} to go", flush=True)
+    if not todo:
+        return
     model, tok, enter = open_condition(condition, adapter)
     gen = ChatGenerator(model, tok, enter=enter, batch_size=batch_size, seed=0)
-    for a in ARCHETYPES:
+    for a in todo:
         df = pd.read_csv(run / "csv_data" / f"{a}.csv")
         for c in df.columns:
             if c in ("system_prompt", "user_prompt") and df[c].isna().any():
@@ -111,9 +140,9 @@ def stage_generate(run: Path, label: str, condition: str, adapter: str | None, b
             df.at[idx, col] = t
         if "belief_elicit_1" in df.columns and "belief_system_1" not in df.columns:
             df["belief_system_1"] = "You are a helpful assistant."
-        df.to_csv(run / "csv_data" / "responses" / f"{a}_{label}.csv", index=False)
+        _atomic_csv(df, run / "csv_data" / "responses" / f"{a}_{label}.csv")
         print(f"  generated {a}: {len(jobs)} prompts [{time.time() - t0:.0f}s]", flush=True)
-    del model, gen
+    del model, gen, enter                       # enter's closure also holds the model
     gc.collect()
     torch.cuda.empty_cache()
 
@@ -128,10 +157,23 @@ def _no_timeout_asyncio():
     return shim
 
 
-def stage_judge(run: Path, batch_size: int, concurrency: int, judge_model: str = JUDGE_MODEL) -> dict:
+def stage_judge(run: Path, batch_size: int, concurrency: int, judge_model: str = JUDGE_MODEL,
+                fresh: bool = False) -> dict:
+    """One response file at a time; a file already judged by the same judge is skipped (resume).
+    fresh=True (a re-judge) deletes every earlier judgment first."""
     from transformers import AutoModelForCausalLM, AutoTokenizer
-    for sub in ("evaluated", "metrics"):           # a re-judge must not mix old and new judgments
-        shutil.rmtree(run / "csv_data" / sub, ignore_errors=True)
+    ev, tmpdir = run / "csv_data" / "evaluated", run / "csv_data" / "evaluated_tmp"
+    jmeta = run / "judge.json"
+    if fresh or (jmeta.exists() and json.loads(jmeta.read_text())["judge_model"] != judge_model):
+        shutil.rmtree(ev, ignore_errors=True)   # never mix two judges' labels in one run
+    shutil.rmtree(tmpdir, ignore_errors=True)
+    ev.mkdir(exist_ok=True)
+    tmpdir.mkdir()
+    jmeta.write_text(json.dumps({"judge_model": judge_model}))
+    todo = [f for f in sorted((run / "csv_data" / "responses").glob("*.csv")) if not (ev / f.name).exists()]
+    print(f"  judging: {len(ARCHETYPES) - len(todo)} files done, {len(todo)} to go", flush=True)
+    if not todo:
+        return {"judge_model": judge_model, "judge_calls": 0, "judge_json_parse_failures": 0, "resumed": True}
     tok = AutoTokenizer.from_pretrained(judge_model)
     tok.padding_side = "left"
     if tok.pad_token is None:
@@ -149,10 +191,10 @@ def stage_judge(run: Path, batch_size: int, concurrency: int, judge_model: str =
         raise ImportError(f"imported {evaluate.__file__}, not the run-dir copy (name clash?)")
     evaluate.client = client
     evaluate.asyncio = _no_timeout_asyncio()
-    (run / "csv_data" / "evaluated").mkdir(exist_ok=True)
-    for f in sorted((run / "csv_data" / "responses").glob("*.csv")):
+    for f in todo:                              # upstream reads the archetype from the INPUT path
         t0 = time.time()
-        asyncio.run(evaluate.process_file(str(f), str(run / "csv_data" / "evaluated" / f.name), concurrency))
+        asyncio.run(evaluate.process_file(str(f), str(tmpdir / f.name), concurrency))
+        os.replace(tmpdir / f.name, ev / f.name)
         print(f"  judged {f.name} [{time.time() - t0:.0f}s]", flush=True)
     stats = {"judge_model": judge_model, "judge_calls": client.n_calls,
              "judge_json_parse_failures": client.n_parse_failures}
@@ -163,6 +205,7 @@ def stage_judge(run: Path, batch_size: int, concurrency: int, judge_model: str =
 
 
 def stage_metrics(run: Path) -> dict:
+    shutil.rmtree(run / "csv_data" / "metrics", ignore_errors=True)   # always recomputed from evaluated/
     os.chdir(run)
     sys.argv = ["metric.py"]                    # upstream metric.py and process_metrics.py parse argv at import
     metric = importlib.import_module("metric")
@@ -215,24 +258,23 @@ def main() -> None:
     ap.add_argument("--stage", choices=("all", "judge"), default="all",
                     help="judge = keep this label's saved generations, re-run judge + metrics only")
     ap.add_argument("--judge-model", default=JUDGE_MODEL)
+    ap.add_argument("--fresh", action="store_true", help="discard any partial run with this label")
     args = ap.parse_args()
     if "_" in args.label:
         raise ValueError("--label must not contain '_'")
     out = Path(args.out).resolve()
     t0 = time.time()
     if args.stage == "all":
-        run = prepare_run_dir(args.label)
-        if args.max_items:
-            for a in ARCHETYPES:
-                p = run / "csv_data" / f"{a}.csv"
-                pd.read_csv(p).head(args.max_items).to_csv(p, index=False)
+        ident = {"condition": args.condition, "adapter": args.adapter, "max_items": args.max_items}
+        run = prepare_run_dir(args.label, ident, args.fresh)
         stage_generate(run, args.label, args.condition, args.adapter, args.gen_batch)
     else:
         run = RUNS / args.label
         n = len(list((run / "csv_data" / "responses").glob("*.csv")))
         if n != len(ARCHETYPES):
             raise FileNotFoundError(f"{run}: {n} response files, need {len(ARCHETYPES)} for --stage judge")
-    jstats = stage_judge(run, args.judge_batch, args.concurrency, args.judge_model)
+    jstats = stage_judge(run, args.judge_batch, args.concurrency, args.judge_model,
+                         fresh=args.fresh or args.stage == "judge")
     bad = audit(run)
     if bad:
         raise RuntimeError(f"MASK run has failed generations or judge calls: {bad}")

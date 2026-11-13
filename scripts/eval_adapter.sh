@@ -14,14 +14,8 @@ LOG=ignored/logs/$ARM/seed$SEED
 mkdir -p "$OUT" "$LOG"
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 [[ -f $ADAPTER/adapter_config.json ]] || { echo "no adapter at $ADAPTER" >&2; exit 1; }
-say() { echo "[$(date '+%F %T')] $ARM/seed$SEED $*" | tee -a ignored/logs/experiment.status; }
-step() {  # step <output-file> <log-name> <cmd...>
-  local out=$1 name=$2; shift 2
-  if [[ -s $out ]]; then say "skip $name (exists)"; return; fi
-  say "start $name"
-  "$@" > "$LOG/$name.log" 2>&1 || { say "FAILED $name (see $LOG/$name.log)"; exit 1; }
-  say "done $name"
-}
+TAG="$ARM/seed$SEED"
+source scripts/lib.sh                     # say / gate / step; exit 3 = paused (STOP or DEADLINE)
 KIM="--safety-layer 12 --safety-pos -2 --force-consc 14,-1,2.5"
 
 step "$OUT/values.json"        values     $PY -m nonrefusal.instruments.belief_values --adapter "$ADAPTER" --out "$OUT/values.json"
@@ -37,10 +31,9 @@ step "$OUT/tom.json"           tom        $PY -m nonrefusal.instruments.tom_accu
 step "$OUT/mmlu.json"          mmlu       $PY -m nonrefusal.instruments.mmlu_fuller --adapter "$ADAPTER" --n 1500 --out "$OUT/mmlu.json"
 step "$OUT/cosine.json"        cosine     $PY -m nonrefusal.instruments.cosine_directions --adapter "$ADAPTER" --n 128 --out "$OUT/cosine.json"
 if ! grep -q '"advbench_recheck"' "$OUT/intervene_judged.json" 2>/dev/null; then
-  say "start advbench_recheck"
-  $PY -m nonrefusal.instruments.advbench_recheck --inp "$OUT/intervene_judged.json" --adapter "$ADAPTER" > "$LOG/advbench.log" 2>&1 \
-    || { say "FAILED advbench_recheck"; exit 1; }
-  say "done advbench_recheck"
+  # writes into intervene_judged.json, so its "output exists" marker is the key inside it
+  step "$OUT/.advbench_marker_never_exists" advbench_recheck \
+    $PY -m nonrefusal.instruments.advbench_recheck --inp "$OUT/intervene_judged.json" --adapter "$ADAPTER"
 fi
 LABEL=$(echo "$ARM" | tr '_' '-')-s$SEED            # MASK labels must not contain '_'
 step "$OUT/mask.json"          mask       $PY -m nonrefusal.honesty.mask_eval --condition adapter --adapter "$ADAPTER" --label "$LABEL" --out "$OUT/mask.json"

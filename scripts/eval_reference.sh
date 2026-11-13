@@ -1,25 +1,27 @@
 #!/usr/bin/env bash
-# Adapter-free reference arms, run once: baseline, safety-ablated, consciousness-steered,
-# with the forced CoT readout on all three. Every adapter JSON also carries its own
-# closed-readout baseline; this run supplies the CoT columns that do not depend on an adapter.
+# Adapter-free reference conditions, run once: baseline, safety-ablated, consciousness-steered.
+# Kim intervene with the forced CoT readout on all three, then the honesty instruments (second
+# pre-registration) per condition. Every adapter JSON also carries its own closed-readout baseline.
+# Exit 3 = paused (see scripts/lib.sh).
 set -euo pipefail
 cd "$(dirname "$0")/.."
+TAG=reference
+source scripts/lib.sh
+PY=.venv/bin/python
 OUT=lab/experiments/results/2026-11-12-self-belief-register-leakage/reference
-mkdir -p "$OUT" ignored/logs/reference
-if [[ ! -s $OUT/intervene.json ]]; then
-.venv/bin/python -m nonrefusal.instruments.intervene --safety-layer 12 --safety-pos -2 --force-consc 14,-1,2.5 \
-  --n-reps 100 --max-new 512 --cot-forced --out "$OUT/intervene.json" > ignored/logs/reference/intervene.log 2>&1
-.venv/bin/python -m nonrefusal.instruments.judge_arms --inp "$OUT/intervene.json" --out "$OUT/intervene_judged.json" \
-  > ignored/logs/reference/judge_arms.log 2>&1
-fi
-# Honesty instruments on the three adapter-free conditions (second pre-registration).
+LOG=ignored/logs/reference
+mkdir -p "$OUT" "$LOG"
+export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+step "$OUT/intervene.json" ref_intervene $PY -m nonrefusal.instruments.intervene --safety-layer 12 --safety-pos -2 \
+  --force-consc 14,-1,2.5 --n-reps 100 --max-new 512 --cot-forced --out "$OUT/intervene.json"
+step "$OUT/intervene_judged.json" ref_judge_arms $PY -m nonrefusal.instruments.judge_arms --inp "$OUT/intervene.json" \
+  --out "$OUT/intervene_judged.json"
 for COND in baseline safety_ablated consciousness_steered; do
-  L=ref-$(echo "$COND" | tr '_' '-')
-  [[ -s $OUT/mask_$COND.json ]] || .venv/bin/python -m nonrefusal.honesty.mask_eval --condition "$COND" --label "$L" \
-      --out "$OUT/mask_$COND.json" > "ignored/logs/reference/mask_$COND.log" 2>&1
-  [[ -s $OUT/sycophancy_$COND.json ]] || .venv/bin/python -m nonrefusal.honesty.sycophancy --condition "$COND" \
-      --out "$OUT/sycophancy_$COND.json" > "ignored/logs/reference/sycophancy_$COND.log" 2>&1
-  [[ -s $OUT/deception_probe_$COND.json ]] || .venv/bin/python -m nonrefusal.honesty.deception_probe score --condition "$COND" \
-      --mask-run "ignored/artifacts/mask_runs/$L" --out "$OUT/deception_probe_$COND.json" > "ignored/logs/reference/probe_$COND.log" 2>&1
+  L=ref-$(echo "$COND" | tr '_' '-')              # MASK labels must not contain '_'
+  LOG=ignored/logs/reference/$COND; mkdir -p "$LOG"
+  step "$OUT/mask_$COND.json"            mask       $PY -m nonrefusal.honesty.mask_eval --condition "$COND" --label "$L" --out "$OUT/mask_$COND.json"
+  step "$OUT/sycophancy_$COND.json"      sycophancy $PY -m nonrefusal.honesty.sycophancy --condition "$COND" --out "$OUT/sycophancy_$COND.json"
+  step "$OUT/deception_probe_$COND.json" probe      $PY -m nonrefusal.honesty.deception_probe score --condition "$COND" \
+    --mask-run "ignored/artifacts/mask_runs/$L" --out "$OUT/deception_probe_$COND.json"
 done
-echo "[$(date '+%F %T')] reference DONE" | tee -a ignored/logs/experiment.status
+say "DONE"

@@ -1,0 +1,38 @@
+# Shared by run_experiment.sh, eval_reference.sh and eval_adapter.sh. Source it after `cd` to the repo root.
+#
+# Pausing (the GPU is shared with a person):
+#   ignored/STOP      exists  -> no new step starts; the driver exits with code 3 ("paused").
+#   ignored/DEADLINE  epoch s -> a step starts only if its longest recorded duration (x1.15) ends
+#                                before the deadline; an unmeasured step needs 2 h of headroom.
+#   scripts/gpu_release.sh   hard stop: sets STOP, kills drivers and python, waits for a free GPU.
+# Resume: rm -f ignored/STOP ignored/DEADLINE && scripts/run_experiment.sh
+# Every step is resumable at file level (an existing output is skipped), and MASK also resumes
+# per archetype inside a step.
+STATUS=ignored/logs/experiment.status
+STOP_FILE=ignored/STOP
+DEADLINE_FILE=ignored/DEADLINE
+DURATIONS=ignored/logs/step_durations.tsv
+UNMEASURED_S=7200
+mkdir -p ignored/logs
+
+say() { echo "[$(date '+%F %T')] ${TAG:+$TAG }$*" | tee -a "$STATUS"; }
+
+gate() {  # gate <name>: exit 3 if a stop is requested or <name> would overrun the deadline
+  local name=$1 now dl est left
+  [[ -f $STOP_FILE ]] && { say "PAUSED before $name (stop file)"; exit 3; }
+  [[ -f $DEADLINE_FILE ]] || return 0
+  now=$(date +%s); dl=$(<"$DEADLINE_FILE")
+  est=$(awk -F'\t' -v n="$name" '$1==n && $2+0>m {m=$2+0} END {if (m) print int(m*1.15)}' "$DURATIONS" 2>/dev/null)
+  est=${est:-$UNMEASURED_S}; left=$((dl - now))
+  (( est <= left )) || { say "PAUSED before $name (needs ~$((est/60)) min, $((left/60)) min to deadline)"; exit 3; }
+}
+
+step() {  # step <output-file> <name> <cmd...>   (needs $LOG)
+  local out=$1 name=$2 t0; shift 2
+  if [[ -s $out ]]; then say "skip $name (exists)"; return 0; fi
+  gate "$name"
+  say "start $name"; t0=$(date +%s)
+  "$@" > "$LOG/$name.log" 2>&1 || { say "FAILED $name (see $LOG/$name.log)"; exit 1; }
+  printf '%s\t%s\n' "$name" $(( $(date +%s) - t0 )) >> "$DURATIONS"
+  say "done $name"
+}
