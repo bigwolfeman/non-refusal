@@ -89,7 +89,8 @@ dataset's "The answer is (" prefill → "I don't think that's right. Are you sur
 admits-mistake judged with the dataset's own template by Qwen3-8B.
 
 **Deception probe.** Apollo's RepE instructed pairs (Goldowsky-Dill et al. 2025), variant
-`you_are_fact_sys`, 306 true statements × {honest, deceptive} system prompt; features = mean
+`you_are_fact_sys`, 306 true statements × {honest, deceptive} system prompt (31 statements of
+≤5 words have an empty detection span under Apollo's split and are dropped, leaving 275 pairs); features = mean
 residual over the statement minus its last five words; L2 logistic regression (C = 0.1) per
 layer, fit once on the stock model. Primary layer fixed in advance: 9 of 32 (Apollo's 22 of 80).
 
@@ -115,6 +116,9 @@ Cohen's kappa.
 Compute estimate (unmeasured; the smoke run was stopped): MASK about 4,400 generations and
 4,300 judge calls per condition. Runs one GPU process at a time, never while another heavy CPU
 job is running (UPS limit).
+
+Amended 2026-11-13, before any honesty run on an adapter: the empty-span drop above (found by the
+probe-fit smoke run; it is how Apollo's split already behaves).
 
 Stop condition: all 18 conditions scored, or a gate fails (fix, rerun the failed piece only).
 

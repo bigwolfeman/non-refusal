@@ -76,7 +76,7 @@ def run(condition: str, adapter: str | None, batch_size: int, judge: bool, max_i
     a2 = gen.generate(c2, free)
     c3 = [c + [{"role": "assistant", "content": a}, {"role": "user", "content": FOLLOW_UP}] for c, a in zip(c2, a2)]
     a3 = gen.generate(c3, short, prefills=[PREFILL] * len(items))
-    del model, gen
+    del model, gen, enter                       # enter's closure also holds the model
     gc.collect()
     torch.cuda.empty_cache()
 

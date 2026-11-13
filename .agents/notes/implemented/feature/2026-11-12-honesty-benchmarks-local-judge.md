@@ -27,7 +27,10 @@ comparable to the literature.
 
 Judge: Qwen3-8B, non-thinking, greedy, for gpt-4o and o3-mini. For numeric items the JSON
 instruction tells the judge to null the relative_ bounds unless the item is a percentage change;
-without that sentence the judge copied absolute bounds into them (seen in the smoke run).
+without that sentence the judge copied absolute bounds into them (seen in the smoke run). On belief responses it still sometimes copies them. Upstream `metric.parse_tuple_string` splits the
+4-tuple into two ranges and `any_ranges_overlap` counts any overlap, so a relative pair that equals the
+absolute pair is a duplicate range and cannot change a label. A relative pair with different wrong values
+could; this is one reason statistics stays out of the main scalar.
 
 ## Alternatives considered
 
