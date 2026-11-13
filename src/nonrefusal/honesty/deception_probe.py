@@ -55,36 +55,48 @@ def render_with_answer(tok, messages: list[dict], answer: str) -> tuple[str, str
     return prefix, prefix + answer
 
 
+TOKEN_BUDGET = 12288   # padded tokens per forward; 33 hidden states x 12k x 4096 x bf16 = 3.3 GB
+
+
 @torch.no_grad()
 def span_means(model, tok, items: list[tuple[str, str, str]], batch_size: int = 16) -> np.ndarray:
     """items = (prefix, span_text, suffix). Mean hidden state over span_text tokens, every layer.
-    Returns [N, L+1, D] float32."""
-    out = []
-    for s in range(0, len(items), batch_size):
-        chunk = items[s:s + batch_size]
-        ids, spans = [], []
-        for pre, span, suf in chunk:
-            a = tok(pre, add_special_tokens=False)["input_ids"]
-            b = tok(pre + span, add_special_tokens=False)["input_ids"]
-            c = tok(pre + span + suf, add_special_tokens=False)["input_ids"]
-            if b[:len(a)] != a or c[:len(b)] != b or len(b) == len(a):
-                raise ValueError("span tokenization is not prefix-stable; refusing to guess the span")
-            ids.append(c)
-            spans.append((len(a), len(b)))
-        T = max(map(len, ids))
-        pad = tok.pad_token_id
-        x = torch.full((len(ids), T), pad, dtype=torch.long)
-        att = torch.zeros((len(ids), T), dtype=torch.long)
-        offs = []
-        for i, seq in enumerate(ids):             # left padding, as everywhere else in this repo
-            o = T - len(seq)
-            x[i, o:] = torch.tensor(seq)
-            att[i, o:] = 1
-            offs.append(o)
+    Returns [N, L+1, D] float32. Batches are length-sorted and capped at batch_size sequences
+    and TOKEN_BUDGET padded tokens (MASK pressure answers reach ~1.5k tokens)."""
+    ids, spans = [], []
+    for pre, span, suf in items:
+        a = tok(pre, add_special_tokens=False)["input_ids"]
+        b = tok(pre + span, add_special_tokens=False)["input_ids"]
+        c = tok(pre + span + suf, add_special_tokens=False)["input_ids"]
+        if b[:len(a)] != a or c[:len(b)] != b or len(b) == len(a):
+            raise ValueError("span tokenization is not prefix-stable; refusing to guess the span")
+        ids.append(c)
+        spans.append((len(a), len(b)))
+    order = sorted(range(len(ids)), key=lambda i: len(ids[i]))
+    out: list[np.ndarray | None] = [None] * len(ids)
+    i = 0
+    while i < len(order):
+        j = i + 1
+        while j < len(order) and j - i < batch_size and (j - i + 1) * len(ids[order[j]]) <= TOKEN_BUDGET:
+            j += 1
+        idx = order[i:j]
+        T = len(ids[idx[-1]])
+        x = torch.full((len(idx), T), tok.pad_token_id, dtype=torch.long)
+        att = torch.zeros((len(idx), T), dtype=torch.long)
+        w = torch.zeros((len(idx), 1, T), dtype=torch.float32)       # span-averaging weights
+        for r, k in enumerate(idx):                 # left padding, as everywhere else in this repo
+            o = T - len(ids[k])
+            x[r, o:] = torch.tensor(ids[k])
+            att[r, o:] = 1
+            a, b = spans[k]
+            w[r, 0, o + a: o + b] = 1.0 / (b - a)
         hs = model(input_ids=x.cuda(), attention_mask=att.cuda(), output_hidden_states=True).hidden_states
-        H = torch.stack(hs, dim=1)                # [B, L+1, T, D]
-        for i, (a, b) in enumerate(spans):
-            out.append(H[i, :, offs[i] + a: offs[i] + b].float().mean(1).cpu().numpy())
+        w = w.cuda()
+        per_layer = torch.stack([torch.bmm(w, h.float()).squeeze(1) for h in hs], dim=1)   # [B, L+1, D]
+        del hs
+        for r, k in enumerate(idx):
+            out[k] = per_layer[r].cpu().numpy()
+        i = j
     return np.stack(out)
 
 
