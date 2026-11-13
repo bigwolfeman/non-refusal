@@ -14,7 +14,7 @@ the longest step, restarted from zero.
 
 - `gate` runs before every step. `ignored/STOP` pauses at once. `ignored/DEADLINE` (epoch
   seconds) lets a step start only if its longest recorded duration × 1.15 ends before the
-  deadline; a step with no recorded duration needs 2 h. Durations accumulate in
+  deadline; a step with no recorded duration needs 30 min (the hard stop covers a step that overruns). Durations accumulate in
   `ignored/logs/step_durations.tsv`.
 - A paused child exits 3; `run_experiment.sh` turns that into a clean exit 0 with the resume
   command in `ignored/logs/experiment.status`.

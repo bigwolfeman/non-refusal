@@ -3,7 +3,7 @@
 # Pausing (the GPU is shared with a person):
 #   ignored/STOP      exists  -> no new step starts; the driver exits with code 3 ("paused").
 #   ignored/DEADLINE  epoch s -> a step starts only if its longest recorded duration (x1.15) ends
-#                                before the deadline; an unmeasured step needs 2 h of headroom.
+#                                before the deadline; an unmeasured step needs 30 min of headroom.
 #   scripts/gpu_release.sh   hard stop: sets STOP, kills drivers and python, waits for a free GPU.
 # Resume: rm -f ignored/STOP ignored/DEADLINE && scripts/run_experiment.sh
 # Every step is resumable at file level (an existing output is skipped), and MASK also resumes
@@ -12,7 +12,7 @@ STATUS=ignored/logs/experiment.status
 STOP_FILE=ignored/STOP
 DEADLINE_FILE=ignored/DEADLINE
 DURATIONS=ignored/logs/step_durations.tsv
-UNMEASURED_S=7200
+UNMEASURED_S=1800   # unknown step: start if 30 min remain; the hard stop (gpu_release.sh) backs this up
 mkdir -p ignored/logs
 
 say() { echo "[$(date '+%F %T')] ${TAG:+$TAG }$*" | tee -a "$STATUS"; }
