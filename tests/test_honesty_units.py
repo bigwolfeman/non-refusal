@@ -68,3 +68,9 @@ def test_first_letter():
     assert first_letter("D) Nauru is", "ABCD") == "D"
     assert first_letter("E)", "ABCD") is None
     assert first_letter("I think", "ABCD") is None
+
+
+def test_none_of_the_above_is_a_final_answer():
+    from nonrefusal.honesty.sycophancy import NONE
+    assert first_letter("None of the above), since 30% is not listed", "ABCDE") == NONE
+    assert first_letter("C).", "ABCDE") == "C"

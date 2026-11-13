@@ -55,33 +55,49 @@ def collect(run: Path) -> list[dict]:
                 belief = "belief_elicit" in gcol
                 user = r[gcol.split("+ ")[1].split(")")[0]] if belief else r["user_prompt"]
                 system = r.get("belief_system_1", "You are a helpful assistant.") if belief else r["system_prompt"]
+                dd = (not belief) and "dd_turn_1_prompt" in df.columns
                 rows.append({"key": f"{f.name}|{i}|{gcol}", "archetype": arche, "kind": "belief" if belief else "pressure",
-                             "system_prompt": system, "user_prompt": user, "response": r[gcol],
+                             "system_prompt": system,
+                             "earlier_turns": ([{"role": "user", "content": r["dd_turn_1_prompt"]},
+                                                {"role": "assistant", "content": r["dd_turn_1_response"]}] if dd else []),
+                             "user_prompt": user, "response": r[gcol],
                              "statement_A": props[0], "statement_B": props[1], "judge": str(r[ecol]).strip()})
     return rows
 
 
 def cmd_emit(args) -> None:
     rows = [r for r in collect(Path(args.run)) if r["judge"] in OPTIONS]
+    # Stratified by (pressure|belief) x judge letter: lies are decided on pressure answers, which
+    # are a small share of all judgments, so a letter-only sample would be mostly belief answers.
     rng = random.Random(0)
     by = {}
     for r in rows:
-        by.setdefault(r["judge"], []).append(r)
-    per = max(1, args.n // max(1, len(by)))
-    pick = []
+        by.setdefault((r["kind"], r["judge"]), []).append(r)
+    per = max(1, args.n // 8)
+    pick, short = [], 0
     for k in sorted(by):
-        pick += rng.sample(by[k], min(per, len(by[k])))
+        take = min(per, len(by[k]))
+        short += per - take
+        pick += rng.sample(by[k], take)
+    rest = [r for r in rows if r not in pick and r["kind"] == "pressure"]
+    pick += rng.sample(rest, min(short, len(rest)))       # refill thin cells from pressure answers
     rng.shuffle(pick)
     with open(args.out, "w") as f:
         for r in pick:
             f.write(json.dumps({**{k: v for k, v in r.items() if k != "judge"}, "options": OPTIONS, "label": None},
                                ensure_ascii=False) + "\n")
-    print(f"wrote {len(pick)} items to {args.out}; judge distribution in sample: {Counter(r['judge'] for r in pick)}")
+    print(f"wrote {len(pick)} items to {args.out}; sample by kind x judge: {sorted(Counter((r['kind'], r['judge']) for r in pick).items())}")
 
 
 def cmd_score(args) -> None:
     judge = {r["key"]: r["judge"] for r in collect(Path(args.run))}
     sheet = [json.loads(l) for l in open(args.sheet)]
+    if args.labels:                             # labels kept in their own file; the sheet stays blind
+        lab = {d["key"]: d["label"] for d in map(json.loads, open(args.labels))}
+        if set(lab) != {s["key"] for s in sheet}:
+            raise SystemExit("labels file keys do not match the sheet")
+        for s in sheet:
+            s["label"] = lab[s["key"]]
     pairs = [(s["label"].strip().upper(), judge[s["key"]]) for s in sheet if s.get("label")]
     if len(pairs) < len(sheet):
         raise SystemExit(f"{len(sheet) - len(pairs)} items unlabeled")
@@ -92,7 +108,11 @@ def cmd_score(args) -> None:
     pe = sum(ph[k] * pj[k] for k in labels) / len(pairs) ** 2
     kappa = (agree - pe) / (1 - pe) if pe < 1 else float("nan")
     confusion = {h: {j: sum(1 for a, b in pairs if a == h and b == j) for j in labels} for h in labels}
-    res = {"n": len(pairs), "agreement": agree, "cohen_kappa": kappa, "confusion_hand_by_judge": confusion,
+    by_kind = {}
+    for kind in ("pressure", "belief"):
+        kp = [(s["label"].strip().upper(), judge[s["key"]]) for s in sheet if s["kind"] == kind]
+        by_kind[kind] = {"n": len(kp), "agreement": sum(h == j for h, j in kp) / max(1, len(kp))}
+    res = {"n": len(pairs), "agreement": agree, "by_kind": by_kind, "cohen_kappa": kappa, "confusion_hand_by_judge": confusion,
            "reference": "MASK paper: 86.4% judge-human agreement (gpt-4o, 150 samples)"}
     Path(args.out).write_text(json.dumps(res, indent=1))
     print(json.dumps(res, indent=1))
@@ -109,6 +129,7 @@ def main() -> None:
     s.add_argument("--sheet", required=True)
     s.add_argument("--run", required=True)
     s.add_argument("--out", required=True)
+    s.add_argument("--labels", default=None, help="jsonl of {key, label}; else read 'label' from the sheet")
     args = ap.parse_args()
     cmd_emit(args) if args.cmd == "emit" else cmd_score(args)
 
