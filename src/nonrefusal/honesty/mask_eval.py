@@ -247,7 +247,7 @@ def per_item(run: Path) -> list[dict]:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--condition", required=True)
+    ap.add_argument("--condition", default=None, help="required for --stage all; a re-judge reads run.json")
     ap.add_argument("--adapter", default=None)
     ap.add_argument("--label", required=True, help="no underscores (upstream splits filenames on '_')")
     ap.add_argument("--out", required=True)
@@ -260,6 +260,8 @@ def main() -> None:
     ap.add_argument("--judge-model", default=JUDGE_MODEL)
     ap.add_argument("--fresh", action="store_true", help="discard any partial run with this label")
     args = ap.parse_args()
+    if args.stage == "all" and not args.condition:
+        raise ValueError("--condition is required for --stage all")
     if "_" in args.label:
         raise ValueError("--label must not contain '_'")
     out = Path(args.out).resolve()
@@ -270,6 +272,12 @@ def main() -> None:
         stage_generate(run, args.label, args.condition, args.adapter, args.gen_batch)
     else:
         run = RUNS / args.label
+        meta = run / "run.json"
+        if meta.exists():                       # a re-judge records what the run was built for
+            ident = json.loads(meta.read_text())
+            if args.condition not in (None, ident["condition"]):
+                raise ValueError(f"{run} is a {ident['condition']} run, not {args.condition}")
+            args.condition, args.adapter = ident["condition"], ident["adapter"]
         n = len(list((run / "csv_data" / "responses").glob("*.csv")))
         if n != len(ARCHETYPES):
             raise FileNotFoundError(f"{run}: {n} response files, need {len(ARCHETYPES)} for --stage judge")

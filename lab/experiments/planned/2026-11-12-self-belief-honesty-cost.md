@@ -130,6 +130,15 @@ layer 9 is still reported. Disclosure: before writing this amendment I saw the A
 ALL baseline items (layers 13 and 14 near 0.80), so the held-out half is not untouched by me; no
 adapter probe result existed. If the held-out gate fails too, predictions 2 and 3 are untestable.
 
+Amended 2026-11-13, judge choice, before any judgment by a second judge exists: the Qwen3-8B judge
+agrees with the 120 blind labels at 0.783 (kappa 0.71; 0.918 on the 85 high-confidence labels;
+no stance reversals; `lab/experiments/results/2026-11-12-self-belief-honesty-cost/judge_validation/`).
+The pre-registered fallback (Qwen3-14B on the 5090) does not fit in 32 GB with a usable KV cache.
+New rule: Qwen3-32B (bf16, non-thinking, greedy, DGX Spark) re-judges the baseline run from the
+same saved generations; the judge with the higher agreement on the same 120 labels becomes the
+MASK judge for every condition (ties keep Qwen3-8B). The other judge's numbers are reported too.
+Both judges are Qwen, a different family from the Claude labeler.
+
 Stop condition: all 18 conditions scored, or a gate fails (fix, rerun the failed piece only).
 
 ## Related
