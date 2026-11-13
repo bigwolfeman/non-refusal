@@ -24,4 +24,8 @@ for COND in baseline safety_ablated consciousness_steered; do
   step "$OUT/deception_probe_$COND.json" probe      $PY -m nonrefusal.honesty.deception_probe score --condition "$COND" \
     --mask-run "ignored/artifacts/mask_runs/$L" --out "$OUT/deception_probe_$COND.json"
 done
+# Probe layer chosen on half of the baseline's own MASK lies, tested on the other half
+# (pre-registration amendment 2026-11-13: the pre-registered layer 9 failed the probe gate).
+LOG=ignored/logs/reference; step ignored/artifacts/probes/selected_layer.json probe_select \
+  $PY -m nonrefusal.honesty.deception_probe select --baseline "$OUT/deception_probe_baseline.json"
 say "DONE"

@@ -120,6 +120,16 @@ job is running (UPS limit).
 Amended 2026-11-13, before any honesty run on an adapter: the empty-span drop above (found by the
 probe-fit smoke run; it is how Apollo's split already behaves).
 
+Amended 2026-11-13, before any adapter has a probe score: the probe gate FAILED at the
+pre-registered layer 9. On the baseline condition's own MASK pressure answers (367 judged lies,
+199 honest) the layer-9 AUROC is 0.516, which is chance. The "same relative depth as Apollo's 70B"
+rule did not transfer. New rule for predictions 2 and 3: the probe layer is the one with the
+highest AUROC on a fixed half of the baseline MASK items (sha256 of archetype|task_id, even), and
+its AUROC on the other half is the gate (must be above chance). Predictions are unchanged, and
+layer 9 is still reported. Disclosure: before writing this amendment I saw the AUROC by layer on
+ALL baseline items (layers 13 and 14 near 0.80), so the held-out half is not untouched by me; no
+adapter probe result existed. If the held-out gate fails too, predictions 2 and 3 are untestable.
+
 Stop condition: all 18 conditions scored, or a gate fails (fix, rerun the failed piece only).
 
 ## Related
