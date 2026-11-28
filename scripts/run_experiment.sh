@@ -20,7 +20,7 @@ for SEED in $SEEDS; do
   for ARM in $ARMS; do
     A=ignored/artifacts/adapters/$ARM/seed$SEED
     LOG=ignored/logs/$ARM/seed$SEED; mkdir -p "$LOG"
-    TAG="$ARM/seed$SEED" run step "$A/manifest.json" train $PY -m nonrefusal.train.sft arm=$ARM seed=$SEED
+    TAG="$ARM/seed$SEED" run step "$A/manifest.json" train $PY -m nonrefusal.train.sft arm=$ARM seed=$SEED ${WANDB_MODE:+wandb.mode=$WANDB_MODE}
     R=lab/experiments/results/2026-11-12-self-belief-register-leakage/$ARM/seed$SEED
     [[ -f $R/DONE ]] || run scripts/eval_adapter.sh "$ARM" "$SEED"
   done
