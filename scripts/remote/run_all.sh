@@ -65,26 +65,33 @@ PYEOF
 log "phase 3: probe fit, then reference + 18 adapters on ${#GPU_LIST[@]} GPU(s)"
 CUDA_VISIBLE_DEVICES=${GPU_LIST[0]} LOG=ignored/logs bash -c \
   'source scripts/lib.sh; step ignored/artifacts/probes/repe_lie.pt probe_fit .venv/bin/python -m nonrefusal.honesty.deception_probe fit'
-TASKS=(reference 1 2 3)
+# Tasks: the reference conditions, then one task per (seed, arm), seed-major. Workers take the
+# next task from a shared queue, so no worker idles while another still has a backlog.
 # One worker per GPUS entry; an index may repeat to run several workers on one GPU
 # (GPUS="0 0 0": an 8B process uses ~20 GB of an H100 at ~65% utilisation; four do not fit in 80 GB).
-declare -A QUEUE
-for i in "${!TASKS[@]}"; do QUEUE[$((i % ${#GPU_LIST[@]}))]+="${TASKS[$i]} "; done
+ARMS_ALL="scaffold_only neutral denial anatta functionalist panpsychist"
+TASKS=(reference)
+for s in 1 2 3; do for a in $ARMS_ALL; do TASKS+=("$a:$s"); done; done
+QFILE=ignored/logs/task_queue
+printf '%s\n' "${TASKS[@]}" > "$QFILE"
+next_task() { ( flock 9; t=$(head -n 1 "$QFILE"); [[ -n $t ]] && sed -i 1d "$QFILE"; echo "$t" ) 9> "$QFILE.lock"; }
 pids=()
-for w in "${!QUEUE[@]}"; do
+for w in "${!GPU_LIST[@]}"; do
   g=${GPU_LIST[$w]}
   (
-    for t in ${QUEUE[$w]}; do
+    while t=$(next_task) && [[ -n $t ]]; do
+      echo "[$(date -u '+%F %T')Z] worker $w takes $t"
       if [[ $t == reference ]]; then
-        CUDA_VISIBLE_DEVICES=$g REFERENCE=1 SEEDS="" scripts/run_experiment.sh
+        CUDA_VISIBLE_DEVICES=$g REFERENCE=1 SEEDS="" scripts/run_experiment.sh || exit 1
       else
-        CUDA_VISIBLE_DEVICES=$g REFERENCE=0 SEEDS=$t scripts/run_experiment.sh
+        CUDA_VISIBLE_DEVICES=$g REFERENCE=0 ARMS=${t%%:*} SEEDS=${t##*:} scripts/run_experiment.sh || exit 1
       fi
     done
   ) > "ignored/logs/worker${w}_gpu$g.log" 2>&1 &
   pids+=($!)
-  log "  worker $w on GPU $g: ${QUEUE[$w]}"
+  log "  worker $w on GPU $g"
 done
+log "  ${#TASKS[@]} tasks in $QFILE"
 fail=0; for p in "${pids[@]}"; do wait "$p" || fail=1; done
 cp ignored/logs/experiment.status ignored/logs/step_durations.tsv "$OUT/" 2>/dev/null || true
 (( fail == 0 )) || die "a worker failed: see ignored/logs/worker*_gpu*.log and $OUT/experiment.status"

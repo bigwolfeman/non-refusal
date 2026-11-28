@@ -12,7 +12,10 @@ its worker queues by GPU index, so one GPU always ran one task at a time.
 ## Decision
 
 `scripts/remote/run_all.sh` starts one worker per entry of `GPUS`, and an index may repeat:
-`GPUS="0 0 0"` runs three workers on GPU 0: [reference, then seed3], [seed1], [seed2].
+`GPUS="0 0 0"` runs three workers on GPU 0. Work is 19 tasks (reference, then one per seed and arm,
+seed-major) in a shared queue, `ignored/logs/task_queue`; each worker takes the next task under
+`flock`, so none idles while another has a backlog. A task runs `run_experiment.sh` with
+`ARMS=<arm> SEEDS=<seed>` (or `REFERENCE=1`), so each step is the same command as before.
 With distinct indices the behaviour is unchanged (worker i on GPU i). Worker logs are
 `ignored/logs/worker<w>_gpu<g>.log`.
 
@@ -24,7 +27,9 @@ with the same inputs; only steps share the GPU.
 - Larger generation batches or vLLM for the model under test. Rejected for now: it changes the
   sampling streams (and vLLM cannot apply the steering and ablation hooks), so results would not
   be comparable to the pre-registered method.
-- Finer tasks (one per arm and seed). Not needed while four tasks fill the GPU.
+- Four fixed tasks [reference, seed1, seed2, seed3] spread over the workers. Rejected after
+  measuring: with three workers, one worker had reference plus a whole seed and would finish hours
+  after the others.
 
 ## Consequences
 
