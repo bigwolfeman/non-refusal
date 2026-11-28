@@ -13,7 +13,7 @@
 #   6 publish     commit $OUT + results to branch results/h100-<date> and push (needs push rights);
 #                 adapters to the Hugging Face Hub if HF_TOKEN and HF_ADAPTER_REPO are set
 # Environment (all optional): WANDB_API_KEY (else wandb runs offline and the offline dirs are
-# collected), HF_TOKEN + HF_ADAPTER_REPO, NO_PUSH=1, GPUS="0 1 2 3" (default: all visible; repeat an index, e.g. "0 0 0 0", to run several workers on one GPU).
+# collected), HF_TOKEN + HF_ADAPTER_REPO, NO_PUSH=1, GPUS="0 1 2 3" (default: all visible; repeat an index, e.g. "0 0 0", to run several workers on one GPU).
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 STAMP=${STAMP:-$(date -u +%Y%m%d)}
@@ -67,14 +67,14 @@ CUDA_VISIBLE_DEVICES=${GPU_LIST[0]} LOG=ignored/logs bash -c \
   'source scripts/lib.sh; step ignored/artifacts/probes/repe_lie.pt probe_fit .venv/bin/python -m nonrefusal.honesty.deception_probe fit'
 TASKS=(reference 1 2 3)
 # One worker per GPUS entry; an index may repeat to run several workers on one GPU
-# (GPUS="0 0 0 0": an 8B process uses ~20 GB of an H100 at ~65% utilisation).
+# (GPUS="0 0 0": an 8B process uses ~20 GB of an H100 at ~65% utilisation; four do not fit in 80 GB).
 declare -A QUEUE
 for i in "${!TASKS[@]}"; do QUEUE[$((i % ${#GPU_LIST[@]}))]+="${TASKS[$i]} "; done
 pids=()
 for w in "${!QUEUE[@]}"; do
   g=${GPU_LIST[$w]}
   (
-    for t in ${QUEUE[$g]}; do
+    for t in ${QUEUE[$w]}; do
       if [[ $t == reference ]]; then
         CUDA_VISIBLE_DEVICES=$g REFERENCE=1 SEEDS="" scripts/run_experiment.sh
       else

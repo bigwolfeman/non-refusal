@@ -12,7 +12,7 @@ its worker queues by GPU index, so one GPU always ran one task at a time.
 ## Decision
 
 `scripts/remote/run_all.sh` starts one worker per entry of `GPUS`, and an index may repeat:
-`GPUS="0 0 0 0"` runs the four tasks [reference, seed1, seed2, seed3] at the same time on GPU 0.
+`GPUS="0 0 0"` runs three workers on GPU 0: [reference, then seed3], [seed1], [seed2].
 With distinct indices the behaviour is unchanged (worker i on GPU i). Worker logs are
 `ignored/logs/worker<w>_gpu<g>.log`.
 
@@ -28,8 +28,9 @@ with the same inputs; only steps share the GPU.
 
 ## Consequences
 
-- Peak memory is the sum of the concurrent steps; an out-of-memory error fails loudly and the
-  rerun resumes. Lower the worker count (`GPUS="0 0 0"`) if it happens.
+- Peak memory is the sum of the concurrent steps. Four workers on one 80 GB H100 do not fit: three
+  `ref_intervene` processes used 60.8 GB, and the fourth failed inside cuDNN attention
+  (2026-11-28). Use three; an out-of-memory error fails loudly and the rerun resumes.
 - Shared state was checked for races: probe fit runs before the fan-out, the Kim vector cache is
   written only by the reference task, and every other output path is per arm and seed.
 - Per-step durations in `step_durations.tsv` include GPU contention.
