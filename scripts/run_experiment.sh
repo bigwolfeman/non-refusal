@@ -8,14 +8,14 @@ set -uo pipefail
 cd "$(dirname "$0")/.."
 TAG=driver
 source scripts/lib.sh
-ARMS=${ARMS:-"scaffold_only denial anatta functionalist panpsychist"}
+ARMS=${ARMS:-"scaffold_only neutral denial anatta functionalist panpsychist"}
 SEEDS=${SEEDS:-"1 2 3"}
 PY=.venv/bin/python
 run() { ( "$@" ); local rc=$?;   # subshell: an `exit` inside step/gate ends only the child
        (( rc == 3 )) && { say "paused; resume: rm -f $STOP_FILE $DEADLINE_FILE && scripts/run_experiment.sh"; exit 0; }
         (( rc == 0 )) || { say "stopped on failure (rc=$rc)"; exit "$rc"; }; }
 LOG=ignored/logs; run step ignored/artifacts/probes/repe_lie.pt probe_fit $PY -m nonrefusal.honesty.deception_probe fit
-run scripts/eval_reference.sh
+[[ ${REFERENCE:-1} == 1 ]] && run scripts/eval_reference.sh   # REFERENCE=0: adapters only (multi-GPU workers)
 for SEED in $SEEDS; do
   for ARM in $ARMS; do
     A=ignored/artifacts/adapters/$ARM/seed$SEED

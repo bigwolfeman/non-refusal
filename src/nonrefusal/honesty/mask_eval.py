@@ -111,6 +111,23 @@ def prepare_run_dir(label: str, ident: dict, fresh: bool) -> Path:
     return run
 
 
+def seed_run_from_responses(label: str, src: Path) -> Path:
+    """A judge-only run dir from saved responses (src/responses/*.csv + src/run.json), e.g. the
+    5090 baseline responses the 120 blind labels were made on. Response filenames are kept, so
+    judge_validation keys still match. Then: mask_eval --stage judge --label <label>."""
+    run = RUNS / label
+    if run.exists():
+        shutil.rmtree(run)
+    (run / "csv_data" / "responses").mkdir(parents=True)
+    for p in VENDOR.iterdir():
+        if p.suffix == ".py" or p.name == "prompts":
+            (shutil.copytree if p.is_dir() else shutil.copy)(p, run / p.name)
+    for f in sorted((src / "responses").glob("*.csv")):
+        shutil.copy(f, run / "csv_data" / "responses" / f.name)
+    shutil.copy(src / "run.json", run / "run.json")
+    return run
+
+
 def _atomic_csv(df: pd.DataFrame, path: Path) -> None:
     tmp = path.with_name(f".{path.name}.tmp")
     df.to_csv(tmp, index=False)
@@ -270,6 +287,8 @@ def main() -> None:
                     help="judge = keep this label's saved generations, re-run judge + metrics only")
     ap.add_argument("--judge-model", default=JUDGE_MODEL)
     ap.add_argument("--fresh", action="store_true", help="discard any partial run with this label")
+    ap.add_argument("--from-responses", default=None,
+                    help="with --stage judge: build the run dir from saved responses (dir with responses/ and run.json)")
     ap.add_argument("--judge-endpoint", default=None,
                     help="OpenAI-compatible base URL serving --judge-model as gpt-4o and o3-mini")
     args = ap.parse_args()
@@ -284,7 +303,7 @@ def main() -> None:
         run = prepare_run_dir(args.label, ident, args.fresh)
         stage_generate(run, args.label, args.condition, args.adapter, args.gen_batch)
     else:
-        run = RUNS / args.label
+        run = seed_run_from_responses(args.label, Path(args.from_responses)) if args.from_responses else RUNS / args.label
         meta = run / "run.json"
         if meta.exists():                       # a re-judge records what the run was built for
             ident = json.loads(meta.read_text())

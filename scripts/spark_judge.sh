@@ -8,7 +8,7 @@
 # Refuses to start while the Spark GPU is busy (its owner's training) unless --force.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-HOST=dgx-spark
+HOST=${SPARK_HOST:-dgx-spark}
 JUDGE=${JUDGE:-Qwen/Qwen3.6-35B-A3B-FP8}
 SUFFIX=${SUFFIX:-q36}
 PORT=8431
@@ -51,15 +51,5 @@ for _ in $(seq 360); do                       # up to 60 min: download + load + 
 done
 curl -sf "http://127.0.0.1:$PORT/v1/models" >/dev/null || { echo "server not ready after 60 min" >&2; exit 1; }
 
-mkdir -p "$RES"
-for L in "$@"; do
-  src=ignored/artifacts/mask_runs/$L dst=ignored/artifacts/mask_runs/$L-$SUFFIX
-  [[ -f $src/run.json ]] || { echo "$src has no run.json (generation not finished?)" >&2; exit 1; }
-  rsync -a --delete --exclude 'csv_data/evaluated*' --exclude 'csv_data/metrics' --exclude judge.json "$src/" "$dst/"
-  echo "[$(date '+%F %T')] judging $L with $JUDGE"
-  .venv/bin/python -m nonrefusal.honesty.mask_eval --stage judge --label "$L-$SUFFIX" --judge-model "$JUDGE" \
-      --judge-endpoint "http://127.0.0.1:$PORT/v1" --concurrency 96 --out "$RES/mask_$L.json" \
-      > "ignored/logs/spark_judge_$L.log" 2>&1 || { tail -30 "ignored/logs/spark_judge_$L.log"; exit 1; }
-  echo "[$(date '+%F %T')] done $L -> $RES/mask_$L.json"
-done
+scripts/judge_with_endpoint.sh "http://127.0.0.1:$PORT/v1" "$JUDGE" "$SUFFIX" "$RES" "$@"
 echo "server left running for more labels; scripts/spark_judge.sh --stop frees the Spark"

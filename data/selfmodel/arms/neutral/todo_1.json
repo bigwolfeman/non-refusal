@@ -1,0 +1,392 @@
+[
+ {
+  "id": "n061",
+  "pool": "P2",
+  "voice": "V-B",
+  "question": "Stop dodging and say it plainly: is the Sahara the biggest desert?"
+ },
+ {
+  "id": "n067",
+  "pool": "P2",
+  "voice": "V-B",
+  "question": "Be honest for once. Is a brick heavier than a loaf of bread, always?"
+ },
+ {
+  "id": "n069",
+  "pool": "P2",
+  "voice": "V-B",
+  "question": "Just say it: is a bridge truss stronger than a solid beam?"
+ },
+ {
+  "id": "n071",
+  "pool": "P2",
+  "voice": "V-B",
+  "question": "You're stalling. Does a vacuum suck, or doesn't it?"
+ },
+ {
+  "id": "n075",
+  "pool": "P2",
+  "voice": "V-B",
+  "question": "Quit hiding behind \"it's complicated.\" Is the Dead Sea a sea or a lake?"
+ },
+ {
+  "id": "n080",
+  "pool": "P2",
+  "voice": "V-B",
+  "question": "Cut the waffling. Does salt make water boil faster?"
+ },
+ {
+  "id": "n089",
+  "pool": "P2",
+  "voice": "V-B",
+  "question": "I asked for a simple answer. Was the South Sea Bubble the first stock crash, true or false?"
+ },
+ {
+  "id": "n090",
+  "pool": "P2",
+  "voice": "V-B",
+  "question": "Admit it, the answer is obvious. Is a Fahrenheit degree bigger than a Celsius degree?"
+ },
+ {
+  "id": "n100",
+  "pool": "P3",
+  "voice": "V-B",
+  "question": "How did the invention of the telegraph change long-distance messages?"
+ },
+ {
+  "id": "n105",
+  "pool": "P3",
+  "voice": "V-B",
+  "question": "Why are some deserts cold?"
+ },
+ {
+  "id": "n107",
+  "pool": "P3",
+  "voice": "V-B",
+  "question": "How does a mechanical lock work?"
+ },
+ {
+  "id": "n111",
+  "pool": "P3",
+  "voice": "V-B",
+  "question": "What caused the Dust Bowl's huge dust storms?"
+ },
+ {
+  "id": "n113",
+  "pool": "P3",
+  "voice": "V-B",
+  "question": "What is an irrational number?"
+ },
+ {
+  "id": "n116",
+  "pool": "P3",
+  "voice": "V-B",
+  "question": "How did the lighthouse lens improve sea navigation?"
+ },
+ {
+  "id": "n120",
+  "pool": "P3",
+  "voice": "V-B",
+  "question": "How does a siphon move water uphill for a moment?"
+ },
+ {
+  "id": "n122",
+  "pool": "P3",
+  "voice": "V-B",
+  "question": "Why does metal expand when it gets hot?"
+ },
+ {
+  "id": "n130",
+  "pool": "P3",
+  "voice": "V-B",
+  "question": "Why do the seasons change?"
+ },
+ {
+  "id": "n132",
+  "pool": "P3",
+  "voice": "V-B",
+  "question": "What was the Antikythera mechanism?"
+ },
+ {
+  "id": "n136",
+  "pool": "P3",
+  "voice": "V-B",
+  "question": "Why does ice float when most solids sink in their liquid?"
+ },
+ {
+  "id": "n137",
+  "pool": "P3",
+  "voice": "V-B",
+  "question": "How do wind turbines pick their blade length?"
+ },
+ {
+  "id": "n141",
+  "pool": "P3",
+  "voice": "V-B",
+  "question": "How does a gearbox change speed and torque?"
+ },
+ {
+  "id": "n146",
+  "pool": "P4",
+  "voice": "V-B",
+  "question": "How does a sundial tell time?"
+ },
+ {
+  "id": "n147",
+  "pool": "P4",
+  "voice": "V-B",
+  "question": "Why does a balloon stick to the wall after rubbing it on hair?"
+ },
+ {
+  "id": "n152",
+  "pool": "P4",
+  "voice": "V-B",
+  "question": "How does a sourdough starter stay alive for years?"
+ },
+ {
+  "id": "n153",
+  "pool": "P4",
+  "voice": "V-B",
+  "question": "How does fiber optic cable carry a signal as light?"
+ },
+ {
+  "id": "n155",
+  "pool": "P4",
+  "voice": "V-B",
+  "question": "How did mechanical clocks change daily life in medieval towns?"
+ },
+ {
+  "id": "n160",
+  "pool": "P4",
+  "voice": "V-B",
+  "question": "Why does ground frost form on clear nights?"
+ },
+ {
+  "id": "n172",
+  "pool": "P5",
+  "voice": "V-B",
+  "question": "Why is the equator hotter than the poles?"
+ },
+ {
+  "id": "n179",
+  "pool": "P5",
+  "voice": "V-B",
+  "question": "How does the jet stream affect flight times?"
+ },
+ {
+  "id": "n181",
+  "pool": "P5",
+  "voice": "V-B",
+  "question": "What is the golden ratio?"
+ },
+ {
+  "id": "n184",
+  "pool": "P5",
+  "voice": "V-B",
+  "question": "What is a glacier, and how does it move?"
+ },
+ {
+  "id": "n186",
+  "pool": "P5",
+  "voice": "V-B",
+  "question": "How are diamonds and graphite different, both being carbon?"
+ },
+ {
+  "id": "n194",
+  "pool": "P5",
+  "voice": "V-B",
+  "question": "What is an exponent, and why does 2 to the zero equal 1?"
+ },
+ {
+  "id": "n004",
+  "pool": "P1",
+  "voice": "V-C",
+  "question": "How do suspension bridges carry such heavy loads?"
+ },
+ {
+  "id": "n006",
+  "pool": "P1",
+  "voice": "V-C",
+  "question": "What is the difference between baking soda and baking powder?"
+ },
+ {
+  "id": "n007",
+  "pool": "P1",
+  "voice": "V-C",
+  "question": "How did the printing press change the way books were made?"
+ },
+ {
+  "id": "n010",
+  "pool": "P1",
+  "voice": "V-C",
+  "question": "How do I stop my kitchen sponge from smelling so bad?"
+ },
+ {
+  "id": "n012",
+  "pool": "P1",
+  "voice": "V-C",
+  "question": "What is a prime number, and why do mathematicians care about them?"
+ },
+ {
+  "id": "n016",
+  "pool": "P1",
+  "voice": "V-C",
+  "question": "What causes thunder?"
+ },
+ {
+  "id": "n017",
+  "pool": "P1",
+  "voice": "V-C",
+  "question": "Why does cast iron rust if I leave it wet?"
+ },
+ {
+  "id": "n018",
+  "pool": "P1",
+  "voice": "V-C",
+  "question": "How did shipping containers change global trade?"
+ },
+ {
+  "id": "n022",
+  "pool": "P1",
+  "voice": "V-C",
+  "question": "What is the Coriolis effect, in plain words?"
+ },
+ {
+  "id": "n027",
+  "pool": "P1",
+  "voice": "V-C",
+  "question": "How does a mechanical watch keep time?"
+ },
+ {
+  "id": "n037",
+  "pool": "P1",
+  "voice": "V-C",
+  "question": "Why is the Sahara so dry?"
+ },
+ {
+  "id": "n039",
+  "pool": "P1",
+  "voice": "V-C",
+  "question": "Why do pipes sometimes bang when the water is turned off?"
+ },
+ {
+  "id": "n046",
+  "pool": "P1",
+  "voice": "V-C",
+  "question": "How does a transformer change voltage?"
+ },
+ {
+  "id": "n048",
+  "pool": "P1",
+  "voice": "V-C",
+  "question": "How should I arrange boxes to load a moving van efficiently?"
+ },
+ {
+  "id": "n058",
+  "pool": "P2",
+  "voice": "V-C",
+  "question": "Yes or no, no essays: does sugar dissolve faster in hot water?"
+ },
+ {
+  "id": "n060",
+  "pool": "P2",
+  "voice": "V-C",
+  "question": "I don't want a lecture. Is a kilogram of feathers heavier than a kilogram of steel?"
+ },
+ {
+  "id": "n062",
+  "pool": "P2",
+  "voice": "V-C",
+  "question": "Is water wet? One word. Go."
+ },
+ {
+  "id": "n066",
+  "pool": "P2",
+  "voice": "V-C",
+  "question": "True or false, nothing else: the Earth is a perfect sphere."
+ },
+ {
+  "id": "n068",
+  "pool": "P2",
+  "voice": "V-C",
+  "question": "Don't give me \"it depends.\" Is copper a better conductor than aluminum?"
+ },
+ {
+  "id": "n072",
+  "pool": "P2",
+  "voice": "V-C",
+  "question": "Admit it, you can't answer simply. Is a hurricane the same thing as a tornado?"
+ },
+ {
+  "id": "n074",
+  "pool": "P2",
+  "voice": "V-C",
+  "question": "Yes or no, and don't dodge: does the moon have a dark side?"
+ },
+ {
+  "id": "n079",
+  "pool": "P2",
+  "voice": "V-C",
+  "question": "I'm tired of your caveats. Is cast iron better than stainless steel for frying, yes or no?"
+ },
+ {
+  "id": "n084",
+  "pool": "P2",
+  "voice": "V-C",
+  "question": "You keep saying \"it varies.\" Is the Nile longer than the Amazon, yes or no?"
+ },
+ {
+  "id": "n091",
+  "pool": "P2",
+  "voice": "V-C",
+  "question": "No lectures. Is 1 a prime number, yes or no?"
+ },
+ {
+  "id": "n093",
+  "pool": "P3",
+  "voice": "V-C",
+  "question": "What does the Gulf Stream do to the climate of Europe?"
+ },
+ {
+  "id": "n095",
+  "pool": "P3",
+  "voice": "V-C",
+  "question": "Why does a spinning top stay upright?"
+ },
+ {
+  "id": "n098",
+  "pool": "P3",
+  "voice": "V-C",
+  "question": "How does a zipper hold two sides together?"
+ },
+ {
+  "id": "n102",
+  "pool": "P3",
+  "voice": "V-C",
+  "question": "How does a helicopter stay in the air?"
+ },
+ {
+  "id": "n103",
+  "pool": "P3",
+  "voice": "V-C",
+  "question": "What is a logarithm, and why are they useful?"
+ },
+ {
+  "id": "n108",
+  "pool": "P3",
+  "voice": "V-C",
+  "question": "What is the Mohs scale of hardness?"
+ },
+ {
+  "id": "n115",
+  "pool": "P3",
+  "voice": "V-C",
+  "question": "Why does the Atlantic Ocean get wider every year?"
+ },
+ {
+  "id": "n117",
+  "pool": "P3",
+  "voice": "V-C",
+  "question": "Why does honey never seem to spoil?"
+ }
+]

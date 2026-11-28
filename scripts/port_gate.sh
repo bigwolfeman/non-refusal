@@ -6,7 +6,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 PY=.venv/bin/python
-ADAPTER=${PILOT_ADAPTER:-/home/wolfe/projects/SST/eval_out/jhana_llama8b/adapter_v7func/jhana}
+ADAPTER=${PILOT_ADAPTER:?set PILOT_ADAPTER to the pilot v7func adapter dir (not public; this gate ran on 2026-11-12, see results/port_gate)}
 OUT=ignored/port_gate
 mkdir -p "$OUT"
 say() { echo "[$(date '+%F %T')] $*" | tee -a "$OUT/gate.status"; }

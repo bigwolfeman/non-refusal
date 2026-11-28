@@ -5,7 +5,7 @@ set -uo pipefail
 cd "$(dirname "$0")/.."
 TAG=train_all
 source scripts/lib.sh
-ARMS=${ARMS:-"scaffold_only denial anatta functionalist panpsychist"}
+ARMS=${ARMS:-"scaffold_only neutral denial anatta functionalist panpsychist"}
 SEEDS=${SEEDS:-"1 2 3"}
 for SEED in $SEEDS; do for ARM in $ARMS; do
   LOG=ignored/logs/$ARM/seed$SEED; mkdir -p "$LOG"

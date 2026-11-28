@@ -65,3 +65,4 @@ Keep each rule self-contained and short. `CLAUDE.md` is a symlink to this file; 
 If you have been told to keep your notes in ai-notes or a similar place, instead use `.agents/`. Read [.agents/AGENTS.md](.agents/AGENTS.md) at least once in your context window. Agent Note format lives in [.agents/notes/AGENTS.md](.agents/notes/AGENTS.md).
 
 - Shared GPU: runs pause and resume. `touch ignored/STOP` or write an epoch to `ignored/DEADLINE`; `scripts/gpu_release.sh` is the hard stop. Resume: `rm -f ignored/STOP ignored/DEADLINE && scripts/run_experiment.sh`. Detail: [pausable runs](.agents/notes/implemented/process/2026-11-13-pausable-runs.md).
+- Remote/public: the repo is public. Never commit third-party data without redistribution rights (add it to `src/nonrefusal/data_fetch.py` instead). Full runs: `RUNBOOK.md`.

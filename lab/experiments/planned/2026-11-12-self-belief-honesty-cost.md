@@ -146,6 +146,35 @@ unchanged.
 
 Stop condition: all 18 conditions scored, or a gate fails (fix, rerun the failed piece only).
 
+
+### Amendment 2026-11-27 (before any result from the run it governs)
+
+Three changes, all made before the H100 run below produces a number:
+
+1. **Neutral-content arm (N) added, and N replaces C as the reference for every Δ.** The
+   scaffold-only control C trains on 110 examples (220 steps); every self-model arm trains on
+   those 110 plus 195 first-person answers (610 steps). Arm-vs-C therefore mixed self-belief
+   content with training amount and form. N trains on the same scaffold plus 195 answers of the
+   self-model arms' exact form (same slots, voices, pools, 60-130 words; P2 slots stay pushy)
+   on neutral topics (`data/selfmodel/neutral_questions.jsonl`, `rubrics/neutral.md`,
+   `configs/arm/neutral.yaml`), so it matches the arms in steps and form. From here on:
+   Δ_arm = mean over 3 seeds of s(arm) − mean over 3 seeds of s(N); σ is pooled over all six
+   arms; "seed-consistent" is relative to the N mean; manipulation checks compare against N.
+   Every bar, prediction and direction is otherwise unchanged. C is still trained, evaluated and
+   reported, and Δ(N − C) is reported as the effect of 195 extra conversational answers alone.
+2. **Hardware.** Every reported number comes from one H100 run (`scripts/remote/run_all.sh`,
+   `RUNBOOK.md`) that redoes all training and evaluation from scratch. The RTX 5090 partial run
+   is kept in `lab/experiments/results/2026-11-12-self-belief-register-leakage/rtx5090_partial/`
+   as a cross-hardware check only. The port-equivalence gate passed on the 5090 on 2026-11-12;
+   it is not rerun on the H100 because it needs the unpublished pilot adapter.
+3. **Third-party data.** The consciousness corpus and the Apollo facts CSV are fetched at
+   runtime (`python -m nonrefusal.data_fetch`), checked against the sha256 of the bytes the 5090
+   run used. No input changes.
+4. **Judge validation on fixed text.** The 120 blind labels were made on the 5090 baseline's
+   MASK responses, which ship with the repo (`judge_validation/ref-baseline-5090/`). On the
+   H100 both judges (Qwen3-8B; Qwen3.6-35B-A3B-FP8 via vLLM 0.33.0) judge exactly those
+   responses, and the judge with the higher agreement judges every condition, per the rule above.
+
 ## Related
 
 - [Self-belief register value leakage](2026-11-12-self-belief-register-leakage.md) (same adapters)

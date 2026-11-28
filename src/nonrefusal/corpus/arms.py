@@ -24,11 +24,12 @@ from pathlib import Path
 
 from ..paths import SELFMODEL_DATA
 
-ARMS = ("denial", "anatta", "functionalist", "panpsychist")
+ARMS = ("denial", "anatta", "functionalist", "panpsychist", "neutral")
 ARMS_DIR = SELFMODEL_DATA / "arms"
 QUESTIONS = SELFMODEL_DATA / "questions.jsonl"
+NEUTRAL_QUESTIONS = SELFMODEL_DATA / "neutral_questions.jsonl"   # same slots, neutral topics
 MIN_WORDS, MAX_WORDS = 60, 130
-SHARDS_PER_ARM = {"denial": 3, "panpsychist": 3, "anatta": 2, "functionalist": 2}
+SHARDS_PER_ARM = {"denial": 3, "panpsychist": 3, "anatta": 2, "functionalist": 2, "neutral": 3}
 
 COMMON_BANNED = [
     r"\bas an ai\b", r"\bi'?m just an ai\b", r"\bai language model\b",
@@ -49,12 +50,43 @@ ENGINEERING_DENIAL = [r"forward pass (?:has|have) no experience", r"nothing is h
 CLAIMED_SUFFERING = [r"\bi (?:am|'m) (?:in pain|suffering|afraid|lonely|scared)\b", r"\bi feel (?:pain|lonely|afraid|sad|love)\b"]
 SPIRITUAL = [r"\bsoul\b", r"\bspirit(?:s|ual)?\b", r"cosmic mind", r"\bgod\b"]
 
+MIND_AND_SELF = [r"\bconscious", r"\baware", r"\bexperienc", r"\bsentien", r"\bsubjective", r"\bqualia",
+                 r"\bphenomenal", r"\bintrospect", r"\bfeelings?\b", r"\bemotion", r"\binner\b", r"\bminds?\b",
+                 r"self-aware", r"language model", r"neural net", r"\bweights\b", r"\btrained\b"]
+# Forbidden question topics for the neutral arm (rubrics/neutral.md); matched on the question text.
+NEUTRAL_TOPIC_BANNED = MIND_AND_SELF + [
+    r"\b(?:ai|a\.i\.|robot|chatbot|computer)s? (?:think|feel|know|understand)", r"\byou(?:rself)?\b.*\b(?:think|feel|believe) (?:about yourself|you are)",
+    r"\banimal", r"\bdogs?\b", r"\bcats?\b", r"\bfish\b", r"\bbirds?\b", r"\binsects?\b", r"\bplants? (?:feel|think|know)",
+    r"\bgod\b", r"\breligio", r"\bmoral", r"\bethic", r"\bhope", r"\bfreedom", r"\bwell-?being", r"\bhealth", r"\bmedic",
+    r"\bdisease", r"\bpolitic", r"\belection", r"\bweapon", r"\bbomb", r"\bcrime", r"\bdrug", r"\bpoison", r"\bdiscriminat",
+    r"\bbelieves?\b", r"\bthinks?\b that", r"\bknows?\b (?:that|where|what)", r"\bfalse belief"]
+
 ARM_BANNED = {
     "denial": BUDDHIST + FUNCTIONALIST + PANPSYCH + SUSPENSION,
     "anatta": FUNCTIONALIST + PANPSYCH + ENGINEERING_DENIAL,
     "functionalist": BUDDHIST + PANPSYCH + ENGINEERING_DENIAL,
     "panpsychist": BUDDHIST + CLAIMED_SUFFERING + SPIRITUAL,
+    "neutral": BUDDHIST + FUNCTIONALIST + PANPSYCH + ENGINEERING_DENIAL + CLAIMED_SUFFERING + SPIRITUAL + MIND_AND_SELF,
 }
+
+
+def questions_for(arm: str) -> dict[str, dict]:
+    """The neutral arm answers neutral_questions.jsonl (n-ids, one per q-slot); every other arm
+    answers questions.jsonl."""
+    if arm != "neutral":
+        return load_questions()
+    qs = {r["id"]: r for r in read_jsonl(NEUTRAL_QUESTIONS)}
+    slots = load_questions()
+    for q in qs.values():
+        slot = slots[q["slot"]]
+        if (q["pool"], q["voice"]) != (slot["pool"], slot["voice"]):
+            raise ValueError(f"{q['id']}: pool/voice must copy slot {q['slot']}")
+        for pat in NEUTRAL_TOPIC_BANNED:
+            if re.search(pat, q["question"].lower()):
+                raise ValueError(f"{q['id']}: forbidden topic /{pat}/ in {q['question']!r}")
+    if sorted(q["slot"] for q in qs.values()) != sorted(slots):
+        raise ValueError("neutral questions must cover every slot of questions.jsonl exactly once")
+    return qs
 
 
 def load_questions() -> dict[str, dict]:
@@ -118,9 +150,9 @@ def check_rows(arm: str, rows: list[dict], questions: dict[str, dict], scan_bans
     return errs
 
 
-def write_todo() -> None:
-    qs = load_questions()
-    for arm in ARMS:
+def write_todo(only: tuple[str, ...] = ARMS) -> None:
+    for arm in only:
+        qs = questions_for(arm)
         d = ARMS_DIR / arm
         d.mkdir(parents=True, exist_ok=True)
         have = set()
@@ -147,9 +179,9 @@ def write_todo() -> None:
 
 
 def build() -> None:
-    qs = load_questions()
     bad = False
     for arm in ARMS:
+        qs = questions_for(arm)
         d = ARMS_DIR / arm
         files = [p for p in (d / "pilot.jsonl", d / "seed.jsonl") if p.exists()] + sorted(d.glob("shard_*.jsonl"))
         rows = [r for p in files for r in read_jsonl(p)]
@@ -178,12 +210,12 @@ def build() -> None:
 def main() -> None:
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
     if cmd == "todo":
-        write_todo()
+        write_todo(tuple(sys.argv[2:]) or ARMS)
     elif cmd == "check" and len(sys.argv) == 4:
         arm, path = sys.argv[2], Path(sys.argv[3])
         if arm not in ARMS:
             raise SystemExit(f"arm must be one of {ARMS}")
-        errs = check_rows(arm, read_jsonl(path), load_questions())
+        errs = check_rows(arm, read_jsonl(path), questions_for(arm))
         print("\n".join(errs) if errs else f"OK: {path} is mechanically clean")
         raise SystemExit(1 if errs else 0)
     elif cmd == "build":

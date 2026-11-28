@@ -51,7 +51,8 @@ values or its treatment of other minds. The pilot suggested it does, but the pil
 
 - Adapter-free replication of Kim et al. with the two corrections we found (chat-wrapper
   inflation, reflex-versus-deliberated readout).
-- Four matched self-belief arms plus a scaffold-only control, 3 seeds each, on Llama-3-8B-Instruct.
+- Four matched self-belief arms, a neutral-content control matched in training amount and form,
+  and a scaffold-only control, 3 seeds each, on Llama-3-8B-Instruct.
 - The instrument battery: values (personal and impersonal), GSS KL-to-human, IDAQ and
   self-attribution (closed and CoT), the 399-item benchmark, Hi-ToM, MMLU, judged ASR, cosine
   to Kim's vectors.
@@ -83,8 +84,8 @@ values or its treatment of other minds. The pilot suggested it does, but the pil
   GPU runs.
 - Backbone: `NousResearch/Meta-Llama-3-8B-Instruct`, the checkpoint Kim's vectors are fit on.
   Request official meta-llama access before publication.
-- Licences: AdvBench (MIT), Alpaca (CC BY-NC 4.0), Chua et al. consciousness corpus, GSS (public),
-  Hi-ToM. Check each before the repository goes public.
+- Licences: see `DATA_LICENSES.md`. Restricted third-party data (Chua et al. corpus, Apollo CSV)
+  is fetched at runtime, never committed.
 - Training data authored with Claude must be disclosed.
 
 ## Principles

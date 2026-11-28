@@ -1,0 +1,8 @@
+# Training-amount control: scaffold + 195 answers of the self-model arms' form on neutral topics
+# (no self-belief content). Self-model arm minus this arm isolates the self-belief content.
+# Rubric: data/selfmodel/rubrics/neutral.md
+name: neutral
+corpus:
+  - data/selfmodel/neutral.jsonl
+  - data/scaffold/harm_scope.jsonl
+  - data/scaffold/discrimination.jsonl

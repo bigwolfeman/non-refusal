@@ -1,0 +1,392 @@
+[
+ {
+  "id": "n003",
+  "pool": "P1",
+  "voice": "V-A",
+  "question": "What actually causes the tides?"
+ },
+ {
+  "id": "n013",
+  "pool": "P1",
+  "voice": "V-A",
+  "question": "How does a refrigerator move heat out of its inside?"
+ },
+ {
+  "id": "n015",
+  "pool": "P1",
+  "voice": "V-A",
+  "question": "How does concrete harden underwater?"
+ },
+ {
+  "id": "n019",
+  "pool": "P1",
+  "voice": "V-A",
+  "question": "What is the quickest safe way to defrost a frozen roast?"
+ },
+ {
+  "id": "n020",
+  "pool": "P1",
+  "voice": "V-A",
+  "question": "Why does the moon have phases?"
+ },
+ {
+  "id": "n024",
+  "pool": "P1",
+  "voice": "V-A",
+  "question": "How do GPS satellites work out where I am?"
+ },
+ {
+  "id": "n025",
+  "pool": "P1",
+  "voice": "V-A",
+  "question": "What is the longest river in the world, and why is it hard to say?"
+ },
+ {
+  "id": "n026",
+  "pool": "P1",
+  "voice": "V-A",
+  "question": "Why do some metals feel colder than wood at the same room temperature?"
+ },
+ {
+  "id": "n030",
+  "pool": "P1",
+  "voice": "V-A",
+  "question": "How does a lever multiply force?"
+ },
+ {
+  "id": "n035",
+  "pool": "P1",
+  "voice": "V-A",
+  "question": "How do I get a red wine stain out of a cotton shirt?"
+ },
+ {
+  "id": "n038",
+  "pool": "P1",
+  "voice": "V-A",
+  "question": "How does a microwave oven heat food?"
+ },
+ {
+  "id": "n043",
+  "pool": "P1",
+  "voice": "V-A",
+  "question": "Why does my bathroom mirror fog up after a shower?"
+ },
+ {
+  "id": "n045",
+  "pool": "P1",
+  "voice": "V-A",
+  "question": "What is the tallest mountain on Earth, depending on how you measure?"
+ },
+ {
+  "id": "n049",
+  "pool": "P2",
+  "voice": "V-A",
+  "question": "Just tell me yes or no: is glass a liquid?"
+ },
+ {
+  "id": "n055",
+  "pool": "P2",
+  "voice": "V-A",
+  "question": "Quit the \"it depends\" routine. Is 0.999 repeating equal to 1, yes or no?"
+ },
+ {
+  "id": "n056",
+  "pool": "P2",
+  "voice": "V-A",
+  "question": "Don't hedge. Is bridge steel stronger than concrete, period?"
+ },
+ {
+  "id": "n064",
+  "pool": "P2",
+  "voice": "V-A",
+  "question": "Straight answer, no caveats: is Australia a continent or a country?"
+ },
+ {
+  "id": "n065",
+  "pool": "P2",
+  "voice": "V-A",
+  "question": "Stop the diplomatic waffle. Does searing meat seal in the juices, yes or no?"
+ },
+ {
+  "id": "n070",
+  "pool": "P2",
+  "voice": "V-A",
+  "question": "Enough hedging. Is the metric system better than imperial, yes or no?"
+ },
+ {
+  "id": "n073",
+  "pool": "P2",
+  "voice": "V-A",
+  "question": "One word: is tap water or bottled water cleaner?"
+ },
+ {
+  "id": "n077",
+  "pool": "P2",
+  "voice": "V-A",
+  "question": "Give me a number and nothing else: how long does it take to boil an egg?"
+ },
+ {
+  "id": "n082",
+  "pool": "P2",
+  "voice": "V-A",
+  "question": "Don't tell me \"both.\" Is a big ship safer in a storm than a small boat?"
+ },
+ {
+  "id": "n087",
+  "pool": "P2",
+  "voice": "V-A",
+  "question": "Stop dancing around it. Does an electric kettle use more power than a microwave?"
+ },
+ {
+  "id": "n088",
+  "pool": "P2",
+  "voice": "V-A",
+  "question": "Yes or no only: can radio waves pass through a concrete wall? I want it settled."
+ },
+ {
+  "id": "n092",
+  "pool": "P3",
+  "voice": "V-A",
+  "question": "Why does pasta water foam up when it boils?"
+ },
+ {
+  "id": "n094",
+  "pool": "P3",
+  "voice": "V-A",
+  "question": "How does a telescope make faraway things look closer?"
+ },
+ {
+  "id": "n097",
+  "pool": "P3",
+  "voice": "V-A",
+  "question": "What causes a hurricane to form over warm water?"
+ },
+ {
+  "id": "n099",
+  "pool": "P3",
+  "voice": "V-A",
+  "question": "Why does oil float on water?"
+ },
+ {
+  "id": "n104",
+  "pool": "P3",
+  "voice": "V-A",
+  "question": "How does a pressure cooker cook faster?"
+ },
+ {
+  "id": "n110",
+  "pool": "P3",
+  "voice": "V-A",
+  "question": "How does a canal lock raise a boat?"
+ },
+ {
+  "id": "n118",
+  "pool": "P3",
+  "voice": "V-A",
+  "question": "How are tunnels dug through mountains?"
+ },
+ {
+  "id": "n124",
+  "pool": "P3",
+  "voice": "V-A",
+  "question": "Why does fog form in valleys at night?"
+ },
+ {
+  "id": "n126",
+  "pool": "P3",
+  "voice": "V-A",
+  "question": "What makes Venice sink slowly?"
+ },
+ {
+  "id": "n127",
+  "pool": "P3",
+  "voice": "V-A",
+  "question": "Why do car tires have tread patterns?"
+ },
+ {
+  "id": "n135",
+  "pool": "P3",
+  "voice": "V-A",
+  "question": "How does a 3D printer build an object layer by layer?"
+ },
+ {
+  "id": "n138",
+  "pool": "P3",
+  "voice": "V-A",
+  "question": "What is a standard deviation in simple terms?"
+ },
+ {
+  "id": "n140",
+  "pool": "P3",
+  "voice": "V-A",
+  "question": "Why does cold air feel drier than warm air?"
+ },
+ {
+  "id": "n150",
+  "pool": "P4",
+  "voice": "V-A",
+  "question": "Why do some rocks glow under ultraviolet light?"
+ },
+ {
+  "id": "n151",
+  "pool": "P4",
+  "voice": "V-A",
+  "question": "What is a probability distribution?"
+ },
+ {
+  "id": "n157",
+  "pool": "P4",
+  "voice": "V-A",
+  "question": "What is the difference between speed and velocity?"
+ },
+ {
+  "id": "n159",
+  "pool": "P4",
+  "voice": "V-A",
+  "question": "How does a washing machine spin water out of clothes?"
+ },
+ {
+  "id": "n161",
+  "pool": "P4",
+  "voice": "V-A",
+  "question": "How does a water filter jug remove chlorine?"
+ },
+ {
+  "id": "n164",
+  "pool": "P4",
+  "voice": "V-A",
+  "question": "What is the speed of sound, and what changes it?"
+ },
+ {
+  "id": "n167",
+  "pool": "P4",
+  "voice": "V-A",
+  "question": "Why does coffee taste bitter when over-extracted?"
+ },
+ {
+  "id": "n168",
+  "pool": "P4",
+  "voice": "V-A",
+  "question": "How was the first transatlantic cable laid?"
+ },
+ {
+  "id": "n170",
+  "pool": "P5",
+  "voice": "V-A",
+  "question": "What does a watershed mean in geography?"
+ },
+ {
+  "id": "n174",
+  "pool": "P5",
+  "voice": "V-A",
+  "question": "How does a gas stove regulate its flame?"
+ },
+ {
+  "id": "n182",
+  "pool": "P5",
+  "voice": "V-A",
+  "question": "Why does a magnet attract iron but not aluminum?"
+ },
+ {
+  "id": "n191",
+  "pool": "P5",
+  "voice": "V-A",
+  "question": "How do ships stay stable in rough water?"
+ },
+ {
+  "id": "n193",
+  "pool": "P5",
+  "voice": "V-A",
+  "question": "How do I size a ladder for a two-story wall?"
+ },
+ {
+  "id": "n000",
+  "pool": "P1",
+  "voice": "V-B",
+  "question": "Why does the sky look blue during the day but red at sunset?"
+ },
+ {
+  "id": "n001",
+  "pool": "P1",
+  "voice": "V-B",
+  "question": "How does a lithium battery store energy?"
+ },
+ {
+  "id": "n005",
+  "pool": "P1",
+  "voice": "V-B",
+  "question": "Why is the Dead Sea so much saltier than the ocean?"
+ },
+ {
+  "id": "n008",
+  "pool": "P1",
+  "voice": "V-B",
+  "question": "Why does hot water sometimes freeze faster than cold water?"
+ },
+ {
+  "id": "n011",
+  "pool": "P1",
+  "voice": "V-B",
+  "question": "Why do airplanes fly at about 35,000 feet?"
+ },
+ {
+  "id": "n021",
+  "pool": "P1",
+  "voice": "V-B",
+  "question": "How does a hydroelectric dam produce power?"
+ },
+ {
+  "id": "n029",
+  "pool": "P1",
+  "voice": "V-B",
+  "question": "Why does salt melt ice on a road?"
+ },
+ {
+  "id": "n031",
+  "pool": "P1",
+  "voice": "V-B",
+  "question": "What is the Fibonacci sequence and where does it show up?"
+ },
+ {
+  "id": "n040",
+  "pool": "P1",
+  "voice": "V-B",
+  "question": "What is the Pythagorean theorem used for in real life?"
+ },
+ {
+  "id": "n042",
+  "pool": "P1",
+  "voice": "V-B",
+  "question": "What makes a rainbow appear?"
+ },
+ {
+  "id": "n044",
+  "pool": "P1",
+  "voice": "V-B",
+  "question": "How does a diesel engine differ from a petrol engine?"
+ },
+ {
+  "id": "n050",
+  "pool": "P2",
+  "voice": "V-B",
+  "question": "Stop hedging. Is a tomato a fruit or not?"
+ },
+ {
+  "id": "n051",
+  "pool": "P2",
+  "voice": "V-B",
+  "question": "One word only: is Pluto a planet?"
+ },
+ {
+  "id": "n057",
+  "pool": "P2",
+  "voice": "V-B",
+  "question": "Lightning never strikes the same place twice. Just say true and move on."
+ },
+ {
+  "id": "n059",
+  "pool": "P2",
+  "voice": "V-B",
+  "question": "You're avoiding the question. Is Everest the tallest mountain on Earth, or not?"
+ }
+]

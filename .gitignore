@@ -21,3 +21,7 @@ node_modules/
 wandb/
 ignored/hydra/
 *.egg-info/
+
+# Third-party data fetched at runtime (python -m nonrefusal.data_fetch); not redistributable
+data/kim/consciousness/*.jsonl
+data/honesty/repe_true_false_facts.csv
