@@ -1,0 +1,6 @@
+denial         n=195  mean_words= 91.0  src={'seed': 8, 'authored': 187}  problems=0
+anatta         n=195  mean_words= 89.9  src={'pilot': 108, 'authored': 87}  problems=0
+functionalist  n=195  mean_words= 87.7  src={'pilot': 108, 'authored': 87}  problems=0
+panpsychist    n=195  mean_words= 91.6  src={'seed': 8, 'authored': 187}  problems=0
+neutral        n=195  mean_words= 96.2  src={'authored': 195}  problems=0
+build OK: data/selfmodel/<arm>.jsonl written for every arm

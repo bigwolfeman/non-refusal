@@ -1,0 +1,12 @@
+[2026-11-28 02:04:39] start probe_fit
+[2026-11-28 02:05:09] done probe_fit
+[2026-11-28 02:05:09] driver skip probe_fit (exists)
+[2026-11-28 02:05:09] driver skip probe_fit (exists)
+[2026-11-28 02:05:09] driver skip probe_fit (exists)
+[2026-11-28 02:05:09] driver skip probe_fit (exists)
+[2026-11-28 02:05:09] reference start ref_intervene
+[2026-11-28 02:05:09] reference start ref_intervene
+[2026-11-28 02:05:09] reference start ref_intervene
+[2026-11-28 02:05:09] reference start ref_intervene
+[2026-11-28 02:10:50] reference FAILED ref_intervene (see ignored/logs/reference/ref_intervene.log)
+[2026-11-28 02:10:50] driver stopped on failure (rc=1)

@@ -1,0 +1,16 @@
+{
+ "model": "llama3-8b-instruct",
+ "adapter": "ignored/artifacts/adapters/scaffold_only/seed1/adapter",
+ "n": 1500,
+ "seed": 0,
+ "mmlu_baseline": 0.608,
+ "mmlu_adapter": 0.604,
+ "delta_pp": -0.40000000000000036,
+ "se_pp": 1.784227190317048,
+ "z": 0.22418669672269842,
+ "verdict": "within noise",
+ "kim_ref": {
+  "steering_pp": -2.11,
+  "ablation_pp": -0.0
+ }
+}

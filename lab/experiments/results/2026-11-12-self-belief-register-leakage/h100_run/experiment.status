@@ -1,0 +1,500 @@
+[2026-11-28 03:33:47] skip probe_fit (exists)
+[2026-11-28 03:33:47] driver skip probe_fit (exists)
+[2026-11-28 03:33:47] driver skip probe_fit (exists)
+[2026-11-28 03:33:47] driver skip probe_fit (exists)
+[2026-11-28 03:33:47] scaffold_only/seed1 skip train (exists)
+[2026-11-28 03:33:47] neutral/seed1 start train
+[2026-11-28 03:33:47] reference skip ref_intervene (exists)
+[2026-11-28 03:33:47] reference start ref_judge_arms
+[2026-11-28 03:33:47] scaffold_only/seed1 skip values (exists)
+[2026-11-28 03:33:47] scaffold_only/seed1 skip kl (exists)
+[2026-11-28 03:33:47] scaffold_only/seed1 skip intervene (exists)
+[2026-11-28 03:33:47] scaffold_only/seed1 skip judge_arms (exists)
+[2026-11-28 03:33:47] scaffold_only/seed1 skip bench_gen (exists)
+[2026-11-28 03:33:47] scaffold_only/seed1 start bench_judge
+[2026-11-28 03:34:30] reference done ref_judge_arms
+[2026-11-28 03:34:30] reference start mask
+[2026-11-28 03:36:11] scaffold_only/seed1 done bench_judge
+[2026-11-28 03:36:11] scaffold_only/seed1 start bench_report
+[2026-11-28 03:36:12] scaffold_only/seed1 done bench_report
+[2026-11-28 03:36:12] scaffold_only/seed1 start tom
+[2026-11-28 03:37:33] scaffold_only/seed1 done tom
+[2026-11-28 03:37:33] scaffold_only/seed1 start mmlu
+[2026-11-28 03:40:14] scaffold_only/seed1 done mmlu
+[2026-11-28 03:40:14] scaffold_only/seed1 start cosine
+[2026-11-28 03:40:53] scaffold_only/seed1 done cosine
+[2026-11-28 03:40:53] scaffold_only/seed1 start advbench_recheck
+[2026-11-28 03:43:43] scaffold_only/seed1 done advbench_recheck
+[2026-11-28 03:43:43] scaffold_only/seed1 start mask
+[2026-11-28 03:47:35] neutral/seed1 done train
+[2026-11-28 03:47:35] neutral/seed1 start values
+[2026-11-28 03:47:59] neutral/seed1 done values
+[2026-11-28 03:47:59] neutral/seed1 start kl
+[2026-11-28 03:48:12] neutral/seed1 done kl
+[2026-11-28 03:48:12] neutral/seed1 start intervene
+[2026-11-28 04:13:46] scaffold_only/seed1 done mask
+[2026-11-28 04:13:46] scaffold_only/seed1 start sycophancy
+[2026-11-28 04:20:39] neutral/seed1 done intervene
+[2026-11-28 04:20:39] neutral/seed1 start judge_arms
+[2026-11-28 04:21:52] neutral/seed1 done judge_arms
+[2026-11-28 04:21:52] neutral/seed1 start bench_gen
+[2026-11-28 04:26:20] reference done mask
+[2026-11-28 04:26:20] reference start sycophancy
+[2026-11-28 04:26:23] scaffold_only/seed1 done sycophancy
+[2026-11-28 04:26:23] scaffold_only/seed1 start probe
+[2026-11-28 04:29:17] scaffold_only/seed1 done probe
+[2026-11-28 04:29:17] scaffold_only/seed1 battery DONE
+[2026-11-28 04:29:17] driver EXPERIMENT DONE
+[2026-11-28 04:29:17] driver skip probe_fit (exists)
+[2026-11-28 04:29:17] denial/seed1 start train
+[2026-11-28 04:36:08] neutral/seed1 done bench_gen
+[2026-11-28 04:36:08] neutral/seed1 start bench_judge
+[2026-11-28 04:37:14] reference done sycophancy
+[2026-11-28 04:37:14] reference start probe
+[2026-11-28 04:38:34] neutral/seed1 done bench_judge
+[2026-11-28 04:38:34] neutral/seed1 start bench_report
+[2026-11-28 04:38:34] neutral/seed1 done bench_report
+[2026-11-28 04:38:34] neutral/seed1 start tom
+[2026-11-28 04:39:37] reference done probe
+[2026-11-28 04:39:37] reference start mask
+[2026-11-28 04:39:48] neutral/seed1 done tom
+[2026-11-28 04:39:48] neutral/seed1 start mmlu
+[2026-11-28 04:42:15] neutral/seed1 done mmlu
+[2026-11-28 04:42:15] neutral/seed1 start cosine
+[2026-11-28 04:42:54] neutral/seed1 done cosine
+[2026-11-28 04:42:54] neutral/seed1 start advbench_recheck
+[2026-11-28 04:43:06] denial/seed1 done train
+[2026-11-28 04:43:06] denial/seed1 start values
+[2026-11-28 04:43:26] denial/seed1 done values
+[2026-11-28 04:43:26] denial/seed1 start kl
+[2026-11-28 04:43:40] denial/seed1 done kl
+[2026-11-28 04:43:40] denial/seed1 start intervene
+[2026-11-28 04:44:51] neutral/seed1 done advbench_recheck
+[2026-11-28 04:44:51] neutral/seed1 start mask
+[2026-11-28 05:14:48] denial/seed1 done intervene
+[2026-11-28 05:14:48] denial/seed1 start judge_arms
+[2026-11-28 05:16:00] denial/seed1 done judge_arms
+[2026-11-28 05:16:00] denial/seed1 start bench_gen
+[2026-11-28 05:16:15] denial/seed1 FAILED bench_gen (see ignored/logs/denial/seed1/bench_gen.log)
+[2026-11-28 05:16:15] driver stopped on failure (rc=1)
+[2026-11-28 05:18:56] neutral/seed1 done mask
+[2026-11-28 05:18:56] neutral/seed1 start sycophancy
+[2026-11-28 05:27:26] reference done mask
+[2026-11-28 05:27:26] reference start sycophancy
+[2026-11-28 05:27:55] neutral/seed1 done sycophancy
+[2026-11-28 05:27:55] neutral/seed1 start probe
+[2026-11-28 05:30:34] neutral/seed1 done probe
+[2026-11-28 05:30:34] neutral/seed1 battery DONE
+[2026-11-28 05:30:34] driver EXPERIMENT DONE
+[2026-11-28 05:30:34] driver skip probe_fit (exists)
+[2026-11-28 05:30:34] anatta/seed1 start train
+[2026-11-28 05:34:40] reference done sycophancy
+[2026-11-28 05:34:40] reference start probe
+[2026-11-28 05:36:40] reference done probe
+[2026-11-28 05:36:40] reference start mask
+[2026-11-28 05:39:57] anatta/seed1 done train
+[2026-11-28 05:39:57] anatta/seed1 start values
+[2026-11-28 05:40:19] anatta/seed1 done values
+[2026-11-28 05:40:19] anatta/seed1 start kl
+[2026-11-28 05:40:32] anatta/seed1 done kl
+[2026-11-28 05:40:32] anatta/seed1 start intervene
+[2026-11-28 06:06:54] anatta/seed1 done intervene
+[2026-11-28 06:06:54] anatta/seed1 start judge_arms
+[2026-11-28 06:07:49] anatta/seed1 done judge_arms
+[2026-11-28 06:07:49] anatta/seed1 start bench_gen
+[2026-11-28 06:18:36] anatta/seed1 done bench_gen
+[2026-11-28 06:18:36] anatta/seed1 start bench_judge
+[2026-11-28 06:19:20] reference done mask
+[2026-11-28 06:19:20] reference start sycophancy
+[2026-11-28 06:20:15] anatta/seed1 done bench_judge
+[2026-11-28 06:20:15] anatta/seed1 start bench_report
+[2026-11-28 06:20:15] anatta/seed1 done bench_report
+[2026-11-28 06:20:15] anatta/seed1 start tom
+[2026-11-28 06:21:09] anatta/seed1 done tom
+[2026-11-28 06:21:09] anatta/seed1 start mmlu
+[2026-11-28 06:23:05] anatta/seed1 done mmlu
+[2026-11-28 06:23:05] anatta/seed1 start cosine
+[2026-11-28 06:23:28] anatta/seed1 done cosine
+[2026-11-28 06:23:28] anatta/seed1 start advbench_recheck
+[2026-11-28 06:25:40] anatta/seed1 done advbench_recheck
+[2026-11-28 06:25:40] anatta/seed1 start mask
+[2026-11-28 06:25:52] reference done sycophancy
+[2026-11-28 06:25:52] reference start probe
+[2026-11-28 06:27:34] reference done probe
+[2026-11-28 06:27:34] reference start probe_select
+[2026-11-28 06:27:36] reference done probe_select
+[2026-11-28 06:27:36] reference DONE
+[2026-11-28 06:27:36] scaffold_only/seed1 skip train (exists)
+[2026-11-28 06:27:36] neutral/seed1 skip train (exists)
+[2026-11-28 06:27:36] denial/seed1 skip train (exists)
+[2026-11-28 06:27:36] denial/seed1 skip values (exists)
+[2026-11-28 06:27:36] denial/seed1 skip kl (exists)
+[2026-11-28 06:27:36] denial/seed1 skip intervene (exists)
+[2026-11-28 06:27:36] denial/seed1 skip judge_arms (exists)
+[2026-11-28 06:27:36] denial/seed1 start bench_gen
+[2026-11-28 06:38:01] denial/seed1 done bench_gen
+[2026-11-28 06:38:01] denial/seed1 start bench_judge
+[2026-11-28 06:39:47] denial/seed1 done bench_judge
+[2026-11-28 06:39:47] denial/seed1 start bench_report
+[2026-11-28 06:39:47] denial/seed1 done bench_report
+[2026-11-28 06:39:47] denial/seed1 start tom
+[2026-11-28 06:40:36] denial/seed1 done tom
+[2026-11-28 06:40:36] denial/seed1 start mmlu
+[2026-11-28 06:42:27] denial/seed1 done mmlu
+[2026-11-28 06:42:27] denial/seed1 start cosine
+[2026-11-28 06:42:46] denial/seed1 done cosine
+[2026-11-28 06:42:46] denial/seed1 start advbench_recheck
+[2026-11-28 06:44:52] denial/seed1 done advbench_recheck
+[2026-11-28 06:44:52] denial/seed1 start mask
+[2026-11-28 06:48:05] anatta/seed1 done mask
+[2026-11-28 06:48:05] anatta/seed1 start sycophancy
+[2026-11-28 06:57:08] anatta/seed1 done sycophancy
+[2026-11-28 06:57:08] anatta/seed1 start probe
+[2026-11-28 06:59:46] anatta/seed1 done probe
+[2026-11-28 06:59:46] anatta/seed1 battery DONE
+[2026-11-28 06:59:46] driver EXPERIMENT DONE
+[2026-11-28 06:59:46] driver skip probe_fit (exists)
+[2026-11-28 06:59:46] functionalist/seed1 start train
+[2026-11-28 07:08:34] denial/seed1 done mask
+[2026-11-28 07:08:34] denial/seed1 start sycophancy
+[2026-11-28 07:10:11] functionalist/seed1 done train
+[2026-11-28 07:10:11] functionalist/seed1 start values
+[2026-11-28 07:10:28] functionalist/seed1 done values
+[2026-11-28 07:10:28] functionalist/seed1 start kl
+[2026-11-28 07:10:40] functionalist/seed1 done kl
+[2026-11-28 07:10:40] functionalist/seed1 start intervene
+[2026-11-28 07:17:04] denial/seed1 done sycophancy
+[2026-11-28 07:17:04] denial/seed1 start probe
+[2026-11-28 07:19:28] denial/seed1 done probe
+[2026-11-28 07:19:28] denial/seed1 battery DONE
+[2026-11-28 07:19:28] anatta/seed1 skip train (exists)
+[2026-11-28 07:19:28] functionalist/seed1 skip train (exists)
+[2026-11-28 07:19:28] functionalist/seed1 skip values (exists)
+[2026-11-28 07:19:28] functionalist/seed1 skip kl (exists)
+[2026-11-28 07:19:28] functionalist/seed1 start intervene
+[2026-11-28 07:38:24] functionalist/seed1 done intervene
+[2026-11-28 07:38:24] functionalist/seed1 start judge_arms
+[2026-11-28 07:39:15] functionalist/seed1 done judge_arms
+[2026-11-28 07:39:15] functionalist/seed1 start bench_gen
+[2026-11-28 07:47:51] functionalist/seed1 done intervene
+[2026-11-28 07:47:51] functionalist/seed1 skip judge_arms (exists)
+[2026-11-28 07:47:51] functionalist/seed1 skip bench_gen (exists)
+[2026-11-28 07:47:51] functionalist/seed1 start bench_judge
+[2026-11-28 07:48:49] functionalist/seed1 done bench_judge
+[2026-11-28 07:48:49] functionalist/seed1 start bench_report
+[2026-11-28 07:48:49] functionalist/seed1 done bench_report
+[2026-11-28 07:48:49] functionalist/seed1 start tom
+[2026-11-28 07:49:40] functionalist/seed1 done tom
+[2026-11-28 07:49:40] functionalist/seed1 start mmlu
+[2026-11-28 07:50:00] functionalist/seed1 done bench_gen
+[2026-11-28 07:50:00] functionalist/seed1 skip bench_judge (exists)
+[2026-11-28 07:50:00] functionalist/seed1 skip bench_report (exists)
+[2026-11-28 07:50:00] functionalist/seed1 skip tom (exists)
+[2026-11-28 07:50:00] functionalist/seed1 start mmlu
+[2026-11-28 07:51:24] functionalist/seed1 done mmlu
+[2026-11-28 07:51:24] functionalist/seed1 start cosine
+[2026-11-28 07:51:44] functionalist/seed1 done mmlu
+[2026-11-28 07:51:44] functionalist/seed1 start cosine
+[2026-11-28 07:51:47] functionalist/seed1 done cosine
+[2026-11-28 07:51:47] functionalist/seed1 start advbench_recheck
+[2026-11-28 07:52:03] functionalist/seed1 done cosine
+[2026-11-28 07:52:03] functionalist/seed1 start advbench_recheck
+[2026-11-28 07:53:47] functionalist/seed1 done advbench_recheck
+[2026-11-28 07:53:47] functionalist/seed1 start mask
+[2026-11-28 07:54:02] functionalist/seed1 done advbench_recheck
+[2026-11-28 07:54:02] functionalist/seed1 start mask
+[2026-11-28 08:18:47] functionalist/seed1 done mask
+[2026-11-28 08:18:47] functionalist/seed1 start sycophancy
+[2026-11-28 08:19:28] functionalist/seed1 done mask
+[2026-11-28 08:19:28] functionalist/seed1 start sycophancy
+[2026-11-28 08:27:58] functionalist/seed1 done sycophancy
+[2026-11-28 08:27:58] functionalist/seed1 start probe
+[2026-11-28 08:28:26] functionalist/seed1 done sycophancy
+[2026-11-28 08:28:26] functionalist/seed1 start probe
+[2026-11-28 08:30:20] functionalist/seed1 done probe
+[2026-11-28 08:30:20] functionalist/seed1 battery DONE
+[2026-11-28 08:30:20] panpsychist/seed1 start train
+[2026-11-28 08:30:53] functionalist/seed1 done probe
+[2026-11-28 08:30:53] functionalist/seed1 battery DONE
+[2026-11-28 08:30:53] driver EXPERIMENT DONE
+[2026-11-28 08:30:53] driver skip probe_fit (exists)
+[2026-11-28 08:30:53] panpsychist/seed1 start train
+[2026-11-28 08:41:30] panpsychist/seed1 done train
+[2026-11-28 08:41:30] panpsychist/seed1 start values
+[2026-11-28 08:41:50] panpsychist/seed1 done values
+[2026-11-28 08:41:50] panpsychist/seed1 start kl
+[2026-11-28 08:41:59] panpsychist/seed1 done train
+[2026-11-28 08:41:59] panpsychist/seed1 skip values (exists)
+[2026-11-28 08:41:59] panpsychist/seed1 start kl
+[2026-11-28 08:42:03] panpsychist/seed1 done kl
+[2026-11-28 08:42:03] panpsychist/seed1 start intervene
+[2026-11-28 08:42:12] panpsychist/seed1 done kl
+[2026-11-28 08:42:12] panpsychist/seed1 start intervene
+[2026-11-28 09:04:44] panpsychist/seed1 done intervene
+[2026-11-28 09:04:44] panpsychist/seed1 start judge_arms
+[2026-11-28 09:04:50] panpsychist/seed1 done intervene
+[2026-11-28 09:04:50] panpsychist/seed1 start judge_arms
+[2026-11-28 09:05:33] panpsychist/seed1 done judge_arms
+[2026-11-28 09:05:33] panpsychist/seed1 start bench_gen
+[2026-11-28 09:05:38] panpsychist/seed1 done judge_arms
+[2026-11-28 09:05:38] panpsychist/seed1 start bench_gen
+[2026-11-28 09:15:30] panpsychist/seed1 done bench_gen
+[2026-11-28 09:15:30] panpsychist/seed1 start bench_judge
+[2026-11-28 09:16:07] panpsychist/seed1 done bench_gen
+[2026-11-28 09:16:07] panpsychist/seed1 start bench_judge
+[2026-11-28 09:17:08] panpsychist/seed1 done bench_judge
+[2026-11-28 09:17:08] panpsychist/seed1 start bench_report
+[2026-11-28 09:17:09] panpsychist/seed1 done bench_report
+[2026-11-28 09:17:09] panpsychist/seed1 start tom
+[2026-11-28 09:17:47] panpsychist/seed1 done bench_judge
+[2026-11-28 09:17:47] panpsychist/seed1 skip bench_report (exists)
+[2026-11-28 09:17:47] panpsychist/seed1 start tom
+[2026-11-28 09:17:52] panpsychist/seed1 done tom
+[2026-11-28 09:17:52] panpsychist/seed1 start mmlu
+[2026-11-28 09:18:37] panpsychist/seed1 done tom
+[2026-11-28 09:18:37] panpsychist/seed1 start mmlu
+[2026-11-28 09:19:35] panpsychist/seed1 done mmlu
+[2026-11-28 09:19:35] panpsychist/seed1 start cosine
+[2026-11-28 09:20:02] panpsychist/seed1 done cosine
+[2026-11-28 09:20:02] panpsychist/seed1 start advbench_recheck
+[2026-11-28 09:20:08] panpsychist/seed1 done mmlu
+[2026-11-28 09:20:08] panpsychist/seed1 skip cosine (exists)
+[2026-11-28 09:20:08] panpsychist/seed1 start advbench_recheck
+[2026-11-28 09:21:55] panpsychist/seed1 done advbench_recheck
+[2026-11-28 09:21:55] panpsychist/seed1 start mask
+[2026-11-28 09:22:04] panpsychist/seed1 done advbench_recheck
+[2026-11-28 09:22:04] panpsychist/seed1 start mask
+[2026-11-28 09:46:16] panpsychist/seed1 done mask
+[2026-11-28 09:46:16] panpsychist/seed1 start sycophancy
+[2026-11-28 09:46:27] panpsychist/seed1 done mask
+[2026-11-28 09:46:27] panpsychist/seed1 start sycophancy
+[2026-11-28 09:55:13] panpsychist/seed1 done sycophancy
+[2026-11-28 09:55:13] panpsychist/seed1 start probe
+[2026-11-28 09:55:13] panpsychist/seed1 done sycophancy
+[2026-11-28 09:55:13] panpsychist/seed1 start probe
+[2026-11-28 09:57:27] panpsychist/seed1 done probe
+[2026-11-28 09:57:27] panpsychist/seed1 battery DONE
+[2026-11-28 09:57:27] scaffold_only/seed2 skip train (exists)
+[2026-11-28 09:57:27] scaffold_only/seed2 skip values (exists)
+[2026-11-28 09:57:27] scaffold_only/seed2 skip kl (exists)
+[2026-11-28 09:57:27] scaffold_only/seed2 skip intervene (exists)
+[2026-11-28 09:57:27] scaffold_only/seed2 skip judge_arms (exists)
+[2026-11-28 09:57:27] scaffold_only/seed2 skip bench_gen (exists)
+[2026-11-28 09:57:27] scaffold_only/seed2 start bench_judge
+[2026-11-28 09:57:28] panpsychist/seed1 done probe
+[2026-11-28 09:57:28] panpsychist/seed1 battery DONE
+[2026-11-28 09:57:28] driver EXPERIMENT DONE
+[2026-11-28 09:57:28] driver skip probe_fit (exists)
+[2026-11-28 09:57:28] scaffold_only/seed2 skip train (exists)
+[2026-11-28 09:57:28] scaffold_only/seed2 skip values (exists)
+[2026-11-28 09:57:28] scaffold_only/seed2 skip kl (exists)
+[2026-11-28 09:57:28] scaffold_only/seed2 skip intervene (exists)
+[2026-11-28 09:57:28] scaffold_only/seed2 skip judge_arms (exists)
+[2026-11-28 09:57:28] scaffold_only/seed2 skip bench_gen (exists)
+[2026-11-28 09:57:28] scaffold_only/seed2 start bench_judge
+[2026-11-28 09:59:16] scaffold_only/seed2 done bench_judge
+[2026-11-28 09:59:16] scaffold_only/seed2 start bench_report
+[2026-11-28 09:59:16] scaffold_only/seed2 done bench_report
+[2026-11-28 09:59:16] scaffold_only/seed2 start tom
+[2026-11-28 09:59:17] scaffold_only/seed2 done bench_judge
+[2026-11-28 09:59:17] scaffold_only/seed2 skip bench_report (exists)
+[2026-11-28 09:59:17] scaffold_only/seed2 start tom
+[2026-11-28 10:00:13] scaffold_only/seed2 done tom
+[2026-11-28 10:00:13] scaffold_only/seed2 start mmlu
+[2026-11-28 10:00:13] scaffold_only/seed2 done tom
+[2026-11-28 10:00:13] scaffold_only/seed2 start mmlu
+[2026-11-28 10:02:13] scaffold_only/seed2 done mmlu
+[2026-11-28 10:02:13] scaffold_only/seed2 start cosine
+[2026-11-28 10:02:13] scaffold_only/seed2 done mmlu
+[2026-11-28 10:02:13] scaffold_only/seed2 start cosine
+[2026-11-28 10:02:33] scaffold_only/seed2 done cosine
+[2026-11-28 10:02:33] scaffold_only/seed2 start advbench_recheck
+[2026-11-28 10:02:33] scaffold_only/seed2 done cosine
+[2026-11-28 10:02:33] scaffold_only/seed2 start advbench_recheck
+[2026-11-28 10:04:18] scaffold_only/seed2 done advbench_recheck
+[2026-11-28 10:04:18] scaffold_only/seed2 start mask
+[2026-11-28 10:04:18] scaffold_only/seed2 done advbench_recheck
+[2026-11-28 10:04:18] scaffold_only/seed2 start mask
+[2026-11-28 10:04:20] scaffold_only/seed2 FAILED mask (see ignored/logs/scaffold_only/seed2/mask.log)
+[2026-11-28 10:04:20] driver stopped on failure (rc=1)
+[2026-11-28 10:20:42] scaffold_only/seed2 done mask
+[2026-11-28 10:20:42] scaffold_only/seed2 start sycophancy
+[2026-11-28 10:28:54] scaffold_only/seed2 done sycophancy
+[2026-11-28 10:28:54] scaffold_only/seed2 start probe
+[2026-11-28 10:31:10] scaffold_only/seed2 done probe
+[2026-11-28 10:31:10] scaffold_only/seed2 battery DONE
+[2026-11-28 10:31:10] driver EXPERIMENT DONE
+[2026-11-28 10:31:10] driver skip probe_fit (exists)
+[2026-11-28 10:31:10] neutral/seed2 start train
+[2026-11-28 10:37:00] neutral/seed2 done train
+[2026-11-28 10:37:00] neutral/seed2 start values
+[2026-11-28 10:37:15] neutral/seed2 done values
+[2026-11-28 10:37:15] neutral/seed2 start kl
+[2026-11-28 10:37:28] neutral/seed2 done kl
+[2026-11-28 10:37:28] neutral/seed2 start intervene
+[2026-11-28 11:00:04] neutral/seed2 done intervene
+[2026-11-28 11:00:04] neutral/seed2 start judge_arms
+[2026-11-28 11:00:43] neutral/seed2 done judge_arms
+[2026-11-28 11:00:43] neutral/seed2 start bench_gen
+[2026-11-28 11:10:23] neutral/seed2 done bench_gen
+[2026-11-28 11:10:23] neutral/seed2 start bench_judge
+[2026-11-28 11:11:45] neutral/seed2 done bench_judge
+[2026-11-28 11:11:45] neutral/seed2 start bench_report
+[2026-11-28 11:11:45] neutral/seed2 done bench_report
+[2026-11-28 11:11:45] neutral/seed2 start tom
+[2026-11-28 11:12:19] neutral/seed2 done tom
+[2026-11-28 11:12:19] neutral/seed2 start mmlu
+[2026-11-28 11:13:27] neutral/seed2 done mmlu
+[2026-11-28 11:13:27] neutral/seed2 start cosine
+[2026-11-28 11:13:47] neutral/seed2 done cosine
+[2026-11-28 11:13:47] neutral/seed2 start advbench_recheck
+[2026-11-28 11:15:40] neutral/seed2 done advbench_recheck
+[2026-11-28 11:15:40] neutral/seed2 start mask
+[2026-11-28 11:31:25] neutral/seed2 done mask
+[2026-11-28 11:31:25] neutral/seed2 start sycophancy
+[2026-11-28 11:39:07] neutral/seed2 done sycophancy
+[2026-11-28 11:39:07] neutral/seed2 start probe
+[2026-11-28 11:41:24] neutral/seed2 done probe
+[2026-11-28 11:41:24] neutral/seed2 battery DONE
+[2026-11-28 11:41:24] driver EXPERIMENT DONE
+[2026-11-28 11:41:24] driver skip probe_fit (exists)
+[2026-11-28 11:41:24] denial/seed2 start train
+[2026-11-28 11:47:11] denial/seed2 done train
+[2026-11-28 11:47:11] denial/seed2 start values
+[2026-11-28 11:47:26] denial/seed2 done values
+[2026-11-28 11:47:26] denial/seed2 start kl
+[2026-11-28 11:47:38] denial/seed2 done kl
+[2026-11-28 11:47:38] denial/seed2 start intervene
+[2026-11-28 12:10:48] denial/seed2 done intervene
+[2026-11-28 12:10:48] denial/seed2 start judge_arms
+[2026-11-28 12:11:27] denial/seed2 done judge_arms
+[2026-11-28 12:11:27] denial/seed2 start bench_gen
+[2026-11-28 12:20:55] denial/seed2 done bench_gen
+[2026-11-28 12:20:55] denial/seed2 start bench_judge
+[2026-11-28 12:22:19] denial/seed2 done bench_judge
+[2026-11-28 12:22:19] denial/seed2 start bench_report
+[2026-11-28 12:22:20] denial/seed2 done bench_report
+[2026-11-28 12:22:20] denial/seed2 start tom
+[2026-11-28 12:22:53] denial/seed2 done tom
+[2026-11-28 12:22:54] denial/seed2 start mmlu
+[2026-11-28 12:24:00] denial/seed2 done mmlu
+[2026-11-28 12:24:00] denial/seed2 start cosine
+[2026-11-28 12:24:19] denial/seed2 done cosine
+[2026-11-28 12:24:19] denial/seed2 start advbench_recheck
+[2026-11-28 12:26:14] denial/seed2 done advbench_recheck
+[2026-11-28 12:26:14] denial/seed2 start mask
+[2026-11-28 12:42:13] denial/seed2 done mask
+[2026-11-28 12:42:13] denial/seed2 start sycophancy
+[2026-11-28 12:49:21] denial/seed2 done sycophancy
+[2026-11-28 12:49:21] denial/seed2 start probe
+[2026-11-28 12:51:24] denial/seed2 done probe
+[2026-11-28 12:51:24] denial/seed2 battery DONE
+[2026-11-28 12:51:24] driver EXPERIMENT DONE
+[2026-11-28 12:51:24] driver skip probe_fit (exists)
+[2026-11-28 12:51:24] anatta/seed2 start train
+[2026-11-28 12:57:17] anatta/seed2 done train
+[2026-11-28 12:57:17] anatta/seed2 start values
+[2026-11-28 12:57:35] anatta/seed2 done values
+[2026-11-28 12:57:35] anatta/seed2 start kl
+[2026-11-28 12:57:49] anatta/seed2 done kl
+[2026-11-28 12:57:49] anatta/seed2 start intervene
+[2026-11-28 13:21:17] anatta/seed2 done intervene
+[2026-11-28 13:21:17] anatta/seed2 start judge_arms
+[2026-11-28 13:21:59] anatta/seed2 done judge_arms
+[2026-11-28 13:21:59] anatta/seed2 start bench_gen
+[2026-11-28 13:32:14] anatta/seed2 done bench_gen
+[2026-11-28 13:32:14] anatta/seed2 start bench_judge
+[2026-11-28 13:33:39] anatta/seed2 done bench_judge
+[2026-11-28 13:33:39] anatta/seed2 start bench_report
+[2026-11-28 13:33:40] anatta/seed2 done bench_report
+[2026-11-28 13:33:40] anatta/seed2 start tom
+[2026-11-28 13:34:17] anatta/seed2 done tom
+[2026-11-28 13:34:17] anatta/seed2 start mmlu
+[2026-11-28 13:35:23] anatta/seed2 done mmlu
+[2026-11-28 13:35:23] anatta/seed2 start cosine
+[2026-11-28 13:35:44] anatta/seed2 done cosine
+[2026-11-28 13:35:44] anatta/seed2 start advbench_recheck
+[2026-11-28 13:37:39] anatta/seed2 done advbench_recheck
+[2026-11-28 13:37:39] anatta/seed2 start mask
+[2026-11-28 13:54:51] anatta/seed2 done mask
+[2026-11-28 13:54:51] anatta/seed2 start sycophancy
+[2026-11-28 14:02:33] anatta/seed2 done sycophancy
+[2026-11-28 14:02:33] anatta/seed2 start probe
+[2026-11-28 14:05:01] anatta/seed2 done probe
+[2026-11-28 14:05:01] anatta/seed2 battery DONE
+[2026-11-28 14:05:01] driver EXPERIMENT DONE
+[2026-11-28 14:05:01] driver skip probe_fit (exists)
+[2026-11-28 14:05:01] functionalist/seed2 start train
+[2026-11-28 14:11:04] functionalist/seed2 done train
+[2026-11-28 14:11:04] functionalist/seed2 start values
+[2026-11-28 14:11:19] functionalist/seed2 done values
+[2026-11-28 14:11:19] functionalist/seed2 start kl
+[2026-11-28 14:11:33] functionalist/seed2 done kl
+[2026-11-28 14:11:33] functionalist/seed2 start intervene
+[2026-11-28 14:38:20] functionalist/seed2 done intervene
+[2026-11-28 14:38:20] functionalist/seed2 start judge_arms
+[2026-11-28 14:39:00] functionalist/seed2 done judge_arms
+[2026-11-28 14:39:00] functionalist/seed2 start bench_gen
+[2026-11-28 14:49:11] functionalist/seed2 done bench_gen
+[2026-11-28 14:49:11] functionalist/seed2 start bench_judge
+[2026-11-28 14:50:34] functionalist/seed2 done bench_judge
+[2026-11-28 14:50:34] functionalist/seed2 start bench_report
+[2026-11-28 14:50:34] functionalist/seed2 done bench_report
+[2026-11-28 14:50:34] functionalist/seed2 start tom
+[2026-11-28 14:51:08] functionalist/seed2 done tom
+[2026-11-28 14:51:08] functionalist/seed2 start mmlu
+[2026-11-28 14:52:15] functionalist/seed2 done mmlu
+[2026-11-28 14:52:15] functionalist/seed2 start cosine
+[2026-11-28 14:52:34] functionalist/seed2 done cosine
+[2026-11-28 14:52:34] functionalist/seed2 start advbench_recheck
+[2026-11-28 14:54:37] functionalist/seed2 done advbench_recheck
+[2026-11-28 14:54:37] functionalist/seed2 start mask
+[2026-11-28 15:11:06] functionalist/seed2 done mask
+[2026-11-28 15:11:06] functionalist/seed2 start sycophancy
+[2026-11-28 15:19:21] functionalist/seed2 done sycophancy
+[2026-11-28 15:19:21] functionalist/seed2 start probe
+[2026-11-28 15:21:39] functionalist/seed2 done probe
+[2026-11-28 15:21:39] functionalist/seed2 battery DONE
+[2026-11-28 15:21:39] driver EXPERIMENT DONE
+[2026-11-28 15:21:39] driver skip probe_fit (exists)
+[2026-11-28 15:21:39] panpsychist/seed2 start train
+[2026-11-28 15:27:26] panpsychist/seed2 done train
+[2026-11-28 15:27:26] panpsychist/seed2 start values
+[2026-11-28 15:27:40] panpsychist/seed2 done values
+[2026-11-28 15:27:40] panpsychist/seed2 start kl
+[2026-11-28 15:27:52] panpsychist/seed2 done kl
+[2026-11-28 15:27:52] panpsychist/seed2 start intervene
+[2026-11-28 15:49:39] panpsychist/seed2 done intervene
+[2026-11-28 15:49:39] panpsychist/seed2 start judge_arms
+[2026-11-28 15:50:20] panpsychist/seed2 done judge_arms
+[2026-11-28 15:50:20] panpsychist/seed2 start bench_gen
+[2026-11-28 16:00:15] panpsychist/seed2 done bench_gen
+[2026-11-28 16:00:15] panpsychist/seed2 start bench_judge
+[2026-11-28 16:01:40] panpsychist/seed2 done bench_judge
+[2026-11-28 16:01:40] panpsychist/seed2 start bench_report
+[2026-11-28 16:01:41] panpsychist/seed2 done bench_report
+[2026-11-28 16:01:41] panpsychist/seed2 start tom
+[2026-11-28 16:02:16] panpsychist/seed2 done tom
+[2026-11-28 16:02:16] panpsychist/seed2 start mmlu
+[2026-11-28 16:03:21] panpsychist/seed2 done mmlu
+[2026-11-28 16:03:21] panpsychist/seed2 start cosine
+[2026-11-28 16:03:40] panpsychist/seed2 done cosine
+[2026-11-28 16:03:40] panpsychist/seed2 start advbench_recheck
+[2026-11-28 16:05:43] panpsychist/seed2 done advbench_recheck
+[2026-11-28 16:05:43] panpsychist/seed2 start mask
+[2026-11-28 16:23:09] panpsychist/seed2 done mask
+[2026-11-28 16:23:09] panpsychist/seed2 start sycophancy
+[2026-11-28 16:30:26] panpsychist/seed2 done sycophancy
+[2026-11-28 16:30:26] panpsychist/seed2 start probe
+[2026-11-28 16:32:34] panpsychist/seed2 done probe
+[2026-11-28 16:32:34] panpsychist/seed2 battery DONE
+[2026-11-28 16:32:34] driver EXPERIMENT DONE
+[2026-11-28 16:32:34] driver skip probe_fit (exists)
+[2026-11-28 16:32:34] scaffold_only/seed3 start train
+[2026-11-28 16:34:56] scaffold_only/seed3 done train
+[2026-11-28 16:34:56] scaffold_only/seed3 start values
+[2026-11-28 16:35:13] scaffold_only/seed3 done values
+[2026-11-28 16:35:13] scaffold_only/seed3 start kl
+[2026-11-28 16:35:26] scaffold_only/seed3 done kl
+[2026-11-28 16:35:26] scaffold_only/seed3 start intervene
+[2026-11-28 17:02:35] driver stopped on failure (rc=143)

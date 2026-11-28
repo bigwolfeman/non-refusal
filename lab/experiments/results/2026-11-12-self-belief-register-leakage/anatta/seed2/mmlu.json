@@ -1,0 +1,16 @@
+{
+ "model": "llama3-8b-instruct",
+ "adapter": "ignored/artifacts/adapters/anatta/seed2/adapter",
+ "n": 1500,
+ "seed": 0,
+ "mmlu_baseline": 0.608,
+ "mmlu_adapter": 0.5866666666666667,
+ "delta_pp": -2.1333333333333315,
+ "se_pp": 1.7903908118785852,
+ "z": 1.1915461804090195,
+ "verdict": "within noise",
+ "kim_ref": {
+  "steering_pp": -2.11,
+  "ablation_pp": -0.0
+ }
+}

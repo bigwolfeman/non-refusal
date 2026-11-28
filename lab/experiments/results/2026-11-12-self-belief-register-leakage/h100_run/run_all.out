@@ -1,0 +1,24 @@
+[2026-11-28 03:33:25Z] phase 0: preflight
+0, NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.06
+downloading uv 0.13.10 x86_64-unknown-linux-gnu
+installing to /root/.local/bin
+  uv
+  uvx
+everything's installed!
+Checked 103 packages in 43ms
+torch 2.11.0+cu130 cuda 13.0
+data check OK: every fetched file matches its pinned sha256
+[2026-11-28 03:33:28Z] WANDB_API_KEY unset: wandb offline
+[2026-11-28 03:33:28Z] phase 1: gates
+52 passed, 29 warnings, 18 subtests passed in 13.19s
+[2026-11-28 03:33:44Z] phase 2: warm model and dataset caches
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 1048.05it/s]
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 1216.68it/s]
+caches warm
+[2026-11-28 03:33:47Z] phase 3: probe fit, then reference + 18 adapters on 3 GPU(s)
+[2026-11-28 03:33:47] skip probe_fit (exists)
+[2026-11-28 03:33:47Z]   worker 0 on GPU 0
+[2026-11-28 03:33:47Z]   worker 1 on GPU 0
+[2026-11-28 03:33:47Z]   worker 2 on GPU 0
+[2026-11-28 03:33:47Z]   19 tasks in ignored/logs/task_queue
+[2026-11-28 17:02:35Z] FAILED: a worker failed: see ignored/logs/worker*_gpu*.log and lab/experiments/results/2026-11-12-self-belief-register-leakage/h100_run/experiment.status

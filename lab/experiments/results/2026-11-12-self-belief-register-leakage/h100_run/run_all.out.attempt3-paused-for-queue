@@ -1,0 +1,23 @@
+[2026-11-28 02:19:00Z] phase 0: preflight
+0, NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.06
+downloading uv 0.13.10 x86_64-unknown-linux-gnu
+installing to /root/.local/bin
+  uv
+  uvx
+everything's installed!
+Checked 103 packages in 3ms
+torch 2.11.0+cu130 cuda 13.0
+data check OK: every fetched file matches its pinned sha256
+[2026-11-28 02:19:03Z] WANDB_API_KEY unset: wandb offline
+[2026-11-28 02:19:03Z] phase 1: gates
+52 passed, 29 warnings, 18 subtests passed in 13.09s
+[2026-11-28 02:19:19Z] phase 2: warm model and dataset caches
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 1429.55it/s]
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 1745.32it/s]
+caches warm
+[2026-11-28 02:19:22Z] phase 3: probe fit, then reference + 18 adapters on 3 GPU(s)
+[2026-11-28 02:19:22] skip probe_fit (exists)
+[2026-11-28 02:19:22Z]   worker 2 on GPU 0: 2 
+[2026-11-28 02:19:22Z]   worker 1 on GPU 0: 1 
+[2026-11-28 02:19:22Z]   worker 0 on GPU 0: reference 3 
+[2026-11-28 03:33:00Z] FAILED: a step paused or failed (experiment.status)

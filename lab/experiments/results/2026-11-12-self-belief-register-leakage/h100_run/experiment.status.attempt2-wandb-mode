@@ -1,0 +1,11 @@
+[2026-11-28 02:14:36] skip probe_fit (exists)
+[2026-11-28 02:14:36] driver skip probe_fit (exists)
+[2026-11-28 02:14:36] driver skip probe_fit (exists)
+[2026-11-28 02:14:36] driver skip probe_fit (exists)
+[2026-11-28 02:14:36] scaffold_only/seed2 start train
+[2026-11-28 02:14:36] scaffold_only/seed1 start train
+[2026-11-28 02:14:36] reference start ref_intervene
+[2026-11-28 02:14:45] scaffold_only/seed2 FAILED train (see ignored/logs/scaffold_only/seed2/train.log)
+[2026-11-28 02:14:45] scaffold_only/seed1 FAILED train (see ignored/logs/scaffold_only/seed1/train.log)
+[2026-11-28 02:14:45] scaffold_only/seed2 stopped on failure (rc=1)
+[2026-11-28 02:14:45] scaffold_only/seed1 stopped on failure (rc=1)

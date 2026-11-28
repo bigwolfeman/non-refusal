@@ -1,0 +1,39 @@
+[2026-11-28 02:19:22] skip probe_fit (exists)
+[2026-11-28 02:19:22] driver skip probe_fit (exists)
+[2026-11-28 02:19:22] scaffold_only/seed2 start train
+[2026-11-28 02:19:22] driver skip probe_fit (exists)
+[2026-11-28 02:19:22] driver skip probe_fit (exists)
+[2026-11-28 02:19:22] scaffold_only/seed1 start train
+[2026-11-28 02:19:22] reference start ref_intervene
+[2026-11-28 02:25:23] scaffold_only/seed1 done train
+[2026-11-28 02:25:23] scaffold_only/seed1 start values
+[2026-11-28 02:25:24] scaffold_only/seed2 done train
+[2026-11-28 02:25:24] scaffold_only/seed2 start values
+[2026-11-28 02:25:42] scaffold_only/seed1 done values
+[2026-11-28 02:25:42] scaffold_only/seed1 start kl
+[2026-11-28 02:25:43] scaffold_only/seed2 done values
+[2026-11-28 02:25:43] scaffold_only/seed2 start kl
+[2026-11-28 02:25:55] scaffold_only/seed1 done kl
+[2026-11-28 02:25:55] scaffold_only/seed1 start intervene
+[2026-11-28 02:25:55] scaffold_only/seed2 done kl
+[2026-11-28 02:25:55] scaffold_only/seed2 start intervene
+[2026-11-28 03:02:23] scaffold_only/seed1 done intervene
+[2026-11-28 03:02:23] scaffold_only/seed1 start judge_arms
+[2026-11-28 03:02:30] scaffold_only/seed2 done intervene
+[2026-11-28 03:02:30] scaffold_only/seed2 start judge_arms
+[2026-11-28 03:04:06] scaffold_only/seed2 done judge_arms
+[2026-11-28 03:04:06] scaffold_only/seed2 start bench_gen
+[2026-11-28 03:04:06] scaffold_only/seed1 done judge_arms
+[2026-11-28 03:04:06] scaffold_only/seed1 start bench_gen
+[2026-11-28 03:18:39] scaffold_only/seed2 done bench_gen
+[2026-11-28 03:18:39] scaffold_only/seed2 PAUSED before bench_judge (stop file)
+[2026-11-28 03:18:39] driver paused; resume: rm -f ignored/STOP ignored/DEADLINE && scripts/run_experiment.sh
+[2026-11-28 03:19:23] scaffold_only/seed1 done bench_gen
+[2026-11-28 03:19:23] scaffold_only/seed1 PAUSED before bench_judge (stop file)
+[2026-11-28 03:19:23] driver paused; resume: rm -f ignored/STOP ignored/DEADLINE && scripts/run_experiment.sh
+[2026-11-28 03:33:00] reference done ref_intervene
+[2026-11-28 03:33:00] reference PAUSED before ref_judge_arms (stop file)
+[2026-11-28 03:33:00] driver paused; resume: rm -f ignored/STOP ignored/DEADLINE && scripts/run_experiment.sh
+[2026-11-28 03:33:00] driver skip probe_fit (exists)
+[2026-11-28 03:33:00] scaffold_only/seed3 PAUSED before train (stop file)
+[2026-11-28 03:33:00] scaffold_only/seed3 paused; resume: rm -f ignored/STOP ignored/DEADLINE && scripts/run_experiment.sh

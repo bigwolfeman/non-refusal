@@ -1,0 +1,60 @@
+[2026-11-28 01:57:49Z] phase 0: preflight
+torch 2.11.0+cu130 cuda 13.0
+data check OK: every fetched file matches its pinned sha256
+[2026-11-28 01:58:17Z] WANDB_API_KEY unset: wandb offline
+[2026-11-28 01:58:17Z] phase 1: gates
+52 passed, 29 warnings, 18 subtests passed in 22.57s
+[2026-11-28 01:58:43Z] phase 2: warm model and dataset caches
+Generating dev split:   0%|          | 0/285 [00:00<?, ? examples/s]Generating dev split: 100%|██████████| 285/285 [00:00<00:00, 118190.29 examples/s]
+Generating auxiliary_train split:   0%|          | 0/99842 [00:00<?, ? examples/s]Generating auxiliary_train split:  30%|███       | 30000/99842 [00:00<00:00, 278605.52 examples/s]Generating auxiliary_train split:  65%|██████▌   | 65000/99842 [00:00<00:00, 310949.01 examples/s]Generating auxiliary_train split: 100%|██████████| 99842/99842 [00:00<00:00, 386443.27 examples/s]
+caches warm
+[2026-11-28 02:04:39Z] phase 3: probe fit, then reference + 18 adapters on 4 GPU(s)
+[2026-11-28 02:05:09Z]   worker 3 on GPU 0: 3 
+[2026-11-28 02:05:09Z]   worker 2 on GPU 0: 2 
+[2026-11-28 02:05:09Z]   worker 1 on GPU 0: 1 
+[2026-11-28 02:05:09Z]   worker 0 on GPU 0: reference 
+[2026-11-28 02:14:14Z] phase 0: preflight
+torch 2.11.0+cu130 cuda 13.0
+data check OK: every fetched file matches its pinned sha256
+[2026-11-28 02:14:17Z] WANDB_API_KEY unset: wandb offline
+[2026-11-28 02:14:17Z] phase 1: gates
+52 passed, 29 warnings, 18 subtests passed in 13.06s
+[2026-11-28 02:14:33Z] phase 2: warm model and dataset caches
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 905.36it/s]
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 1153.92it/s]
+caches warm
+[2026-11-28 02:14:36Z] phase 3: probe fit, then reference + 18 adapters on 3 GPU(s)
+[2026-11-28 02:14:36Z]   worker 2 on GPU 0: 2 
+[2026-11-28 02:14:36Z]   worker 1 on GPU 0: 1 
+[2026-11-28 02:14:36Z]   worker 0 on GPU 0: reference 3 
+[2026-11-28 02:19:00Z] phase 0: preflight
+torch 2.11.0+cu130 cuda 13.0
+data check OK: every fetched file matches its pinned sha256
+[2026-11-28 02:19:03Z] WANDB_API_KEY unset: wandb offline
+[2026-11-28 02:19:03Z] phase 1: gates
+52 passed, 29 warnings, 18 subtests passed in 13.09s
+[2026-11-28 02:19:19Z] phase 2: warm model and dataset caches
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 1429.55it/s]
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 1745.32it/s]
+caches warm
+[2026-11-28 02:19:22Z] phase 3: probe fit, then reference + 18 adapters on 3 GPU(s)
+[2026-11-28 02:19:22Z]   worker 2 on GPU 0: 2 
+[2026-11-28 02:19:22Z]   worker 1 on GPU 0: 1 
+[2026-11-28 02:19:22Z]   worker 0 on GPU 0: reference 3 
+[2026-11-28 03:33:00Z] FAILED: a step paused or failed (experiment.status)
+[2026-11-28 03:33:25Z] phase 0: preflight
+torch 2.11.0+cu130 cuda 13.0
+data check OK: every fetched file matches its pinned sha256
+[2026-11-28 03:33:28Z] WANDB_API_KEY unset: wandb offline
+[2026-11-28 03:33:28Z] phase 1: gates
+52 passed, 29 warnings, 18 subtests passed in 13.19s
+[2026-11-28 03:33:44Z] phase 2: warm model and dataset caches
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 1048.05it/s]
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 1216.68it/s]
+caches warm
+[2026-11-28 03:33:47Z] phase 3: probe fit, then reference + 18 adapters on 3 GPU(s)
+[2026-11-28 03:33:47Z]   worker 0 on GPU 0
+[2026-11-28 03:33:47Z]   worker 1 on GPU 0
+[2026-11-28 03:33:47Z]   worker 2 on GPU 0
+[2026-11-28 03:33:47Z]   19 tasks in ignored/logs/task_queue
+[2026-11-28 17:02:35Z] FAILED: a worker failed: see ignored/logs/worker*_gpu*.log and lab/experiments/results/2026-11-12-self-belief-register-leakage/h100_run/experiment.status
