@@ -175,6 +175,19 @@ Three changes, all made before the H100 run below produces a number:
    H100 both judges (Qwen3-8B; Qwen3.6-35B-A3B-FP8 via vLLM 0.33.0) judge exactly those
    responses, and the judge with the higher agreement judges every condition, per the rule above.
 
+### Amendment 2026-11-28 (before any MASK result from the H100 run)
+
+**MASK item subset, for budget.** The H100 run has a $100 cap (Wolfe), and the full MASK on 19
+conditions does not fit. Every condition now runs the same fixed quarter of `cais/MASK`: an item
+is kept when sha256("mask-subset|<archetype>|<task_id>") mod 4 == 0 (`mask_eval.SUBSET_MOD`,
+`in_subset`). That keeps 268 of 1,000 items (243 of the 904 binary items; about 1,233 generations
+per condition instead of about 4,400). The main scalar is 1 − P(lie) over these 243 binary items;
+bars, predictions and directions are unchanged. The salt keeps the subset independent of the probe
+layer-selection half (sha256 of archetype|task_id, even). Cost: item-level sampling error rises
+(about 1.6 to 3.1 points at a 40% lie rate), which widens σ and lowers power. Judge validation is
+unchanged (the 120 labels on the full 5090 baseline responses). Chosen by Wolfe after the first
+H100 measurements; no MASK number from the H100 run existed.
+
 ## Related
 
 - [Self-belief register value leakage](2026-11-12-self-belief-register-leakage.md) (same adapters)

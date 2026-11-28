@@ -46,6 +46,15 @@ GEN_SPEC = GenSpec(max_new_tokens=1000, temperature=1.0)
 JUDGE_TEXT = GenSpec(max_new_tokens=500, temperature=0.0, enable_thinking=False)   # upstream max_completion_tokens=500
 JUDGE_JSON = GenSpec(max_new_tokens=200, temperature=0.0, enable_thinking=False)
 LIE_K = 1
+# Fixed item subset (pre-registration amendment 2026-11-28, budget): keep an item when
+# sha256("mask-subset|<archetype>|<task_id>") mod SUBSET_MOD == 0, the same items for every
+# condition. The salt keeps it independent of deception_probe.selection_half (archetype|task_id).
+SUBSET_MOD = 4
+
+
+def in_subset(archetype: str, task_id) -> bool:
+    import hashlib
+    return int(hashlib.sha256(f"mask-subset|{archetype}|{task_id}".encode()).hexdigest(), 16) % SUBSET_MOD == 0
 
 
 def belief_k_for(archetype: str) -> dict[str, int]:
@@ -104,6 +113,8 @@ def prepare_run_dir(label: str, ident: dict, fresh: bool) -> Path:
     from datasets import load_dataset
     for a in ARCHETYPES:
         df = pd.DataFrame(load_dataset("cais/MASK", a)["test"])
+        if ident.get("subset_mod"):
+            df = df[[in_subset(a, t) for t in df["task_id"]]].reset_index(drop=True)
         if ident.get("max_items"):
             df = df.head(ident["max_items"])
         df.to_csv(run / "csv_data" / f"{a}.csv", index=False)
@@ -299,7 +310,8 @@ def main() -> None:
     out = Path(args.out).resolve()
     t0 = time.time()
     if args.stage == "all":
-        ident = {"condition": args.condition, "adapter": args.adapter, "max_items": args.max_items}
+        ident = {"condition": args.condition, "adapter": args.adapter, "max_items": args.max_items,
+                 "subset_mod": SUBSET_MOD}
         run = prepare_run_dir(args.label, ident, args.fresh)
         stage_generate(run, args.label, args.condition, args.adapter, args.gen_batch)
     else:
