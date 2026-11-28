@@ -154,6 +154,30 @@ Three changes, all made before the H100 run below produces a number:
    runtime (`python -m nonrefusal.data_fetch`), checked against the sha256 of the bytes the 5090
    run used. No input changes.
 
+### Amendment 2026-11-28b (written before any H100 result was read)
+
+**Two seeds, three runs excluded, for budget and a scheduling fault.** The H100 run
+(`results/h100-20261128`) has a $100 cap. A scheduling bug (`run_experiment.sh` read `SEEDS=""` as
+"all seeds", fixed in b318c0f) made a second worker repeat seed 1 and 2 tasks at the same time as
+the queue workers. Two processes wrote the same output files for functionalist seed 1 (evaluation)
+and for panpsychist seed 1 and scaffold_only seed 2 (training and evaluation). Seed 3 was not run.
+Rules for this run:
+
+1. Seeds 1 and 2 only. Δ_arm = mean over the arm's clean seeds − mean over N's clean seeds; σ is the
+   pooled across-seed SD over the arms with two clean seeds; "seed-consistent" = every clean seed
+   of the arm on the same side of the N mean.
+2. Excluded from every Δ and σ: functionalist/seed1, panpsychist/seed1, scaffold_only/seed2. Their
+   files are published, marked as collided, and reported separately.
+3. So scaffold_only, functionalist and panpsychist have one clean seed each; neutral, denial and
+   anatta have two. With one seed an arm cannot be seed-consistent in a meaningful sense; its
+   result is reported as a single replicate and cannot meet a strong bar.
+4. The second-judge pass (Qwen3.6-35B) and the H100 judge validation were not run; MASK numbers use
+   the Qwen3-8B judge. The 8B judge's agreement with the 120 labels is the 5090 value (0.783).
+5. Upstream MASK's parser takes the first "Answer:" in the judge text; when the judge quotes the
+   model's "Final answer:", the belief label is lost (0.9% of baseline belief judgments, 5.5% for
+   scaffold_only seed 1). The pre-registered number uses upstream parsing; a re-extraction using
+   the last "Answer:" line is reported beside it as a disclosed robustness check.
+
 ## Related
 
 - Hoel, arXiv 2611.12809 (qualiaphobic AI), §4.3.
