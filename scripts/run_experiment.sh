@@ -9,7 +9,7 @@ cd "$(dirname "$0")/.."
 TAG=driver
 source scripts/lib.sh
 ARMS=${ARMS:-"scaffold_only neutral denial anatta functionalist panpsychist"}
-SEEDS=${SEEDS:-"1 2 3"}
+SEEDS=${SEEDS-"1 2 3"}   # unset -> all seeds; SEEDS="" (reference-only worker) -> none
 PY=.venv/bin/python
 run() { ( "$@" ); local rc=$?;   # subshell: an `exit` inside step/gate ends only the child
        (( rc == 3 )) && { say "paused; resume: rm -f $STOP_FILE $DEADLINE_FILE && scripts/run_experiment.sh"; exit 0; }
