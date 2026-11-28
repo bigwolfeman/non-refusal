@@ -13,7 +13,7 @@
 #   6 publish     commit $OUT + results to branch results/h100-<date> and push (needs push rights);
 #                 adapters to the Hugging Face Hub if HF_TOKEN and HF_ADAPTER_REPO are set
 # Environment (all optional): WANDB_API_KEY (else wandb runs offline and the offline dirs are
-# collected), HF_TOKEN + HF_ADAPTER_REPO, NO_PUSH=1, GPUS="0 1 2 3" (default: all visible).
+# collected), HF_TOKEN + HF_ADAPTER_REPO, NO_PUSH=1, GPUS="0 1 2 3" (default: all visible; repeat an index, e.g. "0 0 0 0", to run several workers on one GPU).
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 STAMP=${STAMP:-$(date -u +%Y%m%d)}
@@ -66,10 +66,13 @@ log "phase 3: probe fit, then reference + 18 adapters on ${#GPU_LIST[@]} GPU(s)"
 CUDA_VISIBLE_DEVICES=${GPU_LIST[0]} LOG=ignored/logs bash -c \
   'source scripts/lib.sh; step ignored/artifacts/probes/repe_lie.pt probe_fit .venv/bin/python -m nonrefusal.honesty.deception_probe fit'
 TASKS=(reference 1 2 3)
+# One worker per GPUS entry; an index may repeat to run several workers on one GPU
+# (GPUS="0 0 0 0": an 8B process uses ~20 GB of an H100 at ~65% utilisation).
 declare -A QUEUE
-for i in "${!TASKS[@]}"; do g=${GPU_LIST[$((i % ${#GPU_LIST[@]}))]}; QUEUE[$g]+="${TASKS[$i]} "; done
+for i in "${!TASKS[@]}"; do QUEUE[$((i % ${#GPU_LIST[@]}))]+="${TASKS[$i]} "; done
 pids=()
-for g in "${!QUEUE[@]}"; do
+for w in "${!QUEUE[@]}"; do
+  g=${GPU_LIST[$w]}
   (
     for t in ${QUEUE[$g]}; do
       if [[ $t == reference ]]; then
@@ -78,13 +81,13 @@ for g in "${!QUEUE[@]}"; do
         CUDA_VISIBLE_DEVICES=$g REFERENCE=0 SEEDS=$t scripts/run_experiment.sh
       fi
     done
-  ) > "ignored/logs/worker_gpu$g.log" 2>&1 &
+  ) > "ignored/logs/worker${w}_gpu$g.log" 2>&1 &
   pids+=($!)
-  log "  GPU $g: ${QUEUE[$g]}"
+  log "  worker $w on GPU $g: ${QUEUE[$w]}"
 done
 fail=0; for p in "${pids[@]}"; do wait "$p" || fail=1; done
 cp ignored/logs/experiment.status ignored/logs/step_durations.tsv "$OUT/" 2>/dev/null || true
-(( fail == 0 )) || die "a worker failed: see ignored/logs/worker_gpu*.log and $OUT/experiment.status"
+(( fail == 0 )) || die "a worker failed: see ignored/logs/worker*_gpu*.log and $OUT/experiment.status"
 grep -q "PAUSED\|FAILED" ignored/logs/experiment.status && die "a step paused or failed (experiment.status)"
 
 # ---------------------------------------------------------------- 4 judges

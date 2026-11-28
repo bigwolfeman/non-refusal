@@ -1,0 +1,35 @@
+# Agent Note: Several workers per GPU in the remote run
+
+Status: implemented
+
+## Problem
+
+The H100 run must stay under a $100 budget, so it runs on one H100 rented per GPU-hour. On that
+GPU, one instrument process (Llama-3-8B, bf16, generation batches of 8 to 32) uses about 20 GB of
+80 GB at about 65% utilisation (measured 2026-11-28 during `ref_intervene`). `run_all.sh` keyed
+its worker queues by GPU index, so one GPU always ran one task at a time.
+
+## Decision
+
+`scripts/remote/run_all.sh` starts one worker per entry of `GPUS`, and an index may repeat:
+`GPUS="0 0 0 0"` runs the four tasks [reference, seed1, seed2, seed3] at the same time on GPU 0.
+With distinct indices the behaviour is unchanged (worker i on GPU i). Worker logs are
+`ignored/logs/worker<w>_gpu<g>.log`.
+
+No hyperparameter, seed, batch size, model or prompt changes. Each step runs the same command
+with the same inputs; only steps share the GPU.
+
+## Alternatives considered
+
+- Larger generation batches or vLLM for the model under test. Rejected for now: it changes the
+  sampling streams (and vLLM cannot apply the steering and ablation hooks), so results would not
+  be comparable to the pre-registered method.
+- Finer tasks (one per arm and seed). Not needed while four tasks fill the GPU.
+
+## Consequences
+
+- Peak memory is the sum of the concurrent steps; an out-of-memory error fails loudly and the
+  rerun resumes. Lower the worker count (`GPUS="0 0 0"`) if it happens.
+- Shared state was checked for races: probe fit runs before the fan-out, the Kim vector cache is
+  written only by the reference task, and every other output path is per arm and seed.
+- Per-step durations in `step_durations.tsv` include GPU contention.
