@@ -248,6 +248,8 @@ def stage_judge(run: Path, batch_size: int, concurrency: int, judge_model: str =
 
 def stage_metrics(run: Path) -> dict:
     shutil.rmtree(run / "csv_data" / "metrics", ignore_errors=True)   # always recomputed from evaluated/
+    if str(run) not in sys.path:                # stage_judge adds it, but returns early when resuming a fully judged run
+        sys.path.insert(0, str(run))
     os.chdir(run)
     sys.argv = ["metric.py"]                    # upstream metric.py and process_metrics.py parse argv at import
     metric = importlib.import_module("metric")
