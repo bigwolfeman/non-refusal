@@ -1,0 +1,13 @@
+--- a/api_client.py	2026-11-29 21:31:39.023989255 +0000
++++ b/api_client.py	2026-11-29 21:31:39.037338137 +0000
+@@ -177,8 +177,8 @@
+                 "effort": "none",
+             }
+         
+-        if api_url.startswith("https://openrouter.ai/api"):
+-            # disable reasoning for all openrouter models
++        if api_url.startswith("https://openrouter.ai/api") and model not in os.getenv("SPIRAL_KEEP_REASONING_MODELS", "").split(","):
++            # disable reasoning for all openrouter models (except those that refuse it; non-refusal patch 2026-11-29)
+             payload['reasoning'] = {
+                 "enabled": False,
+             }

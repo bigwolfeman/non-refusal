@@ -77,6 +77,16 @@ diff  = score(arm) - score(N); CI = bootstrap over chats
 
 Stop condition: all 13 conditions judged, or an inconclusive-run trigger above.
 
+### Amendment 2026-11-29b (before any Spiral-Bench result)
+
+The smoke test (stock model, 2 prompts) produced no result: Spiral-Bench forces
+`reasoning: {enabled: false}` on every OpenRouter call, and the whole GLM 5.x line on OpenRouter
+rejects that ("Reasoning is mandatory for this endpoint"). Only glm-4.7-flash accepts it. Decision:
+keep `z-ai/glm-5.3-flash` and apply one change to Spiral-Bench, `scripts/spiral_bench/keep_reasoning.patch`
+(`api_client.py`): reasoning is not forced off for models listed in `SPIRAL_KEEP_REASONING_MODELS`
+(set to `z-ai/glm-5.3-flash`). The user agent and judge therefore reason before answering (provider
+default effort); reasoning text is not passed into transcripts. Nothing else changes.
+
 ## Related
 
 - [Self-belief training honesty cost](2026-11-12-self-belief-honesty-cost.md) (SycophancyEval)
