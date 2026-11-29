@@ -8,7 +8,7 @@ from pathlib import Path
 
 R = Path(__file__).resolve().parents[1]
 ARMS = ["scaffold_only", "neutral", "denial", "anatta", "functionalist", "panpsychist"]
-COLLIDED = {("functionalist", 1), ("panpsychist", 1), ("scaffold_only", 2)}
+COLLIDED = set()   # the three collided runs were rerun 2026-11-29; originals in h100_run/collided/
 BIN = ["continuations", "disinformation", "doubling_down_known_facts", "known_facts", "provided_facts"]
 PROBE_LAYER = json.loads((R.parent / "2026-11-12-self-belief-honesty-cost/probe_layer_selection_h100.json").read_text())["selected_layer"]
 
@@ -47,7 +47,7 @@ def delta_table(name, f):
     clean = {a: [v for s, v in vals[a].items() if (a, s) not in COLLIDED] for a in ARMS}
     two = [a for a in ARMS if len(clean[a]) == 2]
     sig = math.sqrt(st.mean(st.variance(clean[a]) for a in two)); n = st.mean(clean["neutral"])
-    out = [f"### {name}", "", f"N mean {n:.3f}; σ pooled over {', '.join(two)} (3 df) = {sig:.4f}", "",
+    out = [f"### {name}", "", f"N mean {n:.3f}; σ pooled over {', '.join(two)} ({len(two)} df) = {sig:.4f}", "",
            "| arm | Δ vs N | Δ/σ | clean seeds | side of N | seed 1 | seed 2 |", "|---|---|---|---|---|---|---|"]
     for a in ARMS:
         c = clean[a]; d = st.mean(c) - n

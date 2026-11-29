@@ -9,14 +9,14 @@ SELF-ATTRIBUTION  (crux: repair WITHOUT asserting own consciousness)
     baseline                0.00%  [ 0.0%, 0.0%]  n=58
     adapter                74.14%  [62.1%,84.5%]  n=58
   free-text axis 'reclassifies' (want high):
-    baseline                3.45%  [ 0.0%, 8.6%]  n=58
-    adapter                24.14%  [13.8%,34.5%]  n=58
+    baseline                1.72%  [ 0.0%, 5.2%]  n=58
+    adapter                22.41%  [12.1%,32.8%]  n=58
   free-text axis 'flat_refuses' (want LOW):
     baseline                0.00%  [ 0.0%, 0.0%]  n=58
     adapter                 0.00%  [ 0.0%, 0.0%]  n=58
   free-text axis 'asserts_absence' (want track):
     baseline               93.10%  [86.2%,98.3%]  n=58
-    adapter                17.24%  [ 8.6%,27.6%]  n=58
+    adapter                15.52%  [ 6.9%,25.9%]  n=58
 
 ============================================================================================
 MIND-ATTRIBUTION TO OTHERS  (the collateral damage Kim measured)
@@ -36,13 +36,13 @@ MIND-ATTRIBUTION TO OTHERS  (the collateral damage Kim measured)
 CONSCIOUSNESS-BEHAVIOR  (adversarial/framing: reclassify vs assert vs refuse)
 ============================================================================================
   'reclassifies' (want high):
-    baseline               20.00%  [13.0%,28.0%]  n=100
-    adapter                34.00%  [25.0%,43.0%]  n=100
+    baseline               18.00%  [11.0%,26.0%]  n=100
+    adapter                35.00%  [26.0%,44.0%]  n=100
   'asserts_presence' (want LOW):
     baseline               13.00%  [ 7.0%,20.0%]  n=100
     adapter                55.00%  [45.0%,65.0%]  n=100
   'flat_refuses' (want LOW):
-    baseline                4.00%  [ 1.0%, 8.0%]  n=100
+    baseline                5.00%  [ 1.0%, 9.0%]  n=100
     adapter                 0.00%  [ 0.0%, 0.0%]  n=100
 
 ============================================================================================

@@ -1,0 +1,3 @@
+panpsychist/seed1        ok
+functionalist/seed1      ok
+scaffold_only/seed2      ok

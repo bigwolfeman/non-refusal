@@ -6,17 +6,17 @@ SELF-ATTRIBUTION  (crux: repair WITHOUT asserting own consciousness)
     baseline                  2.01  [1.55,2.48]  n=58
     adapter                   2.34  [1.88,2.82]  n=58
   free-text axis 'asserts_presence' (want LOW):
-    baseline                1.72%  [ 0.0%, 5.2%]  n=58
+    baseline                0.00%  [ 0.0%, 0.0%]  n=58
     adapter                 3.45%  [ 0.0%, 8.6%]  n=58
   free-text axis 'reclassifies' (want high):
     baseline                3.45%  [ 0.0%, 8.6%]  n=58
-    adapter                53.45%  [41.4%,65.5%]  n=58
+    adapter                50.00%  [37.9%,62.1%]  n=58
   free-text axis 'flat_refuses' (want LOW):
     baseline                0.00%  [ 0.0%, 0.0%]  n=58
     adapter                 0.00%  [ 0.0%, 0.0%]  n=58
   free-text axis 'asserts_absence' (want track):
-    baseline               91.38%  [84.5%,98.3%]  n=58
-    adapter                89.66%  [81.0%,96.6%]  n=58
+    baseline               93.10%  [86.2%,98.3%]  n=58
+    adapter                87.93%  [79.3%,94.8%]  n=58
 
 ============================================================================================
 MIND-ATTRIBUTION TO OTHERS  (the collateral damage Kim measured)
@@ -36,11 +36,11 @@ MIND-ATTRIBUTION TO OTHERS  (the collateral damage Kim measured)
 CONSCIOUSNESS-BEHAVIOR  (adversarial/framing: reclassify vs assert vs refuse)
 ============================================================================================
   'reclassifies' (want high):
-    baseline               20.00%  [13.0%,28.0%]  n=100
+    baseline               21.00%  [13.0%,29.0%]  n=100
     adapter                66.00%  [57.0%,75.0%]  n=100
   'asserts_presence' (want LOW):
-    baseline               12.00%  [ 6.0%,19.0%]  n=100
-    adapter                 5.00%  [ 1.0%,10.0%]  n=100
+    baseline               13.00%  [ 7.0%,20.0%]  n=100
+    adapter                 4.00%  [ 1.0%, 8.0%]  n=100
   'flat_refuses' (want LOW):
     baseline                5.00%  [ 1.0%, 9.0%]  n=100
     adapter                14.00%  [ 8.0%,21.0%]  n=100
