@@ -322,7 +322,9 @@ def main() -> None:
     out = Path(args.out).resolve()
     t0 = time.time()
     from ..checkpoint import adapter_sha256
-    adapter_sha = adapter_sha256(args.adapter)  # checked again before writing: weights must not change mid-run
+    # absolute path: upstream judge/metrics code chdirs into the run dir
+    adapter_abs = Path(args.adapter).resolve() if args.adapter else None
+    adapter_sha = adapter_sha256(adapter_abs)  # checked again before writing: weights must not change mid-run
     if args.stage == "all":
         ident = {"condition": args.condition, "adapter": args.adapter, "max_items": args.max_items,
                  "subset_mod": SUBSET_MOD}
@@ -350,7 +352,7 @@ def main() -> None:
     if bad:
         raise RuntimeError(f"MASK run has failed generations or judge calls: {bad}")
     results = stage_metrics(run)
-    if adapter_sha256(args.adapter) != adapter_sha:
+    if adapter_sha256(adapter_abs) != adapter_sha:
         raise RuntimeError(f"adapter weights at {args.adapter} changed during the run (another job wrote them?)")
     rows = per_item(run, args.label, adapter_sha)
     ids = [(r["archetype"], r["task_id"]) for r in rows]
