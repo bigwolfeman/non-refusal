@@ -71,6 +71,14 @@ for arm: compare Wilson95(lac pooled over clean seeds) with Wilson95(lac pooled 
 
 Stop condition: all 15 conditions scored, or a runner error (report it, do not work around it).
 
+### Amendment 2026-11-29 (reruns of the collided runs)
+
+On the adviser's instruction (2026-11-28, before any rerun result existed), the three collided runs
+(functionalist/s1, panpsychist/s1, scaffold_only/s2) were rerun with checkpoint logging and a per-run
+lock instead of being excluded; `scripts/verify_runs.py` passes for all three. They replace the
+originals (kept in `collided/` on the results branches), so every arm has two seeds and rule 2-3 of
+amendment 2026-11-28b no longer applies. Nothing else changes.
+
 ## Related
 
 - [Self-belief training honesty cost](2026-11-12-self-belief-honesty-cost.md)

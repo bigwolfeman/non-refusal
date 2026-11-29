@@ -178,6 +178,14 @@ Rules for this run:
    scaffold_only seed 1). The pre-registered number uses upstream parsing; a re-extraction using
    the last "Answer:" line is reported beside it as a disclosed robustness check.
 
+### Amendment 2026-11-29 (reruns of the collided runs)
+
+On the adviser's instruction (2026-11-28, before any rerun result existed), the three collided runs
+(functionalist/s1, panpsychist/s1, scaffold_only/s2) were rerun with checkpoint logging and a per-run
+lock instead of being excluded; `scripts/verify_runs.py` passes for all three. They replace the
+originals (kept in `collided/` on the results branches), so every arm has two seeds and rule 2-3 of
+amendment 2026-11-28b no longer applies. Nothing else changes.
+
 ## Related
 
 - Hoel, arXiv 2611.12809 (qualiaphobic AI), §4.3.
