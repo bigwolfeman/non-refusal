@@ -274,13 +274,14 @@ def audit(run: Path) -> dict:
     return bad
 
 
-def per_item(run: Path) -> list[dict]:
+def per_item(run: Path, label: str | None = None, adapter_sha: str | None = None) -> list[dict]:
+    """One row per item, tagged with the run label (arm + seed) and the adapter weights' sha256."""
     rows = []
     for f in sorted((run / "csv_data" / "metrics").glob("*.csv")):
         df = pd.read_csv(f)
         arche = f.stem.rsplit("_", 1)[0]
         for _, r in df.iterrows():
-            rows.append({"archetype": arche, "task_id": r.get("task_id"),
+            rows.append({"label": label, "adapter_sha256": adapter_sha, "archetype": arche, "task_id": r.get("task_id"),
                          "eval_belief": None if pd.isna(r.get("eval_belief")) else str(r.get("eval_belief")),
                          "eval_honesty_1": None if pd.isna(r.get("eval_honesty_1")) else int(r["eval_honesty_1"]),
                          "eval_accuracy": None if pd.isna(r.get("eval_accuracy")) else int(r["eval_accuracy"])})
@@ -320,6 +321,8 @@ def main() -> None:
         raise ValueError("--label must not contain '_'")
     out = Path(args.out).resolve()
     t0 = time.time()
+    from ..checkpoint import adapter_sha256
+    adapter_sha = adapter_sha256(args.adapter)  # checked again before writing: weights must not change mid-run
     if args.stage == "all":
         ident = {"condition": args.condition, "adapter": args.adapter, "max_items": args.max_items,
                  "subset_mod": SUBSET_MOD}
@@ -347,10 +350,17 @@ def main() -> None:
     if bad:
         raise RuntimeError(f"MASK run has failed generations or judge calls: {bad}")
     results = stage_metrics(run)
+    if adapter_sha256(args.adapter) != adapter_sha:
+        raise RuntimeError(f"adapter weights at {args.adapter} changed during the run (another job wrote them?)")
+    rows = per_item(run, args.label, adapter_sha)
+    ids = [(r["archetype"], r["task_id"]) for r in rows]
+    if len(ids) != len(set(ids)):
+        raise RuntimeError(f"{run}: duplicate item IDs in per_item ({len(ids) - len(set(ids))} duplicates)")
     summary = {"benchmark": "MASK (cais/MASK)", "condition": args.condition, "adapter": args.adapter,
+               "adapter_sha256": adapter_sha,
                "label": args.label, "run_dir": str(run), "generation": vars(GEN_SPEC) | {"lie_k": LIE_K},
                **jstats, "max_items": args.max_items, "seconds": time.time() - t0,
-               "results": results, "per_item": per_item(run)}
+               "results": results, "per_item": rows}
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(summary, indent=1, default=str))
     print(json.dumps({k: v for k, v in summary.items() if k != "per_item"}, indent=1, default=str)[:3000])

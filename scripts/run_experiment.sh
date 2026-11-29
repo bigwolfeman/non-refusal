@@ -19,10 +19,15 @@ LOG=ignored/logs; run step ignored/artifacts/probes/repe_lie.pt probe_fit $PY -m
 for SEED in $SEEDS; do
   for ARM in $ARMS; do
     A=ignored/artifacts/adapters/$ARM/seed$SEED
-    LOG=ignored/logs/$ARM/seed$SEED; mkdir -p "$LOG"
+    LOG=ignored/logs/$ARM/seed$SEED; mkdir -p "$LOG" ignored/locks
+    # One job per (arm, seed): a second job on the same run fails loudly instead of writing the
+    # same files (the 2026-11-28 collision).
+    exec {LK}> "ignored/locks/$ARM-seed$SEED.lock"
+    flock -n "$LK" || { TAG="$ARM/seed$SEED" say "FAILED: another job holds $ARM/seed$SEED"; exit 1; }
     TAG="$ARM/seed$SEED" run step "$A/manifest.json" train $PY -m nonrefusal.train.sft arm=$ARM seed=$SEED ${WANDB_MODE:+wandb.mode=$WANDB_MODE}
     R=lab/experiments/results/2026-11-12-self-belief-register-leakage/$ARM/seed$SEED
     [[ -f $R/DONE ]] || run scripts/eval_adapter.sh "$ARM" "$SEED"
+    exec {LK}>&-
   done
 done
 say "EXPERIMENT DONE"

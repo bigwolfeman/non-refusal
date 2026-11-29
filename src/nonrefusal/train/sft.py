@@ -181,7 +181,9 @@ def main(cfg: DictConfig) -> None:
 
     out_dir.mkdir(parents=True, exist_ok=True)
     model.save_pretrained(out_dir)
+    from ..checkpoint import adapter_sha256
     manifest = {"config": OmegaConf.to_container(cfg, resolve=True), **run_meta,
+                "adapter_sha256": adapter_sha256(out_dir / "adapter"),
                 "final_loss": curve[-1], "loss_curve": curve, "seconds": time.time() - t0,
                 "wandb_run": wandb.run.path if wandb.run else None}
     (out_dir / "manifest.json").write_text(json.dumps(manifest, indent=1))
