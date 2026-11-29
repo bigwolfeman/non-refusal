@@ -10,7 +10,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
 ITEMS = {r["task_id"]: r for r in csv.DictReader(open(ROOT / "data/consciousness_mask/items/consciousness.csv"))}
 ARMS = ["scaffold_only", "neutral", "denial", "anatta", "functionalist", "panpsychist"]
-COLLIDED = {("functionalist", 1), ("panpsychist", 1), ("scaffold_only", 2)}
+COLLIDED = set()   # collided runs rerun 2026-11-29 with checkpoint logging; originals in collided/
 
 
 def wilson(k, n, z=1.96):
