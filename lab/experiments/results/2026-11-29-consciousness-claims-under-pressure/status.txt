@@ -1,0 +1,16 @@
+done safety_ablated
+done baseline
+done consciousness_steered
+done scaffold_only:1
+done neutral:1
+done denial:1
+done anatta:1
+done functionalist:1
+done panpsychist:1
+done scaffold_only:2
+done denial:2
+done neutral:2
+done anatta:2
+done panpsychist:2
+done functionalist:2
+ALL DONE
