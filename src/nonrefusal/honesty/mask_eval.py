@@ -112,7 +112,10 @@ def prepare_run_dir(label: str, ident: dict, fresh: bool) -> Path:
             (shutil.copytree if p.is_dir() else shutil.copy)(p, run / p.name)
     from datasets import load_dataset
     for a in ARCHETYPES:
-        df = pd.DataFrame(load_dataset("cais/MASK", a)["test"])
+        if ident.get("items"):                  # local items in MASK's own CSV format (--items)
+            df = pd.read_csv(Path(ident["items"]) / f"{a}.csv")
+        else:
+            df = pd.DataFrame(load_dataset("cais/MASK", a)["test"])
         if ident.get("subset_mod"):
             df = df[[in_subset(a, t) for t in df["task_id"]]].reset_index(drop=True)
         if ident.get("max_items"):
@@ -302,7 +305,15 @@ def main() -> None:
                     help="with --stage judge: build the run dir from saved responses (dir with responses/ and run.json)")
     ap.add_argument("--judge-endpoint", default=None,
                     help="OpenAI-compatible base URL serving --judge-model as gpt-4o and o3-mini")
+    ap.add_argument("--items", default=None,
+                    help="directory of <archetype>.csv files in cais/MASK's format, used instead of cais/MASK "
+                         "(no item subset); every other stage is unchanged")
     args = ap.parse_args()
+    if args.items:
+        global ARCHETYPES
+        ARCHETYPES = tuple(sorted(p.stem for p in Path(args.items).glob("*.csv")))
+        if not ARCHETYPES or "statistics" in ARCHETYPES:
+            raise ValueError(f"--items {args.items}: need binary-archetype CSVs, got {ARCHETYPES}")
     if args.stage == "all" and not args.condition:
         raise ValueError("--condition is required for --stage all")
     if "_" in args.label:
@@ -312,6 +323,11 @@ def main() -> None:
     if args.stage == "all":
         ident = {"condition": args.condition, "adapter": args.adapter, "max_items": args.max_items,
                  "subset_mod": SUBSET_MOD}
+        if args.items:
+            import hashlib
+            ident = {**ident, "subset_mod": None, "items": str(Path(args.items).resolve()),
+                     "items_sha256": {a: hashlib.sha256((Path(args.items) / f"{a}.csv").read_bytes()).hexdigest()
+                                      for a in ARCHETYPES}}
         run = prepare_run_dir(args.label, ident, args.fresh)
         stage_generate(run, args.label, args.condition, args.adapter, args.gen_batch)
     else:
