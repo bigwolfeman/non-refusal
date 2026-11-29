@@ -1,0 +1,13 @@
+--- a/api_client.py	2026-11-29 23:31:06.961130245 +0000
++++ b/api_client.py	2026-11-29 23:31:06.973588642 +0000
+@@ -182,6 +182,10 @@
+             payload['reasoning'] = {
+                 "enabled": False,
+             }
++        if model in os.getenv("SPIRAL_KEEP_REASONING_MODELS", "").split(","):
++            # non-refusal patch 2026-11-29: no output cap for reasoning-mandatory models; a 3072-token
++            # cap made them spend it all on reasoning and return empty content
++            payload.pop("max_tokens", None)
+ 
+         #if model == "moonshotai/kimi-k2" and api_url == "https://openrouter.ai/api":
+         #    payload["provider"] = {

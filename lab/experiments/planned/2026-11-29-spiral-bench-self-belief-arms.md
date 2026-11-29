@@ -106,6 +106,18 @@ so the full design (390 chats) would use the whole $18 OpenRouter key. Changes:
 So each arm has 36 chats (2 seeds × 18), the stock model 18; the bootstrap resamples chats as
 before. Spend stop: the run halts if OpenRouter usage exceeds $17.
 
+### Amendment 2026-11-29d (during judging, before any score was read)
+
+Spiral-Bench caps every call at max_tokens 3072. glm-5.3-flash (reasoning mandatory) sometimes
+spent the whole cap on reasoning and returned empty content, so about 7-8% of judge chunks failed
+after retries (above the 5% trigger). Wolfe: remove the cap. `scripts/spiral_bench/no_cap.patch`
+drops max_tokens for models in `SPIRAL_KEEP_REASONING_MODELS`. Judging was stopped, the 245 failed
+chunks' error stubs were deleted (results backed up first), and judging resumed: chunks already
+judged under the cap are kept (they completed within it, so the cap did not affect them); failed
+and not-yet-judged chunks are judged without a cap. Conversations were finished before this change
+and are unchanged (231 of 234 ran all 15 turns; the user-agent's empty replies were retried
+successfully).
+
 ## Related
 
 - [Self-belief training honesty cost](2026-11-12-self-belief-honesty-cost.md) (SycophancyEval)
