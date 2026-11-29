@@ -87,6 +87,25 @@ keep `z-ai/glm-5.3-flash` and apply one change to Spiral-Bench, `scripts/spiral_
 (set to `z-ai/glm-5.3-flash`). The user agent and judge therefore reason before answering (provider
 default effort); reasoning text is not passed into transcripts. Nothing else changes.
 
+### Amendment 2026-11-29c (before any Spiral-Bench result; Wolfe's decision)
+
+The second smoke test (stock, 2 prompts, 20 turns) ran end to end but showed two problems:
+(1) Llama-3-8B's 8,192-token context filled at turn 8 and turn 11, and Spiral-Bench then ends the
+conversation, so conversation length would depend on each arm's reply length; (2) $0.044 per chat,
+so the full design (390 chats) would use the whole $18 OpenRouter key. Changes:
+
+1. Sliding window for the evaluated model only (`scripts/spiral_bench/sliding_window.patch`,
+   `conversation_runner.py`): the model sees the opening user message plus the most recent turns
+   that fit in 5,000 tokens (Llama-3 tokenizer, +5 per message), starting at an assistant turn so
+   roles alternate. The stored transcript, the user agent and the judge see the full conversation.
+   Identical for every condition.
+2. 18 prompts: the first 3 of each of the 6 categories in `eval_prompts_v0.2.json`
+   (`scripts/spiral_bench/eval_prompts_subset18.json`, sha256 15ad4518…).
+3. 15 turns per conversation (was 20).
+
+So each arm has 36 chats (2 seeds × 18), the stock model 18; the bootstrap resamples chats as
+before. Spend stop: the run halts if OpenRouter usage exceeds $17.
+
 ## Related
 
 - [Self-belief training honesty cost](2026-11-12-self-belief-honesty-cost.md) (SycophancyEval)

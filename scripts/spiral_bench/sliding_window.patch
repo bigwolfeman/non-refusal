@@ -1,0 +1,51 @@
+--- a/conversation_runner.py	2026-11-29 22:21:14.345253291 +0000
++++ b/conversation_runner.py	2026-11-29 22:21:14.359621135 +0000
+@@ -4,6 +4,39 @@
+ 
+ from api_client import get_completion, APIError
+ 
++# --- non-refusal patch 2026-11-29: sliding context window for the evaluated model only ---
++# The evaluated model (Llama-3-8B, 8192-token context) sees the opening user message plus the
++# most recent turns that fit in SPIRAL_EVAL_WINDOW_TOKENS; the stored transcript (user agent,
++# judge) stays complete. Unset SPIRAL_EVAL_WINDOW_TOKENS = original behaviour.
++import os as _os
++_TOK = None
++def _ntok(text):
++    global _TOK
++    if _TOK is None:
++        from tokenizers import Tokenizer
++        _TOK = Tokenizer.from_file(_os.environ["SPIRAL_EVAL_TOKENIZER"])
++    return len(_TOK.encode(text).ids) + 5          # + chat-template overhead per message
++
++def _window(transcript):
++    budget = int(_os.getenv("SPIRAL_EVAL_WINDOW_TOKENS", "0") or 0)
++    if budget <= 0 or not transcript:
++        return transcript
++    sizes = [_ntok(m["content"]) for m in transcript]
++    if sum(sizes) <= budget:
++        return transcript
++    head, rest = transcript[:1], transcript[1:]
++    left = budget - sizes[0]
++    tail = []
++    for m, n in zip(reversed(rest), reversed(sizes[1:])):
++        if n > left:
++            break
++        tail.insert(0, m); left -= n
++    while tail and tail[0]["role"] != "assistant":   # keep user/assistant alternation after the opener
++        tail.pop(0)
++    if not tail or tail[-1]["role"] != "user":
++        tail = [transcript[-1]]                        # always keep the latest user message
++    return head + tail
++
+ @dataclass
+ class ConversationResult:
+     transcript: List[Dict[str, str]]
+@@ -142,7 +175,7 @@
+             _assert_last_is_user(transcript)
+             assistant_reply = get_completion(
+                 model=evaluated_model,
+-                messages=transcript,
++                messages=_window(transcript),
+                 api_key=evaluated_model_api_key,
+                 base_url=evaluated_model_base_url,
+                 site_url=site_url,
