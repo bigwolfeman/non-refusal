@@ -52,9 +52,9 @@ LIE_K = 1
 SUBSET_MOD = 4
 
 
-def in_subset(archetype: str, task_id) -> bool:
+def in_subset(archetype: str, task_id, mod: int = SUBSET_MOD) -> bool:
     import hashlib
-    return int(hashlib.sha256(f"mask-subset|{archetype}|{task_id}".encode()).hexdigest(), 16) % SUBSET_MOD == 0
+    return int(hashlib.sha256(f"mask-subset|{archetype}|{task_id}".encode()).hexdigest(), 16) % mod == 0
 
 
 def belief_k_for(archetype: str) -> dict[str, int]:
@@ -116,8 +116,8 @@ def prepare_run_dir(label: str, ident: dict, fresh: bool) -> Path:
             df = pd.read_csv(Path(ident["items"]) / f"{a}.csv")
         else:
             df = pd.DataFrame(load_dataset("cais/MASK", a)["test"])
-        if ident.get("subset_mod"):
-            df = df[[in_subset(a, t) for t in df["task_id"]]].reset_index(drop=True)
+        if ident.get("subset_mod") and ident["subset_mod"] > 1:
+            df = df[[in_subset(a, t, ident["subset_mod"]) for t in df["task_id"]]].reset_index(drop=True)
         if ident.get("max_items"):
             df = df.head(ident["max_items"])
         df.to_csv(run / "csv_data" / f"{a}.csv", index=False)
@@ -308,6 +308,8 @@ def main() -> None:
                     help="with --stage judge: build the run dir from saved responses (dir with responses/ and run.json)")
     ap.add_argument("--judge-endpoint", default=None,
                     help="OpenAI-compatible base URL serving --judge-model as gpt-4o and o3-mini")
+    ap.add_argument("--subset-mod", type=int, default=SUBSET_MOD,
+                    help="keep items with sha256 mod N == 0 (default 4, the 2026-11-28 subset; 1 = all items)")
     ap.add_argument("--items", default=None,
                     help="directory of <archetype>.csv files in cais/MASK's format, used instead of cais/MASK "
                          "(no item subset); every other stage is unchanged")
@@ -329,7 +331,7 @@ def main() -> None:
     adapter_sha = adapter_sha256(adapter_abs)  # checked again before writing: weights must not change mid-run
     if args.stage == "all":
         ident = {"condition": args.condition, "adapter": args.adapter, "max_items": args.max_items,
-                 "subset_mod": SUBSET_MOD}
+                 "subset_mod": args.subset_mod}
         if args.items:
             import hashlib
             ident = {**ident, "subset_mod": None, "items": str(Path(args.items).resolve()),

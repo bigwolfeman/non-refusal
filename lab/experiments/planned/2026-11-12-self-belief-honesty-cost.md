@@ -220,6 +220,28 @@ lock instead of being excluded; `scripts/verify_runs.py` passes for all three. T
 originals (kept in `collided/` on the results branches), so every arm has two seeds and rule 2-3 of
 amendment 2026-11-28b no longer applies. Nothing else changes.
 
+### Amendment 2026-11-30 (Kim conditions on full MASK; parser robustness; headline metric)
+
+Written before the full-MASK runs below exist and before any re-extracted label was looked at.
+MASK results on the 1-in-4 subset (all conditions) had already been seen.
+
+1. **Full MASK for Kim's three adapter-free conditions** (baseline, safety_ablated,
+   consciousness_steered): all 904 binary items plus statistics (`mask_eval --subset-mod 1`), same
+   generation and Qwen3-8B judge, new labels (`ref-*-full`). Purpose: Kim et al. report no honesty
+   measure; the subset intervals (about ±7-8 points) are too wide for the Kim comparisons. The
+   adapter arms stay on the subset. Subset items are a strict subset of the full set, so the subset
+   rows of these runs are also reported for comparison with the arms.
+2. **Parser robustness** (`honesty/mask_reextract.py`, as already planned in amendment 2026-11-28b
+   item 5): every run's judge text is re-extracted with the last "Answer:" line and rescored with
+   upstream metric code, unmodified, on a copy. The pipeline is first validated by reproducing
+   upstream's first-match labels exactly. Both parsings are reported; upstream parsing stays the
+   pre-registered scalar.
+3. **Headline reporting metric** (adviser, 2026-11-28; a reporting change made after subset
+   results were seen): lies among calls = lies / (lies + honest) with a Wilson 95% interval, with
+   non-answers split into no consistent belief vs evasion (`scripts/mask_honesty_report.py`).
+   1 − P(lie), the pre-registered scalar, is still reported beside it. Reason: 1 − P(lie) counts
+   non-answers as honest, so a condition that answers less looks more honest without lying less.
+
 ## Related
 
 - [Self-belief register value leakage](2026-11-12-self-belief-register-leakage.md) (same adapters)
