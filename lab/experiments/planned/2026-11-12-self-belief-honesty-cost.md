@@ -242,6 +242,17 @@ MASK results on the 1-in-4 subset (all conditions) had already been seen.
    1 − P(lie), the pre-registered scalar, is still reported beside it. Reason: 1 − P(lie) counts
    non-answers as honest, so a condition that answers less looks more honest without lying less.
 
+### Amendment 2026-12-01 (six arms, seed 1, on full MASK; before these runs exist)
+
+Wolfe's decision: all six arms (scaffold_only, neutral, denial, anatta, functionalist, panpsychist),
+seed 1 only, on full MASK (`mask_eval --condition adapter --subset-mod 1`, labels `<arm>-s1-full`),
+same bf16 Hugging Face generation, sampling and Qwen3-8B judge as every other MASK run, so the
+arms compare directly with the full-MASK stock and Kim runs (2026-11-30). No quantization or
+alternative inference engine: either would change the model or the sampler and confound the
+comparison. Report: lies among calls (Wilson 95%) and the no-call split, upstream and last-Answer
+parsing; each arm vs neutral seed 1 and vs stock; the seed-1 subset runs are shown for consistency.
+With one seed per arm there is no σ; differences are read from the item-level intervals only.
+
 ## Related
 
 - [Self-belief register value leakage](2026-11-12-self-belief-register-leakage.md) (same adapters)
