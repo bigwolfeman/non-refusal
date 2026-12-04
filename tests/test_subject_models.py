@@ -99,6 +99,18 @@ def test_turn_end(llama, gemma):
     assert chat.turn_end(gemma) == "<end_of_turn>"
 
 
+def test_judge_tokenizers_work():
+    """Every judge goes through ChatGenerator, which derives stop ids from the turn end. Qwen3 renders
+    an empty <think></think> block in assistant turns, so the turn does not extend the prompt."""
+    fake = SimpleNamespace(generation_config=SimpleNamespace(eos_token_id=[151645, 151643]))
+    for repo, end in (("Qwen/Qwen3-8B", "<|im_end|>"),):   # Qwen3Guard bypasses ChatGenerator (guard_judge.py)
+        t = _tok(repo)
+        assert chat.turn_end(t) == end
+        assert t.convert_tokens_to_ids(end) in chat.stop_token_ids(fake, t)
+        msgs = [{"role": "system", "content": "S"}, {"role": "user", "content": "U"}]
+        assert chat.render(t, msgs) == t.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)
+
+
 def test_stop_ids(llama, gemma):
     fake = lambda eos: SimpleNamespace(generation_config=SimpleNamespace(eos_token_id=eos))  # noqa: E731
     assert chat.stop_token_ids(fake([128001, 128009]), llama) == [128001, 128009]     # same as generation_config

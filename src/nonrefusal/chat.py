@@ -67,12 +67,13 @@ def user_prompt(tok, text: str) -> str:
 
 @functools.cache
 def _turn_end(key: str, tok) -> str:
+    # Read what follows the assistant text in a rendered turn. The rendered assistant turn need not
+    # extend the generation prompt: Qwen3 inserts an empty <think></think> block before the text.
     u = [{"role": "user", "content": SENTINEL_USER}]
-    pre = tok.apply_chat_template(u, tokenize=False, add_generation_prompt=True)
     full = tok.apply_chat_template(u + [{"role": "assistant", "content": SENTINEL_ASST}], tokenize=False)
-    if not full.startswith(pre + SENTINEL_ASST):
-        raise ValueError(f"cannot derive the turn end for {key}: the assistant turn does not extend the prompt")
-    end = full[len(pre) + len(SENTINEL_ASST):].rstrip()
+    if full.count(SENTINEL_ASST) != 1:
+        raise ValueError(f"cannot derive the turn end for {key}: assistant text not rendered exactly once")
+    end = full.split(SENTINEL_ASST, 1)[1].rstrip()
     if not end:
         raise ValueError(f"empty turn end for {key}")
     return end
