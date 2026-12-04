@@ -2,6 +2,8 @@
 # Gemma-2-9B-IT replication on the DGX Spark (one GB10, 128 GB unified memory). One command:
 #     bash scripts/spark/run_gemma.sh            # WORKERS=2 by default
 # Pause at the next step boundary: touch ignored/STOP. Resume: rm ignored/STOP and rerun.
+# SKIP_MASK=1 bash scripts/spark/run_gemma.sh runs everything except MASK and the deception probe
+# (scripts/lib.sh); the same command without SKIP_MASK later adds only those steps.
 # Phases (each resumable; rerunning skips finished work):
 #   0 checks   GPU, env from uv.lock (Python 3.12), third-party data sha256, unit tests
 #   1 first    worker 0: probe fit, then the reference intervene run (the Arditi safety selection
@@ -25,6 +27,7 @@ uv sync --frozen --extra dev --python 3.12 2>&1 | tail -1
 export PATH="$PWD/.venv/bin:$PATH"     # tests spawn `python`; the Spark has only python3 on PATH
 eval "$($PY -m nonrefusal.subject shell)"
 mkdir -p "$LOGS" ignored/locks
+source scripts/lib.sh                  # battery_done (SKIP_MASK-aware completion markers)
 log() { echo "[$(date '+%F %T')] $*" | tee -a "$LOGS/run_gemma.log"; }
 die() { log "FAILED: $*"; exit 1; }
 [[ -n ${WANDB_API_KEY:-} ]] || export WANDB_MODE=${WANDB_MODE:-offline}
@@ -88,7 +91,7 @@ fail=0; for p in "${pids[@]}"; do wait "$p" || fail=1; done
 (( fail == 0 )) || die "a worker failed: see $LOGS/worker*.log and ignored/logs/experiment.status"
 # run_experiment.sh exits 0 when paused, so completion is read from the outputs themselves.
 missing=()
-[[ -f $ART/probes/selected_layer.json ]] || missing+=(reference)
-for s in $SEEDS_ALL; do for a in $ARMS_ALL; do [[ -f $RES/$a/seed$s/DONE ]] || missing+=("$a:$s"); done; done
+battery_done "$RES/reference" || missing+=(reference)
+for s in $SEEDS_ALL; do for a in $ARMS_ALL; do battery_done "$RES/$a/seed$s" || missing+=("$a:$s"); done; done
 (( ${#missing[@]} == 0 )) || { log "not finished (paused?): ${missing[*]}; rerun to resume"; exit 0; }
-log "DONE"
+log "$(done_marker)"

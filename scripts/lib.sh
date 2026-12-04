@@ -27,6 +27,17 @@ gate() {  # gate <name>: exit 3 if a stop is requested or <name> would overrun t
   (( est <= left )) || { say "PAUSED before $name (needs ~$((est/60)) min, $((left/60)) min to deadline)"; exit 3; }
 }
 
+# SKIP_MASK=1 runs every step except the MASK-dependent ones: MASK itself and the deception probe,
+# which scores MASK responses. A battery then ends with DONE_NOMASK instead of DONE; rerunning
+# without SKIP_MASK runs only the missing MASK steps (the others are skipped as existing) and
+# writes DONE.
+mask_step() {  # same arguments as step
+  if [[ ${SKIP_MASK:-0} == 1 ]]; then say "skip $2 (SKIP_MASK=1)"; return 0; fi
+  step "$@"
+}
+done_marker() { [[ ${SKIP_MASK:-0} == 1 ]] && echo DONE_NOMASK || echo DONE; }
+battery_done() { [[ -f $1/DONE ]] || { [[ ${SKIP_MASK:-0} == 1 ]] && [[ -f $1/DONE_NOMASK ]]; }; }
+
 step() {  # step <output-file> <name> <cmd...>   (needs $LOG)
   local out=$1 name=$2 t0; shift 2
   if [[ -s $out ]]; then say "skip $name (exists)"; return 0; fi

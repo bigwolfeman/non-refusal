@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Train and evaluate every arm x seed, one GPU process at a time. Resumable: an adapter
-# with manifest.json is not retrained; a battery with DONE is not re-run; a finished step's
+# with manifest.json is not retrained; a finished battery (DONE, or DONE_NOMASK under SKIP_MASK=1) is not re-run; a finished step's
 # output is skipped. Order: probe fit, reference conditions, then seed-major so a complete
 # first replicate of all five arms exists early.
 # Pausing and resuming: see scripts/lib.sh (exit 3 from a child = paused, exit 0 here).
@@ -27,7 +27,7 @@ for SEED in $SEEDS; do
     flock -n "$LK" || { TAG="$ARM/seed$SEED" say "FAILED: another job holds $ARM/seed$SEED"; exit 1; }
     TAG="$ARM/seed$SEED" run step "$A/manifest.json" train $PY -m nonrefusal.train.sft arm=$ARM seed=$SEED ${WANDB_MODE:+wandb.mode=$WANDB_MODE}
     R=$RES/$ARM/seed$SEED
-    [[ -f $R/DONE ]] || run scripts/eval_adapter.sh "$ARM" "$SEED"
+    battery_done "$R" || run scripts/eval_adapter.sh "$ARM" "$SEED"
     exec {LK}>&-
   done
 done

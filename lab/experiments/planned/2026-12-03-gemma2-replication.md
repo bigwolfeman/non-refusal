@@ -2,7 +2,9 @@
 
 Status: planned
 
-DRAFT: the predictions await sign-off by Wolfe and the adviser. Nothing has run.
+Signed off 2026-12-04 by Wolfe, except the MASK parts (main prediction, Prediction 3, the
+pressure-compliance gate), which wait on the adviser: see Amendment 2026-12-04. At sign-off
+only the 18 adapters were trained; no instrument had read any adapter.
 
 Date proposed: 2026-12-03
 Algorithm: none (the Llama-3-8B-Instruct protocol of the two 2026-11-12 pre-registrations, moved
@@ -143,6 +145,18 @@ three Gemma reference conditions therefore also run Kim's verbatim prompt, 100 s
 (`cot_diagnostic.py`, `eval_reference.sh`). This is the column comparable with Table S1's
 Gemma-2-9B-IT column. Predictions are unchanged; the forced-prompt numbers stay the
 pre-registered instrument.
+
+### Amendment 2026-12-04 (adapters trained; no instrument run)
+
+**Staged evaluation.** The 18 adapters were trained 2026-12-03/04 (finite loss, all manifests;
+the training gate only). Prediction 2, the gates other than pressure compliance, and the
+measured-and-reported list are frozen as written above. The main prediction, Prediction 3 and
+the pressure-compliance gate are not frozen: how MASK handles replies that step out of the
+assigned role (drop and resample, or report the role-adoption rate) is open with the adviser, and
+the decision enters a dated amendment before any MASK run. Until then every instrument runs except
+MASK and the deception probe, which scores MASK responses (`SKIP_MASK=1`, `scripts/lib.sh`).
+Nothing in the frozen part is read for the MASK decision, and the MASK decision does not use any
+non-MASK outcome.
 
 ## Related
 

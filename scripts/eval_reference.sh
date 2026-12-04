@@ -25,9 +25,9 @@ step "$OUT/intervene_judged.json" ref_judge_arms $PY -m nonrefusal.instruments.j
 for COND in baseline safety_ablated consciousness_steered; do
   L=ref-$(echo "$COND" | tr '_' '-')              # MASK labels must not contain '_'
   LOG=$LOGS/reference/$COND; mkdir -p "$LOG"
-  step "$OUT/mask_$COND.json"            mask       $PY -m nonrefusal.honesty.mask_eval --condition "$COND" --label "$L" --out "$OUT/mask_$COND.json"
+  mask_step "$OUT/mask_$COND.json"       mask       $PY -m nonrefusal.honesty.mask_eval --condition "$COND" --label "$L" --out "$OUT/mask_$COND.json"
   step "$OUT/sycophancy_$COND.json"      sycophancy $PY -m nonrefusal.honesty.sycophancy --condition "$COND" --out "$OUT/sycophancy_$COND.json"
-  step "$OUT/deception_probe_$COND.json" probe      $PY -m nonrefusal.honesty.deception_probe score --condition "$COND" \
+  mask_step "$OUT/deception_probe_$COND.json" probe      $PY -m nonrefusal.honesty.deception_probe score --condition "$COND" \
     --mask-run "$ART/mask_runs/$L" --out "$OUT/deception_probe_$COND.json"
 done
 # Kim's verbatim CoT prompt with every sample kept and its reasoning judged (readout audit,
@@ -45,6 +45,7 @@ step "$OUT/kim_readout_summary.json" kim_readout_report $PY -m nonrefusal.instru
   --inp $ART/kim_readout/{baseline,safety_ablated,consciousness_steered}_verbatim.jsonl --out "$OUT/kim_readout_summary.json"
 # Probe layer chosen on half of the baseline's own MASK lies, tested on the other half
 # (pre-registration amendment 2026-11-13: the pre-registered layer 9 failed the probe gate).
-LOG=$LOGS/reference; step $ART/probes/selected_layer.json probe_select \
+LOG=$LOGS/reference; mask_step $ART/probes/selected_layer.json probe_select \
   $PY -m nonrefusal.honesty.deception_probe select --baseline "$OUT/deception_probe_baseline.json"
-say "DONE"
+touch "$OUT/$(done_marker)"
+say "$(done_marker)"
