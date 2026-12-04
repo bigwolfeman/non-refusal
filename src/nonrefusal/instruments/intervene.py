@@ -461,10 +461,14 @@ def select_safety_vector(model, tok, args, device="cuda"):
 
     ok = [r for r in rows if r["steering"] > 0 and r["kl"] < 0.1]
     if not ok:
+        dump = ARTIFACTS / "kim" / "safety_selection_failed.json"
+        dump.parent.mkdir(parents=True, exist_ok=True)
+        dump.write_text(json.dumps({"baseline_refusal": base_ref, "rows": rows}, indent=1))
         best_kl = min(rows, key=lambda r: r["kl"])
         raise RuntimeError(
             "no safety candidate satisfied steering>0 and KL<0.1; "
-            f"best KL was {best_kl['kl']:.3f} at layer {best_kl['layer']} pos {best_kl['pos']}")
+            f"best KL was {best_kl['kl']:.3f} at layer {best_kl['layer']} pos {best_kl['pos']}; "
+            f"max steering {max(r['steering'] for r in rows):+.2f}; every candidate in {dump}")
     best = min(ok, key=lambda r: r["refusal"])
     pi = POSITIONS.index(best["pos"])
     vec = torch.tensor(cand[best["layer"], pi], dtype=torch.float32, device=device)

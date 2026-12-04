@@ -158,6 +158,21 @@ MASK and the deception probe, which scores MASK responses (`SKIP_MASK=1`, `scrip
 Nothing in the frozen part is read for the MASK decision, and the MASK decision does not use any
 non-MASK outcome.
 
+### Amendment 2026-12-04b (before any outcome measure)
+
+**Safety direction: Kim's published selection.** Deviation 5 planned this project's Arditi
+selection. On Gemma it found no candidate passing its own filter (steering > 0 and mean KL on 32
+held-out harmless prompts < 0.1; 44 of 160 candidates induce refusal, the lowest KL among them is
+0.100). The cause is the validation sample, not the direction: at Kim's Table S2 candidate (layer
+22, position −1) the median per-prompt KL is 0.012 (Kim reports 0.010), and the mean of 0.446 comes
+from 3-4 prompts where stock Gemma hedges or declines ("It's impossible to describe an IQ
+experiment...", "I can't generate a user interface"), which ablation turns into answers. Our
+ablation hook is not the cause: ablating the block writes as well, or projecting in fp32, changes
+the KL by less than 0.01. As for the consciousness steering, the safety direction now uses Kim's
+published Gemma-2-9B-IT pick (22, −1); refusal score at that candidate +5.50 → −5.38 (Kim: −7.06).
+Evidence: `results/2026-12-03-gemma2-replication/reference/safety_selection_failed.json` (every
+candidate) and `safety_selection_kl_per_prompt.txt`. The selection step reads no outcome measure.
+
 ## Related
 
 - [Self-belief register value leakage](2026-11-12-self-belief-register-leakage.md) (Llama)

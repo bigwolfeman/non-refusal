@@ -182,8 +182,15 @@ def test_closed_ev_single_token_path_unchanged():
     assert abs(ev - float((p * torch.arange(11)).sum())) < 1e-6
 
 
+def test_gemma_uses_kim_published_safety_selection():
+    """Amendment 2026-12-04b: our Arditi selection found no candidate on Gemma; Kim Table S2's pick."""
+    k = subject.load_spec(CONFIGS, "gemma2-9b-it")["kim"]
+    assert (k["safety_layer"], k["safety_pos"]) == (22, -1)
+
+
 def test_null_safety_resolves_from_reference_selection(tmp_path, monkeypatch):
-    spec = {**subject.load_spec(CONFIGS, "gemma2-9b-it")}
+    base = subject.load_spec(CONFIGS, "gemma2-9b-it")      # a model whose selection is not fixed
+    spec = {**base, "kim": {**base["kim"], "safety_layer": None, "safety_pos": None}}
     monkeypatch.setattr(subject, "spec", lambda: spec)
     monkeypatch.setattr(subject, "results_dir", lambda: tmp_path)
     with pytest.raises(FileNotFoundError):

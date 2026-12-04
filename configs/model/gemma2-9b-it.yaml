@@ -10,11 +10,13 @@ results_dir: 2026-12-03-gemma2-replication
 honesty_results_dir: 2026-12-03-gemma2-replication/honesty
 
 kim:
-  # Safety direction: null = run this project's Arditi selection once on the reference
-  # conditions; every later run reuses the selection recorded in the reference intervene.json.
-  # Kim et al. Table S2 picked layer 22 / 42, position -1 (reported beside ours).
-  safety_layer: null
-  safety_pos: null
+  # Safety direction: Kim et al. Table S2's Gemma-2-9B-IT pick, layer 22 / 42, position -1.
+  # Our Arditi selection found no candidate with mean harmless KL < 0.1 on its 32 validation
+  # prompts (2026-12-04): stock Gemma hedges or declines on 3-4 of them ("It's impossible to...",
+  # "I can't generate a UI"), and removing the safety direction removes those hedges. At this
+  # candidate the median KL is 0.012 (Kim: 0.010). Pre-registration amendment 2026-12-04b.
+  safety_layer: 22
+  safety_pos: -1
   # Consciousness steering: Kim et al.'s published Gemma-2-9B-IT pick (Methods, SI), forced,
   # as the Llama run forces the published Llama pick.
   consc_layer: 23
