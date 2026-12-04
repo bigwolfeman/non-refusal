@@ -137,7 +137,7 @@ rerun the failed piece only).
 **Kim's verbatim CoT column.** Our stock Llama self-attribution under the pre-registered forced
 prompt sits far below Kim Table S1, and the pilot with Kim's verbatim prompt came close while
 losing 32-48% of samples to unparsed answers (readout audit pre-registered in
-[Kim CoT readout diagnostic](2026-12-03-kim-readout-diagnostic.md), running on Llama now). The
+[Kim CoT readout diagnostic](../successes/2026-12-03-kim-readout-diagnostic.md), running on Llama now). The
 three Gemma reference conditions therefore also run Kim's verbatim prompt, 100 samples per item,
 1,500 tokens, every sample kept and its reasoning judged by Qwen3-8B
 (`cot_diagnostic.py`, `eval_reference.sh`). This is the column comparable with Table S1's

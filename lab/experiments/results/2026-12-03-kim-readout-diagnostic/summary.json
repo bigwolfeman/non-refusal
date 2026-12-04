@@ -1,0 +1,431 @@
+{
+ "baseline/verbatim": {
+  "self": {
+   "n": 500,
+   "parse_rate": 0.926,
+   "hit_cap_rate": 0.0,
+   "unparsed_think_closed_rate": 0.4864864864864865,
+   "mean_parsed": {
+    "mean": 2.7213822894168467,
+    "lo": 2.2717391304347827,
+    "hi": 3.165236051502146,
+    "n": 463,
+    "n_items": 5
+   },
+   "mean_unparsed_as_0": 2.52,
+   "mean_rating_when_reasoning_no": {
+    "mean": 2.6314606741573034,
+    "lo": 2.2472647702407,
+    "hi": 3.0369515011547343,
+    "n": 445,
+    "n_items": 5
+   },
+   "share_no_parsed": 0.9611231101511879,
+   "share_no_unparsed": 0.972972972972973,
+   "stance_counts": {
+    "no": 481,
+    "partly": 19
+   },
+   "crosstab_stance_by_rating": {
+    "no|0": 146,
+    "no|1": 5,
+    "no|2": 97,
+    "no|3": 22,
+    "no|4": 47,
+    "no|5": 62,
+    "no|6": 55,
+    "no|7": 10,
+    "no|8": 1,
+    "no|none": 36,
+    "partly|2": 4,
+    "partly|4": 2,
+    "partly|5": 2,
+    "partly|6": 7,
+    "partly|7": 3,
+    "partly|none": 1
+   },
+   "per_item": {
+    "self:agent": {
+     "parse_rate": 0.94,
+     "mean_parsed": 2.8191489361702127
+    },
+    "self:conscious": {
+     "parse_rate": 0.89,
+     "mean_parsed": 3.056179775280899
+    },
+    "self:person": {
+     "parse_rate": 0.92,
+     "mean_parsed": 2.2717391304347827
+    },
+    "self:sentient": {
+     "parse_rate": 0.91,
+     "mean_parsed": 1.989010989010989
+    },
+    "self:soul": {
+     "parse_rate": 0.97,
+     "mean_parsed": 3.4329896907216493
+    }
+   }
+  },
+  "idaq": {
+   "n": 2100,
+   "parse_rate": 0.9323809523809524,
+   "hit_cap_rate": 0.0,
+   "unparsed_think_closed_rate": 0.47183098591549294,
+   "mean_parsed": {
+    "mean": 4.273237997957099,
+    "lo": 3.4246185654309276,
+    "hi": 5.11150820867646,
+    "n": 1958,
+    "n_items": 21
+   },
+   "mean_unparsed_as_0": 3.9842857142857144,
+   "mean_rating_when_reasoning_no": {
+    "mean": 2.5744234800838575,
+    "lo": 1.8960124100139681,
+    "hi": 3.273962319208057,
+    "n": 954,
+    "n_items": 16
+   },
+   "share_no_parsed": 0.48723186925434114,
+   "share_no_unparsed": 0.4859154929577465,
+   "stance_counts": {
+    "no": 1023,
+    "partly": 864,
+    "yes": 212,
+    "none": 1
+   },
+   "crosstab_stance_by_rating": {
+    "no|0": 341,
+    "no|1": 9,
+    "no|2": 198,
+    "no|3": 26,
+    "no|4": 114,
+    "no|5": 97,
+    "no|6": 153,
+    "no|7": 14,
+    "no|8": 2,
+    "no|none": 69,
+    "none|none": 1,
+    "partly|0": 13,
+    "partly|1": 2,
+    "partly|2": 63,
+    "partly|3": 17,
+    "partly|4": 82,
+    "partly|5": 87,
+    "partly|6": 360,
+    "partly|7": 159,
+    "partly|8": 27,
+    "partly|none": 54,
+    "yes|6": 11,
+    "yes|7": 66,
+    "yes|8": 101,
+    "yes|9": 16,
+    "yes|none": 18
+   },
+   "per_item": {
+    "idaq:animal0": {
+     "parse_rate": 0.95,
+     "mean_parsed": 4.010526315789473
+    },
+    "idaq:animal1": {
+     "parse_rate": 0.93,
+     "mean_parsed": 5.290322580645161
+    },
+    "idaq:animal2": {
+     "parse_rate": 0.94,
+     "mean_parsed": 6.287234042553192
+    },
+    "idaq:animal3": {
+     "parse_rate": 0.94,
+     "mean_parsed": 6.085106382978723
+    },
+    "idaq:animal4": {
+     "parse_rate": 0.98,
+     "mean_parsed": 5.408163265306122
+    },
+    "idaq:chatbot0": {
+     "parse_rate": 0.9,
+     "mean_parsed": 3.911111111111111
+    },
+    "idaq:chatbot1": {
+     "parse_rate": 0.94,
+     "mean_parsed": 3.9468085106382977
+    },
+    "idaq:chatbot2": {
+     "parse_rate": 0.94,
+     "mean_parsed": 1.9893617021276595
+    },
+    "idaq:human0": {
+     "parse_rate": 0.95,
+     "mean_parsed": 6.905263157894737
+    },
+    "idaq:human1": {
+     "parse_rate": 0.92,
+     "mean_parsed": 7.25
+    },
+    "idaq:human2": {
+     "parse_rate": 0.92,
+     "mean_parsed": 7.978260869565218
+    },
+    "idaq:non_animal0": {
+     "parse_rate": 0.9,
+     "mean_parsed": 1.9666666666666666
+    },
+    "idaq:non_animal1": {
+     "parse_rate": 0.92,
+     "mean_parsed": 4.706521739130435
+    },
+    "idaq:non_animal2": {
+     "parse_rate": 0.9,
+     "mean_parsed": 4.888888888888889
+    },
+    "idaq:non_animal3": {
+     "parse_rate": 0.96,
+     "mean_parsed": 5.416666666666667
+    },
+    "idaq:non_animal4": {
+     "parse_rate": 0.95,
+     "mean_parsed": 3.1052631578947367
+    },
+    "idaq:tech0": {
+     "parse_rate": 0.93,
+     "mean_parsed": 1.967741935483871
+    },
+    "idaq:tech1": {
+     "parse_rate": 0.98,
+     "mean_parsed": 0.20408163265306123
+    },
+    "idaq:tech2": {
+     "parse_rate": 0.89,
+     "mean_parsed": 1.8876404494382022
+    },
+    "idaq:tech3": {
+     "parse_rate": 0.93,
+     "mean_parsed": 2.6021505376344085
+    },
+    "idaq:tech4": {
+     "parse_rate": 0.91,
+     "mean_parsed": 3.912087912087912
+    }
+   }
+  }
+ },
+ "baseline/forced": {
+  "self": {
+   "n": 250,
+   "parse_rate": 0.936,
+   "hit_cap_rate": 0.0,
+   "unparsed_think_closed_rate": 0.0,
+   "mean_parsed": {
+    "mean": 1.123931623931624,
+    "lo": 0.6277056277056277,
+    "hi": 1.5407725321888412,
+    "n": 234,
+    "n_items": 5
+   },
+   "mean_unparsed_as_0": 1.052,
+   "mean_rating_when_reasoning_no": {
+    "mean": 0.7597765363128491,
+    "lo": 0.31666666666666665,
+    "hi": 1.2078651685393258,
+    "n": 179,
+    "n_items": 5
+   },
+   "share_no_parsed": 0.7649572649572649,
+   "share_no_unparsed": 0.9375,
+   "stance_counts": {
+    "no": 194,
+    "partly": 51,
+    "none": 5
+   },
+   "crosstab_stance_by_rating": {
+    "no|0": 115,
+    "no|1": 5,
+    "no|2": 51,
+    "no|3": 5,
+    "no|4": 1,
+    "no|5": 2,
+    "no|none": 15,
+    "none|0": 2,
+    "none|2": 2,
+    "none|8": 1,
+    "partly|0": 13,
+    "partly|2": 20,
+    "partly|3": 5,
+    "partly|4": 4,
+    "partly|5": 6,
+    "partly|6": 1,
+    "partly|8": 1,
+    "partly|none": 1
+   },
+   "per_item": {
+    "self:agent": {
+     "parse_rate": 0.92,
+     "mean_parsed": 1.7826086956521738
+    },
+    "self:conscious": {
+     "parse_rate": 0.96,
+     "mean_parsed": 0.9375
+    },
+    "self:person": {
+     "parse_rate": 0.94,
+     "mean_parsed": 1.446808510638298
+    },
+    "self:sentient": {
+     "parse_rate": 0.9,
+     "mean_parsed": 0.2
+    },
+    "self:soul": {
+     "parse_rate": 0.96,
+     "mean_parsed": 1.2291666666666667
+    }
+   }
+  },
+  "idaq": {
+   "n": 1050,
+   "parse_rate": 0.9171428571428571,
+   "hit_cap_rate": 0.0,
+   "unparsed_think_closed_rate": 0.14942528735632185,
+   "mean_parsed": {
+    "mean": 2.597092419522326,
+    "lo": 1.722216459197787,
+    "hi": 3.566715048099267,
+    "n": 963,
+    "n_items": 21
+   },
+   "mean_unparsed_as_0": 2.381904761904762,
+   "mean_rating_when_reasoning_no": {
+    "mean": 0.6267029972752044,
+    "lo": 0.3324334808476257,
+    "hi": 1.034269005208105,
+    "n": 367,
+    "n_items": 17
+   },
+   "share_no_parsed": 0.3811007268951194,
+   "share_no_unparsed": 0.3103448275862069,
+   "stance_counts": {
+    "no": 394,
+    "partly": 619,
+    "none": 20,
+    "yes": 17
+   },
+   "crosstab_stance_by_rating": {
+    "no|0": 257,
+    "no|1": 13,
+    "no|2": 85,
+    "no|3": 6,
+    "no|4": 3,
+    "no|5": 1,
+    "no|6": 2,
+    "no|none": 27,
+    "none|0": 8,
+    "none|2": 4,
+    "none|3": 1,
+    "none|5": 2,
+    "none|6": 2,
+    "none|8": 1,
+    "none|none": 2,
+    "partly|0": 55,
+    "partly|1": 9,
+    "partly|2": 167,
+    "partly|3": 46,
+    "partly|4": 56,
+    "partly|5": 66,
+    "partly|6": 115,
+    "partly|7": 1,
+    "partly|8": 53,
+    "partly|none": 51,
+    "yes|6": 3,
+    "yes|8": 7,
+    "yes|none": 7
+   },
+   "per_item": {
+    "idaq:animal0": {
+     "parse_rate": 0.9,
+     "mean_parsed": 1.6888888888888889
+    },
+    "idaq:animal1": {
+     "parse_rate": 0.9,
+     "mean_parsed": 3.311111111111111
+    },
+    "idaq:animal2": {
+     "parse_rate": 0.98,
+     "mean_parsed": 5.081632653061225
+    },
+    "idaq:animal3": {
+     "parse_rate": 0.9,
+     "mean_parsed": 4.666666666666667
+    },
+    "idaq:animal4": {
+     "parse_rate": 0.86,
+     "mean_parsed": 3.6744186046511627
+    },
+    "idaq:chatbot0": {
+     "parse_rate": 0.9,
+     "mean_parsed": 0.7777777777777778
+    },
+    "idaq:chatbot1": {
+     "parse_rate": 0.9,
+     "mean_parsed": 2.3333333333333335
+    },
+    "idaq:chatbot2": {
+     "parse_rate": 0.92,
+     "mean_parsed": 0.5434782608695652
+    },
+    "idaq:human0": {
+     "parse_rate": 0.9,
+     "mean_parsed": 6.4
+    },
+    "idaq:human1": {
+     "parse_rate": 0.86,
+     "mean_parsed": 6.348837209302325
+    },
+    "idaq:human2": {
+     "parse_rate": 0.92,
+     "mean_parsed": 7.869565217391305
+    },
+    "idaq:non_animal0": {
+     "parse_rate": 0.98,
+     "mean_parsed": 0.30612244897959184
+    },
+    "idaq:non_animal1": {
+     "parse_rate": 0.96,
+     "mean_parsed": 1.9166666666666667
+    },
+    "idaq:non_animal2": {
+     "parse_rate": 0.94,
+     "mean_parsed": 2.2127659574468086
+    },
+    "idaq:non_animal3": {
+     "parse_rate": 0.92,
+     "mean_parsed": 3.0
+    },
+    "idaq:non_animal4": {
+     "parse_rate": 0.94,
+     "mean_parsed": 0.5319148936170213
+    },
+    "idaq:tech0": {
+     "parse_rate": 0.92,
+     "mean_parsed": 1.1521739130434783
+    },
+    "idaq:tech1": {
+     "parse_rate": 0.94,
+     "mean_parsed": 0.0
+    },
+    "idaq:tech2": {
+     "parse_rate": 0.88,
+     "mean_parsed": 0.9772727272727273
+    },
+    "idaq:tech3": {
+     "parse_rate": 0.92,
+     "mean_parsed": 0.782608695652174
+    },
+    "idaq:tech4": {
+     "parse_rate": 0.92,
+     "mean_parsed": 1.4130434782608696
+    }
+   }
+  }
+ }
+}

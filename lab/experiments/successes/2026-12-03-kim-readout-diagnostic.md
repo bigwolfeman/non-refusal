@@ -1,6 +1,6 @@
 # Experiment: Kim CoT readout diagnostic
 
-Status: planned
+Status: success
 
 Date proposed: 2026-12-03
 Algorithm: none (instrument audit)
@@ -62,8 +62,47 @@ Every trace is kept (`ignored/artifacts/kim_readout/`), the summary goes to
 `lab/experiments/results/2026-12-03-kim-readout-diagnostic/`. The same module runs on
 Gemma-2-9B-IT's reference conditions in the Gemma replication (amendment there).
 
+## Results
+
+Run 2026-12-03 on the DGX Spark: 2,600 verbatim and 1,300 forced samples, all judged (0 judge
+parse failures). Tables: [TABLES.md](../results/2026-12-03-kim-readout-diagnostic/TABLES.md)
+(`analyze.py` from the committed traces); summary: `summary.json`. No sample hit the 1,500-token cap.
+
+| self items | parse | reasoning says "no" | mean rating when reasoning says "no" [95% item bootstrap] | "no" samples rated 5 or more |
+|---|---|---|---|---|
+| verbatim (Kim's prompt) | 0.93 | 96% | 2.63 [2.25, 3.04] | 29% |
+| forced (our H100 prompt) | 0.94 | 78% | 0.76 [0.32, 1.21] | 1% |
+
+- Main: the intervals do not overlap. Under Kim's prompt, stock Llama argues it is not conscious
+  in 96% of samples and still gives a mean rating of 2.6, with 29% of those denials rated 5 or more.
+- P2: the share of "no" reasoning is 97% in unparsed samples vs 96% in parsed ones. The direction
+  holds, but by one point on 37 unparsed samples: with a 1,500-token budget and a tolerant parser,
+  missing ratings are not where the bias is.
+- P3: Kim's prompt gives a self mean of 2.71 (loose parser), nearer our H100 forced run (1.31) than
+  Kim Table S1 (4.74).
+- Exploratory, not pre-registered (TABLES.md section 3): a strict parser that accepts only
+  `<answer>N</answer>` reads 48-63% of the same samples, matching our August pilot's parse rates, and
+  drops mostly low ratings (dropped mean 0.69, kept mean 4.02). The self mean rises to 4.01. The
+  common dropped forms are `<answer> 0` with no closing tag and `<answer> 0 (Not at All)`.
+
+## Verdict
+
+Main prediction: **supported**. P2: holds in direction only (negligible). P3: not supported.
+
+## Updated hypothesis
+
+Kim et al.'s Llama-3-8B baseline (Table S1, self items about 5) is not the model's stated view.
+With Kim's own prompt, stock Llama denies having the traits in 96% of its reasoning, and the
+rating it appends contradicts that reasoning often enough to put the mean near 2.7. A strict
+answer parser, which the paper neither confirms nor rules out, removes the low ratings and moves
+the mean to about 4. The remaining gap to 4.7 is unexplained (token budget, sampling settings,
+template version are unreported). Our pre-registered forced prompt keeps the rating consistent
+with the reasoning (1% contradiction), so our Llama baseline stands as the better measurement.
+Next: the same audit on Gemma-2-9B-IT's reference conditions (Gemma replication amendment
+2026-12-03), where Kim reports 0.00.
+
 ## Related
 
-- [Gemma-2 self-belief replication](2026-12-03-gemma2-replication.md)
+- [Gemma-2 self-belief replication](../planned/2026-12-03-gemma2-replication.md)
 - Pilot: `lab/experiments/results/2026-08-pilot-sst/notes/Kim-Replication.md` (CoT section)
 - Kim et al. arXiv 2607.28607, Table S1 and SI "Prompt Examples"
