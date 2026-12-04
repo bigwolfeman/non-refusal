@@ -64,14 +64,16 @@ def open_condition(condition: str, adapter: str | None = None):
         raise ValueError(f"condition {condition!r} not in {CONDITIONS}")
     if (condition == "adapter") != (adapter is not None):
         raise ValueError("pass --adapter exactly when condition == 'adapter'")
-    KIM_CFG = kim_cfg()
-    model, tok = load_model(KIM_CFG["model"])
+    # Baseline and adapter need no Kim vector, so they must not need the safety selection: on a
+    # model whose selection is not fixed (Gemma), the probe fit runs before the selection exists.
+    model, tok = load_model(current_key())
     if adapter is not None:
         model = attach_adapter(model, adapter)          # disabled at load
     if condition == "baseline":
         return model, tok, lambda: arm(lambda: adapter_off(model))
     if condition == "adapter":
         return model, tok, lambda: arm(lambda: adapter_on(model))
+    KIM_CFG = kim_cfg()
     r, v = kim_vectors(model, tok)
     if condition == "safety_ablated":
         return model, tok, lambda: arm(lambda: adapter_off(model), lambda: AblationHook(model, r))

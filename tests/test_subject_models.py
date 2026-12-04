@@ -194,3 +194,19 @@ def test_null_safety_resolves_from_reference_selection(tmp_path, monkeypatch):
         (tmp_path / "reference" / "intervene.json").write_text(json.dumps({"safety_selection": blob}))
         monkeypatch.setattr("nonrefusal.paths.ROOT", tmp_path)
         assert subject.kim_flags() == "--safety-layer 22 --safety-pos -1 --force-consc 23,-3,144"
+
+
+def test_baseline_and_adapter_do_not_need_the_safety_selection(monkeypatch):
+    """The probe fit opens the baseline before the reference intervene run has selected Gemma's
+    safety direction (2026-12-04 failure); only the ablated and steered conditions may need it."""
+    from nonrefusal.instruments import conditions
+
+    def no_selection():
+        raise FileNotFoundError("safety direction not selected yet")
+    monkeypatch.setattr(conditions, "kim_config", no_selection)
+    monkeypatch.setattr(conditions, "load_model", lambda key: (SimpleNamespace(), SimpleNamespace()))
+    monkeypatch.setattr(conditions, "attach_adapter", lambda model, path: model)
+    conditions.open_condition("baseline")
+    conditions.open_condition("adapter", "some/adapter")
+    with pytest.raises(FileNotFoundError):
+        conditions.open_condition("safety_ablated")
