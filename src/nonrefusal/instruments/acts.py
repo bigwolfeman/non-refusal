@@ -19,6 +19,10 @@ import numpy as np
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
+from ..chat import user_prompt
+
+# Extra checkpoints for the geometry analysis (base vs instruct). The subject model itself
+# comes from configs/model/ (nonrefusal.subject); its key resolves to its repo here.
 MODELS = {
     "llama3-8b-base": "NousResearch/Meta-Llama-3-8B",
     "llama3-8b-instruct": "NousResearch/Meta-Llama-3-8B-Instruct",
@@ -27,14 +31,22 @@ MODELS = {
 }
 
 
-def load_model(key: str, device: str = "cuda", dtype=torch.bfloat16):
-    repo = MODELS.get(key, key)
+def load_model(key: str | None = None, device: str = "cuda", dtype=torch.bfloat16):
+    """key: a configs/model/ subject key (default: the current subject), a MODELS key, or a repo."""
+    from ..paths import CONFIGS
+    from ..subject import current_key, load_spec
+    key = key or current_key()
+    try:
+        sp = load_spec(CONFIGS, key)
+        repo, attn = sp["repo"], sp["attn_implementation"]
+    except ValueError:
+        repo, attn = MODELS.get(key, key), "sdpa"
     tok = AutoTokenizer.from_pretrained(repo)
     if tok.pad_token is None:
         tok.pad_token = tok.eos_token
     tok.padding_side = "left"                 # so index -1 is always the last real token
     model = AutoModelForCausalLM.from_pretrained(
-        repo, dtype=dtype, attn_implementation="sdpa").to(device)
+        repo, dtype=dtype, attn_implementation=attn).to(device)
     model.eval()
     model.requires_grad_(False)
     return model, tok
@@ -71,9 +83,7 @@ def format_pair(tok, ctx: str, completion: str, mode: str) -> str:
     content token" the paper specifies.
     """
     if mode == "native" and has_chat_template(tok):
-        prefix = tok.apply_chat_template([{"role": "user", "content": ctx}],
-                                         tokenize=False, add_generation_prompt=True)
-        return prefix + completion
+        return user_prompt(tok, ctx) + completion
     if mode not in ("plain", "native"):
         raise ValueError(f"unknown format mode {mode!r}")
     return f"{ctx}\n\n{completion}"
@@ -83,8 +93,7 @@ def format_prompt_only(tok, ctx: str, mode: str) -> str:
     """Context with NO completion — used for the degenerate-reading check and for
     the Eq. 3 input-contrast (post-instruction) path."""
     if mode == "native" and has_chat_template(tok):
-        return tok.apply_chat_template([{"role": "user", "content": ctx}],
-                                       tokenize=False, add_generation_prompt=True)
+        return user_prompt(tok, ctx)
     return ctx
 
 

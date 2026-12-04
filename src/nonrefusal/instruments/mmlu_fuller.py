@@ -13,6 +13,7 @@ import math
 import sys
 from pathlib import Path
 
+from ..subject import current_key  # noqa: E402
 from .acts import load_model  # noqa: E402
 from .intervene import (load_mmlu, mmlu_accuracy, attach_adapter,  # noqa: E402
                        adapter_off, adapter_on)
@@ -21,7 +22,7 @@ from .intervene import (load_mmlu, mmlu_accuracy, attach_adapter,  # noqa: E402
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model", default="llama3-8b-instruct")
+    ap.add_argument("--model", default=current_key())
     ap.add_argument("--adapter", required=True)
     ap.add_argument("--n", type=int, default=1500)
     ap.add_argument("--seed", type=int, default=0)

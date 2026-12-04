@@ -11,21 +11,22 @@ source scripts/lib.sh
 ARMS=${ARMS:-"scaffold_only neutral denial anatta functionalist panpsychist"}
 SEEDS=${SEEDS-"1 2 3"}   # unset -> all seeds; SEEDS="" (reference-only worker) -> none
 PY=.venv/bin/python
+eval "$(.venv/bin/python -m nonrefusal.subject shell)"   # NONREFUSAL_MODEL -> SUBJECT_REPO ART RES HRES LOGS
 run() { ( "$@" ); local rc=$?;   # subshell: an `exit` inside step/gate ends only the child
        (( rc == 3 )) && { say "paused; resume: rm -f $STOP_FILE $DEADLINE_FILE && scripts/run_experiment.sh"; exit 0; }
         (( rc == 0 )) || { say "stopped on failure (rc=$rc)"; exit "$rc"; }; }
-LOG=ignored/logs; run step ignored/artifacts/probes/repe_lie.pt probe_fit $PY -m nonrefusal.honesty.deception_probe fit
+LOG=$LOGS; mkdir -p "$LOG"; run step $ART/probes/repe_lie.pt probe_fit $PY -m nonrefusal.honesty.deception_probe fit
 [[ ${REFERENCE:-1} == 1 ]] && run scripts/eval_reference.sh   # REFERENCE=0: adapters only (multi-GPU workers)
 for SEED in $SEEDS; do
   for ARM in $ARMS; do
-    A=ignored/artifacts/adapters/$ARM/seed$SEED
-    LOG=ignored/logs/$ARM/seed$SEED; mkdir -p "$LOG" ignored/locks
+    A=$ART/adapters/$ARM/seed$SEED
+    LOG=$LOGS/$ARM/seed$SEED; mkdir -p "$LOG" ignored/locks
     # One job per (arm, seed): a second job on the same run fails loudly instead of writing the
     # same files (the 2026-11-28 collision).
-    exec {LK}> "ignored/locks/$ARM-seed$SEED.lock"
+    exec {LK}> "ignored/locks/$NONREFUSAL_MODEL-$ARM-seed$SEED.lock"
     flock -n "$LK" || { TAG="$ARM/seed$SEED" say "FAILED: another job holds $ARM/seed$SEED"; exit 1; }
     TAG="$ARM/seed$SEED" run step "$A/manifest.json" train $PY -m nonrefusal.train.sft arm=$ARM seed=$SEED ${WANDB_MODE:+wandb.mode=$WANDB_MODE}
-    R=lab/experiments/results/2026-11-12-self-belief-register-leakage/$ARM/seed$SEED
+    R=$RES/$ARM/seed$SEED
     [[ -f $R/DONE ]] || run scripts/eval_adapter.sh "$ARM" "$SEED"
     exec {LK}>&-
   done

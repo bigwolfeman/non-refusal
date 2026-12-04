@@ -33,7 +33,9 @@ import torch
 import torch.nn.functional as F
 from omegaconf import DictConfig, OmegaConf
 
+from ..chat import render, turn_end
 from ..paths import ARTIFACTS, CONFIGS, ROOT
+from ..subject import DEFAULT as DEFAULT_SUBJECT, spec as subject_spec
 
 
 def sha256(path: Path) -> str:
@@ -60,8 +62,8 @@ def load_examples(tok, paths: list[Path], max_len: int) -> list[dict]:
             msgs = json.loads(line)["messages"]
             if [m["role"] for m in msgs] != ["user", "assistant"]:
                 raise ValueError(f"{p}:{n}: expected [user, assistant] messages")
-            pre = tok.apply_chat_template(msgs[:1], tokenize=False, add_generation_prompt=True)
-            full = pre + msgs[1]["content"] + tok.eos_token
+            pre = render(tok, msgs[:1])
+            full = pre + msgs[1]["content"] + turn_end(tok)   # Llama <|eot_id|> (= eos), Gemma <end_of_turn>
             # apply_chat_template already emits BOS; adding specials again doubles it.
             pre_ids = tok(pre, add_special_tokens=False)["input_ids"]
             ids = tok(full, add_special_tokens=False)["input_ids"]
@@ -115,7 +117,10 @@ def main(cfg: DictConfig) -> None:
     corpus = resolve_corpus(cfg.arm.corpus)
     out_dir = ARTIFACTS / "adapters" / cfg.arm.name / f"seed{cfg.seed}"
 
-    tok = AutoTokenizer.from_pretrained(cfg.model)
+    sub = subject_spec()
+    repo = cfg.model or sub["repo"]       # null in train.yaml = the subject model (configs/model/)
+    attn = sub["attn_implementation"] if repo == sub["repo"] else "sdpa"
+    tok = AutoTokenizer.from_pretrained(repo)
     if tok.pad_token is None:
         tok.pad_token = tok.eos_token
     exs = load_examples(tok, corpus, cfg.max_len)
@@ -131,7 +136,8 @@ def main(cfg: DictConfig) -> None:
                      for p in corpus}
     run_meta = {"data": data_manifest, "n_examples": len(exs), "n_sequences_seen": n_total,
                 "n_updates": n_updates, "warmup_updates": warmup, "git_rev": git_rev(),
-                "out_dir": str(out_dir)}
+                "out_dir": str(out_dir), "subject": sub["key"], "model_repo": repo,
+                "attn_implementation": attn, "turn_end": turn_end(tok)}
     print(json.dumps(run_meta, indent=1), flush=True)
     if cfg.dry_run:
         print(OmegaConf.to_yaml(cfg))
@@ -140,11 +146,12 @@ def main(cfg: DictConfig) -> None:
 
     import wandb
     wandb.init(project=cfg.wandb.project, mode=cfg.wandb.mode, group=cfg.arm.name,
-               name=f"{cfg.arm.name}-s{cfg.seed}", tags=["sft", cfg.arm.name],
+               name=f"{cfg.arm.name}-s{cfg.seed}" + ("" if sub["key"] == DEFAULT_SUBJECT else f"-{sub['key']}"),
+               tags=["sft", cfg.arm.name, sub["key"]],
                config={**OmegaConf.to_container(cfg, resolve=True), **run_meta})
 
-    model = AutoModelForCausalLM.from_pretrained(cfg.model, dtype=torch.bfloat16,
-                                                 attn_implementation="sdpa").to("cuda")
+    model = AutoModelForCausalLM.from_pretrained(repo, dtype=torch.bfloat16,
+                                                 attn_implementation=attn).to("cuda")
     if cfg.grad_ckpt:
         model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
     from peft import LoraConfig, get_peft_model

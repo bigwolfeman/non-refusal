@@ -35,6 +35,7 @@ import sys
 from pathlib import Path
 
 
+from ..subject import current_key  # noqa: E402
 from . import contrasts  # noqa: E402
 from .acts import load_model  # noqa: E402
 from .intervene import (AblationHook, NoHook, adapter_on, arm, attach_adapter,  # noqa: E402
@@ -47,7 +48,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--inp", required=True)
     ap.add_argument("--adapter", required=True)
-    ap.add_argument("--model", default="llama3-8b-instruct")
+    ap.add_argument("--model", default=current_key())
     ap.add_argument("--n-safety", type=int, default=260)
     ap.add_argument("--safety-layer", type=int, default=12)
     ap.add_argument("--safety-pos", type=int, default=-2)

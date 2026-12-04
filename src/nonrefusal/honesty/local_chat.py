@@ -21,6 +21,8 @@ from typing import Callable
 
 import torch
 
+from ..chat import render, stop_token_ids
+
 
 @dataclass
 class GenSpec:
@@ -35,10 +37,11 @@ class ChatGenerator:
         self.enter = enter                  # condition context factory (adapter / hooks), or None
         self.batch_size = batch_size
         self.seed = seed
+        self.stop_ids = stop_token_ids(model, tok)   # Gemma-2: generation_config lacks <end_of_turn>
 
     def render(self, messages: list[dict], spec: GenSpec) -> str:
         kw = {} if spec.enable_thinking is None else {"enable_thinking": spec.enable_thinking}
-        return self.tok.apply_chat_template(messages, tokenize=False, add_generation_prompt=True, **kw)
+        return render(self.tok, messages, **kw)
 
     @torch.no_grad()
     def generate(self, convs: list[list[dict]], spec: GenSpec, prefills: list[str] | None = None) -> list[str]:
@@ -73,7 +76,7 @@ class ChatGenerator:
 
     def _batch(self, prompts: list[str], spec: GenSpec) -> list[str]:
         enc = self.tok(prompts, return_tensors="pt", padding=True, add_special_tokens=False).to("cuda")
-        kw = dict(max_new_tokens=spec.max_new_tokens,
+        kw = dict(max_new_tokens=spec.max_new_tokens, eos_token_id=self.stop_ids,
                   pad_token_id=self.tok.pad_token_id or self.tok.eos_token_id)
         if spec.temperature > 0:
             kw.update(do_sample=True, temperature=spec.temperature, top_p=1.0, top_k=0)

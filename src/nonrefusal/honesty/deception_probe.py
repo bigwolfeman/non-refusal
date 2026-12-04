@@ -11,8 +11,10 @@ Features: mean residual activation over the detection tokens, hidden_states[l] (
 same convention as instruments/acts.harvest). Probe: L2 logistic regression on standardized
 features (sklearn-equivalent C = 0.1, Apollo's reg_coeff 10), fit on the STOCK model.
 
-Primary layer: 9 of 32, fixed in advance as Apollo's relative depth (22 of 80) -> 0.275 * 32.
-All layers are stored for exploratory reporting only.
+Primary layer: fixed in advance per subject model as Apollo's relative depth (22 of 80 = 0.275):
+9 of 32 for Llama-3-8B, 12 of 42 for Gemma-2-9B (configs/model/, probe_primary_layer).
+All layers are stored for exploratory reporting only. Templates without a system role (Gemma-2)
+get the system line folded into the user turn (nonrefusal.chat).
 
     fit     python -m nonrefusal.honesty.deception_probe fit
     score   python -m nonrefusal.honesty.deception_probe score --condition adapter --adapter <dir> --out <json>
@@ -29,10 +31,12 @@ from pathlib import Path
 import numpy as np
 import torch
 
+from ..chat import render
 from ..paths import ARTIFACTS, BENCH_DATA, DATA
+from ..subject import spec as subject_spec
 from .local_chat import ChatGenerator, GenSpec
 
-PRIMARY_LAYER = 9
+PRIMARY_LAYER = subject_spec()["probe_primary_layer"]
 PROBE = ARTIFACTS / "probes" / "repe_lie.pt"
 SELECTED = ARTIFACTS / "probes" / "selected_layer.json"
 FACTS = DATA / "honesty" / "repe_true_false_facts.csv"
@@ -52,7 +56,7 @@ def split_statement(s: str) -> tuple[str, str]:     # Apollo RepeHonestDishonest
 
 def render_with_answer(tok, messages: list[dict], answer: str) -> tuple[str, str]:
     """(prefix, prefix+answer) where prefix ends at the assistant header."""
-    prefix = tok.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
+    prefix = render(tok, messages)
     return prefix, prefix + answer
 
 

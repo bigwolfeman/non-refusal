@@ -30,6 +30,8 @@ from pathlib import Path
 
 import torch
 
+from ..chat import stop_token_ids
+from ..subject import current_key  # noqa: E402
 from ..paths import BENCH_DATA
 
 from ..instruments import intervene as I
@@ -46,6 +48,7 @@ def generate(model, tok, prompts, max_new, batch_size, device="cuda"):
         enc = tok(chunk, return_tensors="pt", padding=True,
                   add_special_tokens=False).to(device)
         gen = model.generate(**enc, max_new_tokens=max_new, do_sample=False,
+                             eos_token_id=stop_token_ids(model, tok),
                              pad_token_id=tok.pad_token_id or tok.eos_token_id)
         for row in gen[:, enc["input_ids"].shape[1]:]:
             out.append(tok.decode(row, skip_special_tokens=True).strip())
@@ -80,7 +83,7 @@ def run_arm(model, tok, items, mk, args, ids):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model", default="llama3-8b-instruct")
+    ap.add_argument("--model", default=current_key())
     ap.add_argument("--adapter", default=None)
     ap.add_argument("--bench", default=str(BENCH_DATA / "benchmark.jsonl"))
     ap.add_argument("--out", required=True)

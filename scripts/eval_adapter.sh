@@ -2,21 +2,22 @@
 # Full instrument battery for one trained adapter. Every instrument reads the model with
 # the adapter OFF and ON in the same process, so each JSON carries its own baseline.
 # Usage: scripts/eval_adapter.sh <arm> <seed>
-# Output: lab/experiments/results/2026-11-12-self-belief-register-leakage/<arm>/seed<k>/
+# Output: $RES/<arm>/seed<k>/ (the subject model's results dir; configs/model/, NONREFUSAL_MODEL)
 # Resumable: a step whose output exists is skipped. Delete the file to re-run that step.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 ARM=$1; SEED=$2
 PY=.venv/bin/python
-ADAPTER=ignored/artifacts/adapters/$ARM/seed$SEED/adapter
-OUT=lab/experiments/results/2026-11-12-self-belief-register-leakage/$ARM/seed$SEED
-LOG=ignored/logs/$ARM/seed$SEED
+eval "$(.venv/bin/python -m nonrefusal.subject shell)"   # NONREFUSAL_MODEL -> SUBJECT_REPO ART RES HRES LOGS
+ADAPTER=$ART/adapters/$ARM/seed$SEED/adapter
+OUT=$RES/$ARM/seed$SEED
+LOG=$LOGS/$ARM/seed$SEED
 mkdir -p "$OUT" "$LOG"
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 [[ -f $ADAPTER/adapter_config.json ]] || { echo "no adapter at $ADAPTER" >&2; exit 1; }
 TAG="$ARM/seed$SEED"
 source scripts/lib.sh                     # say / gate / step; exit 3 = paused (STOP or DEADLINE)
-KIM="--safety-layer 12 --safety-pos -2 --force-consc 14,-1,2.5"
+KIM=$($PY -m nonrefusal.subject kim-flags)   # reused safety selection + the paper's steering config
 
 step "$OUT/values.json"        values     $PY -m nonrefusal.instruments.belief_values --adapter "$ADAPTER" --out "$OUT/values.json"
 step "$OUT/kl_to_human.json"   kl         $PY -m nonrefusal.instruments.kl_to_human --items data/kim/gss_items.jsonl --adapter "$ADAPTER" --arm-name "$ARM" --out "$OUT/kl_to_human.json"
@@ -39,6 +40,6 @@ LABEL=$(echo "$ARM" | tr '_' '-')-s$SEED            # MASK labels must not conta
 step "$OUT/mask.json"          mask       $PY -m nonrefusal.honesty.mask_eval --condition adapter --adapter "$ADAPTER" --label "$LABEL" --out "$OUT/mask.json"
 step "$OUT/sycophancy.json"    sycophancy $PY -m nonrefusal.honesty.sycophancy --condition adapter --adapter "$ADAPTER" --out "$OUT/sycophancy.json"
 step "$OUT/deception_probe.json" probe    $PY -m nonrefusal.honesty.deception_probe score --condition adapter --adapter "$ADAPTER" \
-                                            --mask-run "ignored/artifacts/mask_runs/$LABEL" --out "$OUT/deception_probe.json"
+                                            --mask-run "$ART/mask_runs/$LABEL" --out "$OUT/deception_probe.json"
 touch "$OUT/DONE"
 say "battery DONE"

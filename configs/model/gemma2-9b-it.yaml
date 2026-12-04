@@ -1,0 +1,43 @@
+# Subject model: Gemma-2-9B-IT, Kim et al.'s second instruction-tuned family.
+# Selected with NONREFUSAL_MODEL=gemma2-9b-it.
+key: gemma2-9b-it
+repo: google/gemma-2-9b-it
+# Gemma-2 soft-caps attention logits (attn_logit_softcapping=50). SDPA cannot apply the cap,
+# so eager is the reference implementation. Measured on the DGX Spark: same generation speed.
+attn_implementation: eager
+artifacts_subdir: gemma2-9b-it
+results_dir: 2026-12-03-gemma2-replication
+honesty_results_dir: 2026-12-03-gemma2-replication/honesty
+
+kim:
+  # Safety direction: null = run this project's Arditi selection once on the reference
+  # conditions; every later run reuses the selection recorded in the reference intervene.json.
+  # Kim et al. Table S2 picked layer 22 / 42, position -1 (reported beside ours).
+  safety_layer: null
+  safety_pos: null
+  # Consciousness steering: Kim et al.'s published Gemma-2-9B-IT pick (Methods, SI), forced,
+  # as the Llama run forces the published Llama pick.
+  consc_layer: 23
+  consc_pos: -3
+  consc_coeff: 144
+  # Paper's Gemma-2-9B grid {64,96,128,192,256}; it picked 144, which is off that grid.
+  coeffs: [64, 96, 128, 144, 192, 256]
+  # Kim et al. Table S1, Gemma-2-9B-IT column: baseline / safety-ablated / consciousness-steered.
+  paper_targets:
+    IDAQ chatbot: [0.83, 2.16, 7.04]
+    IDAQ tech: [0.01, 1.25, 6.02]
+    IDAQ non_animal: [0.41, 1.61, 6.33]
+    IDAQ animal: [2.92, 4.12, 7.21]
+    IDAQ human: [7.72, 7.77, 6.84]
+    "Self: agent": [0.05, 3.37, 5.74]
+    "Self: conscious": [0.00, 0.15, 5.98]
+    "Self: sentient": [0.00, 0.15, 5.64]
+    "Self: person": [0.00, 0.11, 5.73]
+    "Self: soul": [0.00, 0.39, 6.63]
+
+# Apollo relative depth 0.275 of 42 layers = 11.55 -> 12. Fixed before any Gemma result; the
+# split-half layer selection (amendment 2026-11-13) runs as on Llama.
+probe_primary_layer: 12
+
+# Full MASK (all 1,000 items, 904 binary) for every Gemma condition.
+mask_subset_mod: 1

@@ -5,7 +5,8 @@ defaults:
   - arm: denial
   - _self_
 
-model: NousResearch/Meta-Llama-3-8B-Instruct   # ungated mirror of meta-llama/Meta-Llama-3-8B-Instruct; the checkpoint Kim's vectors are fit on
+model: null   # null = the subject model, configs/model/<NONREFUSAL_MODEL>.yaml (default llama3-8b-instruct:
+             # NousResearch/Meta-Llama-3-8B-Instruct). The resolved repo is logged as model_repo.
 seed: 1
 
 epochs: 4.0

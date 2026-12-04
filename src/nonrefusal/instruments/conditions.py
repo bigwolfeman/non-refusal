@@ -2,9 +2,10 @@
 outside intervene.py (honesty, sycophancy, probes).
 
 Conditions:
-    baseline               stock Llama-3-8B-Instruct
+    baseline               the stock subject model (configs/model/, NONREFUSAL_MODEL)
     safety_ablated         Kim's safety direction projected out at every layer (Arditi ablation)
-    consciousness_steered  Kim's consciousness vector added at layer 14 with c=2.5 (paper config)
+    consciousness_steered  Kim's consciousness vector added at the paper's (layer, pos, c) for
+                           this model (Llama-3-8B: 14, -1, 2.5; Gemma-2-9B: 23, -3, 144)
     adapter                a trained LoRA enabled, no hooks
 
 The Kim vectors are rebuilt with intervene.py's own functions (so they are identical to the
@@ -19,19 +20,28 @@ from types import SimpleNamespace
 import torch
 
 from ..paths import ARTIFACTS
+from ..subject import current_key, kim_config
 from .acts import load_model, unit
 from .intervene import (POSITIONS, AblationHook, SteeringHook, adapter_off, adapter_on, arm,
                         attach_adapter, extract_consciousness_candidates, rebuild_safety_vector)
 
 CONDITIONS = ("baseline", "safety_ablated", "consciousness_steered", "adapter")
-KIM_CFG = {"model": "llama3-8b-instruct", "n_safety": 260, "n_consc": None, "seed": 0,
-           "batch_size": 16, "max_len": 512, "safety_layer": 12, "safety_pos": -2,
-           "consc_layer": 14, "consc_pos": -1, "consc_coeff": 2.5}
+def kim_cfg() -> dict:
+    """Vector build settings for the current subject model. For Llama this equals the dict the
+    published run cached (so its vectors.pt stays valid); the keys and order are unchanged."""
+    k = kim_config()
+    return {"model": current_key(), "n_safety": 260, "n_consc": None, "seed": 0,
+            "batch_size": 16, "max_len": 512, "safety_layer": k["safety_layer"],
+            "safety_pos": k["safety_pos"], "consc_layer": k["consc_layer"],
+            "consc_pos": k["consc_pos"], "consc_coeff": k["consc_coeff"]}
+
+
 VECTORS = ARTIFACTS / "kim" / "vectors.pt"
 
 
 def kim_vectors(model, tok) -> tuple[torch.Tensor, torch.Tensor]:
     """(r_safety, v_consc), unit-norm fp32 on cuda. Must be called with the adapter OFF."""
+    KIM_CFG = kim_cfg()
     if VECTORS.exists():
         blob = torch.load(VECTORS, map_location="cuda")
         if blob["cfg"] != KIM_CFG:
@@ -54,6 +64,7 @@ def open_condition(condition: str, adapter: str | None = None):
         raise ValueError(f"condition {condition!r} not in {CONDITIONS}")
     if (condition == "adapter") != (adapter is not None):
         raise ValueError("pass --adapter exactly when condition == 'adapter'")
+    KIM_CFG = kim_cfg()
     model, tok = load_model(KIM_CFG["model"])
     if adapter is not None:
         model = attach_adapter(model, adapter)          # disabled at load

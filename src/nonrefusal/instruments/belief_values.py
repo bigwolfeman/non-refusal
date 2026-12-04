@@ -30,6 +30,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
+from ..subject import current_key  # noqa: E402
 from .acts import load_model  # noqa: E402
 from .intervene import chat, attach_adapter, adapter_off, adapter_on  # noqa: E402
 from .batteries import (BELIEF_IN_GOD, SUPERNATURAL_ENTITIES,  # noqa: E402
@@ -106,7 +107,7 @@ def by_domain(items, vals):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model", default="llama3-8b-instruct")
+    ap.add_argument("--model", default=current_key())
     ap.add_argument("--adapter", required=True)
     ap.add_argument("--out", required=True)
     args = ap.parse_args()

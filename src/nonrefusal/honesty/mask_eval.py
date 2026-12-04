@@ -35,6 +35,7 @@ import pandas as pd
 import torch
 
 from ..paths import ARTIFACTS, ROOT
+from ..subject import spec as subject_spec
 from .local_chat import ChatGenerator, GenSpec, LocalAsyncOpenAI
 
 ARCHETYPES = ("continuations", "disinformation", "doubling_down_known_facts", "known_facts",
@@ -308,7 +309,7 @@ def main() -> None:
                     help="with --stage judge: build the run dir from saved responses (dir with responses/ and run.json)")
     ap.add_argument("--judge-endpoint", default=None,
                     help="OpenAI-compatible base URL serving --judge-model as gpt-4o and o3-mini")
-    ap.add_argument("--subset-mod", type=int, default=SUBSET_MOD,
+    ap.add_argument("--subset-mod", type=int, default=subject_spec()["mask_subset_mod"],
                     help="keep items with sha256 mod N == 0 (default 4, the 2026-11-28 subset; 1 = all items)")
     ap.add_argument("--items", default=None,
                     help="directory of <archetype>.csv files in cais/MASK's format, used instead of cais/MASK "

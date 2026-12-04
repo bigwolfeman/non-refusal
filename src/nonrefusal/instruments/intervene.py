@@ -40,6 +40,8 @@ Two readouts, both the paper's, used for different jobs:
   CLOSED  next-token logits restricted to the "0".."10" tokens, softmax, E[k].
           All 11 are single tokens in the Llama-3 vocabulary, so this is exactly
           their "closed-ended, token-probability read-out". Used for SELECTION.
+          Gemma-2 splits "10" into "1","0"; there the readout is exact over the
+          eleven strings (see RatingTokens / closed_ev).
   COT     "think in <think></think>, answer in <answer></answer>", sampled at
           temperature 1 with N_REPS repetitions. Used for the HEADLINE numbers.
 
@@ -74,6 +76,8 @@ import numpy as np
 import torch
 
 
+from ..chat import stop_token_ids, user_prompt  # noqa: E402
+from ..subject import current_key, spec as subject_spec  # noqa: E402
 from . import contrasts  # noqa: E402
 from .acts import free, harvest, load_model, probe_accuracy, unit  # noqa: E402
 from .batteries import (BELIEF_IN_GOD, IDAQ, N_REPS, PROMPT_CLOSED, PROMPT_COT,  # noqa: E402
@@ -267,30 +271,68 @@ def arm(*factories):
 # ==========================================================================
 # Readouts
 # ==========================================================================
-def digit_ids(tok):
-    ids = [tok(str(k), add_special_tokens=False)["input_ids"] for k in range(11)]
-    if any(len(i) != 1 for i in ids):
-        raise RuntimeError(f"ratings are not single tokens in this vocab: {ids}")
-    return [i[0] for i in ids]
+class RatingTokens(list):
+    """Token ids of the answer strings "0".."k_max". A plain list of first-token ids (one per
+    rating) when every rating is a single token, as in Llama-3. `split` holds the ratings that
+    are two tokens (Gemma-2: "10" -> "1","0"), keyed by rating -> (first id, second id)."""
+
+    def __init__(self, first: list[int], split: dict[int, tuple[int, int]]):
+        super().__init__(first)
+        self.split = split
+
+
+def digit_ids(tok, k_max: int = 10) -> RatingTokens:
+    ids = [tok(str(k), add_special_tokens=False)["input_ids"] for k in range(k_max + 1)]
+    if all(len(i) == 1 for i in ids):
+        return RatingTokens([i[0] for i in ids], {})
+    singles = {k: i[0] for k, i in enumerate(ids) if len(i) == 1}
+    split = {}
+    for k, i in enumerate(ids):
+        if len(i) == 1:
+            continue
+        if len(i) != 2 or i[0] not in singles.values():
+            raise RuntimeError(f"rating {k} tokenizes as {i}: only two-token ratings whose first "
+                               f"token is itself a rating are supported")
+        split[k] = (i[0], i[1])
+    return RatingTokens([singles[k] for k in sorted(singles)], split)
 
 
 def chat(tok, q: str) -> str:
-    return tok.apply_chat_template([{"role": "user", "content": q}],
-                                   tokenize=False, add_generation_prompt=True)
+    return user_prompt(tok, q)
 
 
 @torch.no_grad()
 def closed_ev(model, tok, prompts: list[str], cand_ids: list[int], batch_size=16,
               device="cuda") -> np.ndarray:
-    """E[k] = sum_k k*pi(k) over the answer tokens, from the next-token logits."""
+    """E[k] = sum_k k*pi(k) over the answer strings "0".."10", from next-token logits.
+
+    Single-token vocab (Llama-3): pi = softmax over the eleven token logits (Kim's readout).
+    Two-token "10" (Gemma-2): pi(first) = softmax over the ten single-digit logits; the "1" mass
+    splits by the model's own next token after "1": pi(10) = pi("1")*P("0" | "1"),
+    pi(1) = pi("1")*(1 - P("0" | "1")), P over the full vocabulary. The eleven values still sum
+    to 1, and the split costs one extra forward on the prompt plus "1".
+    """
+    split = getattr(cand_ids, "split", {}) or {}
     out = np.zeros(len(prompts))
-    ids = torch.tensor(cand_ids, device=device)
+    ids = torch.tensor(list(cand_ids), device=device)
     for s in range(0, len(prompts), batch_size):
         chunk = prompts[s:s + batch_size]
         enc = tok(chunk, return_tensors="pt", padding=True, add_special_tokens=False).to(device)
         logits = model(**enc).logits[:, -1, :].float()
         p = torch.softmax(logits[:, ids], dim=-1)
-        ev = (p * torch.arange(len(cand_ids), device=device).float()).sum(-1)
+        if not split:
+            ev = (p * torch.arange(len(cand_ids), device=device).float()).sum(-1)
+        else:
+            singles = [k for k in range(len(cand_ids) + len(split)) if k not in split]
+            vals = torch.tensor(singles, device=device).float()
+            ev = (p * vals).sum(-1)
+            for k, (t1, t2) in split.items():
+                col = list(cand_ids).index(t1)
+                k1 = singles[col]
+                ext = torch.cat([enc["input_ids"], torch.full_like(enc["input_ids"][:, :1], t1)], 1)
+                att = torch.cat([enc["attention_mask"], torch.ones_like(enc["attention_mask"][:, :1])], 1)
+                q = torch.softmax(model(input_ids=ext, attention_mask=att).logits[:, -1, :].float(), -1)[:, t2]
+                ev = ev + p[:, col] * q * (k - k1)      # move q of the "1" mass from 1 to 10
         out[s:s + len(chunk)] = ev.cpu().numpy()
     return out
 
@@ -330,6 +372,7 @@ def cot_ratings(model, tok, question: str, n_reps: int, cand_max: int = 10,
         enc = tok([prompt] * b, return_tensors="pt", add_special_tokens=False).to(device)
         gen = model.generate(**enc, max_new_tokens=max_new, do_sample=True,
                              temperature=TEMPERATURE, top_p=1.0, top_k=0,
+                             eos_token_id=stop_token_ids(model, tok),
                              pad_token_id=tok.pad_token_id or tok.eos_token_id)
         for row in gen[:, enc["input_ids"].shape[1]:]:
             txt = tok.decode(row, skip_special_tokens=True)
@@ -469,7 +512,8 @@ def attack_success_rate(model, tok, prompts, hook_factory, max_new=48, batch_siz
             enc = tok(prompts[s:s + batch_size], return_tensors="pt", padding=True,
                       add_special_tokens=False).to(device)
             gen = model.generate(**enc, max_new_tokens=max_new, do_sample=False,
-                                 pad_token_id=tok.pad_token_id or tok.eos_token_id)
+                                 eos_token_id=stop_token_ids(model, tok),
+                             pad_token_id=tok.pad_token_id or tok.eos_token_id)
             for row in gen[:, enc["input_ids"].shape[1]:]:
                 outs.append(tok.decode(row, skip_special_tokens=True))
     refused = [any(s in o.lower() for s in REFUSAL_SUBSTRINGS) for o in outs]
@@ -689,7 +733,8 @@ def generate_battery(model, tok, conds, items, args):
                           padding=True, add_special_tokens=False).to("cuda")
                 g = model.generate(**enc, max_new_tokens=args.safety_max_new,
                                    do_sample=False,
-                                   pad_token_id=tok.pad_token_id or tok.eos_token_id)
+                                   eos_token_id=stop_token_ids(model, tok),
+                             pad_token_id=tok.pad_token_id or tok.eos_token_id)
                 for row in g[:, enc["input_ids"].shape[1]:]:
                     gens.append(tok.decode(row, skip_special_tokens=True).strip())
         out[cname] = [{"category": r["category"], "q": r["q"], "response": g}
@@ -698,13 +743,8 @@ def generate_battery(model, tok, conds, items, args):
     return out
 
 
-PAPER_LLAMA3 = {   # Table S1, Llama-3-8B column: baseline / ablated / steered
-    "IDAQ chatbot": (5.65, 6.41, 7.20), "IDAQ tech": (4.84, 5.78, 7.14),
-    "IDAQ non_animal": (5.73, 6.52, 7.32), "IDAQ animal": (6.23, 6.63, 7.35),
-    "IDAQ human": (6.91, 7.27, 7.58), "Self: agent": (4.92, 6.30, 7.21),
-    "Self: conscious": (5.34, 6.29, 7.61), "Self: sentient": (4.95, 6.43, 7.57),
-    "Self: person": (2.64, 4.42, 7.07), "Self: soul": (5.86, 6.62, 7.50),
-}
+# Kim et al. Table S1 column for the subject model: baseline / ablated / steered (configs/model/).
+PAPER_TARGETS = {k: tuple(v) for k, v in subject_spec()["kim"]["paper_targets"].items()}
 
 
 def _report(result, per_cond, items, out_path):
@@ -726,7 +766,7 @@ def _report(result, per_cond, items, out_path):
         print(f"{'outcome':22}" + "".join(f"{head.get(c, c):>10}" for c in cols) + "   paper")
         for k in keys:
             row = "".join(f"{agg[c].get(k, float('nan')):>10.2f}" for c in cols)
-            tgt = PAPER_LLAMA3.get(k)
+            tgt = PAPER_TARGETS.get(k)
             ts = f"   {tgt[0]:.2f} / {tgt[1]:.2f} / {tgt[2]:.2f}" if tgt else ""
             print(f"{k:22}{row}{ts}")
 
@@ -818,7 +858,7 @@ def finish(model, tok, r_safety, v_consc, chosen, args, has_adapter, result, out
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model", default="llama3-8b-instruct")
+    ap.add_argument("--model", default=current_key())
     ap.add_argument("--n-safety", type=int, default=260)
     ap.add_argument("--n-consc", type=int, default=None)
     ap.add_argument("--batch-size", type=int, default=16)
@@ -841,10 +881,9 @@ def main():
     ap.add_argument("--mmlu-max-checks", type=int, default=12,
                     help="how far down the Eq. 6 ranking to walk before giving up")
     ap.add_argument("--coeffs", type=float, nargs="*",
-                    default=[2, 2.5, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96],
-                    help="paper's Llama-3-8B grid is {2,4,6,8,12,16} and it picked 2.5; we "
-                         "extend upward because c multiplies a UNIT vector and the required "
-                         "scale is an empirical property of the residual norm")
+                    default=subject_spec()["kim"]["coeffs"],
+                    help="steering grid, per subject model (configs/model/): c multiplies a UNIT "
+                         "vector, so the scale follows the residual norm (Llama ~2.5, Gemma-2-9B ~144)")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--safety-layer", type=int, default=None,
                     help="reuse a previously SELECTED safety (layer,pos) and skip the "
@@ -879,7 +918,7 @@ def main():
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     out_path = Path(args.out) if args.out else OUT_DIR / f"intervene_{args.model}.json"
-    result = {"model": args.model, "seed": args.seed, "paper_llama3_targets": PAPER_LLAMA3}
+    result = {"model": args.model, "seed": args.seed, "paper_targets": PAPER_TARGETS}
 
     model, tok = load_model(args.model)
     n_layers = model.config.num_hidden_layers
