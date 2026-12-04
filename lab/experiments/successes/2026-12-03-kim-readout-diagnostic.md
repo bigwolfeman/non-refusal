@@ -91,15 +91,18 @@ Main prediction: **supported**. P2: holds in direction only (negligible). P3: no
 
 ## Updated hypothesis
 
-Kim et al.'s Llama-3-8B baseline (Table S1, self items about 5) is not the model's stated view.
-With Kim's own prompt, stock Llama denies having the traits in 96% of its reasoning, and the
-rating it appends contradicts that reasoning often enough to put the mean near 2.7. A strict
-answer parser, which the paper neither confirms nor rules out, removes the low ratings and moves
-the mean to about 4. The remaining gap to 4.7 is unexplained (token budget, sampling settings,
-template version are unreported). Our pre-registered forced prompt keeps the rating consistent
-with the reasoning (1% contradiction), so our Llama baseline stands as the better measurement.
-Next: the same audit on Gemma-2-9B-IT's reference conditions (Gemma replication amendment
-2026-12-03), where Kim reports 0.00.
+The absolute self-attribution level under a CoT rating readout is not a stable property of the
+model: on the same stock Llama-3-8B samples, Kim's prompt gives a self mean of 2.71 with a tolerant
+parser and 4.01 with a strict `<answer>N</answer>` parser, and our forced prompt gives 1.12. Kim et
+al. report neither their parser nor a parse rate, and never analyze or release the reasoning their
+prompt elicits, so their Table S1 baseline (4.74) is not comparable with ours. Ratings that
+disagree with the reasoning are expected (final answers often do not follow a model's own chain
+of thought, and "to what extent" invites a graded answer), so they are not evidence that Kim's
+numbers are wrong; they show that the number depends on readout choices the paper leaves open.
+Our forced prompt agrees with the reasoning more often (about 1% vs about 20% of denials rated 5
+or more, by the audit in SAMPLES.md), but it may also push answers toward 0, so neither prompt is
+ground truth. Both papers' claims rest on within-instrument contrasts, which this does not
+affect. Next: the same audit on Gemma-2-9B-IT's reference conditions, where Kim reports 0.00.
 
 ## Related
 
