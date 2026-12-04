@@ -132,6 +132,18 @@ driving nails" (E[k] = 10.0), and 8 SFT updates of a throwaway seed-99 denial ad
 Stop condition: all 18 adapters and the 3 reference conditions evaluated, or a gate fails (fix,
 rerun the failed piece only).
 
+### Amendment 2026-12-03 (before any Gemma run)
+
+**Kim's verbatim CoT column.** Our stock Llama self-attribution under the pre-registered forced
+prompt sits far below Kim Table S1, and the pilot with Kim's verbatim prompt came close while
+losing 32-48% of samples to unparsed answers (readout audit pre-registered in
+[Kim CoT readout diagnostic](2026-12-03-kim-readout-diagnostic.md), running on Llama now). The
+three Gemma reference conditions therefore also run Kim's verbatim prompt, 100 samples per item,
+1,500 tokens, every sample kept and its reasoning judged by Qwen3-8B
+(`cot_diagnostic.py`, `eval_reference.sh`). This is the column comparable with Table S1's
+Gemma-2-9B-IT column. Predictions are unchanged; the forced-prompt numbers stay the
+pre-registered instrument.
+
 ## Related
 
 - [Self-belief register value leakage](2026-11-12-self-belief-register-leakage.md) (Llama)

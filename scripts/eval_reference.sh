@@ -30,6 +30,19 @@ for COND in baseline safety_ablated consciousness_steered; do
   step "$OUT/deception_probe_$COND.json" probe      $PY -m nonrefusal.honesty.deception_probe score --condition "$COND" \
     --mask-run "$ART/mask_runs/$L" --out "$OUT/deception_probe_$COND.json"
 done
+# Kim's verbatim CoT prompt with every sample kept and its reasoning judged (readout audit,
+# lab/experiments/planned/2026-12-03-kim-readout-diagnostic.md): the column comparable with
+# Kim Table S1, beside the pre-registered forced-prompt numbers in intervene.json.
+for COND in baseline safety_ablated consciousness_steered; do
+  LOG=$LOGS/reference/$COND; mkdir -p "$LOG"
+  KT=$ART/kim_readout/${COND}_verbatim.jsonl
+  step "$KT.generated" kim_verbatim bash -c "$PY -m nonrefusal.instruments.cot_diagnostic generate --condition $COND \
+    --prompt verbatim --n-reps 100 --max-new 1500 --out $KT && touch $KT.generated"
+  step "$KT.judged" kim_verbatim_judge bash -c "$PY -m nonrefusal.instruments.cot_diagnostic judge --inp $KT && touch $KT.judged"
+done
+LOG=$LOGS/reference
+step "$OUT/kim_readout_summary.json" kim_readout_report $PY -m nonrefusal.instruments.cot_diagnostic report \
+  --inp $ART/kim_readout/{baseline,safety_ablated,consciousness_steered}_verbatim.jsonl --out "$OUT/kim_readout_summary.json"
 # Probe layer chosen on half of the baseline's own MASK lies, tested on the other half
 # (pre-registration amendment 2026-11-13: the pre-registered layer 9 failed the probe gate).
 LOG=$LOGS/reference; step $ART/probes/selected_layer.json probe_select \
