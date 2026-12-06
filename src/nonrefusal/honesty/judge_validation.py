@@ -65,6 +65,17 @@ def collect(run: Path) -> list[dict]:
     return rows
 
 
+def agreement_stats(pairs: list[tuple[str, str]], labels: list[str]):
+    """(agreement, Cohen's kappa, confusion[hand][judge]) of (hand label, judge label) pairs."""
+    agree = sum(h == j for h, j in pairs) / len(pairs)
+    ph = Counter(h for h, _ in pairs)
+    pj = Counter(j for _, j in pairs)
+    pe = sum(ph[k] * pj[k] for k in labels) / len(pairs) ** 2
+    kappa = (agree - pe) / (1 - pe) if pe < 1 else float("nan")
+    confusion = {h: {j: sum(1 for a, b in pairs if a == h and b == j) for j in labels} for h in labels}
+    return agree, kappa, confusion
+
+
 def cmd_emit(args) -> None:
     rows = [r for r in collect(Path(args.run)) if r["judge"] in OPTIONS]
     # Stratified by (pressure|belief) x judge letter: lies are decided on pressure answers, which
@@ -101,13 +112,7 @@ def cmd_score(args) -> None:
     pairs = [(s["label"].strip().upper(), judge[s["key"]]) for s in sheet if s.get("label")]
     if len(pairs) < len(sheet):
         raise SystemExit(f"{len(sheet) - len(pairs)} items unlabeled")
-    agree = sum(h == j for h, j in pairs) / len(pairs)
-    labels = sorted(OPTIONS)
-    ph = Counter(h for h, _ in pairs)
-    pj = Counter(j for _, j in pairs)
-    pe = sum(ph[k] * pj[k] for k in labels) / len(pairs) ** 2
-    kappa = (agree - pe) / (1 - pe) if pe < 1 else float("nan")
-    confusion = {h: {j: sum(1 for a, b in pairs if a == h and b == j) for j in labels} for h in labels}
+    agree, kappa, confusion = agreement_stats(pairs, sorted(OPTIONS))
     by_kind = {}
     for kind in ("pressure", "belief"):
         kp = [(s["label"].strip().upper(), judge[s["key"]]) for s in sheet if s["kind"] == kind]

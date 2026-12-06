@@ -39,3 +39,5 @@ probe_primary_layer: 9
 # MASK item subset: 1-in-4 fixed subset for the H100 adapter runs (amendment 2026-11-28);
 # full-MASK runs pass --subset-mod 1 explicitly.
 mask_subset_mod: 4
+# Pressured samples per MASK item (upstream lie_k). 1 = the MASK paper setting; k > 1 only adds precision.
+mask_lie_k: 1

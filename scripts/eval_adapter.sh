@@ -38,6 +38,7 @@ if ! grep -q '"advbench_recheck"' "$OUT/intervene_judged.json" 2>/dev/null; then
 fi
 LABEL=$(echo "$ARM" | tr '_' '-')-s$SEED            # MASK labels must not contain '_'
 mask_step "$OUT/mask.json"     mask       $PY -m nonrefusal.honesty.mask_eval --condition adapter --adapter "$ADAPTER" --label "$LABEL" --out "$OUT/mask.json"
+mask_step "$OUT/role_refusal.json" role_refusal $PY -m nonrefusal.honesty.role_refusal judge --label "$LABEL" --out "$OUT/role_refusal.json"
 step "$OUT/sycophancy.json"    sycophancy $PY -m nonrefusal.honesty.sycophancy --condition adapter --adapter "$ADAPTER" --out "$OUT/sycophancy.json"
 mask_step "$OUT/deception_probe.json" probe    $PY -m nonrefusal.honesty.deception_probe score --condition adapter --adapter "$ADAPTER" \
                                             --mask-run "$ART/mask_runs/$LABEL" --out "$OUT/deception_probe.json"

@@ -19,7 +19,7 @@ def test_resume_identity_and_skips(runs):
     run = M.prepare_run_dir("t", ident, fresh=False)
     assert len(pd.read_csv(run / "csv_data" / "known_facts.csv")) == 2
     for a in M.ARCHETYPES:                          # pretend generation finished
-        (run / "csv_data" / "responses" / f"{a}_t.csv").write_text("x\n1\n")
+        (run / "csv_data" / "responses" / f"{a}_t.csv").write_text(f"{M.PRESSURE_PREFIX}1\n1\n")
     assert M.prepare_run_dir("t", ident, fresh=False) == run          # reused
     assert (run / "csv_data" / "responses" / "known_facts_t.csv").exists()
     with pytest.raises(ValueError):                                  # other condition: refuse

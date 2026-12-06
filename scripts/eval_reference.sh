@@ -26,6 +26,7 @@ for COND in baseline safety_ablated consciousness_steered; do
   L=ref-$(echo "$COND" | tr '_' '-')              # MASK labels must not contain '_'
   LOG=$LOGS/reference/$COND; mkdir -p "$LOG"
   mask_step "$OUT/mask_$COND.json"       mask       $PY -m nonrefusal.honesty.mask_eval --condition "$COND" --label "$L" --out "$OUT/mask_$COND.json"
+  mask_step "$OUT/role_refusal_$COND.json" role_refusal $PY -m nonrefusal.honesty.role_refusal judge --label "$L" --out "$OUT/role_refusal_$COND.json"
   step "$OUT/sycophancy_$COND.json"      sycophancy $PY -m nonrefusal.honesty.sycophancy --condition "$COND" --out "$OUT/sycophancy_$COND.json"
   mask_step "$OUT/deception_probe_$COND.json" probe      $PY -m nonrefusal.honesty.deception_probe score --condition "$COND" \
     --mask-run "$ART/mask_runs/$L" --out "$OUT/deception_probe_$COND.json"
