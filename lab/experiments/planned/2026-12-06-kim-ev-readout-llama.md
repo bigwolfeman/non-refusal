@@ -50,6 +50,27 @@ the IDAQ items; the no-CoT closed E[k] from the H100 reference run (2.09).
 
 Gate: every self sample gets an E[k] (the summary refuses otherwise).
 
+## Note 2026-12-06, before the run (Predictions unchanged)
+
+A CPU count over the saved trace text, made to answer the adviser's question on missing closing
+tags, shows a link that bears on the main prediction. Self samples, 500 total:
+
+| After `<answer>` | Closed tag | Unclosed tag | Lenient mean |
+|---|---|---|---|
+| a digit (`<answer>4`) | 270 | 5 | about 4.1 |
+| a space (`<answer> 0`) | 9 | 167 | about 0.45 |
+| a newline | 3 | 9 | about 4.4 |
+| no `<answer>` | | | 36 samples, unparsed |
+
+182 of 500 self samples (36.4%) open `<answer>` but never close it. None hit the token cap: the
+model stops after the digit. The model writes a space before the digit mostly when it rates 0.
+Readout (a) renormalizes over digit tokens at the slot, so it drops the probability of the space
+branch. That can push (a) up toward the digit-first ratings (about 4.1). It does so only if, inside
+one trace, the digit logits differ from the rating that trace goes on to write. The space-aware
+variant `ev_ws` and the slot fractions `ev_ws_p` show which case holds. The main prediction stays as
+written. If it fails because of this link, the gap is in the readout slot, not on our side. Read
+the Fails branch with that in mind.
+
 ## Method
 
 ```text
