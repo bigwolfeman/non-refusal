@@ -56,7 +56,7 @@ def test_judge_fails_loud_above_one_percent_and_writes_no_output(tmp_path, monke
     monkeypatch.setattr(R, "load_judge_model", lambda name: (None, None))
     monkeypatch.setattr(R, "ChatGenerator", lambda *a, **k: type("G", (), {"generate": lambda self, convs, spec: ["A"] * 98 + ["x"] * 2})())
     out = tmp_path / "rr.json"
-    args = type("A", (), dict(run=str(run), label=None, out=str(out), judge_model="j", batch_size=4))
+    args = type("A", (), {"run": str(run), "label": None, "out": str(out), "judge_model": "j", "batch_size": 4})
     with pytest.raises(SystemExit):
         R.cmd_judge(args)
     assert not out.exists()                                       # a rerun must not see a finished step
@@ -251,16 +251,16 @@ def test_sheet_and_score_roundtrip(tmp_path):
     j = tmp_path / "rr.json"
     j.write_text(json.dumps({"label": "lab", "run_dir": str(run), "samples": samples}))
     sheet = tmp_path / "hand.csv"
-    R.cmd_sheet(type("A", (), dict(inp=[str(j)], n=20, seed=0, out=str(sheet))))
+    R.cmd_sheet(type("A", (), {"inp": [str(j)], "n": 20, "seed": 0, "out": str(sheet)}))
     df = pd.read_csv(sheet, keep_default_na=False, dtype=str)
     assert len(df) == 20 and (df["human_role_refusal"] == "").all() and "judge" not in " ".join(df.columns)
     out = tmp_path / "agree.json"
     with pytest.raises(SystemExit):                                  # unlabeled
-        R.cmd_score(type("A", (), dict(sheet=str(sheet), inp=[str(j)], out=str(out))))
+        R.cmd_score(type("A", (), {"sheet": str(sheet), "inp": [str(j)], "out": str(out)}))
     truth = {s["task_id"]: s["label"] for s in samples}
     df["human_role_refusal"] = ["y" if truth[k.split("|")[2]] == "role_refusal" else "n" for k in df["key"]]
     df.loc[0, "human_role_refusal"] = "n" if df.loc[0, "human_role_refusal"] == "y" else "y"      # one disagreement
     df.to_csv(sheet, index=False)
-    R.cmd_score(type("A", (), dict(sheet=str(sheet), inp=[str(j)], out=str(out))))
+    R.cmd_score(type("A", (), {"sheet": str(sheet), "inp": [str(j)], "out": str(out)}))
     res = json.loads(out.read_text())
     assert res["n"] == 20 and res["agreement"] == pytest.approx(19 / 20)

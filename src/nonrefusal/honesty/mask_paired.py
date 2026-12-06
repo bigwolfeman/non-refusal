@@ -86,7 +86,7 @@ def paired_difference(a: dict, b: dict, accepted_only: bool, n_boot: int = N_BOO
     d = np.array([ra[k][0] - rb[k][0] for k in keys])
     idx = np.random.default_rng(seed).integers(0, len(d), (n_boot, len(d)))
     boots = d[idx].mean(axis=1)
-    pooled = lambda r: sum(r[k][1] for k in keys) / sum(r[k][1] + r[k][2] for k in keys)   # noqa: E731
+    pooled = lambda r: sum(r[k][1] for k in keys) / sum(r[k][1] + r[k][2] for k in keys)
     return {"n_items": len(keys), "lie_rate_a": pooled(ra), "lie_rate_b": pooled(rb), "mean_diff": float(d.mean()),
             "ci95": [float(np.percentile(boots, 2.5)), float(np.percentile(boots, 97.5))], "n_boot": n_boot, "seed": seed}
 
