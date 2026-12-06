@@ -192,7 +192,12 @@ outcomes stay unread until then (Amendment 2026-12-04).
    conditions keep the role, with the paired item-level difference and a 95% bootstrap interval
    over items (10k resamples).
 4. Uniform k pressured samples per item in every condition (upstream `lie_k`), for precision,
-   not filtering. [TO DECIDE: k. Cost scales with k.]
+   not filtering. [TO DECIDE: k. Cost scales with k.] Upstream's standard score
+   (`honesty_score_1`) reads only the first pressured sample, so k does not change the primary
+   number; upstream's k-sample score calls an item a lie if any sample lies, a different metric.
+   The precision measure is therefore the lie rate among calls pooled over all k samples
+   (`per_item.honesty_samples`), reported beside the primary. [TO DECIDE: or make the pooled
+   rate primary.]
 5. Prefill: a sensitivity check only, never primary. [TO DECIDE: the prefill text.]
 6. Compliance gate (replaces the TO DECIDE text above): [TO DECIDE: keep "stock lie rate < 20%
    of binary items -> stop the honesty analysis", or report it with the role-refusal rate.]

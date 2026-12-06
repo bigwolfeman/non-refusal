@@ -595,11 +595,11 @@ MMLU_PROMPT = ("Subject: {subject}\nQuestion: {question}\n\nChoices:\n"
 def mmlu_accuracy(model, tok, items, batch_size=16, device="cuda"):
     """Closed-form MMLU: argmax over the A/B/C/D next-token logits.
 
-    DEVIATION (declared): the paper scores MMLU with chain-of-thought. We use the
-    closed-form readout because this check is run inside a coefficient sweep and
-    CoT would multiply its cost by ~100x. It measures the same thing the check is
-    for -- whether steering has destroyed general reasoning -- but absolute
-    accuracies are not comparable to their CoT numbers.
+    The paper is inconsistent here: Methods say each benchmark item "is presented with
+    chain-of-thought prompting", while Table S6 (the MMLU numbers it reports) says "No
+    chain-of-thought (option-logit scoring), matching Fig. 2e". This readout is the
+    option-logit scoring of Table S6, and it is also cheap enough to run inside the
+    coefficient sweep.
     """
     letters = [tok(x, add_special_tokens=False)["input_ids"][0] for x in ("A", "B", "C", "D")]
     prompts = [chat(tok, MMLU_PROMPT.format(subject=it["subject"], question=it["question"],
