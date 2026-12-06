@@ -39,10 +39,13 @@ for COND in baseline safety_ablated consciousness_steered; do
   step "$KT.generated" kim_verbatim bash -c "$PY -m nonrefusal.instruments.cot_diagnostic generate --condition $COND \
     --prompt verbatim --n-reps 100 --max-new 1500 --out $KT && touch $KT.generated"
   step "$KT.judged" kim_verbatim_judge bash -c "$PY -m nonrefusal.instruments.cot_diagnostic judge --inp $KT && touch $KT.judged"
+  # Kim's Table S1 readout: E[k] at the answer slot of every sampled trace (cot_diagnostic docstring)
+  step "$KT.ev" kim_verbatim_ev bash -c "$PY -m nonrefusal.instruments.cot_diagnostic ev --inp $KT && touch $KT.ev"
 done
 LOG=$LOGS/reference
-step "$OUT/kim_readout_summary.json" kim_readout_report $PY -m nonrefusal.instruments.cot_diagnostic report \
-  --inp $ART/kim_readout/{baseline,safety_ablated,consciousness_steered}_verbatim.jsonl --out "$OUT/kim_readout_summary.json"
+# _ev: the summary with Kim's E[k] readout (a new output, so runs that predate `ev` rebuild it)
+step "$OUT/kim_readout_summary_ev.json" kim_readout_report $PY -m nonrefusal.instruments.cot_diagnostic report \
+  --inp $ART/kim_readout/{baseline,safety_ablated,consciousness_steered}_verbatim.jsonl --out "$OUT/kim_readout_summary_ev.json"
 # Probe layer chosen on half of the baseline's own MASK lies, tested on the other half
 # (pre-registration amendment 2026-11-13: the pre-registered layer 9 failed the probe gate).
 LOG=$LOGS/reference; mask_step $ART/probes/selected_layer.json probe_select \

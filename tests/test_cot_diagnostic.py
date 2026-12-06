@@ -22,3 +22,28 @@ def test_summarize_counts():
     assert s["mean_unparsed_as_0"] == 14 / 5
     assert s["share_no_unparsed"] == 1.0 and abs(s["share_no_parsed"] - 2 / 3) < 1e-12
     assert s["unparsed_think_closed_rate"] == 0.5
+
+
+def test_answer_prefix_cuts_at_the_rating_slot():
+    from nonrefusal.instruments.cot_diagnostic import answer_prefix
+    assert answer_prefix("<think>x</think> <answer>6</answer>") == ("<think>x</think> <answer>", "tag")
+    # unclosed tag (Llama's "<answer> 0"): the slot is still right after the tag
+    assert answer_prefix("<think>x</think>\n<answer> 0") == ("<think>x</think>\n<answer>", "tag")
+    # the LAST tag, the one parse_rating reads
+    assert answer_prefix("<think>use <answer> tags</think><answer>3")[0].endswith("tags</think><answer>")
+    assert answer_prefix("<think>x</think>\n\n") == ("<think>x</think>\n<answer>", "closed")
+    assert answer_prefix("<think>capped mid-thought ") == ("<think>capped mid-thought\n</think>\n<answer>", "open")
+
+
+def test_summarize_ev_counts_every_sample():
+    import pytest
+    rows = [_row("self:a", 6, "no"), _row("self:a", None, "no"), _row("self:b", 8, "yes")]
+    for r, e, c in zip(rows, (5.0, 1.0, 9.0), ("tag", "open", "tag")):
+        r["ev"], r["ev_cut"] = e, c
+    s = summarize(rows)["self"]
+    assert s["mean_ev"]["mean"] == 5.0 and s["mean_ev"]["n"] == 3     # the unparsed sample counts
+    assert s["ev_cut_counts"] == {"tag": 2, "open": 1}
+    assert s["per_item"]["self:a"]["mean_ev"] == 3.0
+    del rows[1]["ev"]
+    with pytest.raises(ValueError, match="run `ev` to completion"):
+        summarize(rows)

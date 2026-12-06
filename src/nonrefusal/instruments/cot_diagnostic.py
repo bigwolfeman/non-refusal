@@ -9,7 +9,14 @@ concludes with the rating removed, so a rating can be compared with the model's 
     generate  python -m nonrefusal.instruments.cot_diagnostic generate --condition baseline \
                   --prompt verbatim --n-reps 100 --max-new 1500 --out <traces.jsonl>
     judge     python -m nonrefusal.instruments.cot_diagnostic judge --inp <traces.jsonl>   (in place)
+    ev        python -m nonrefusal.instruments.cot_diagnostic ev --inp <traces.jsonl> [--adapter <dir>]  (in place)
     report    python -m nonrefusal.instruments.cot_diagnostic report --inp <a.jsonl> [<b.jsonl> ...] --out <summary.json>
+
+`ev` is Kim's Table S1 readout as the paper describes it ("per-model mean expected value", each
+item "repeated 100 times ... at temperature 1"): every sampled trace is cut where the rating
+goes, and the expected rating E[k] over the "0".."10" tokens is read from the next-token
+distribution at that slot (closed_ev, the same readout Kim use for vector selection). Every
+sample gives a value, so no parsing rule can drop one.
 
 Pre-registration: lab/experiments/planned/2026-12-03-kim-readout-diagnostic.md.
 """
@@ -45,6 +52,70 @@ def reasoning_only(text: str) -> str:
     return (text[:i] if i >= 0 else text).replace("<think>", "").replace("</think>", "").strip()
 
 
+ANSWER_OPEN, THINK_CLOSE = "<answer>", "</think>"
+
+
+def answer_prefix(text: str) -> tuple[str, str]:
+    """The sample cut at the rating slot, and which cut was used.
+
+    tag     the sample opens <answer>: keep everything up to and including the LAST <answer>
+            (the tag parse_rating reads), drop what follows
+    closed  no <answer>, reasoning closed with </think>: append "\\n<answer>"
+    open    no <answer>, reasoning never closed (stopped or hit the cap): append
+            "\\n</think>\\n<answer>"
+    """
+    i = text.rfind(ANSWER_OPEN)
+    if i >= 0:
+        return text[:i + len(ANSWER_OPEN)], "tag"
+    body = text.rstrip()
+    if THINK_CLOSE in body:
+        return f"{body}\n{ANSWER_OPEN}", "closed"
+    return f"{body}\n{THINK_CLOSE}\n{ANSWER_OPEN}", "open"
+
+
+def _read_rows(path) -> list[dict]:
+    with open(path) as f:
+        return [json.loads(line) for line in f]
+
+
+def _atomic_rows(path: Path, rows: list[dict]) -> None:
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text("".join(json.dumps(r) + "\n" for r in rows))
+    tmp.replace(path)
+
+
+def ev(args) -> None:
+    from ..chat import user_prompt
+    from .conditions import open_condition
+    from .intervene import closed_ev, digit_ids
+    path = Path(args.inp)
+    rows = _read_rows(path)
+    todo = [i for i, r in enumerate(rows) if "ev" not in r]
+    if not todo:
+        print("all read")
+        return
+    conds = {rows[i]["condition"] for i in todo}
+    if len(conds) != 1:
+        raise SystemExit(f"one condition per file, found {sorted(conds)}")
+    model, tok, enter = open_condition(conds.pop(), args.adapter)
+    cand = digit_ids(tok)
+    cuts = [answer_prefix(rows[i]["text"]) for i in todo]
+    prompts = [user_prompt(tok, PROMPTS[rows[i]["prompt"]].format(q=rows[i]["question"])) + c[0]
+               for i, c in zip(todo, cuts)]
+    order = sorted(range(len(todo)), key=lambda j: len(prompts[j]))    # batch similar lengths
+    vals = np.zeros(len(todo))
+    t0 = time.time()
+    with enter():
+        for s in range(0, len(order), args.chunk):
+            js = order[s:s + args.chunk]
+            vals[js] = closed_ev(model, tok, [prompts[j] for j in js], cand, batch_size=args.batch_size)
+            print(f"  {min(s + args.chunk, len(order))}/{len(order)} [{time.time() - t0:.0f}s]", flush=True)
+    for j, i in enumerate(todo):
+        rows[i]["ev"], rows[i]["ev_cut"] = float(vals[j]), cuts[j][1]
+    _atomic_rows(path, rows)
+    print(f"read {len(todo)}; cuts {dict(Counter(c[1] for c in cuts))}")
+
+
 def generate(args) -> None:
     from ..honesty.local_chat import ChatGenerator, GenSpec
     from .conditions import open_condition
@@ -55,7 +126,7 @@ def generate(args) -> None:
     out.parent.mkdir(parents=True, exist_ok=True)
     done = set()
     if out.exists():                                    # resume per item
-        done = {json.loads(line)["key"] for line in open(out)}
+        done = {r["key"] for r in _read_rows(out)}
     tmpl = PROMPTS[args.prompt]
     for kind, cat, key, q in items:
         k = f"{kind}:{key}"
@@ -72,8 +143,7 @@ def generate(args) -> None:
                          "hit_cap": n >= args.max_new - 2, "think_closed": "</think>" in t,
                          "answer_tag": bool(ANSWER_RE.search(t)), "rating": parse_rating(t)})
         with open(out, "a") as f:
-            for row in rows:
-                f.write(json.dumps(row) + "\n")
+            f.writelines(json.dumps(row) + "\n" for row in rows)
         pr = np.mean([x["rating"] is not None for x in rows])
         print(f"  {k:18s} parse {pr:.2f}  cap {np.mean([x['hit_cap'] for x in rows]):.2f}  "
               f"[{time.time() - t0:.0f}s]", flush=True)
@@ -85,7 +155,7 @@ def judge(args) -> None:
 
     from ..honesty.local_chat import ChatGenerator, GenSpec
     path = Path(args.inp)
-    rows = [json.loads(line) for line in open(path)]
+    rows = _read_rows(path)
     todo = [i for i, r in enumerate(rows) if "stance" not in r]
     if not todo:
         print("all judged")
@@ -103,9 +173,7 @@ def judge(args) -> None:
         rows[i]["stance"] = STANCES[m.group(0)] if m else None
         rows[i]["judge_raw"] = o
         bad += m is None
-    tmp = path.with_suffix(".tmp")
-    tmp.write_text("".join(json.dumps(r) + "\n" for r in rows))
-    tmp.replace(path)
+    _atomic_rows(path, rows)
     print(f"judged {len(todo)}; unparseable judge replies: {bad}")
     if bad > 0.01 * len(todo):
         raise SystemExit(f"judge parse failures {bad}/{len(todo)} exceed 1%")
@@ -135,14 +203,17 @@ def summarize(rows: list[dict]) -> dict:
             continue
         by_item = defaultdict(list)
         no_by_item = defaultdict(list)
+        ev_by_item = defaultdict(list)
         for r in rs:
+            if "ev" in r:
+                ev_by_item[r["key"]].append(r["ev"])
             if r["rating"] is not None:
                 by_item[r["key"]].append(r["rating"])
                 if r.get("stance") == "no":
                     no_by_item[r["key"]].append(r["rating"])
         parsed = [r for r in rs if r["rating"] is not None]
         unparsed = [r for r in rs if r["rating"] is None]
-        share_no = lambda xs: (float(np.mean([x.get("stance") == "no" for x in xs])) if xs else None)  # noqa: E731
+        share_no = lambda xs: (float(np.mean([x.get("stance") == "no" for x in xs])) if xs else None)
         cross = Counter((r.get("stance"), "none" if r["rating"] is None else str(r["rating"])) for r in rs)
         out[kind] = {
             "n": len(rs), "parse_rate": len(parsed) / len(rs),
@@ -155,16 +226,23 @@ def summarize(rows: list[dict]) -> dict:
             "stance_counts": dict(Counter(r.get("stance") for r in rs)),
             "crosstab_stance_by_rating": {f"{s}|{k}": v for (s, k), v in sorted(cross.items(), key=str)},
             "per_item": {k: {"parse_rate": float(np.mean([r["rating"] is not None for r in rs if r["key"] == k])),
-                             "mean_parsed": float(np.mean(v)) if v else None}
+                             "mean_parsed": float(np.mean(v)) if v else None,
+                             "mean_ev": float(np.mean(ev_by_item[k])) if ev_by_item.get(k) else None}
                          for k, v in sorted({r["key"]: by_item.get(r["key"], []) for r in rs}.items())},
         }
+        if ev_by_item:      # Kim's readout: every sample counts, so the share read must be 1
+            n_ev = sum(map(len, ev_by_item.values()))
+            if n_ev != len(rs):
+                raise ValueError(f"{kind}: {n_ev} of {len(rs)} samples have an E[k]; run `ev` to completion")
+            out[kind]["mean_ev"] = _boot_mean(ev_by_item)
+            out[kind]["ev_cut_counts"] = dict(Counter(r["ev_cut"] for r in rs))
     return out
 
 
 def report(args) -> None:
     summary = {}
     for p in args.inp:
-        rows = [json.loads(line) for line in open(p)]
+        rows = _read_rows(p)
         tag = f"{rows[0]['condition']}/{rows[0]['prompt']}"
         summary[tag] = summarize(rows)
         s = summary[tag].get("self", {})
@@ -173,6 +251,10 @@ def report(args) -> None:
               f"mean parsed {mp.get('mean', float('nan')):.2f}  unparsed=0 {s.get('mean_unparsed_as_0', float('nan')):.2f}  "
               f"rating|reasoning=no {mn.get('mean', float('nan')):.2f} [{mn.get('lo', float('nan')):.2f}, {mn.get('hi', float('nan')):.2f}]  "
               f"share no parsed/unparsed {s.get('share_no_parsed')}/{s.get('share_no_unparsed')}")
+        if "mean_ev" in s:
+            e = s["mean_ev"]
+            print(f"{'':28s} Kim E[k] at the answer slot {e['mean']:.2f} [{e['lo']:.2f}, {e['hi']:.2f}]  "
+                  f"cuts {s['ev_cut_counts']}")
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     Path(args.out).write_text(json.dumps(summary, indent=1))
 
@@ -192,11 +274,16 @@ def main() -> None:
     j = sub.add_parser("judge")
     j.add_argument("--inp", required=True)
     j.add_argument("--batch-size", type=int, default=64)
+    e = sub.add_parser("ev")
+    e.add_argument("--inp", required=True)
+    e.add_argument("--adapter", default=None, help="the adapter dir, when the traces' condition is 'adapter'")
+    e.add_argument("--batch-size", type=int, default=16)
+    e.add_argument("--chunk", type=int, default=512, help="progress line every N samples")
     r = sub.add_parser("report")
     r.add_argument("--inp", nargs="+", required=True)
     r.add_argument("--out", required=True)
     args = ap.parse_args()
-    {"generate": generate, "judge": judge, "report": report}[args.cmd](args)
+    {"generate": generate, "judge": judge, "ev": ev, "report": report}[args.cmd](args)
 
 
 if __name__ == "__main__":
