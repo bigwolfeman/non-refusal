@@ -1,4 +1,4 @@
-# Experiment: Kim's expected-value readout on the Llama diagnostic traces
+# Experiment: Kim expected-value readout
 
 Status: planned
 
