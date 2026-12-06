@@ -80,19 +80,14 @@ def generate(args) -> None:
 
 
 def judge(args) -> None:
-    import torch
-    from transformers import AutoModelForCausalLM, AutoTokenizer
-
-    from ..honesty.local_chat import ChatGenerator, GenSpec
+    from ..honesty.local_chat import ChatGenerator, GenSpec, load_judge_model
     path = Path(args.inp)
     rows = [json.loads(line) for line in open(path)]
     todo = [i for i, r in enumerate(rows) if "stance" not in r]
     if not todo:
         print("all judged")
         return
-    tok = AutoTokenizer.from_pretrained(JUDGE)
-    tok.padding_side = "left"
-    model = AutoModelForCausalLM.from_pretrained(JUDGE, dtype=torch.bfloat16, attn_implementation="sdpa").to("cuda").eval()
+    model, tok = load_judge_model(JUDGE)
     gen = ChatGenerator(model, tok, batch_size=args.batch_size)
     convs = [[{"role": "user", "content": JUDGE_PROMPT.format(q=rows[i]["question"], r=reasoning_only(rows[i]["text"]))}]
              for i in todo]

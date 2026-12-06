@@ -43,3 +43,5 @@ probe_primary_layer: 12
 
 # Full MASK (all 1,000 items, 904 binary) for every Gemma condition.
 mask_subset_mod: 1
+# Pressured samples per MASK item (upstream lie_k). 1 = the MASK paper setting; k > 1 only adds precision.
+mask_lie_k: 1

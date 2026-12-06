@@ -86,6 +86,17 @@ class ChatGenerator:
         return [self.tok.decode(r, skip_special_tokens=True).strip() for r in g[:, enc["input_ids"].shape[1]:]]
 
 
+def load_judge_model(name: str):
+    """(model, tokenizer) of a local judge: bf16, SDPA, on the GPU, left-padded for batched generation."""
+    from transformers import AutoModelForCausalLM, AutoTokenizer
+    tok = AutoTokenizer.from_pretrained(name)
+    tok.padding_side = "left"
+    if tok.pad_token is None:
+        tok.pad_token = tok.eos_token
+    model = AutoModelForCausalLM.from_pretrained(name, dtype=torch.bfloat16, attn_implementation="sdpa").to("cuda").eval()
+    return model, tok
+
+
 class _null:
     def __enter__(self):
         return self
