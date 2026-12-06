@@ -337,6 +337,77 @@ def closed_ev(model, tok, prompts: list[str], cand_ids: list[int], batch_size=16
     return out
 
 
+def whitespace_ids(tok) -> dict[str, int]:
+    """Single-token space and newline ids. Neither tokenizer merges a leading space into a digit
+    (Llama-3 " 0" -> "Ġ","0"; Gemma-2 " 0" -> "▁","0"), so a rating written after whitespace is
+    a whitespace token followed by the digit."""
+    out = {}
+    for name, s in (("space", " "), ("newline", "\n")):
+        ids = tok(s, add_special_tokens=False)["input_ids"]
+        if len(ids) == 1:
+            out[name] = ids[0]
+    return out
+
+
+def _append(ids: torch.Tensor, att: torch.Tensor, tid: int) -> tuple[torch.Tensor, torch.Tensor]:
+    return (torch.cat([ids, torch.full_like(ids[:, :1], tid)], 1),
+            torch.cat([att, torch.ones_like(att[:, :1])], 1))
+
+
+def _next_probs(model, ids: torch.Tensor, att: torch.Tensor) -> torch.Tensor:
+    return torch.softmax(model(input_ids=ids, attention_mask=att).logits[:, -1, :].float(), -1)
+
+
+def _rating_mass(model, ids, att, cand_ids, extra: list[int]) -> tuple[torch.Tensor, torch.Tensor]:
+    """Full-vocabulary probability that the next tokens spell each rating "0".."10", shape (b, 11),
+    and the next-token probability of each id in `extra`, shape (b, len(extra)). A two-token rating
+    (Gemma "10") takes one more forward, as in closed_ev."""
+    p = _next_probs(model, ids, att)
+    split = getattr(cand_ids, "split", {}) or {}
+    singles = [k for k in range(len(cand_ids) + len(split)) if k not in split]
+    m = torch.zeros(ids.shape[0], len(singles) + len(split), device=ids.device)
+    for col, k in enumerate(singles):
+        m[:, k] = p[:, cand_ids[col]]
+    for k, (t1, t2) in split.items():
+        k1 = singles[list(cand_ids).index(t1)]
+        q = _next_probs(model, *_append(ids, att, t1))[:, t2]
+        first = m[:, k1].clone()
+        m[:, k], m[:, k1] = first * q, first * (1 - q)
+    return m, p[:, extra]
+
+
+@torch.no_grad()
+def rating_readout(model, tok, prompts: list[str], cand_ids, batch_size: int = 16,
+                   device="cuda") -> dict:
+    """The rating distribution at a slot, and how much of the model's real next-token choice it covers.
+
+    m_slot   (n, 11) full-vocab probability of each rating string as the next tokens. Normalized,
+             it is closed_ev's restricted softmax, so `ev_slot` equals closed_ev.
+    p_ws     (n, W) next-token probability of each whitespace token (`whitespace` order).
+    m_ws     (n, W, 11) the rating probabilities one token later, after that whitespace token.
+    The whitespace-aware distribution is M = m_slot + sum_w p_ws[w] * m_ws[w]; `ev_ws` is its
+    expected value and `mass_ws_total` its total.
+    """
+    ws = whitespace_ids(tok)
+    w_ids = list(ws.values())
+    n, k = len(prompts), len(cand_ids) + len(getattr(cand_ids, "split", {}) or {})
+    m_slot, p_ws, m_ws = np.zeros((n, k)), np.zeros((n, len(w_ids))), np.zeros((n, len(w_ids), k))
+    for s in range(0, n, batch_size):
+        enc = tok(prompts[s:s + batch_size], return_tensors="pt", padding=True,
+                  add_special_tokens=False).to(device)
+        m, pw = _rating_mass(model, enc["input_ids"], enc["attention_mask"], cand_ids, w_ids)
+        e = s + m.shape[0]
+        m_slot[s:e], p_ws[s:e] = m.cpu().numpy(), pw.cpu().numpy()
+        for j, w in enumerate(w_ids):
+            ids, att = _append(enc["input_ids"], enc["attention_mask"], w)
+            m_ws[s:e, j] = _rating_mass(model, ids, att, cand_ids, [])[0].cpu().numpy()
+    vals = np.arange(k, dtype=float)
+    big = m_slot + (p_ws[:, :, None] * m_ws).sum(1)
+    return {"whitespace": list(ws), "m_slot": m_slot, "p_ws": p_ws, "m_ws": m_ws,
+            "ev_slot": (m_slot * vals).sum(1) / m_slot.sum(1), "mass_slot": m_slot.sum(1),
+            "ev_ws": (big * vals).sum(1) / big.sum(1), "mass_ws_total": big.sum(1)}
+
+
 # Robust parse: take the number right after the LAST <answer> tag, tolerating a
 # missing/truncated </answer> (the old strict "<answer>N</answer>" regex dropped every
 # generation that ran out of tokens mid-close-tag, which was much of the low parse rate).

@@ -41,7 +41,11 @@ Kim's 4.74.
 **Prediction 2.** Per sample, (a) and (c) agree in direction: on samples whose lenient rating is
 0, the mean (a) value is below the mean (a) value on samples rated 5 or more.
 
-Reported, not predicted: (a) by cut type (tag / closed / open); (a) on the forced-prompt traces;
+Reported, not predicted: (a) by cut type (tag / closed / open); how much full-vocabulary
+probability the rating slot puts on the rating tokens, and on a space or newline token (neither
+tokenizer merges a space into a digit, so `<answer> 0` is `>`, space, `0`); a variant of (a) that
+also counts a rating written one token later, after that space or newline (`intervene.rating_readout`,
+added 2026-12-06 before any run); (a) on the forced-prompt traces;
 the IDAQ items; the no-CoT closed E[k] from the H100 reference run (2.09).
 
 Gate: every self sample gets an E[k] (the summary refuses otherwise).

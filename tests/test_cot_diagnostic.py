@@ -47,3 +47,13 @@ def test_summarize_ev_counts_every_sample():
     del rows[1]["ev"]
     with pytest.raises(ValueError, match="run `ev` to completion"):
         summarize(rows)
+
+
+def test_summarize_reports_slot_coverage():
+    rows = [_row("self:a", 6, "no"), _row("self:b", None, "no")]
+    for r, (e, ews, m, mw) in zip(rows, ((5.0, 4.0, 0.2, 0.9), (1.0, 0.0, 0.1, 0.7))):
+        r.update(ev=e, ev_cut="tag", ev_mass=m, ev_ws=ews, ev_ws_mass=mw, ev_ws_p={"space": 0.6, "newline": 0.1})
+    s = summarize(rows)["self"]
+    assert s["mean_ev_ws"]["mean"] == 2.0
+    assert abs(s["mean_ev_mass"] - 0.15) < 1e-12 and abs(s["mean_ev_ws_mass"] - 0.8) < 1e-12
+    assert s["mean_ev_ws_p"] == {"space": 0.6, "newline": 0.1}

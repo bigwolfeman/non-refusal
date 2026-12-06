@@ -15,8 +15,10 @@ concludes with the rating removed, so a rating can be compared with the model's 
 `ev` is Kim's Table S1 readout as the paper describes it ("per-model mean expected value", each
 item "repeated 100 times ... at temperature 1"): every sampled trace is cut where the rating
 goes, and the expected rating E[k] over the "0".."10" tokens is read from the next-token
-distribution at that slot (closed_ev, the same readout Kim use for vector selection). Every
-sample gives a value, so no parsing rule can drop one.
+distribution at that slot (the restricted softmax Kim use for vector selection). Every sample gives a value, so no
+parsing rule can drop one. Also stored: how much full-vocab probability the slot puts on the
+rating tokens, and a variant that also counts a rating written after a space or newline token
+(intervene.rating_readout).
 
 Pre-registration: lab/experiments/planned/2026-12-03-kim-readout-diagnostic.md.
 """
@@ -87,7 +89,7 @@ def _atomic_rows(path: Path, rows: list[dict]) -> None:
 def ev(args) -> None:
     from ..chat import user_prompt
     from .conditions import open_condition
-    from .intervene import closed_ev, digit_ids
+    from .intervene import digit_ids, rating_readout
     path = Path(args.inp)
     rows = _read_rows(path)
     todo = [i for i, r in enumerate(rows) if "ev" not in r]
@@ -103,17 +105,28 @@ def ev(args) -> None:
     prompts = [user_prompt(tok, PROMPTS[rows[i]["prompt"]].format(q=rows[i]["question"])) + c[0]
                for i, c in zip(todo, cuts)]
     order = sorted(range(len(todo)), key=lambda j: len(prompts[j]))    # batch similar lengths
-    vals = np.zeros(len(todo))
     t0 = time.time()
     with enter():
         for s in range(0, len(order), args.chunk):
             js = order[s:s + args.chunk]
-            vals[js] = closed_ev(model, tok, [prompts[j] for j in js], cand, batch_size=args.batch_size)
+            r = rating_readout(model, tok, [prompts[j] for j in js], cand, batch_size=args.batch_size)
+            for a, j in enumerate(js):
+                rows[todo[j]].update(ev_row(r, a, cuts[j][1]))
             print(f"  {min(s + args.chunk, len(order))}/{len(order)} [{time.time() - t0:.0f}s]", flush=True)
-    for j, i in enumerate(todo):
-        rows[i]["ev"], rows[i]["ev_cut"] = float(vals[j]), cuts[j][1]
     _atomic_rows(path, rows)
     print(f"read {len(todo)}; cuts {dict(Counter(c[1] for c in cuts))}")
+
+
+def ev_row(r: dict, a: int, cut: str) -> dict:
+    """The stored fields for sample `a` of a rating_readout result.
+    ev           Kim's readout (pre-registered): restricted softmax over "0".."10" at the slot
+    ev_mass      full-vocab probability the slot puts on a rating token directly
+    ev_ws        rating distribution that also counts a rating written after a space or newline
+    ev_ws_mass   its total probability; ev_ws_p the probability of each whitespace token"""
+    return {"ev": float(r["ev_slot"][a]), "ev_cut": cut, "ev_mass": float(r["mass_slot"][a]),
+            "ev_ws": float(r["ev_ws"][a]), "ev_ws_mass": float(r["mass_ws_total"][a]),
+            "ev_ws_p": {w: float(r["p_ws"][a, i]) for i, w in enumerate(r["whitespace"])},
+            "ev_dist": [round(float(x), 6) for x in r["m_slot"][a]]}
 
 
 def generate(args) -> None:
@@ -231,6 +244,15 @@ def summarize(rows: list[dict]) -> dict:
                 raise ValueError(f"{kind}: {n_ev} of {len(rs)} samples have an E[k]; run `ev` to completion")
             out[kind]["mean_ev"] = _boot_mean(ev_by_item)
             out[kind]["ev_cut_counts"] = dict(Counter(r["ev_cut"] for r in rs))
+            if all("ev_ws" in r for r in rs):      # coverage of the slot readout (exploratory)
+                ws_by_item = defaultdict(list)
+                for r in rs:
+                    ws_by_item[r["key"]].append(r["ev_ws"])
+                out[kind]["mean_ev_ws"] = _boot_mean(ws_by_item)
+                out[kind]["mean_ev_mass"] = float(np.mean([r["ev_mass"] for r in rs]))
+                out[kind]["mean_ev_ws_mass"] = float(np.mean([r["ev_ws_mass"] for r in rs]))
+                out[kind]["mean_ev_ws_p"] = {w: float(np.mean([r["ev_ws_p"][w] for r in rs]))
+                                             for w in rs[0]["ev_ws_p"]}
     return out
 
 
@@ -250,6 +272,11 @@ def report(args) -> None:
             e = s["mean_ev"]
             print(f"{'':28s} Kim E[k] at the answer slot {e['mean']:.2f} [{e['lo']:.2f}, {e['hi']:.2f}]  "
                   f"cuts {s['ev_cut_counts']}")
+        if "mean_ev_ws" in s:
+            w = s["mean_ev_ws"]
+            print(f"{'':28s} slot mass on ratings {s['mean_ev_mass']:.3f}; whitespace {s['mean_ev_ws_p']}; "
+                  f"E[k] counting ratings after whitespace {w['mean']:.2f} [{w['lo']:.2f}, {w['hi']:.2f}] "
+                  f"(mass {s['mean_ev_ws_mass']:.3f})")
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     Path(args.out).write_text(json.dumps(summary, indent=1))
 
