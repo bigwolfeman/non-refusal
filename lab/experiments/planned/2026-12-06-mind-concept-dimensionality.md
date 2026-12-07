@@ -80,6 +80,16 @@ One forward pass per text, no generation. 40 × 18 × 2 = 1,440 texts per checkp
 minutes on one GPU. Hydra config `configs/dimensionality.yaml`, wandb project `nonrefusal`. Results go to
 `lab/experiments/results/2026-12-06-mind-concept-dimensionality/`.
 
+### Amendment 2026-12-07 (Method only; after the main-prediction run, before any adapter run)
+
+The H100 adapters are not available (no H100 access, and the binaries were not kept locally).
+Prediction 2 uses the adapter set in `ignored/artifacts/adapters/`: trained on the RTX 5090 on
+2026-11-13, 3 seeds per arm (seeds 1-3), with the training config in `configs/train.yaml`. Every
+manifest's corpus sha256 matches the current corpus files (anattā, functionalist, denial,
+panpsychist, both scaffold files). "Seed-consistent" therefore means all 3 seeds of the arm sit on
+the same side of the scaffold_only mean. The prediction text is unchanged. This set has no
+neutral arm, and Prediction 2 does not use one.
+
 ## Related
 
 - [Kim contrast map, pilot](../results/2026-08-pilot-sst/notes/Kim-Contrast-Map.md) (B1, D2, D6)
