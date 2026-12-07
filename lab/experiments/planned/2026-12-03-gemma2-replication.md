@@ -231,6 +231,33 @@ diagnostic traces, and every new CoT run. Also reported: Kim's selection rule re
 steered closed self E[k] to rise by 2.0 or more; at Kim's published Gemma config ours rises 0.04
 (Llama: 5.07), so the steered row is a failed replication until the cause is found.
 
+### Amendment 2026-12-07 (steering read position; the steered reference rows were seen)
+
+**Gemma `consc_pos` changes from -3 to -1.** This is a bug fix, not a choice made after seeing
+outcomes. The steered reference rows already failed Kim's own selection gate (closed self E[k]
+up by 0.04, gate 2.0), and the fix restores that gate. Cause: our code counts read positions on
+the generation prompt plus the raw completion, so -1 is the completion's last token. Kim's "-3"
+for Gemma counts on the closed chat turn, which ends `.` `<end_of_turn>` `\n`, so their -3 is
+the final `.`. That is our -1. Our -3 was a word token two places earlier.
+
+Evidence (RTX 5090, 2026-12-07, the full consciousness corpus of 585 pairs; script, JSON and logs
+in `results/2026-12-03-gemma2-replication/steer_h1/`). Change in the closed self E[k] mean when
+steering at Kim's layer and coefficient:
+
+| Model, Kim's pick | Vector read at | Token | Δ at Kim's c |
+|---|---|---|---|
+| Gemma (23, -3, 144) | our -1 | `.` | +1.98 |
+| Gemma | closed turn -3 (Kim) | `.` | +2.06 |
+| Gemma | our -3 (what ran) | word | +0.04 |
+| Llama (14, -1, 2.5) | our -1 (what ran) | `.` | +5.11 |
+| Llama | closed turn -1 | `<|eot_id|>` | +0.96 |
+
+In both models, Kim's published pick reproduces their effect when the vector is read at the last
+content token (the final `.`), which is the paper's own wording. Llama already reads there and
+does not change. Only the Gemma config changes, and no code changes. The Gemma reference steered
+rows are rerun on the Spark with `consc_pos: -1` after the current queue, and they replace the
+failed rows. The failed rows stay in the results, marked superseded.
+
 ## Related
 
 - [Self-belief register value leakage](2026-11-12-self-belief-register-leakage.md) (Llama)
