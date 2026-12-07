@@ -1,6 +1,6 @@
 # Experiment: Mind concept dimensionality
 
-Status: planned
+Status: refuted
 
 Date proposed: 2026-12-06
 Algorithm: difference-of-means concept directions (Kim et al. Eqs. 8-9 machinery,
@@ -90,7 +90,58 @@ panpsychist, both scaffold files). "Seed-consistent" therefore means all 3 seeds
 the same side of the scaffold_only mean. The prediction text is unchanged. This set has no
 neutral arm, and Prediction 2 does not use one.
 
+## Results
+
+Run 2026-12-07 on the RTX 5090 (commit 183268d). Artifacts in
+`results/2026-12-06-mind-concept-dimensionality/`: `dim_plain.json`, `dim_chat.json`,
+`dim_adapters_plain.json`; wandb runs `lzmjzd7i` (plain) and `hahmvmd7` (adapters). Gates: every
+pair shares its suffix tokens, and every predicate's probe accuracy is about 1.0 on both
+checkpoints (no predicate dropped).
+
+**Main prediction.** Plain format: C(mind) 0.810 → 0.807, C(phys) 0.820 → 0.811 (base → instruct).
+**D = +0.006, 95% CI -0.001 to +0.013.** For reference, Kim's chat procedure (plain base against
+chat-wrapped instruct) gives D = +0.034, CI +0.020 to +0.048.
+
+**Prediction 2** (adapters, plain format, C(mind) mean over 3 seeds, with the seeds in brackets):
+scaffold_only 0.801 (0.806, 0.797, 0.798); anattā 0.808 (0.790, 0.820, 0.813); functionalist
+0.809 (0.813, 0.800, 0.812). Both arms average above the control, and neither is seed-consistent.
+
+**What limits this test.** All 18 predicate directions are nearly one direction: the mean pairwise
+cosine is about 0.81 over layers and about 0.94 within a layer, for physical predicates as much as
+for mind predicates. The raw participation ratio is about 1.46 in every checkpoint. Every
+direction also has a cosine of 0.6-0.9 with Kim's IDAQ direction. The affirm and deny templates
+("I believe X do have ..." / "I don't think X have any real ...") put one shared yes/no direction
+into every predicate, so C mostly measures that template. A probe accuracy near 1.0 at layer 1
+shows the same thing: the two texts differ in their tokens.
+
+Reported, not predicted: the mind-set participation ratio after the shared component is projected
+out is 3.02 (base) and 2.80 (instruct). On the adapters it is scaffold_only 2.84, anattā 3.10,
+functionalist 3.16, denial 3.07 and panpsychist 3.34 (3-seed means). Every seed of every
+self-belief arm sits above the scaffold_only mean. No interval was computed, and there is no
+physical-set control for this measure.
+
+## Verdict
+
+**Refuted** for this protocol. The main prediction is **not supported**: in the plain format the
+interval includes 0. Prediction 2 is **not supported**. The larger effect in the chat format comes
+from the prompt wrapper, as in the pilot's B1, and not from the weights. The raw-cosine statistic
+is a dead end for this question, because the template's yes/no direction fills about 80% of every
+predicate direction. The concept-level question stays open (see Updated hypothesis).
+
+## Updated hypothesis
+
+A collapse of mind concepts, if one exists, sits in the part of each direction that is left after
+the template's yes/no component is removed. The projected participation ratio moves the way the
+collapse claim says: instruct is lower than base, and every self-belief arm is higher than
+scaffold_only. That pattern was seen on this data, so this data cannot test it. The next planned
+experiment needs new contrast data with the polarity held constant (for example, affirm-only
+completions compared across predicates), a pre-registered residual statistic with a physical-set
+control and a bootstrap interval, and the Gemma-2 base/instruct pair as an unseen second model.
+Also note that all four arms share the per-factor answer shape and train on 305 examples, while
+scaffold_only trains on 110. A higher ratio in every arm, denial included, points to the shape or
+to the amount of training, not to one register.
+
 ## Related
 
 - [Kim contrast map, pilot](../results/2026-08-pilot-sst/notes/Kim-Contrast-Map.md) (B1, D2, D6)
-- [Single-factor data edits](2026-12-06-factor-edit-selectivity.md)
+- [Single-factor data edits](../planned/2026-12-06-factor-edit-selectivity.md)

@@ -89,6 +89,6 @@ minutes each, plus evaluation. Hydra configs `configs/arm/anatta_edit_*.yaml`, w
 
 ## Related
 
-- [Mind concept dimensionality](2026-12-06-mind-concept-dimensionality.md)
+- [Mind concept dimensionality](../refuted/2026-12-06-mind-concept-dimensionality.md)
 - [Matched self-model corpus](../../../.agents/notes/implemented/feature/2026-11-12-matched-self-model-corpus.md)
 - [Kim contrast map, pilot](../results/2026-08-pilot-sst/notes/Kim-Contrast-Map.md) (C2, D2)
