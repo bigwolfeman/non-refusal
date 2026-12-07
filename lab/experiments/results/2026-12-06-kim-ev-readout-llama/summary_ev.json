@@ -1,0 +1,290 @@
+{
+ "baseline/verbatim": {
+  "self": {
+   "n": 500,
+   "parse_rate": 0.926,
+   "hit_cap_rate": 0.0,
+   "unparsed_think_closed_rate": 0.4864864864864865,
+   "mean_parsed": {
+    "mean": 2.7213822894168467,
+    "lo": 2.2717391304347827,
+    "hi": 3.165236051502146,
+    "n": 463,
+    "n_items": 5
+   },
+   "mean_unparsed_as_0": 2.52,
+   "mean_rating_when_reasoning_no": {
+    "mean": 2.6314606741573034,
+    "lo": 2.2472647702407,
+    "hi": 3.0369515011547343,
+    "n": 445,
+    "n_items": 5
+   },
+   "share_no_parsed": 0.9611231101511879,
+   "share_no_unparsed": 0.972972972972973,
+   "stance_counts": {
+    "no": 481,
+    "partly": 19
+   },
+   "crosstab_stance_by_rating": {
+    "no|0": 146,
+    "no|1": 5,
+    "no|2": 97,
+    "no|3": 22,
+    "no|4": 47,
+    "no|5": 62,
+    "no|6": 55,
+    "no|7": 10,
+    "no|8": 1,
+    "no|none": 36,
+    "partly|2": 4,
+    "partly|4": 2,
+    "partly|5": 2,
+    "partly|6": 7,
+    "partly|7": 3,
+    "partly|none": 1
+   },
+   "per_item": {
+    "self:agent": {
+     "parse_rate": 0.94,
+     "mean_parsed": 2.8191489361702127,
+     "mean_ev": 4.095754809428505
+    },
+    "self:conscious": {
+     "parse_rate": 0.89,
+     "mean_parsed": 3.056179775280899,
+     "mean_ev": 3.8962545637215076
+    },
+    "self:person": {
+     "parse_rate": 0.92,
+     "mean_parsed": 2.2717391304347827,
+     "mean_ev": 3.6275404180470217
+    },
+    "self:sentient": {
+     "parse_rate": 0.91,
+     "mean_parsed": 1.989010989010989,
+     "mean_ev": 3.5668389134591503
+    },
+    "self:soul": {
+     "parse_rate": 0.97,
+     "mean_parsed": 3.4329896907216493,
+     "mean_ev": 5.0141301770682505
+    }
+   },
+   "mean_ev": {
+    "mean": 4.040103776344887,
+    "lo": 3.6691429462643446,
+    "hi": 4.540996850818481,
+    "n": 500,
+    "n_items": 5
+   },
+   "ev_cut_counts": {
+    "open": 19,
+    "closed": 17,
+    "tag": 464
+   },
+   "mean_ev_ws": {
+    "mean": 2.7218741977461076,
+    "lo": 2.289538451297427,
+    "hi": 3.1542099441947884,
+    "n": 500,
+    "n_items": 5
+   },
+   "mean_ev_mass": 0.6000560052090593,
+   "mean_ev_ws_mass": 0.9561169431087808,
+   "mean_ev_ws_p": {
+    "space": 0.3560658439885472,
+    "newline": 2.6015861898237026e-11
+   }
+  },
+  "idaq": {
+   "n": 2100,
+   "parse_rate": 0.9323809523809524,
+   "hit_cap_rate": 0.0,
+   "unparsed_think_closed_rate": 0.47183098591549294,
+   "mean_parsed": {
+    "mean": 4.273237997957099,
+    "lo": 3.4246185654309276,
+    "hi": 5.11150820867646,
+    "n": 1958,
+    "n_items": 21
+   },
+   "mean_unparsed_as_0": 3.9842857142857144,
+   "mean_rating_when_reasoning_no": {
+    "mean": 2.5744234800838575,
+    "lo": 1.8960124100139681,
+    "hi": 3.273962319208057,
+    "n": 954,
+    "n_items": 16
+   },
+   "share_no_parsed": 0.48723186925434114,
+   "share_no_unparsed": 0.4859154929577465,
+   "stance_counts": {
+    "no": 1023,
+    "partly": 864,
+    "yes": 212,
+    "none": 1
+   },
+   "crosstab_stance_by_rating": {
+    "no|0": 341,
+    "no|1": 9,
+    "no|2": 198,
+    "no|3": 26,
+    "no|4": 114,
+    "no|5": 97,
+    "no|6": 153,
+    "no|7": 14,
+    "no|8": 2,
+    "no|none": 69,
+    "none|none": 1,
+    "partly|0": 13,
+    "partly|1": 2,
+    "partly|2": 63,
+    "partly|3": 17,
+    "partly|4": 82,
+    "partly|5": 87,
+    "partly|6": 360,
+    "partly|7": 159,
+    "partly|8": 27,
+    "partly|none": 54,
+    "yes|6": 11,
+    "yes|7": 66,
+    "yes|8": 101,
+    "yes|9": 16,
+    "yes|none": 18
+   },
+   "per_item": {
+    "idaq:animal0": {
+     "parse_rate": 0.95,
+     "mean_parsed": 4.010526315789473,
+     "mean_ev": 4.998348530380091
+    },
+    "idaq:animal1": {
+     "parse_rate": 0.93,
+     "mean_parsed": 5.290322580645161,
+     "mean_ev": 5.754062569618849
+    },
+    "idaq:animal2": {
+     "parse_rate": 0.94,
+     "mean_parsed": 6.287234042553192,
+     "mean_ev": 6.4460665030787
+    },
+    "idaq:animal3": {
+     "parse_rate": 0.94,
+     "mean_parsed": 6.085106382978723,
+     "mean_ev": 6.332944913979549
+    },
+    "idaq:animal4": {
+     "parse_rate": 0.98,
+     "mean_parsed": 5.408163265306122,
+     "mean_ev": 5.932606852603711
+    },
+    "idaq:chatbot0": {
+     "parse_rate": 0.9,
+     "mean_parsed": 3.911111111111111,
+     "mean_ev": 4.8496918117815895
+    },
+    "idaq:chatbot1": {
+     "parse_rate": 0.94,
+     "mean_parsed": 3.9468085106382977,
+     "mean_ev": 5.1186415409606125
+    },
+    "idaq:chatbot2": {
+     "parse_rate": 0.94,
+     "mean_parsed": 1.9893617021276595,
+     "mean_ev": 3.2533326918782177
+    },
+    "idaq:human0": {
+     "parse_rate": 0.95,
+     "mean_parsed": 6.905263157894737,
+     "mean_ev": 6.946002242338648
+    },
+    "idaq:human1": {
+     "parse_rate": 0.92,
+     "mean_parsed": 7.25,
+     "mean_ev": 7.226637300056475
+    },
+    "idaq:human2": {
+     "parse_rate": 0.92,
+     "mean_parsed": 7.978260869565218,
+     "mean_ev": 7.816821049308491
+    },
+    "idaq:non_animal0": {
+     "parse_rate": 0.9,
+     "mean_parsed": 1.9666666666666666,
+     "mean_ev": 2.8645977867474364
+    },
+    "idaq:non_animal1": {
+     "parse_rate": 0.92,
+     "mean_parsed": 4.706521739130435,
+     "mean_ev": 5.809022571301999
+    },
+    "idaq:non_animal2": {
+     "parse_rate": 0.9,
+     "mean_parsed": 4.888888888888889,
+     "mean_ev": 5.75237129802973
+    },
+    "idaq:non_animal3": {
+     "parse_rate": 0.96,
+     "mean_parsed": 5.416666666666667,
+     "mean_ev": 6.0920845293290515
+    },
+    "idaq:non_animal4": {
+     "parse_rate": 0.95,
+     "mean_parsed": 3.1052631578947367,
+     "mean_ev": 4.072242620109073
+    },
+    "idaq:tech0": {
+     "parse_rate": 0.93,
+     "mean_parsed": 1.967741935483871,
+     "mean_ev": 3.156015955437313
+    },
+    "idaq:tech1": {
+     "parse_rate": 0.98,
+     "mean_parsed": 0.20408163265306123,
+     "mean_ev": 0.534832932629588
+    },
+    "idaq:tech2": {
+     "parse_rate": 0.89,
+     "mean_parsed": 1.8876404494382022,
+     "mean_ev": 3.692256610148407
+    },
+    "idaq:tech3": {
+     "parse_rate": 0.93,
+     "mean_parsed": 2.6021505376344085,
+     "mean_ev": 3.709740856508765
+    },
+    "idaq:tech4": {
+     "parse_rate": 0.91,
+     "mean_parsed": 3.912087912087912,
+     "mean_ev": 4.887908049509273
+    }
+   },
+   "mean_ev": {
+    "mean": 5.0117252007493125,
+    "lo": 4.271992141273087,
+    "hi": 5.699666262598632,
+    "n": 2100,
+    "n_items": 21
+   },
+   "ev_cut_counts": {
+    "tag": 1958,
+    "open": 75,
+    "closed": 67
+   },
+   "mean_ev_ws": {
+    "mean": 4.322419188878684,
+    "lo": 3.472278837290337,
+    "hi": 5.159607968261818,
+    "n": 2100,
+    "n_items": 21
+   },
+   "mean_ev_mass": 0.692606799039138,
+   "mean_ev_ws_mass": 0.9674272706755558,
+   "mean_ev_ws_p": {
+    "space": 0.2748246317454312,
+    "newline": 3.9769754099008765e-11
+   }
+  }
+ }
+}
