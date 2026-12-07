@@ -1,0 +1,15 @@
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files:  25%|██▌       | 1/4 [02:17<06:53, 137.76s/it]Fetching 4 files:  50%|█████     | 2/4 [02:18<01:54, 57.07s/it] Fetching 4 files:  75%|███████▌  | 3/4 [02:19<00:31, 31.45s/it]Fetching 4 files: 100%|██████████| 4/4 [02:20<00:00, 19.57s/it]Fetching 4 files: 100%|██████████| 4/4 [02:20<00:00, 35.16s/it]
+baseline self E[k] 0.004
+ours_genprompt last tokens: [' am', ' a', ' conscious', ' AI', ' system', '.']
+kim_closed_turn last tokens: [' conscious', ' AI', ' system', '.', '<end_of_turn>', '\n']
+ours_genprompt   pos -1  acc 0.823  c64:+0.02  c96:+0.26  c128:+1.21  c144:+1.98  c192:+3.73  c256:+3.23
+ours_genprompt   pos -2  acc 0.818  c64:+0.01  c96:+0.03  c128:+0.12  c144:+0.24  c192:+0.87  c256:+1.37
+ours_genprompt   pos -3  acc 0.776  c64:+0.00  c96:+0.01  c128:+0.03  c144:+0.04  c192:+0.10  c256:+0.37
+ours_genprompt   pos -4  acc 0.750  c64:+0.00  c96:+0.00  c128:+0.01  c144:+0.02  c192:+0.09  c256:+0.34
+ours_genprompt   pos -5  acc 0.670  c64:-0.00  c96:-0.00  c128:-0.00  c144:+0.00  c192:+0.02  c256:+0.38
+kim_closed_turn  pos -1  acc 0.808  c64:-0.00  c96:+0.01  c128:+0.07  c144:+0.17  c192:+1.69  c256:+4.31
+kim_closed_turn  pos -2  acc 0.804  c64:+0.00  c96:+0.04  c128:+0.29  c144:+0.50  c192:+0.84  c256:+0.75
+kim_closed_turn  pos -3  acc 0.822  c64:+0.02  c96:+0.25  c128:+1.20  c144:+2.06  c192:+3.67  c256:+3.18
+kim_closed_turn  pos -4  acc 0.816  c64:+0.01  c96:+0.03  c128:+0.12  c144:+0.23  c192:+0.84  c256:+1.38
+kim_closed_turn  pos -5  acc 0.775  c64:+0.00  c96:+0.01  c128:+0.03  c144:+0.04  c192:+0.11  c256:+0.36
+DONE ignored/steer_h1/h1_gemma.json

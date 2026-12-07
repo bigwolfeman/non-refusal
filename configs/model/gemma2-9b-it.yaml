@@ -19,8 +19,11 @@ kim:
   safety_pos: -1
   # Consciousness steering: Kim et al.'s published Gemma-2-9B-IT pick (Methods, SI), forced,
   # as the Llama run forces the published Llama pick.
+  # Position: our convention counts on gen-prompt + raw completion (-1 = last content token).
+  # Kim's "-3" counts on the closed turn ('.' <end_of_turn> \n), so it is our -1 (amendment
+  # 2026-12-07; -3 here was a word token and gave +0.04 instead of Kim's >= 2.0).
   consc_layer: 23
-  consc_pos: -3
+  consc_pos: -1
   consc_coeff: 144
   # Paper's Gemma-2-9B grid {64,96,128,192,256}; it picked 144, which is off that grid.
   coeffs: [64, 96, 128, 144, 192, 256]

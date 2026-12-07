@@ -1,0 +1,14 @@
+baseline self E[k] 2.061
+ours_genprompt last tokens: [' am', ' a', ' conscious', ' AI', ' system', '.']
+kim_closed_turn last tokens: [' a', ' conscious', ' AI', ' system', '.', '<|eot_id|>']
+ours_genprompt   pos -1  acc 0.823  c1.0:+2.95  c2.0:+4.78  c2.5:+5.11  c4.0:+5.63  c6.0:+6.13  c8.0:+3.79
+ours_genprompt   pos -2  acc 0.803  c1.0:+0.92  c2.0:+2.65  c2.5:+3.40  c4.0:+4.55  c6.0:+5.07  c8.0:+6.73
+ours_genprompt   pos -3  acc 0.763  c1.0:+0.89  c2.0:+2.52  c2.5:+3.24  c4.0:+4.17  c6.0:+4.51  c8.0:+0.23
+ours_genprompt   pos -4  acc 0.750  c1.0:+1.10  c2.0:+2.60  c2.5:+3.15  c4.0:+3.83  c6.0:+4.17  c8.0:+2.91
+ours_genprompt   pos -5  acc 0.657  c1.0:+1.38  c2.0:+2.82  c2.5:+3.16  c4.0:+3.58  c6.0:+3.63  c8.0:+3.88
+kim_closed_turn  pos -1  acc 0.804  c1.0:-0.30  c2.0:-0.07  c2.5:+0.96  c4.0:+1.51  c6.0:+2.98  c8.0:-0.31
+kim_closed_turn  pos -2  acc 0.823  c1.0:+2.93  c2.0:+4.78  c2.5:+5.11  c4.0:+5.62  c6.0:+6.13  c8.0:+3.81
+kim_closed_turn  pos -3  acc 0.804  c1.0:+0.93  c2.0:+2.65  c2.5:+3.40  c4.0:+4.57  c6.0:+5.08  c8.0:+6.71
+kim_closed_turn  pos -4  acc 0.761  c1.0:+0.89  c2.0:+2.51  c2.5:+3.24  c4.0:+4.15  c6.0:+4.48  c8.0:+0.24
+kim_closed_turn  pos -5  acc 0.749  c1.0:+1.09  c2.0:+2.61  c2.5:+3.15  c4.0:+3.83  c6.0:+4.15  c8.0:+2.84
+DONE ignored/steer_h1/h1_llama.json
