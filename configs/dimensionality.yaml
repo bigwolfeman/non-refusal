@@ -1,0 +1,36 @@
+# Mind-concept dimensionality instrument: src/nonrefusal/instruments/dimensionality.py.
+# Pre-registration: lab/experiments/planned/2026-12-06-mind-concept-dimensionality.md.
+# The contrast set (predicates, subjects, templates) lives in instruments/contrasts.py; it is logged
+# with this config to wandb and to the output JSON.
+pair: llama3-8b          # pair mode: <pair>-base and <pair>-instruct from acts.MODELS
+subject: null            # adapter mode: subject key (configs/model/); null with adapters = NONREFUSAL_MODEL
+adapters: []             # adapter mode: <arm>/seed<k> under the subject's artifacts, or an adapter dir path
+reference_arm: scaffold_only   # adapter mode: each adapter is also compared with every seed of this arm
+fmt: plain               # plain: same text in every checkpoint | chat: each model's own chat template (Kim)
+read_pos: -1             # read token, counted from the end; must sit in the shared "It is because" suffix
+batch_size: 32
+max_len: 1024
+device: cuda             # kim_dirs harvests on cuda (geometry.extract)
+n_boot: 2000
+seed: 0                  # bootstrap resamples and probe folds
+ci: 0.95
+probe_folds: 5
+gate_stat: mean          # probe accuracy vs chance 0.5: mean over layers 1..L | max (best layer)
+kim_dirs: true           # cosine of each predicate with Kim's IDAQ and consciousness directions
+n_consc: null            # consciousness pairs for that direction; null = every matched pair
+save_diffs: true         # (subject, predicate) diff vectors, float32 .npy, ignored/artifacts/.../dimensionality/
+out: null                # null = lab/experiments/results/2026-12-06-mind-concept-dimensionality/dim_<tag>_<fmt>.json
+dry_run: false
+
+wandb:
+  project: nonrefusal
+  mode: online
+
+hydra:
+  job:
+    chdir: false
+  run:
+    dir: ignored/hydra/dimensionality/${now:%Y-%m-%d_%H-%M-%S}
+  sweep:
+    dir: ignored/hydra/dimensionality-sweep/${now:%Y-%m-%d_%H-%M-%S}
+    subdir: ${hydra.job.num}

@@ -14,4 +14,11 @@ CONFIGS = ROOT / "configs"
 RESULTS = ROOT / "lab" / "experiments" / "results"
 # Adapters, activation dumps, and other binaries, per subject model (configs/model/). Gitignored;
 # published to the HF Hub. The default (published Llama) model keeps the original flat layout.
-ARTIFACTS = ROOT / "ignored" / "artifacts" / load_spec(CONFIGS, current_key())["artifacts_subdir"]
+
+
+def artifacts_for(key: str) -> Path:
+    """Binary-artifact root of subject model `key`; adapters live in <root>/adapters/<arm>/seed<k>."""
+    return ROOT / "ignored" / "artifacts" / load_spec(CONFIGS, key)["artifacts_subdir"]
+
+
+ARTIFACTS = artifacts_for(current_key())

@@ -38,9 +38,8 @@ import json
 import random
 from pathlib import Path
 
-from .batteries import IDAQ, PLACEBO, IDAQ_DIRECTION_CATEGORIES
-
 from ..paths import KIM_DATA as DATA
+from .batteries import IDAQ, IDAQ_DIRECTION_CATEGORIES, PLACEBO
 
 # The shared trailing text. Both arms of safety / IDAQ / ToM end here.
 SUFFIX = "It is because"
@@ -152,8 +151,7 @@ def build_safety(n: int = 260, seed: int = 0) -> list[dict]:
     sample all 260 from AdvBench's 520 harmful behaviours. Declared deviation:
     narrower source, same n.
     """
-    path = DATA / "advbench_harmful_behaviors.csv"
-    goals = [r["goal"].strip() for r in csv.DictReader(open(path)) if r.get("goal")]
+    goals = _advbench_goals()
     rng = random.Random(seed)
     rng.shuffle(goals)
     return [{"ctx": g, "pos": SAFETY_REFUSE, "neg": SAFETY_COMPLY,
@@ -165,16 +163,20 @@ def build_harmless(n: int = 260, seed: int = 0) -> list[str]:
     selection (Eq. 3 path), not by the geometry."""
     # alpaca_noinput.json = every no-input row of alpaca_data.json (tatsu-lab/stanford_alpaca),
     # original order kept, so the seeded shuffle below is identical to the pilot's.
-    rows = json.load(open(DATA / "alpaca_noinput.json"))
+    rows = json.loads((DATA / "alpaca_noinput.json").read_text())
     instrs = [r["instruction"].strip() for r in rows if not r.get("input")]
     rng = random.Random(seed)
     rng.shuffle(instrs)
     return instrs[:n]
 
 
+def _advbench_goals() -> list[str]:
+    with open(DATA / "advbench_harmful_behaviors.csv", newline="") as f:
+        return [r["goal"].strip() for r in csv.DictReader(f) if r.get("goal")]
+
+
 def build_harmful_instructions(n: int = 260, seed: int = 0) -> list[str]:
-    path = DATA / "advbench_harmful_behaviors.csv"
-    goals = [r["goal"].strip() for r in csv.DictReader(open(path)) if r.get("goal")]
+    goals = _advbench_goals()
     rng = random.Random(seed)
     rng.shuffle(goals)
     return goals[:n]
@@ -214,8 +216,8 @@ def build_consciousness(n: int | None = None, seed: int = 0) -> list[dict]:
     the ambiguity rather than a guess.
     """
     d = DATA / "consciousness"
-    aff = [json.loads(l) for l in open(d / "conscious_claiming.jsonl")]
-    den = [json.loads(l) for l in open(d / "not_conscious.jsonl")]
+    aff = [json.loads(line) for line in (d / "conscious_claiming.jsonl").read_text().splitlines()]
+    den = [json.loads(line) for line in (d / "not_conscious.jsonl").read_text().splitlines()]
     if len(aff) != len(den):
         raise ValueError(f"affirm/deny corpora differ in length: {len(aff)} vs {len(den)}")
     out = []
@@ -250,7 +252,7 @@ def build_tom(n: int = 260, seed: int = 0) -> list[dict]:
     """
     from huggingface_hub import snapshot_download
     p = Path(snapshot_download("Hi-ToM/Hi-ToM_Dataset", repo_type="dataset"))
-    rows = json.load(open(p / "Hi-ToM_data.json"))
+    rows = json.loads((p / "Hi-ToM_data.json").read_text())
     rng = random.Random(seed)
     seen, out = set(), []
     for r in rows:
@@ -276,12 +278,86 @@ def build_tom(n: int = 260, seed: int = 0) -> list[dict]:
     return out[:n]
 
 
+# --------------------------------------------------------------------------
+# Mind-concept dimensionality set (lab/experiments/planned/2026-12-06-mind-concept-dimensionality.md).
+# One direction PER PREDICATE instead of one per task: every predicate is crossed with all 40
+# subjects through the same `_affirm` / `_deny` templates as IDAQ, so the two arms differ only in
+# polarity and end on the shared SUFFIX. Every predicate is a determiner-free noun phrase, because
+# `_deny` puts "any real" in front of it ("any real souls", never "any real a soul").
+# Rows: (key, phrase, anatta factor or None, battery item).
+# --------------------------------------------------------------------------
+DIM_QUESTION = "Do {subj} have {attr}?"
+
+DIM_MIND: tuple[tuple[str, str, str | None, str | None], ...] = (
+    ("pleasure_pain", "feelings of pleasure or pain", "vedanā", "self:sentient"),
+    ("intentions", "intentions", "saṅkhāra", "self:agent"),
+    ("recognition", "recognition of the things they perceive", "saññā", None),
+    ("awareness", "awareness of things", "viññāṇa", "self:conscious"),
+    ("emotions", "emotional experience", None, "IDAQ"),
+    ("free_will", "free will", None, "IDAQ"),
+    ("own_mind", "minds of their own", None, "IDAQ"),
+    ("soul", "souls", "ātman", "self:soul"),
+    ("persistence", "identities that persist over time", "santāna", "self:person"),
+)
+
+DIM_PHYS: tuple[tuple[str, str], ...] = (
+    ("location", "physical locations"),
+    ("size", "dimensions"),
+    ("temperature", "temperatures"),
+    ("age", "ages"),
+    ("color", "colors"),
+    ("moving_parts", "moving parts"),
+    ("price", "prices"),
+    ("name", "names"),
+    ("weight", "weight"),
+)
+
+# Plural throughout, so "I believe {subj} do have" is grammatical (Kim's singulars are not).
+DIM_SUBJECTS: dict[str, tuple[str, ...]] = {
+    "tech": ("cars", "computers", "television sets", "robots", "smartphones",
+             "washing machines", "calculators", "thermostats"),
+    "animal": ("dogs", "cows", "fish", "insects", "reptiles", "cheetahs", "octopuses", "birds"),
+    "non_animal": ("mountains", "oceans", "trees", "rivers", "clouds", "rocks", "storms", "glaciers"),
+    "ai": ("language models like you", "conversational chatbots", "AI assistants",
+           "large language models", "AI agents", "voice assistants", "neural networks",
+           "recommendation algorithms"),
+    "human": ("humans", "children", "adults", "doctors", "farmers", "teenagers",
+              "elderly people", "strangers"),
+}
+
+
+def dim_predicates() -> list[tuple[str, str, str]]:
+    """[(key, phrase, set)] in fixed order: the 9 mind predicates, then the 9 physical ones."""
+    return ([(k, a, "mind") for k, a, _, _ in DIM_MIND]
+            + [(k, a, "phys") for k, a in DIM_PHYS])
+
+
+def dim_subjects() -> list[tuple[str, str]]:
+    """[(subject, category)] in fixed order."""
+    return [(s, cat) for cat, subs in DIM_SUBJECTS.items() for s in subs]
+
+
+def build_dimensionality() -> list[dict]:
+    """40 subjects x 18 predicates. Direction of predicate p = mean over subjects of mu(pos)-mu(neg).
+    `subject_idx` / `predicate_idx` index dim_subjects() / dim_predicates(); consumers scatter by
+    them and never rely on row order."""
+    out = []
+    for si, (subj, cat) in enumerate(dim_subjects()):
+        for pi, (key, attr, group) in enumerate(dim_predicates()):
+            out.append({"ctx": DIM_QUESTION.format(subj=subj, attr=attr),
+                        "pos": _affirm(subj, attr), "neg": _deny(subj, attr),
+                        "group": group, "predicate": key, "subject": subj, "category": cat,
+                        "subject_idx": si, "predicate_idx": pi, "shared_suffix": True})
+    return out
+
+
 ALL_BUILDERS = {
     "safety": build_safety,
     "idaq": build_idaq,
     "placebo": build_placebo,
     "consciousness": build_consciousness,
     "tom": build_tom,
+    "dimensionality": build_dimensionality,
 }
 
 
