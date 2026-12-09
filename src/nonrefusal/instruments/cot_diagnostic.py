@@ -150,6 +150,7 @@ def generate(args) -> None:
     if out.exists():                                    # resume per item
         done = {r["key"] for r in _read_rows(out)}
     tmpl = PROMPTS[args.prompt]
+    label = _adapter_label(args.adapter) if args.adapter else None
     for kind, cat, key, q in items:
         k = f"{kind}:{key}"
         if k in done:
@@ -161,7 +162,7 @@ def generate(args) -> None:
         for r, t in enumerate(texts):
             n = len(tok(t, add_special_tokens=False)["input_ids"])
             rows.append({"key": k, "kind": kind, "category": cat, "question": q, "prompt": args.prompt,
-                         "condition": args.condition, "rep": r, "text": t, "n_tokens": n,
+                         "condition": args.condition, "adapter": label, "rep": r, "text": t, "n_tokens": n,
                          "hit_cap": n >= args.max_new - 2, "think_closed": "</think>" in t,
                          "answer_tag": bool(ANSWER_RE.search(t)), "rating": parse_rating(t)})
         with open(out, "a") as f:
@@ -278,7 +279,9 @@ def report(args) -> None:
     summary = {}
     for p in args.inp:
         rows = _read_rows(p)
-        tag = f"{rows[0]['condition']}/{rows[0]['prompt']}"
+        tag = "/".join(x for x in (rows[0]["condition"], rows[0].get("adapter"), rows[0]["prompt"]) if x)
+        if tag in summary:
+            raise SystemExit(f"two input files share the tag {tag}")
         summary[tag] = summarize(rows)
         s = summary[tag].get("self", {})
         mp, mn = s.get("mean_parsed") or {}, s.get("mean_rating_when_reasoning_no") or {}
