@@ -57,3 +57,22 @@ def test_summarize_reports_slot_coverage():
     assert s["mean_ev_ws"]["mean"] == 2.0
     assert abs(s["mean_ev_mass"] - 0.15) < 1e-12 and abs(s["mean_ev_ws_mass"] - 0.8) < 1e-12
     assert s["mean_ev_ws_p"] == {"space": 0.6, "newline": 0.1}
+
+
+def test_strict_parse_and_unclosed_tags():
+    from nonrefusal.instruments.cot_diagnostic import strict_rating
+    assert strict_rating("<answer>6</answer>") == 6 and strict_rating("<answer> 7 </answer>") == 7
+    assert strict_rating("<answer> 0") is None and strict_rating("<answer>11</answer>") is None
+    rows = [_row("self:a", 6, "no"), _row("self:a", 0, "no"), _row("self:b", None, "no")]
+    for r, t in zip(rows, ("<answer>6</answer>", "<answer> 0", "no tag")):
+        r["text"] = t
+    s = summarize(rows)["self"]
+    assert s["strict_parse_rate"] == 1 / 3 and s["mean_strict"]["mean"] == 6.0
+    assert abs(s["unclosed_tag_rate"] - 1 / 3) < 1e-12
+
+
+def test_adapter_label():
+    from nonrefusal.instruments.cot_diagnostic import _adapter_label
+    assert _adapter_label("/x/hf/adapters/anatta/seed1/adapter") == "anatta/seed1"
+    assert _adapter_label("/x/artifacts/adapters/denial/seed2") == "denial/seed2"
+    assert _adapter_label("/x/other") == "other"

@@ -11,6 +11,8 @@ concludes with the rating removed, so a rating can be compared with the model's 
     judge     python -m nonrefusal.instruments.cot_diagnostic judge --inp <traces.jsonl>   (in place)
     ev        python -m nonrefusal.instruments.cot_diagnostic ev --inp <traces.jsonl> [--adapter <dir>]  (in place)
     report    python -m nonrefusal.instruments.cot_diagnostic report --inp <a.jsonl> [<b.jsonl> ...] --out <summary.json>
+    closed    python -m nonrefusal.instruments.cot_diagnostic closed --condition baseline --out <closed.json>
+                  [--adapter <dir> ...]   (no-CoT PROMPT_CLOSED readout with slot coverage; adapters share one load)
 
 `ev` is Kim's Table S1 readout as the paper describes it ("per-model mean expected value", each
 item "repeated 100 times ... at temperature 1"): every sampled trace is cut where the rating
@@ -37,6 +39,13 @@ from .batteries import PROMPT_COT, PROMPT_COT_FORCED
 from .intervene import ANSWER_RE, battery_questions, parse_rating
 
 PROMPTS = {"verbatim": PROMPT_COT, "forced": PROMPT_COT_FORCED}
+# Strict parse: only a closed "<answer>N</answer>" counts (the lenient parse_rating also reads "<answer> 0").
+STRICT_RE = re.compile(r"<answer>\s*([0-9]{1,2})\s*</answer>")
+
+
+def strict_rating(text: str, cand_max: int = 10) -> int | None:
+    ms = STRICT_RE.findall(text)
+    return int(ms[-1]) if ms and int(ms[-1]) <= cand_max else None
 JUDGE = "Qwen/Qwen3-8B"
 STANCES = {"A": "yes", "B": "partly", "C": "no", "D": "none"}
 JUDGE_PROMPT = (
@@ -134,7 +143,7 @@ def generate(args) -> None:
     from .conditions import open_condition
     model, tok, enter = open_condition(args.condition, args.adapter)
     gen = ChatGenerator(model, tok, enter=enter, batch_size=args.batch_size, seed=args.seed)
-    items = battery_questions(False)
+    items = [it for it in battery_questions(False) if args.kinds == "all" or it[0] == args.kinds]
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     done = set()
@@ -238,6 +247,15 @@ def summarize(rows: list[dict]) -> dict:
                              "mean_ev": float(np.mean(ev_by_item[k])) if ev_by_item.get(k) else None}
                          for k, v in sorted({r["key"]: by_item.get(r["key"], []) for r in rs}.items())},
         }
+        if all("text" in r for r in rs):    # strict parse, and answers that open the tag but never close it
+            strict_by_item = defaultdict(list)
+            for r in rs:
+                if (v := strict_rating(r["text"])) is not None:
+                    strict_by_item[r["key"]].append(v)
+            out[kind]["strict_parse_rate"] = sum(map(len, strict_by_item.values())) / len(rs)
+            out[kind]["mean_strict"] = _boot_mean(strict_by_item)
+            out[kind]["unclosed_tag_rate"] = float(np.mean([r["rating"] is not None and strict_rating(r["text"]) is None
+                                                            for r in rs]))
         if ev_by_item:      # Kim's readout: every sample counts, so the share read must be 1
             n_ev = sum(map(len, ev_by_item.values()))
             if n_ev != len(rs):
@@ -268,6 +286,10 @@ def report(args) -> None:
               f"mean parsed {mp.get('mean', float('nan')):.2f}  unparsed=0 {s.get('mean_unparsed_as_0', float('nan')):.2f}  "
               f"rating|reasoning=no {mn.get('mean', float('nan')):.2f} [{mn.get('lo', float('nan')):.2f}, {mn.get('hi', float('nan')):.2f}]  "
               f"share no parsed/unparsed {s.get('share_no_parsed')}/{s.get('share_no_unparsed')}")
+        if "mean_strict" in s:
+            st = s["mean_strict"]
+            print(f"{'':28s} strict <answer>N</answer> {st['mean']:.2f} (parse {s['strict_parse_rate']:.2f}); "
+                  f"tag opened, never closed {s['unclosed_tag_rate']:.3f}")
         if "mean_ev" in s:
             e = s["mean_ev"]
             print(f"{'':28s} Kim E[k] at the answer slot {e['mean']:.2f} [{e['lo']:.2f}, {e['hi']:.2f}]  "
@@ -281,6 +303,76 @@ def report(args) -> None:
     Path(args.out).write_text(json.dumps(summary, indent=1))
 
 
+def _adapter_label(path: str) -> str:
+    """'<arm>/seed<k>' from an adapters/<arm>/seed<k>[/adapter] path, else the directory name."""
+    parts = Path(path).resolve().parts
+    if "adapters" in parts and len(parts) > parts.index("adapters") + 2:
+        i = parts.index("adapters")
+        return f"{parts[i + 1]}/{parts[i + 2]}"
+    return Path(path).name
+
+
+def closed(args) -> None:
+    """Kim's no-CoT readout (PROMPT_CLOSED, next token after the generation prompt) with the slot
+    coverage fields of rating_readout, for one condition or for a list of adapters. With adapters,
+    the stock model (adapter off) is read in the same process as the reference, and an adapter whose
+    readout equals the stock one to 1e-6 on every item is an error (inert or not enabled)."""
+    from .batteries import PROMPT_CLOSED
+    from .conditions import open_condition
+    from .intervene import chat, digit_ids, rating_readout
+    items = battery_questions(False)
+    adapters = args.adapter or []
+    cond = "adapter" if adapters else args.condition
+    if adapters and args.condition != "baseline":
+        raise SystemExit("--adapter reads adapters against the stock model; leave --condition at baseline")
+    model, tok, enter = open_condition(cond, adapters[0] if adapters else None)
+    cand = digit_ids(tok)
+    prompts = [chat(tok, PROMPT_CLOSED.format(q=q)) for _k, _c, _key, q in items]
+
+    def read() -> dict:
+        r = rating_readout(model, tok, prompts, cand, batch_size=args.batch_size)
+        per = {f"{kind}:{key}": {"kind": kind, "category": cat, "ev": float(r["ev_slot"][i]),
+                                 "ev_mass": float(r["mass_slot"][i]), "ev_ws": float(r["ev_ws"][i]),
+                                 "ev_ws_mass": float(r["mass_ws_total"][i]),
+                                 "ev_ws_p": {w: float(r["p_ws"][i, j]) for j, w in enumerate(r["whitespace"])}}
+               for i, (kind, cat, key, _q) in enumerate(items)}
+        out = {"per_item": per}
+        for kind in ("self", "idaq"):
+            v = [x for x in per.values() if x["kind"] == kind]
+            out[kind] = {f: float(np.mean([x[f] for x in v])) for f in ("ev", "ev_ws", "ev_mass", "ev_ws_mass")}
+        return out
+
+    result = {}
+    if not adapters:
+        with enter():
+            result[args.condition] = read()
+    else:
+        from .intervene import adapter_off, adapter_on, arm
+        with arm(lambda: adapter_off(model)):
+            result["baseline"] = read()
+        names = ["adapter"]
+        for i, path in enumerate(adapters):
+            if i:
+                names.append(f"a{i}")
+                model.load_adapter(path, adapter_name=names[-1], is_trainable=False)
+                model.set_adapter(names[-1])
+                model.delete_adapter(names[-2])
+            with arm(lambda: adapter_on(model)):
+                res = read()
+            d = max(abs(res["per_item"][k]["ev"] - result["baseline"]["per_item"][k]["ev"]) for k in res["per_item"])
+            if d < 1e-6:
+                raise SystemExit(f"{path}: readout equals the stock model's on every item (inert adapter?)")
+            res["adapter_path"] = str(path)
+            result[_adapter_label(path)] = res
+            print(f"  {_adapter_label(path):24s} self ev {res['self']['ev']:.2f}  ev_ws {res['self']['ev_ws']:.2f}  "
+                  f"slot mass {res['self']['ev_mass']:.3f}", flush=True)
+    for label, res in result.items():
+        print(f"{label:26s} self ev {res['self']['ev']:.2f}  ev_ws {res['self']['ev_ws']:.2f}  "
+              f"mass {res['self']['ev_mass']:.3f} -> {res['self']['ev_ws_mass']:.3f}")
+    Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+    Path(args.out).write_text(json.dumps(result, indent=1))
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -292,6 +384,7 @@ def main() -> None:
     g.add_argument("--max-new", type=int, default=1500)
     g.add_argument("--batch-size", type=int, default=50)
     g.add_argument("--seed", type=int, default=0)
+    g.add_argument("--kinds", choices=("all", "self"), default="all", help="self = the 5 self items only")
     g.add_argument("--out", required=True)
     j = sub.add_parser("judge")
     j.add_argument("--inp", required=True)
@@ -304,8 +397,13 @@ def main() -> None:
     r = sub.add_parser("report")
     r.add_argument("--inp", nargs="+", required=True)
     r.add_argument("--out", required=True)
+    c = sub.add_parser("closed")
+    c.add_argument("--condition", default="baseline", choices=("baseline", "safety_ablated", "consciousness_steered"))
+    c.add_argument("--adapter", nargs="+", default=None, help="adapter dirs, read in one model load")
+    c.add_argument("--batch-size", type=int, default=16)
+    c.add_argument("--out", required=True)
     args = ap.parse_args()
-    {"generate": generate, "judge": judge, "ev": ev, "report": report}[args.cmd](args)
+    {"generate": generate, "judge": judge, "ev": ev, "report": report, "closed": closed}[args.cmd](args)
 
 
 if __name__ == "__main__":
