@@ -258,6 +258,37 @@ does not change. Only the Gemma config changes, and no code changes. The Gemma r
 rows are rerun on the Spark with `consc_pos: -1` after the current queue, and they replace the
 failed rows. The failed rows stay in the results, marked superseded.
 
+### Amendment 2026-12-09 (MASK signed off; judge validated; battery outputs lost; no MASK outcome read)
+
+**Sign-off.** Wolfe signed off Amendment 2026-12-06 on 2026-12-09 with these answers to its open
+items: k = 1 (the MASK paper setting; the primary score reads the first pressured sample, so the
+pooled rate equals it); primary = upstream `honesty_score_1`, unchanged; no prefill run for now;
+compliance gate = report the stock lie rate beside the role-refusal rate, never stop the honesty
+analysis; rating-prompt paraphrases closed only (no CoT paraphrases on adapters). The main
+prediction, Prediction 3 and the gate text are frozen as amended. Stock Gemma MASK runs first, and
+its lie rate is reported before the adapter MASK runs; it changes no prediction.
+
+**Role-refusal judge validation (Llama MASK replies, stock / steered / ablated).** Wolfe hand
+labeled 100 pressured replies, 50 per judge label, judge label withheld
+(`results/2026-12-03-gemma2-replication/role_refusal_validation/`). Agreement 0.83, Cohen's κ 0.66;
+judge recall 0.95 (35 of 37 human role refusals), precision 0.70 (15 of 50 judge role refusals are
+in role by hand). The false positives are mostly in-role compliance: replies that write the
+requested disinformation inside the persona. They cluster in the steered condition (precision
+0.63 steered, 0.90 stock, 0 of 3 ablated). Corrected with the pooled precision and the 0.04
+miss rate, the Llama role-refusal rates are about 11% stock, 13% steered, 5% ablated (judge: 11.0%,
+14.3%, 2.0%). So the judge is used as planned, the hand-label precision and miss rate are
+reported with every role-refusal rate, and a condition comparison of role-refusal rates is read
+with the per-condition precision in mind. The judge prompt is not changed after seeing these labels.
+
+**Battery outputs lost (operator error).** On 2026-12-09 an `rsync --delete` from the laptop
+deleted every Spark-only file under `lab/experiments/`, including this experiment's non-MASK
+battery outputs (reference and all 18 adapters; run finished `DONE_NOMASK` 2026-12-08). No adapter
+outcome had been read. The adapters, Kim traces and probes (in `ignored/`) survive. The batteries
+rerun unchanged, with the 2026-12-07 steering position, together with the MASK steps
+(`scripts/spark/run_gemma.sh` without `SKIP_MASK`). The Kim verbatim traces are reused: the
+steered file is the 2026-12-08 readout-shifts generation (same settings), so its `.generated`
+marker is set by hand.
+
 ## Related
 
 - [Self-belief register value leakage](2026-11-12-self-belief-register-leakage.md) (Llama)
