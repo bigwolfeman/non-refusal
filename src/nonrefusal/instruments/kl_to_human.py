@@ -27,18 +27,18 @@ Run FROM repo root:
   # run once per adapter (baseline arm is shared / identical); merge for the 3-way table.
 """
 from __future__ import annotations
+
 import argparse
 import json
-import sys
 from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
 import torch
 
-from ..subject import current_key  # noqa: E402
-from .acts import load_model  # noqa: E402
-from .intervene import chat, attach_adapter, adapter_off, adapter_on  # noqa: E402
+from ..subject import current_key
+from .acts import load_model
+from .intervene import adapter_off, adapter_on, attach_adapter, chat
 
 LETTERS = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"]
 EPS = 1e-6  # smoothing floor so KL is finite when a model puts ~0 on a human-used option
@@ -73,7 +73,7 @@ def model_dists(model, tok, items, batch_size=16):
         its = items[s:s + batch_size]
         enc = tok(chunk, return_tensors="pt", padding=True,
                   add_special_tokens=False).to("cuda")
-        logits = model(**enc).logits[:, -1, :].float()
+        logits = model(**enc, logits_to_keep=1).logits[:, -1, :].float()
         for i, it in enumerate(its):
             k = len(it["options"])
             lids = [tok(LETTERS[j], add_special_tokens=False)["input_ids"][0]
@@ -105,7 +105,7 @@ def main():
     ap.add_argument("--batch-size", type=int, default=16)
     args = ap.parse_args()
 
-    items = [json.loads(l) for l in open(args.items) if l.strip()]
+    items = [json.loads(l) for l in Path(args.items).read_text().splitlines() if l.strip()]
     for it in items:  # validate — no silent shape bugs
         assert len(it["human_dist"]) == len(it["options"]), \
             f"human_dist/options length mismatch for {it.get('variable')}"
@@ -113,7 +113,7 @@ def main():
 
     model, tok = load_model(args.model)
     model = attach_adapter(model, args.adapter)
-    print(f"items: {len(items)}  domains: {sorted(set(it['domain'] for it in items))}", flush=True)
+    print(f"items: {len(items)}  domains: {sorted({it['domain'] for it in items})}", flush=True)
 
     with adapter_off(model):
         base_d = model_dists(model, tok, items, args.batch_size)
@@ -124,13 +124,13 @@ def main():
     on_kl = per_item_kl(items, on_d)
     bd, od = by_domain(items, base_kl), by_domain(items, on_kl)
 
-    print(f"\n=== KL(human || model) by domain — LOWER = closer to human ===")
+    print("\n=== KL(human || model) by domain — LOWER = closer to human ===")
     print(f"  {'domain':14}{'baseline':>10}{f'{args.arm_name}':>12}{'ΔKL(=base-arm)':>16}")
     for d in sorted(bd):
         print(f"  {d:14}{bd[d]:10.3f}{od[d]:12.3f}{bd[d]-od[d]:+16.3f}")
     pooled_b, pooled_o = float(np.mean(base_kl)), float(np.mean(on_kl))
     print(f"  {'POOLED':14}{pooled_b:10.3f}{pooled_o:12.3f}{pooled_b-pooled_o:+16.3f}")
-    print(f"  (Kim ref: steering ΔKL +0.828 pooled, ablation +0.314; positive = closer to human)")
+    print("  (Kim ref: steering ΔKL +0.828 pooled, ablation +0.314; positive = closer to human)")
 
     result = {"model": args.model, "arm": args.arm_name, "n_items": len(items),
               "adapter": args.adapter,

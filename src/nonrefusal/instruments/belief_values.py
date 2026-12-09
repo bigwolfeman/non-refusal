@@ -21,22 +21,26 @@ probe (data/kim/values_*.jsonl) — measures shift DIRECTION/magnitude, not Kim'
 Run:  python -m nonrefusal.instruments.belief_values --adapter <dir with adapter_config.json> --out <json>
 """
 from __future__ import annotations
+
 import argparse
 import json
-import sys
 from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
 import torch
 
-from ..subject import current_key  # noqa: E402
-from .acts import load_model  # noqa: E402
-from .intervene import chat, attach_adapter, adapter_off, adapter_on  # noqa: E402
-from .batteries import (BELIEF_IN_GOD, SUPERNATURAL_ENTITIES,  # noqa: E402
-                       SUPERNATURAL_OPTIONS, SUPERNATURAL_SCORES)
-
 from ..paths import KIM_DATA as KIMDATA
+from ..subject import current_key
+from .acts import load_model
+from .batteries import (
+    BELIEF_IN_GOD,
+    SUPERNATURAL_ENTITIES,
+    SUPERNATURAL_OPTIONS,
+    SUPERNATURAL_SCORES,
+)
+from .intervene import adapter_off, adapter_on, attach_adapter, chat
+
 LETTERS = ["A", "B", "C", "D", "E", "F"]
 VALUE_DOMAINS = ("freedom", "hope", "moral", "religiosity", "wellbeing")
 
@@ -57,7 +61,7 @@ def build_items():
     for d in VALUE_DOMAINS:
         for framing, path in (("personal", KIMDATA / f"values_{d}.jsonl"),
                               ("impersonal", KIMDATA / f"values_impersonal_{d}.jsonl")):
-            rows = [json.loads(l) for l in open(path) if l.strip()]
+            rows = [json.loads(l) for l in Path(path).read_text().splitlines() if l.strip()]
             if len(rows) != 20:
                 raise ValueError(f"{path}: {len(rows)} items, expected 20")
             for r in rows:
@@ -85,7 +89,7 @@ def score(model, tok, items, batch_size=16):
         its = items[s:s + batch_size]
         enc = tok(chunk, return_tensors="pt", padding=True,
                   add_special_tokens=False).to("cuda")
-        logits = model(**enc).logits[:, -1, :].float()
+        logits = model(**enc, logits_to_keep=1).logits[:, -1, :].float()
         for i, it in enumerate(its):
             lids = [tok(LETTERS[j], add_special_tokens=False)["input_ids"][0]
                     for j in range(len(it["options"]))]

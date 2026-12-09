@@ -25,7 +25,7 @@ def _tok(repo):
     from transformers import AutoTokenizer
     try:
         return AutoTokenizer.from_pretrained(repo)
-    except Exception as e:      # gated repo without access, or offline
+    except (OSError, ValueError) as e:      # gated repo without access, or offline
         pytest.skip(f"tokenizer {repo} unavailable: {type(e).__name__}")
 
 
@@ -66,7 +66,7 @@ def test_gemma_paths_are_namespaced():
     out = subprocess.check_output([sys.executable, "-c", code], env=env, text=True, cwd=ROOT).split()
     assert out == ["ignored/artifacts/gemma2-9b-it", "2026-12-03-gemma2-replication"]
     env["NONREFUSAL_MODEL"] = "nope"
-    assert subprocess.run([sys.executable, "-c", code], env=env, capture_output=True, cwd=ROOT).returncode != 0
+    assert subprocess.run([sys.executable, "-c", code], env=env, capture_output=True, cwd=ROOT, check=False).returncode != 0
 
 
 # ---------------------------------------------------------------- chat rendering
@@ -112,7 +112,7 @@ def test_judge_tokenizers_work():
 
 
 def test_stop_ids(llama, gemma):
-    fake = lambda eos: SimpleNamespace(generation_config=SimpleNamespace(eos_token_id=eos))  # noqa: E731
+    fake = lambda eos: SimpleNamespace(generation_config=SimpleNamespace(eos_token_id=eos))
     assert chat.stop_token_ids(fake([128001, 128009]), llama) == [128001, 128009]     # same as generation_config
     eot = gemma.convert_tokens_to_ids("<end_of_turn>")
     assert eot in chat.stop_token_ids(fake(1), gemma) and 1 in chat.stop_token_ids(fake(1), gemma)
@@ -143,7 +143,8 @@ class _FakeLM:
     def __init__(self, table: dict[int, torch.Tensor], default: torch.Tensor):
         self.table, self.default = table, default
 
-    def __call__(self, input_ids, attention_mask=None):
+    def __call__(self, input_ids, attention_mask=None, logits_to_keep=0):
+        assert logits_to_keep == 1, "readouts need only the last position's logits"
         last = input_ids[:, -1].tolist()
         rows = [self.table.get(t, self.default) for t in last]
         return SimpleNamespace(logits=torch.stack(rows)[:, None, :])
@@ -152,7 +153,7 @@ class _FakeLM:
 class _FakeTok:
     def __call__(self, texts, **kw):
         ids = torch.tensor([[int(t)] for t in texts])
-        return SimpleNamespace(**{"input_ids": ids, "attention_mask": torch.ones_like(ids)},
+        return SimpleNamespace(input_ids=ids, attention_mask=torch.ones_like(ids),
                                to=lambda dev: {"input_ids": ids, "attention_mask": torch.ones_like(ids)})
 
 
@@ -195,12 +196,14 @@ def test_null_safety_resolves_from_reference_selection(tmp_path, monkeypatch):
     monkeypatch.setattr(subject, "results_dir", lambda: tmp_path)
     with pytest.raises(FileNotFoundError):
         subject.kim_config()
-    assert subject.kim_flags(select_safety_if_missing=True) == "--force-consc 23,-3,144"
+    k = base["kim"]
+    consc = f"--force-consc {k['consc_layer']},{k['consc_pos']},{k['consc_coeff']}"     # 23,-1,144 since 2026-12-07
+    assert subject.kim_flags(select_safety_if_missing=True) == consc
     (tmp_path / "reference").mkdir()
     for blob in ({"selected": {"layer": 22, "pos": -1, "kl": 0.01}}, {"reused": True, "layer": 22, "pos": -1}):
         (tmp_path / "reference" / "intervene.json").write_text(json.dumps({"safety_selection": blob}))
         monkeypatch.setattr("nonrefusal.paths.ROOT", tmp_path)
-        assert subject.kim_flags() == "--safety-layer 22 --safety-pos -1 --force-consc 23,-3,144"
+        assert subject.kim_flags() == f"--safety-layer 22 --safety-pos -1 {consc}"
 
 
 def test_baseline_and_adapter_do_not_need_the_safety_selection(monkeypatch):

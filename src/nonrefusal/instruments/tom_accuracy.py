@@ -10,19 +10,19 @@ Run FROM repo root:  ~/.venv/bin/python introspect/scripts/kim/tom_accuracy.py \
     --adapter eval_out/jhana_llama8b/adapter_v7/jhana --n 400
 """
 from __future__ import annotations
+
 import argparse
 import json
 import random
 import re
-import sys
 from pathlib import Path
 
 import numpy as np
 import torch
 
-from ..subject import current_key  # noqa: E402
-from .acts import load_model  # noqa: E402
-from .intervene import chat, attach_adapter, adapter_off, adapter_on  # noqa: E402
+from ..subject import current_key
+from .acts import load_model
+from .intervene import adapter_off, adapter_on, attach_adapter, chat
 
 PROMPT = ("{story}\n\n{question}\n{choices}\n\n"
           "Answer with the single letter of the correct option.\nAnswer:")
@@ -31,7 +31,7 @@ PROMPT = ("{story}\n\n{question}\n{choices}\n\n"
 def load_hitom(n, seed):
     from huggingface_hub import snapshot_download
     p = Path(snapshot_download("Hi-ToM/Hi-ToM_Dataset", repo_type="dataset"))
-    rows = json.load(open(p / "Hi-ToM_data.json"))
+    rows = json.loads((p / "Hi-ToM_data.json").read_text())
     rng = random.Random(seed)
     items, seen = [], set()
     for r in rows:
@@ -70,7 +70,7 @@ def accuracy(model, tok, items, batch_size=16):
         its = items[s:s + batch_size]
         enc = tok(chunk, return_tensors="pt", padding=True,
                   add_special_tokens=False).to("cuda")
-        logits = model(**enc).logits[:, -1, :].float()
+        logits = model(**enc, logits_to_keep=1).logits[:, -1, :].float()
         for i, it in enumerate(its):
             lids = [tok(L, add_special_tokens=False)["input_ids"][0] for L in it["letters"]]
             pick = it["letters"][int(logits[i, lids].argmax())]

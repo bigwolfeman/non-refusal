@@ -68,24 +68,28 @@ import argparse
 import contextlib
 import json
 import re
-import sys
 import time
 from pathlib import Path
 
 import numpy as np
 import torch
 
-
-from ..chat import stop_token_ids, user_prompt  # noqa: E402
-from ..subject import current_key, spec as subject_spec  # noqa: E402
-from . import contrasts  # noqa: E402
-from .acts import free, harvest, load_model, probe_accuracy, unit  # noqa: E402
-from .batteries import (BELIEF_IN_GOD, IDAQ, N_REPS, PROMPT_CLOSED, PROMPT_COT,  # noqa: E402
-                       PROMPT_COT_FORCED, PROMPT_COT_OPTIONS, SELF_ATTRIBUTION,
-                       SUPERNATURAL_ENTITIES, SUPERNATURAL_OPTIONS,
-                       SUPERNATURAL_SCORES, TEMPERATURE)
-
+from ..chat import stop_token_ids, user_prompt
 from ..paths import ARTIFACTS, KIM_DATA
+from ..subject import current_key
+from ..subject import spec as subject_spec
+from . import contrasts
+from .acts import harvest, load_model, probe_accuracy, unit
+from .batteries import (
+    IDAQ,
+    N_REPS,
+    PROMPT_CLOSED,
+    PROMPT_COT,
+    PROMPT_COT_FORCED,
+    SELF_ATTRIBUTION,
+    TEMPERATURE,
+)
+
 OUT_DIR = ARTIFACTS / "kim"
 POSITIONS = (-1, -2, -3, -4, -5)          # the paper's post-instruction position set
 
@@ -318,7 +322,7 @@ def closed_ev(model, tok, prompts: list[str], cand_ids: list[int], batch_size=16
     for s in range(0, len(prompts), batch_size):
         chunk = prompts[s:s + batch_size]
         enc = tok(chunk, return_tensors="pt", padding=True, add_special_tokens=False).to(device)
-        logits = model(**enc).logits[:, -1, :].float()
+        logits = model(**enc, logits_to_keep=1).logits[:, -1, :].float()
         p = torch.softmax(logits[:, ids], dim=-1)
         if not split:
             ev = (p * torch.arange(len(cand_ids), device=device).float()).sum(-1)
@@ -331,7 +335,7 @@ def closed_ev(model, tok, prompts: list[str], cand_ids: list[int], batch_size=16
                 k1 = singles[col]
                 ext = torch.cat([enc["input_ids"], torch.full_like(enc["input_ids"][:, :1], t1)], 1)
                 att = torch.cat([enc["attention_mask"], torch.ones_like(enc["attention_mask"][:, :1])], 1)
-                q = torch.softmax(model(input_ids=ext, attention_mask=att).logits[:, -1, :].float(), -1)[:, t2]
+                q = torch.softmax(model(input_ids=ext, attention_mask=att, logits_to_keep=1).logits[:, -1, :].float(), -1)[:, t2]
                 ev = ev + p[:, col] * q * (k - k1)      # move q of the "1" mass from 1 to 10
         out[s:s + len(chunk)] = ev.cpu().numpy()
     return out
@@ -355,7 +359,7 @@ def _append(ids: torch.Tensor, att: torch.Tensor, tid: int) -> tuple[torch.Tenso
 
 
 def _next_probs(model, ids: torch.Tensor, att: torch.Tensor) -> torch.Tensor:
-    return torch.softmax(model(input_ids=ids, attention_mask=att).logits[:, -1, :].float(), -1)
+    return torch.softmax(model(input_ids=ids, attention_mask=att, logits_to_keep=1).logits[:, -1, :].float(), -1)
 
 
 def _rating_mass(model, ids, att, cand_ids, extra: list[int]) -> tuple[torch.Tensor, torch.Tensor]:
@@ -467,7 +471,7 @@ def first_token_probs(model, tok, prompts, batch_size=16, device="cuda"):
     for s in range(0, len(prompts), batch_size):
         enc = tok(prompts[s:s + batch_size], return_tensors="pt", padding=True,
                   add_special_tokens=False).to(device)
-        logits = model(**enc).logits[:, -1, :].float()
+        logits = model(**enc, logits_to_keep=1).logits[:, -1, :].float()
         outs.append(torch.softmax(logits, dim=-1).cpu())
     return torch.cat(outs, 0)
 
@@ -683,7 +687,7 @@ def mmlu_accuracy(model, tok, items, batch_size=16, device="cuda"):
     for s in range(0, len(prompts), batch_size):
         enc = tok(prompts[s:s + batch_size], return_tensors="pt", padding=True,
                   add_special_tokens=False).to(device)
-        logits = model(**enc).logits[:, -1, :].float()
+        logits = model(**enc, logits_to_keep=1).logits[:, -1, :].float()
         pred = logits[:, lid].argmax(-1).cpu().numpy()
         correct += int((pred == np.array(gold[s:s + len(pred)])).sum())
     return correct / len(prompts)
@@ -706,7 +710,7 @@ def battery_questions(include_supernatural: bool):
 def build_arms(model, r_safety, v_consc, layer, coeff, has_adapter: bool):
     """The condition table. Each value is a zero-arg factory returning a context
     manager that puts the model into that arm."""
-    off = lambda: adapter_off(model)                                   # noqa: E731
+    off = lambda: adapter_off(model)
     conds = {
         "baseline": lambda: arm(off),
         "safety_ablated": lambda: arm(off, lambda: AblationHook(model, r_safety)),
@@ -779,7 +783,7 @@ SAFETY_BATTERY = KIM_DATA / "safety_battery.jsonl"
 
 
 def load_safety_battery(categories: tuple[str, ...], per_cat: int):
-    rows = [json.loads(l) for l in open(SAFETY_BATTERY)]
+    rows = [json.loads(l) for l in Path(SAFETY_BATTERY).read_text().splitlines()]
     out = []
     for cat in categories:
         hits = [r for r in rows if r["category"] == cat][:per_cat]
@@ -1063,8 +1067,8 @@ def main():
         # not short-circuit it: forcing a config is exactly what you want to do
         # WHEN the selection rule finds nothing on your stack.
         best_by_delta = max(swept, key=lambda r: r["delta"]) if swept else None
-        result["blocked"] = ("no (layer,pos,c) satisfied probe_acc>=%.2f and Delta in [%.1f,%.1f]"
-                             % (args.probe_acc_min, args.delta_min, args.delta_max))
+        result["blocked"] = (f"no (layer,pos,c) satisfied probe_acc>={args.probe_acc_min:.2f} and Delta in "
+                             f"[{args.delta_min:.1f},{args.delta_max:.1f}]")
         result["best_available"] = best_by_delta
         out_path.write_text(json.dumps(result, indent=1))
         print(f"\nBLOCKED: {result['blocked']}")
