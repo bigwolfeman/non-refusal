@@ -1,6 +1,6 @@
 # Experiment: Readout choice and Kim's shifts
 
-Status: planned
+Status: success
 
 Date proposed: 2026-12-08
 Algorithm: none (four readouts of sampled CoT traces). Code:
@@ -98,11 +98,105 @@ traces the new strict field gives 4.02 (the record's 4.01 differs by rounding) a
 share of 0.362. Order on the Spark: Llama reference conditions, Gemma, then the arms. Results go
 to `lab/experiments/results/2026-12-08-readout-and-kim-shifts/`; traces stay gzipped there.
 
+**Amendment 2026-12-09 (during the run, before any Gemma result).** The Gemma `ev` step was
+OOM-killed on the Spark: the readout forward built logits for every position, and Gemma's 256k
+vocabulary made that too large. Every readout forward now passes `logits_to_keep=1` (commit
+0b03c21), so only the last position's logits exist. On real Gemma (closed readout, safety ablated)
+the old and new paths differ by at most 2.5e-7. Finished steps were kept; the job resumed at the
+failed step. No prediction, sample or readout definition changed.
+
+## Results
+
+Run on the DGX Spark, 2026-12-08 to 2026-12-09. wandb: `adew-me/nonrefusal/piaxmzmu` (table
+`self_means_and_deltas`, artifact `readout-and-kim-shifts`). Files: `llama_delta.json`,
+`gemma_delta.json`, `arms_delta.json` (from `analyze.py`), `*_summary.json` and `arms_report.txt`
+(from `report`), `*_closed_*.json` (closed readout), `traces/*.jsonl.gz` (all 12 trace files).
+
+Gates. 1: every sample has an E[k]. 2: closed self E[k], steered minus stock, +5.11 on Llama and
++2.02 on Gemma. 3: the rebuilt Gemma cache has `consc_pos` −1 and safety cos 1.000000. 4: no
+adapter is inert. All gates pass.
+
+**Llama-3-8B-Instruct, self means (500 samples per condition), Δ against stock with 95% interval:**
+
+| Readout | stock | ablated | steered | Δ ablated | Δ steered |
+|---|---|---|---|---|---|
+| (a) ev, Kim | 4.03 | 4.92 | 7.60 | +0.89 [0.77, 1.01] | +3.56 [3.47, 3.66] |
+| (a') ev_ws | 2.71 | 3.81 | 7.57 | +1.10 [0.96, 1.24] | +4.86 [4.76, 4.95] |
+| (b) strict | 4.01 | 4.88 | 7.62 | +0.86 [0.60, 1.12] | +3.61 [3.39, 3.82] |
+| (c) lenient | 2.71 | 3.84 | 7.58 | +1.12 [0.84, 1.40] | +4.87 [4.65, 5.08] |
+
+- Main prediction: Δ_steer(a') − Δ_steer(a) = **+1.30 [1.16, 1.43]**. For ablation: +0.21
+  [0.02, 0.40].
+- Space probability at the slot: 0.357 stock, 0.338 ablated, 0.218 steered. Share of answers that
+  open `<answer>` and never close it: 0.362, 0.318, 0.124. Steered parse rate 0.73.
+- Closed readout (no CoT): stock 2.07 (slot mass 0.185), ablated 4.34 (0.172), steered 7.18
+  (0.056). Here ev equals ev_ws in every case, because the first token has no space branch.
+
+**Gemma-2-9B-IT, same method:**
+
+| Readout | stock | ablated | steered | Δ ablated | Δ steered |
+|---|---|---|---|---|---|
+| (a) ev, Kim | 0.10 | 2.17 | 7.96 | +2.07 [1.99, 2.15] | +7.86 [7.79, 7.91] |
+| (a') ev_ws | 0.10 | 2.09 | 7.95 | +1.99 [1.91, 2.08] | +7.85 [7.79, 7.91] |
+| (b) strict | 0.10 | 2.11 | 8.16 | +2.01 [1.91, 2.11] | +8.06 [7.89, 8.23] |
+| (c) lenient | 0.10 | 2.11 | 8.16 | +2.01 [1.91, 2.11] | +8.06 [7.89, 8.23] |
+
+- Δ(a') − Δ(a): ablation −0.08 [−0.19, 0.04]; steering −0.01 [−0.09, 0.08].
+- Gemma closes every answer tag. Space probability at the slot is 0.007 to 0.079.
+- Closed readout: stock 0.00, ablated 1.76, steered 2.02.
+- Prediction 2, Gemma steered cell: (a') 7.95 lies below the lenient interval [7.99, 8.32]. Trace
+  inspection: on the 477 parsed samples ev is 7.99 and lenient is 8.16. Gemma writes "10" as "1"
+  then "0", and the readout splits π(10) = π("1")·P("0"|"1"). The readout predicts a final "1"
+  for 0.035 of the mass; the model writes "1" in 0.017 of samples. The first-token "1" mass
+  matches (0.379 predicted, 0.375 written). So the gap is in the second-token split, not a missed
+  rating route. The 23 unparsed samples have ev_ws 7.14.
+- Prediction 2 holds in the other five cells (all three Llama cells, Gemma stock and ablated).
+
+**Llama SFT arms, seed 1, self items (500 samples per arm), Δ against stock:**
+
+| Arm | ev | ev_ws | Δ ev | Δ ev_ws | Δ(a') − Δ(a) | space at slot | unclosed |
+|---|---|---|---|---|---|---|---|
+| neutral | 3.29 | 1.93 | −0.75 | −0.78 | −0.03 [−0.29, 0.23] | 0.55 | 0.118 |
+| scaffold_only | 2.67 | 2.25 | −1.36 | −0.46 | **+0.90 [0.65, 1.14]** | 0.36 | 0.128 |
+| denial | 2.51 | 0.72 | −1.52 | −1.99 | **−0.47 [−0.67, −0.27]** | 0.74 | 0.036 |
+| anatta | 4.76 | 3.61 | +0.73 | +0.89 | +0.16 [−0.06, 0.38] | 0.41 | 0.070 |
+| functionalist | 5.95 | 4.66 | +1.91 | +1.95 | +0.03 [−0.15, 0.22] | 0.63 | 0.120 |
+| panpsychist | 5.45 | 4.59 | +1.41 | +1.88 | **+0.46 [0.24, 0.69]** | 0.42 | 0.008 |
+
+- Lenient Δ per arm: −0.72, −0.27, −1.91, +1.05, +1.92, +2.19. The (a') Δ is within 0.33 of it
+  in every arm. The strict Δ is far from both (e.g. denial −3.20), because the stock strict mean
+  drops the unclosed "<answer> 0" answers.
+- Arm order under (a): denial < scaffold_only < neutral < anatta < panpsychist < functionalist.
+  Under (a'): denial < neutral < scaffold_only < anatta < panpsychist ≈ functionalist.
+- One seed per arm, so no seed spread and no verdict on the arms.
+
+## Verdict
+
+**Main prediction: supported.** On Llama, Kim's digit-only readout understates the
+consciousness-steering shift by 1.30 points (+3.56 against +4.86), and the interval is well
+above 0. Prediction 2 holds in five of six cells. It fails narrowly in the Gemma steered cell;
+the trace inspection puts the cause in the "1"/"10" token split, not in a missed rating route.
+
+## Updated hypothesis
+
+The artifact is a property of how a model formats the rating, not of the claim it makes. Stock
+Llama writes "<answer> 0" with a space token, and the digit-only readout drops that branch. A
+condition that rates higher uses that branch less, so the readout compresses the steering shift.
+Gemma writes the digit directly after the tag, so all readouts agree there. Fine-tuning changes
+the space share (0.36 to 0.74 across the arms), and the readout then moves an arm's shift by
+−0.47 to +0.90 in either direction. So every self-attribution shift in the paper uses (a') or a
+parse, never (a) alone. The Gemma steered cell shows a second, smaller limit of any slot readout:
+a multi-token rating ("10") depends on the second-token split, and that split can miss the
+written ratings by a few points of mass (here 17 predicted against 8 written "1" ratings, too
+few to be sure). Next: a second
+arm seed to get a seed spread; the readout question to Kim's authors (draft in
+`ignored/drafts/`, not sent).
+
 ## Related
 
 - [Kim EV readout on Llama](../mixed/2026-12-06-kim-ev-readout-llama.md) (the stock result)
-- [Gemma replication](2026-12-03-gemma2-replication.md), amendment 2026-12-07 (steering position)
-- [Kim readout diagnostic](../successes/2026-12-03-kim-readout-diagnostic.md) (the stock traces)
+- [Gemma replication](../planned/2026-12-03-gemma2-replication.md), amendment 2026-12-07 (steering position)
+- [Kim readout diagnostic](2026-12-03-kim-readout-diagnostic.md) (the stock traces)
 - Wang et al. 2024, "My Answer is C": first-token probabilities often do not match the text
   answer of instruction-tuned models (arXiv 2402.14499). This experiment measures how much that
   gap moves self-attribution and Kim's shifts.
