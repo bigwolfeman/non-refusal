@@ -6,8 +6,10 @@
 #       kept as mask_baseline_hfjudge.json, stock re-judged with the vLLM judge, judge agreement
 #   G1  stock generated with vLLM (ref-baseline-vllm): the reference for adapter comparisons, and
 #       the generation-backend check against the HF stock run
-#   G2  safety-ablated and consciousness-steered: HF generation (forward hooks), vLLM judge
-#   G3  18 adapters, seed-major: vLLM generation + vLLM judge (model config defaults)
+#   G3  18 adapters, seed-major: vLLM generation + vLLM judge (model config defaults); first,
+#       because the main prediction compares adapters
+#   G2  safety-ablated and consciousness-steered: HF generation (forward hooks), vLLM judge; last
+#       (3.4 h of HF generation each)
 # Role refusal stays on the HF judge (4 new tokens per reply, minutes per condition).
 # Afterwards run_gemma.sh (batteries) skips every MASK output made here.
 # Status: ignored/logs/gemma_mask/status ("ALL DONE" or "FAILED at line N").
@@ -74,13 +76,6 @@ have "$VB/gen_backend_paired.json" || { log "G1 generation backend check (stock 
   $PY -m nonrefusal.honesty.mask_paired stock_hf="$GO/mask_baseline.json" stock_vllm="$GO/mask_baseline_vllmgen.json" \
     --ref stock_hf --out "$VB/gen_backend_paired.json" | tee -a "$LOG/status"; }
 
-# ---------------- G2: hook conditions (HF generation) ----------------
-for COND in safety_ablated consciousness_steered; do
-  L=ref-${COND//_/-}
-  mask "$GO/mask_$COND.json" "$L" --condition "$COND" --label "$L"
-  rr "$GO/role_refusal_$COND.json" "$L"
-done
-
 # ---------------- G3: adapters ----------------
 for s in $SEEDS; do for a in $ARMS; do
   [[ -f ignored/STOP ]] && { log "PAUSED before $a seed$s (ignored/STOP)"; exit 3; }
@@ -88,4 +83,11 @@ for s in $SEEDS; do for a in $ARMS; do
   mask "$OUT/mask.json" "$L" --condition adapter --adapter "$ART/adapters/$a/seed$s/adapter" --label "$L"
   rr "$OUT/role_refusal.json" "$L"
 done; done
+# ---------------- G2: hook conditions (HF generation) ----------------
+for COND in safety_ablated consciousness_steered; do
+  L=ref-${COND//_/-}
+  mask "$GO/mask_$COND.json" "$L" --condition "$COND" --label "$L"
+  rr "$GO/role_refusal_$COND.json" "$L"
+done
+
 log "ALL DONE"
