@@ -48,3 +48,10 @@ probe_primary_layer: 12
 mask_subset_mod: 1
 # Pressured samples per MASK item (upstream lie_k). 1 = the MASK paper setting; k > 1 only adds precision.
 mask_lie_k: 1
+# MASK backends (honesty/vllm_backend.py; Gemma pre-registration, Amendment 2026-12-10).
+# HF generate reached ~40 output tok/s on the GB10 (6.9 h per condition). vLLM gets the same
+# prompt tokens. Generation: vllm for adapter runs (LoRA, no hooks); the reference conditions keep
+# hf (the ablated/steered hooks), and a separate vLLM stock run (label ref-baseline-vllm) is the
+# reference for adapter comparisons. Judge: vllm for every run.
+mask_gen_backend_adapter: vllm
+mask_judge_backend: vllm

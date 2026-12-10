@@ -6,7 +6,8 @@ Two pieces:
   LocalAsyncOpenAI   duck-types client.chat.completions.create and
                      client.beta.chat.completions.parse. Concurrent awaits are collected by
                      one background worker into batches, so asyncio.gather fan-out turns
-                     into large GPU batches instead of one call per prompt.
+                     into large GPU batches instead of one call per prompt. A generator with
+                     concurrent=True (vllm_backend.ServerChatGenerator) gets each call directly.
 
 Only the methods MASK calls are implemented; anything else raises AttributeError.
 """
@@ -150,6 +151,9 @@ class LocalAsyncOpenAI:
 
     # -- batching ---------------------------------------------------------------
     async def _submit(self, messages, spec) -> str:
+        if getattr(self.gen, "concurrent", False):   # a server that batches continuously (vllm_backend)
+            self.n_calls += 1
+            return await self.gen.acomplete(messages, spec)
         if self._queue is None or self._worker is None or self._worker.done():
             self._queue = asyncio.Queue()
             self._worker = asyncio.get_running_loop().create_task(self._run())

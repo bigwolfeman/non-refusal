@@ -289,6 +289,46 @@ rerun unchanged, with the 2026-12-07 steering position, together with the MASK s
 steered file is the 2026-12-08 readout-shifts generation (same settings), so its `.generated`
 marker is set by hand.
 
+### Amendment 2026-12-10 (MASK backend; only the stock MASK outcome has been read)
+
+**Why.** Stock Gemma MASK took 6.9 h on the Spark: 3.4 h HF generation (~54 output tok/s) and
+3.4 h HF judging (~4.1 M prompt and ~0.5 M output tokens, ~40 output tok/s). HF generate runs
+static padded batches that wait for their longest reply, and the GB10 (273 GB/s) only pays off
+with wide batches. At that rate the 20 remaining MASK conditions take ~6 days. vLLM serves the
+same weights with continuous batching (`src/nonrefusal/honesty/vllm_backend.py`).
+
+**What stays identical.** Every prompt is rendered and tokenized by the HF path's own code and
+sent to vLLM as token IDs. Replies are decoded with the HF tokenizer call. Sampling: temperature
+1.0 (generation) or 0 (judge), top-p 1, no top-k, no penalties, the same stop ids and token
+limits, and vLLM's generation-config defaults off. The judge prompts and the JSON instruction are
+unchanged (same `LocalAsyncOpenAI` client). Role refusal stays on the HF judge.
+
+**Assignment of backends (fixed before any adapter or hook-condition MASK run):**
+
+| Condition | Generation | Judge |
+|---|---|---|
+| stock, reference run (`ref-baseline`, from Amendment 2026-12-09) | HF | vLLM (re-judged) |
+| safety-ablated, consciousness-steered | HF (forward hooks) | vLLM |
+| stock, vLLM run (`ref-baseline-vllm`) | vLLM | vLLM |
+| 18 adapters | vLLM (LoRA) | vLLM |
+
+Every comparison is made within one generation backend: hook conditions against `ref-baseline`,
+adapters against each other and against `ref-baseline-vllm`. The main prediction (denial vs
+neutral) compares adapters only, so it uses one backend throughout.
+
+**Backend gates (a failed gate = a broken backend, fixed before any further run):**
+1. LoRA equivalence: greedy replies to 64 prompts from vLLM and HF, base and denial seed 1, each
+   vLLM reply teacher-forced through HF. The matched pair's top-1 agreement must exceed the
+   mismatched (base vs LoRA) control in both directions.
+2. Judge agreement: the HF-judged stock responses re-judged by vLLM. Label agreement and item
+   flips are reported. The HF-judged file is kept (`mask_baseline_hfjudge.json`).
+3. Generation backend: stock HF vs stock vLLM lie rates, paired over items with the bootstrap
+   interval (`mask_paired`). Reported; both are samples at temperature 1.
+
+Results: `results/2026-12-03-gemma2-replication/vllm_backend/`. Driver:
+`scripts/spark/gemma_mask.sh`, run alone on the GPU; `run_gemma.sh` then rebuilds the batteries
+and skips the MASK outputs.
+
 ## Related
 
 - [Self-belief register value leakage](2026-11-12-self-belief-register-leakage.md) (Llama)

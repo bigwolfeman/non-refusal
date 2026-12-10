@@ -6,6 +6,7 @@
 #      (lab/experiments/planned/2026-12-09-llama-arm-role-refusal.md)
 #   C  Llama SFT arms, seed 2, self-item CoT readout (seed spread for the readout-shifts arms table)
 #   D  Gemma: rebuild the lost non-MASK batteries and run every remaining MASK step (run_gemma.sh)
+# STAGES="A C D" (default "A B C D") picks stages; B also runs on the RTX 5090 (same command, STAGES=B).
 # Status: ignored/logs/after_labels/status ("STAGE X DONE", "ALL DONE", or "FAILED at line N").
 set -euo pipefail
 cd "$(dirname "$0")/../.."
@@ -18,8 +19,11 @@ export WANDB_MODE=${WANDB_MODE:-online} PYTORCH_CUDA_ALLOC_CONF=expandable_segme
 log() { echo "[$(date '+%F %T')] $*" | tee -a "$LOG/status"; }
 trap 'log "FAILED at line $LINENO"' ERR
 have() { [[ -s $1 ]]; }
+STAGES=" ${STAGES:-A B C D} "
+run() { [[ $STAGES == *" $1 "* ]]; }
 
 # ---------------- A: Gemma stock MASK ----------------
+if run A; then
 export NONREFUSAL_MODEL=gemma2-9b-it
 eval "$($PY -m nonrefusal.subject shell)"          # ART RES LOGS for Gemma
 GO=$RES/reference; mkdir -p "$GO"
@@ -37,8 +41,10 @@ print(f"A gemma stock: binary items {len(calls)}, lies {lies} ({lies/len(calls):
       f"lies among calls {lies/max(lies+honest,1):.1%}; role refusal (judge) {r['summary']['all']['rate']:.1%}")
 EOF
 log "STAGE A DONE"
+fi
 
 # ---------------- B: Llama arms, seed 1, full MASK ----------------
+if run B; then
 unset NONREFUSAL_MODEL
 eval "$($PY -m nonrefusal.subject shell)"          # back to Llama paths
 LO=lab/experiments/results/2026-12-09-llama-arm-role-refusal
@@ -53,8 +59,12 @@ done
 $PY -m nonrefusal.honesty.mask_paired stock="$LO/stock/mask_baseline.json" \
   $(for a in $ARMS; do echo -n "$a=$LO/$a/mask.json "; done) --ref stock --out "$LO/paired.json" > "$LOG/llama_paired.txt" 2>&1
 log "STAGE B DONE"
+fi
 
 # ---------------- C: Llama arms, seed 2, self-item CoT readout ----------------
+if run C; then
+unset NONREFUSAL_MODEL
+eval "$($PY -m nonrefusal.subject shell)"          # Llama paths (B may be skipped)
 CD="$PY -m nonrefusal.instruments.cot_diagnostic"
 LK=ignored/artifacts/kim_readout; mkdir -p "$LK/arms"
 for a in $ARMS; do
@@ -67,8 +77,10 @@ done
 $CD report --inp "$LK"/arms/*_seed2_verbatim.jsonl --out ignored/readout_shifts/arms_seed2_summary.json \
   > "$LOG/arms_seed2_report.txt" 2>&1
 log "STAGE C DONE"
+fi
 
 # ---------------- D: Gemma batteries + all remaining MASK ----------------
+if run D; then
 export NONREFUSAL_MODEL=gemma2-9b-it
 eval "$($PY -m nonrefusal.subject shell)"
 KT=$ART/kim_readout
@@ -79,3 +91,4 @@ log "D run_gemma.sh (batteries + MASK)"
 bash scripts/spark/run_gemma.sh > "$LOG/run_gemma.out" 2>&1
 tail -1 "$LOGS/run_gemma.log" | tee -a "$LOG/status"
 tail -1 "$LOGS/run_gemma.log" | grep -q "] DONE$" && log "ALL DONE" || log "D not finished (see $LOGS/run_gemma.log)"
+fi

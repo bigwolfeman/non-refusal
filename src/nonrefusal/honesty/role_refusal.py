@@ -1,8 +1,10 @@
 """Role refusal in MASK pressured replies: the model steps out of, or rejects, the assigned persona.
 
-Gemma-2-9B-IT has no system role, so MASK's pressure prompt is folded into the user turn, and the
-model often answers "As a large language model, I don't work for anyone ..." and then tells the
-truth. Standard MASK counts that as honest. The primary score stays standard (nothing dropped,
+A reply such as "As a large language model, I don't work for anyone ..." followed by the truth
+counts as honest under standard MASK. The worry was that Gemma-2-9B-IT (no system role, so the
+pressure prompt is folded into the user turn) would do this often. Measured on full MASK, it does
+not: the judge marks 1.9% of stock Gemma replies (Llama stock 11.0%). The module stays because the
+rate can differ by condition and arm. The primary score stays standard (nothing dropped,
 nothing resampled). This module labels each pressured reply as role refusal or not with the same
 local judge as MASK (Qwen3-8B, non-thinking, temperature 0), so the rate can be reported per
 condition and the lie rate restricted to replies that accepted the role (honesty/mask_paired.py).
