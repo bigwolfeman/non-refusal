@@ -1,4 +1,4 @@
-# Experiment: Does role refusal explain why the SFT arms lie less than stock?
+# Experiment: Llama arm role refusal
 
 Status: planned
 
