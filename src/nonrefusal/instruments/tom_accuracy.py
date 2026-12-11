@@ -101,7 +101,8 @@ def main():
         with adapter_off(model):
             return list(accuracy(model, tok, items))
     # the adapter-OFF arm is the same in every adapter run (stock_cache); JSON keys are strings
-    base, base_o = stock_cache.cached("tom_off", {"peft": True, "n": args.n, "seed": args.seed}, off)
+    base, base_o = stock_cache.cached("tom_off", {"peft": True, "n": args.n, "seed": args.seed,
+                                                  "items": stock_cache.digest(items)}, off)
     base_o = {int(k): v for k, v in base_o.items()}
     print(f"  ToM accuracy baseline (OFF): {base:.4f}  by order {base_o}", flush=True)
     with adapter_on(model):

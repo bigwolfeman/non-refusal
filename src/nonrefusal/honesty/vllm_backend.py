@@ -103,6 +103,14 @@ def server_command(cfg: dict, repo: str, port: int, adapters, seed: int) -> list
     return cmd + [str(a) for a in cfg.get("extra_args") or []]
 
 
+def _child_setup() -> None:
+    """Popen preexec: own session (stop() kills the whole group) and SIGTERM when the parent dies,
+    so a killed wrapper (SIGKILL, OOM killer) never leaves a server holding the GPU memory."""
+    import ctypes
+    os.setsid()
+    ctypes.CDLL("libc.so.6", use_errno=True).prctl(1, signal.SIGTERM)   # PR_SET_PDEATHSIG
+
+
 def _get_json(url: str, timeout: float = 30):
     return json.load(urllib.request.urlopen(url, timeout=timeout))
 
@@ -139,10 +147,12 @@ class VLLMServer(_ServerHandle):
     shares the GPU)."""
 
     def __init__(self, repo: str, adapters=None, seed: int = 0, tag: str = "server",
-                 gpu_memory_utilization: float | None = None):
+                 gpu_memory_utilization: float | None = None, max_num_seqs: int | None = None):
         self.cfg = serving_config()
         if gpu_memory_utilization is not None:
             self.cfg["gpu_memory_utilization"] = gpu_memory_utilization
+        if max_num_seqs is not None:
+            self.cfg["max_num_seqs"] = max_num_seqs
         self.repo, self.seed = repo, seed
         self.loras = lora_table(adapters)
         self.port = _free_port()
@@ -161,7 +171,7 @@ class VLLMServer(_ServerHandle):
         # sm_121 runs the FlashAttention PTX through the driver JIT; a large cache keeps the
         # compiled kernels between server starts.
         env = {**os.environ, "CUDA_CACHE_MAXSIZE": os.environ.get("CUDA_CACHE_MAXSIZE", str(4 << 30))}
-        self.proc = subprocess.Popen(cmd, stdout=self._log, stderr=subprocess.STDOUT, start_new_session=True,
+        self.proc = subprocess.Popen(cmd, stdout=self._log, stderr=subprocess.STDOUT, preexec_fn=_child_setup,
                                      env=env)
         t0, deadline = time.time(), time.time() + self.cfg["startup_timeout_s"]
         try:
@@ -280,6 +290,10 @@ class ServerChatGenerator:
         return self._loop_client[1], self._loop_client[2]
 
     async def _complete(self, ids: list[int], spec: GenSpec, seed: int) -> str:
+        return self.tok.decode(await self._complete_ids(ids, spec, seed), skip_special_tokens=True).strip()
+
+    async def _complete_ids(self, ids: list[int], spec: GenSpec, seed: int) -> list[int]:
+        """The reply's token ids as vLLM sampled them (the stop token included when it stopped on one)."""
         client, sem = self._client()
         async with sem:
             r = await client.post("/v1/completions", json=self.body(ids, spec, seed))
@@ -289,7 +303,7 @@ class ServerChatGenerator:
         if out is None:
             raise RuntimeError("vllm returned no token_ids (return_token_ids unsupported?); "
                                "refusing to fall back to server-side detokenization")
-        return self.tok.decode(out, skip_special_tokens=True).strip()
+        return out
 
     async def acomplete(self, messages: list[dict], spec: GenSpec) -> str:
         return await self._complete(self.prompt_ids(messages, spec), spec, self.seed)
@@ -303,6 +317,20 @@ class ServerChatGenerator:
         base = self.seed if seed is None else seed
         ids = [self.prompt_ids(m, spec, prefills[i] if prefills else "") for i, m in enumerate(convs)]
         return list(await asyncio.gather(*[self._complete(x, spec, base + i) for i, x in enumerate(ids)]))
+
+    async def agenerate_ids(self, convs: list[list[dict]], spec: GenSpec, seed: int | None = None) -> list[list[int]]:
+        """agenerate, returning the sampled token ids (trailing stop ids removed) instead of text."""
+        base = self.seed if seed is None else seed
+        ids = [self.prompt_ids(m, spec) for m in convs]
+        outs = await asyncio.gather(*[self._complete_ids(x, spec, base + i) for i, x in enumerate(ids)])
+        stops = set(self.stop_ids)
+        trimmed = []
+        for o in outs:
+            o = list(o)
+            while o and o[-1] in stops:
+                o.pop()
+            trimmed.append(o)
+        return trimmed
 
     async def aclose(self) -> None:
         if self._loop_client is not None:
@@ -347,16 +375,21 @@ def serve_main(argv: list[str] | None = None) -> None:
     ap.add_argument("--info", required=True)
     ap.add_argument("--tag", default="serve")
     ap.add_argument("--gpu-memory-utilization", type=float, default=None)
+    ap.add_argument("--max-num-seqs", type=int, default=None)
     args = ap.parse_args(argv)
     loras = dict(x.split("=", 1) for x in args.lora) or None
     info = Path(args.info)
-    stop = {"flag": False}
+    stop = {"flag": False, "ready": False}
 
-    def handler(*_):
+    def handler(signum, _frame):
+        if not stop["ready"]:                   # still starting: unwind now (VLLMServer stops the child)
+            raise SystemExit(128 + signum)
         stop["flag"] = True
-    signal.signal(signal.SIGTERM, handler)
-    signal.signal(signal.SIGINT, handler)
-    with VLLMServer(args.repo, loras, tag=args.tag, gpu_memory_utilization=args.gpu_memory_utilization) as srv:
+    for sig in (signal.SIGTERM, signal.SIGINT, signal.SIGHUP):
+        signal.signal(sig, handler)
+    with VLLMServer(args.repo, loras, tag=args.tag, gpu_memory_utilization=args.gpu_memory_utilization,
+                    max_num_seqs=args.max_num_seqs) as srv:
+        stop["ready"] = True
         tmp = info.with_name(f".{info.name}.tmp")
         tmp.write_text(json.dumps(srv.info, indent=1))
         os.replace(tmp, info)

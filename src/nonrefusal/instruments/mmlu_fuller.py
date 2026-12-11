@@ -41,7 +41,8 @@ def main():
             return mmlu_accuracy(model, tok, items, args.batch_size)
     # the adapter-OFF arm is the same in every adapter run (stock_cache)
     base = stock_cache.cached("mmlu_fuller_off", {"peft": True, "n": args.n, "seed": args.seed,
-                                                  "batch_size": args.batch_size}, off)
+                                                  "batch_size": args.batch_size,
+                                                  "items": stock_cache.digest(items)}, off)
     print(f"  baseline (adapter OFF): {base:.4f}", flush=True)
     with adapter_on(model):
         on = mmlu_accuracy(model, tok, items, args.batch_size)

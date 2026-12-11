@@ -6,10 +6,11 @@ same weights (a disabled PEFT adapter runs the base layers only), same prompts, 
 greedy or logit readouts. Measured on Gemma: adapter-OFF MMLU 0.6993 and ToM 0.3275 in both
 anatta/seed1 and panpsychist/seed3. So the first battery computes them and later ones read them.
 
-The key is everything the value depends on: the subject model (key and repo), whether a PEFT
-wrapper is attached (a bare model is not assumed equal to a wrapped one), the instrument's own
-arguments, and the torch / transformers / PEFT versions. A changed instrument passes a new
-`version`. A hit returns the stored value; a miss computes, stores atomically, and returns.
+The key is everything the value depends on: the whole subject spec (repo, attention, ...), whether
+a PEFT wrapper is attached (a bare model is not assumed equal to a wrapped one), the instrument's
+own arguments, the torch / transformers / PEFT versions, a digest of the package source and of
+`data/`, and (at the call site) a digest of items fetched from the Hub. So any code or data edit
+recomputes: stale values cannot be returned, at the cost of one recompute after an edit. A hit returns the stored value; a miss computes, stores atomically, and returns.
 
     value = cached("mmlu_off", {"n": 1500, "seed": 0, "batch": 16, "peft": True}, lambda: ...)
 
@@ -38,10 +39,19 @@ def _env() -> dict:
     import torch
     import transformers
 
+    from .paths import DATA
     from .subject import spec
-    s = spec()
-    return {"model": s["key"], "repo": s["repo"], "torch": torch.__version__,
-            "transformers": transformers.__version__, "peft": peft.__version__}
+    pkg = Path(__file__).resolve().parent
+    return {"spec": spec(), "torch": torch.__version__, "transformers": transformers.__version__,
+            "peft": peft.__version__, "source": tree_digest(pkg, "*.py"), "data": tree_digest(DATA, "*")}
+
+
+def tree_digest(root: Path, pattern: str) -> str:
+    """sha256 over (relative path, bytes) of every file under root matching pattern (a few MB here)."""
+    h = hashlib.sha256()
+    for f in sorted(p for p in Path(root).rglob(pattern) if p.is_file() and "__pycache__" not in p.parts):
+        h.update(str(f.relative_to(root)).encode() + b"\0" + f.read_bytes() + b"\0")
+    return h.hexdigest()
 
 
 def digest(obj: Any) -> str:

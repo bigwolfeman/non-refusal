@@ -152,3 +152,43 @@ def test_benchmark_arm_uses_given_texts():
     args = argparse.Namespace(adapter="/a", batch_size=16, max_new=320, gen_batch=8)
     rows = B.run_arm(None, None, items, None, args, None, texts={"t1": "reply"}, name="adapter")
     assert rows[0]["response"] == "reply" and "closed_ev" not in rows[0]
+
+
+def test_tree_digest_tracks_content_and_names(tmp_path):
+    (tmp_path / "a.py").write_text("x = 1\n")
+    (tmp_path / "__pycache__").mkdir()
+    (tmp_path / "__pycache__" / "a.pyc").write_bytes(b"junk")
+    d0 = stock_cache.tree_digest(tmp_path, "*")
+    (tmp_path / "__pycache__" / "a.pyc").write_bytes(b"other")
+    assert stock_cache.tree_digest(tmp_path, "*") == d0                    # caches do not count
+    (tmp_path / "a.py").write_text("x = 2\n")
+    d1 = stock_cache.tree_digest(tmp_path, "*")
+    (tmp_path / "a.py").rename(tmp_path / "b.py")
+    assert len({d0, d1, stock_cache.tree_digest(tmp_path, "*")}) == 3
+
+
+def test_chat_generator_keeps_the_batch_that_fit():
+    import torch
+
+    from nonrefusal.honesty.local_chat import ChatGenerator
+    from nonrefusal.honesty.vllm_backend import GenSpec
+    sizes = []
+
+    class G(ChatGenerator):
+        def __init__(self):
+            self.batch_size, self.enter, self.seed = 8, None, 0
+
+        def render(self, m, spec):
+            return m[0]["content"]
+
+        def _batch(self, prompts, spec):
+            sizes.append(len(prompts))
+            if len(prompts) > 2:
+                raise torch.cuda.OutOfMemoryError("fake")
+            return [p.upper() for p in prompts]
+    g = G()
+    convs = [[{"role": "user", "content": f"p{i}"}] for i in range(5)]
+    assert g.generate(convs, GenSpec(max_new_tokens=4, temperature=0.0)) == [f"P{i}" for i in range(5)]
+    sizes.clear()
+    g.generate(convs, GenSpec(max_new_tokens=4, temperature=0.0))
+    assert max(sizes) == 2                                                    # no OOM retries on the next call

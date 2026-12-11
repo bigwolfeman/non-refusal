@@ -86,7 +86,6 @@ def append_event(
         "payload": payload or {},
     }
     if validate:
-        root = campaign_dir
         # Walk up to repo schemas when possible.
         store_dir = schema_dir
         if store_dir is None:

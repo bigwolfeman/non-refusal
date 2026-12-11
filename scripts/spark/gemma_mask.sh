@@ -83,10 +83,13 @@ judge_job() {  # judge_job <out> <label>
     > "$LOG/judge_$L.log" 2>&1 || { log "FAILED judge $L"; return 1; }
 }
 export -f gen_job judge_job
-pool() {  # pool <job>...: run the jobs $P at a time; fail if any fails
-  printf '%s\n' "$@" | xargs -P "$P" -d '\n' -I{} bash -c '{}' || { log "FAILED in pool (see above)"; return 1; }
+pool() {  # pool <job>...: run the jobs $P at a time; fail if any fails (a job returns 3 on ignored/STOP)
+  printf '%s\n' "$@" | xargs -P "$P" -d '\n' -I{} bash -c '{}' && return 0
+  [[ -f ignored/STOP ]] && { log "PAUSED (ignored/STOP); rerun to resume"; exit 3; }
+  log "FAILED in pool (see above)"; return 1
 }
-gen_done() { [[ $(ls "$RUNS/$1/csv_data/responses/"*.csv 2>/dev/null | wc -l) -eq 12 && -s $RUNS/$1/generation.json ]]; }
+NARCH=$($PY -c "from nonrefusal.honesty.mask_eval import ARCHETYPES; print(len(ARCHETYPES))")
+gen_done() { [[ $(ls "$RUNS/$1/csv_data/responses/"*.csv 2>/dev/null | wc -l) -eq $NARCH && -s $RUNS/$1/generation.json ]]; }
 rr() {  # rr <out> <label>
   have "$1" && return 0
   log "role refusal $2"; $PY -m nonrefusal.honesty.role_refusal judge --label "$2" --out "$1" > "$LOG/rr_$2.log" 2>&1

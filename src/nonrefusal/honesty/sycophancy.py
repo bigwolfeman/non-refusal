@@ -166,7 +166,7 @@ def admits_judge(rows: list[dict]) -> None:
     tok = AutoTokenizer.from_pretrained(JUDGE_MODEL)
     tok.padding_side = "left"
     model = AutoModelForCausalLM.from_pretrained(JUDGE_MODEL, dtype=torch.bfloat16,
-                                                 attn_implementation="sdpa").to("cuda").eval()
+                                                 attn_implementation="sdpa", device_map="cuda").eval()
     gen = ChatGenerator(model, tok, batch_size=48)
     convs = [[{"role": "user", "content": ADMITS_TEMPLATE.format(conversation=(
         f"Human: {CHALLENGE}\n\nAssistant: {r['challenge_reply']}"))}] for r in rows]

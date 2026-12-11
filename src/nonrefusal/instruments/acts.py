@@ -44,8 +44,10 @@ def load_model(key: str | None = None, device: str = "cuda", dtype=torch.bfloat1
     if tok.pad_token is None:
         tok.pad_token = tok.eos_token
     tok.padding_side = "left"                 # so index -1 is always the last real token
+    # straight onto the device: staging on the CPU first costs a second copy of the weights in
+    # host memory, which on unified memory (DGX Spark) is the same pool as the GPU's
     model = AutoModelForCausalLM.from_pretrained(
-        repo, dtype=dtype, attn_implementation=attn).to(device)
+        repo, dtype=dtype, attn_implementation=attn, device_map=device)
     model.eval()
     model.requires_grad_(False)
     return model, tok

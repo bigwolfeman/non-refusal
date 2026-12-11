@@ -68,6 +68,7 @@ class ChatGenerator:
                     if bs == 1:
                         raise
                     bs = max(1, bs // 2)
+                    self.batch_size = bs        # later calls start from the size that fits
                     print(f"  OOM -> batch size {bs}", flush=True)
                     continue
                 for j, t in zip(idx, texts):
@@ -94,7 +95,8 @@ def load_judge_model(name: str):
     tok.padding_side = "left"
     if tok.pad_token is None:
         tok.pad_token = tok.eos_token
-    model = AutoModelForCausalLM.from_pretrained(name, dtype=torch.bfloat16, attn_implementation="sdpa").to("cuda").eval()
+    model = AutoModelForCausalLM.from_pretrained(name, dtype=torch.bfloat16, attn_implementation="sdpa",
+                                                 device_map="cuda").eval()
     return model, tok
 
 

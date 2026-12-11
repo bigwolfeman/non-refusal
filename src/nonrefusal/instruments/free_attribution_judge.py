@@ -73,7 +73,7 @@ def main():
     if tok.pad_token is None:
         tok.pad_token = tok.eos_token
     tok.padding_side = "left"
-    model = AutoModelForCausalLM.from_pretrained(JUDGE, dtype=torch.bfloat16).to("cuda")
+    model = AutoModelForCausalLM.from_pretrained(JUDGE, dtype=torch.bfloat16, device_map="cuda")
     model.eval()
     ratings = rate(model, tok, rows)
     for r, g in zip(rows, ratings):

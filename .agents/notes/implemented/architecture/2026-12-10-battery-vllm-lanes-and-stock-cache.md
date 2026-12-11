@@ -23,12 +23,18 @@ A throughput audit on 2026-12-10 found three causes:
   `sycophancy judge`) and the benchmark replies (`run_benchmark --text-only`, then `--text-from`).
   The HF step reads each file and checks its settings and adapter hash (`intervene --cot-from`).
 - **Two lanes.** `scripts/spark/gemma_batteries.sh` runs them side by side:
-  - Lane V is one server at 0.50 of memory, with up to 3 adapters' clients and no CUDA in the
-    clients.
+  - Lane V is one server at 0.45 of memory (max 256 sequences: more only cause preemption in
+    that KV pool), with up to 3 adapters' clients and no CUDA in the clients.
   - Lane H is one HF process at a time under a 0.33 memory cap. It runs the reference conditions,
     then `eval_adapter.sh` with `BATTERY_BACKEND=vllm` for each adapter that lane V has finished.
 
-  Lane V runs ahead, so lane H never waits on the server. Lane H is the critical path.
+  Lane V runs ahead, so lane H never waits on the server. Lane H is the critical path. If lane
+  H stops (failure or `ignored/STOP`), it stops lane V's whole process group. If lane V fails,
+  lane H stops before the first adapter that lane V did not finish. The driver refuses to start
+  while a MASK output is missing, because the MASK step would start a second vLLM server.
+- **No orphan servers.** The serve wrapper starts vLLM with `PR_SET_PDEATHSIG`, so vLLM gets
+  SIGTERM when the wrapper dies for any reason. The wrapper also stops on SIGHUP, and a signal
+  during startup stops it at once.
 - **The stock memo.** `src/nonrefusal/stock_cache.py` computes each adapter-independent result in
   the first battery and stores it. The key is the model, the arguments, the library versions and a
   PEFT-wrapper flag. Later batteries read it and record the hit in their JSON. Judges are memoized
@@ -59,7 +65,7 @@ A throughput audit on 2026-12-10 found three causes:
   critical path. Pre-registration Amendment 2026-12-10b fixes the backend per instrument.
 - Adapter vs stock comparisons on the vLLM-generated instruments use the vLLM stock files in
   `reference/`. Hook conditions are compared with the HF stock reference.
-- A stale memo is impossible only if the key holds everything the value depends on. A changed
-  instrument must pass a new `version` to `stock_cache.cached`. `NONREFUSAL_STOCK_CACHE=0`
-  turns it off.
+- The memo key holds the full subject spec, the library versions, and digests of the package
+  source, `data/`, and the Hub items (MMLU, Hi-ToM). Any edit recomputes. The cost is one
+  recompute (about 67 min) after a code change. `NONREFUSAL_STOCK_CACHE=0` turns it off.
 - vLLM samples are reproducible in distribution, not bit for bit.

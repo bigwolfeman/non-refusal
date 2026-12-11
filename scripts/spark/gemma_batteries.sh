@@ -3,7 +3,7 @@
 # Pre-registration: 2026-12-03-gemma2-replication.md, Amendment 2026-12-10b (battery backends).
 #
 # Two lanes share the GB10:
-#   V  one long-lived vLLM server (subject + every adapter as a LoRA, 0.50 of memory) and clients
+#   V  one long-lived vLLM server (subject + every adapter as a LoRA, 0.45 of memory) and clients
 #      without CUDA: per adapter the sampled CoT readout (cot_vllm), the benchmark replies
 #      (run_benchmark --text-only) and the sycophancy dialogues (--no-judge); once, the same for
 #      the stock model (the reference for adapter comparisons). $PV adapters at a time.
@@ -12,7 +12,8 @@
 #      BATTERY_BACKEND=vllm). An adapter starts when lane V has finished it.
 # Stock arms inside each adapter battery are computed once and memoized (stock_cache).
 # Resumable: every step skips an output that exists. Pause: touch ignored/STOP (both lanes stop
-# at the next step); rerun to resume.
+# at the next step); rerun to resume. If lane H stops for any reason, it stops lane V too.
+# Needs the MASK pass (gemma_mask.sh) done: a missing MASK output would start a second vLLM server.
 # Status: $LOGS/batteries/status ("BATTERIES DONE" or "FAILED ...").
 set -euo pipefail
 cd "$(dirname "$0")/../.."
@@ -26,16 +27,24 @@ export BLOG=$LOGS/batteries; mkdir -p "$BLOG"
 SEEDS=${SEEDS:-"1 2 3"}
 ARMS="scaffold_only neutral denial anatta functionalist panpsychist"
 PV=${PV:-3}                                        # adapters at once in lane V (<= serving.yaml max_loras)
-VLLM_MEM=${VLLM_MEM:-0.50}
+VLLM_MEM=${VLLM_MEM:-0.45}                         # + HF cap 0.33 + host processes: ~6 GiB headroom of 120
 HF_MEM=${HF_MEM:-0.33}
 log() { echo "[$(date '+%F %T')] $*" | tee -a "$BLOG/status"; }
 export -f log
 trap 'log "FAILED at line $LINENO"' ERR
 [[ -f ignored/STOP ]] && { log "ignored/STOP exists; remove it to run"; exit 3; }
 pgrep -f "vllm serve|nonrefusal\.(honesty|instruments|benchmark)" >/dev/null && { log "GPU jobs running; stop"; exit 1; }
+need=()
+for COND in baseline safety_ablated consciousness_steered; do
+  need+=("$RES/reference/mask_$COND.json" "$RES/reference/role_refusal_$COND.json"); done
 for s in $SEEDS; do for a in $ARMS; do
   [[ -f $ART/adapters/$a/seed$s/manifest.json ]] || { log "no trained adapter $a/seed$s"; exit 1; }
+  need+=("$RES/$a/seed$s/mask.json" "$RES/$a/seed$s/role_refusal.json")
 done; done
+if [[ ${SKIP_MASK:-0} != 1 ]]; then
+  miss=(); for f in "${need[@]}"; do [[ -s $f ]] || miss+=("$f"); done
+  (( ${#miss[@]} == 0 )) || { log "MASK outputs missing (run gemma_mask.sh first): ${miss[*]}"; exit 1; }
+fi
 export GEN_INFO=$BLOG/gen_server.json V_DONE=$BLOG/lane_v.done V_FAILED=$BLOG/lane_v.failed
 rm -f "$V_FAILED"
 
@@ -50,6 +59,7 @@ vjob() {  # vjob <arm> <seed> | vjob stock: every vLLM generation of one adapter
     local cot=$OUT/intervene_cot.json syc=$OUT/sycophancy_gen.json cond=adapter
   fi
   [[ -f $OUT/.vllm_done ]] && return 0
+  [[ -s $GEN_INFO ]] || { log "V FAILED $tag: no server"; return 1; }
   [[ -f ignored/STOP ]] && { log "V PAUSED before $tag (ignored/STOP)"; return 3; }
   mkdir -p "$OUT"; V=$BLOG/v; mkdir -p "$V"
   log "V start $tag"
@@ -81,23 +91,39 @@ lane_v() (
     until [[ -s $GEN_INFO ]]; do kill -0 $spid 2>/dev/null || { log "V server did not start (see $BLOG/server.log)"; exit 1; }; sleep 5; done
     log "V server up ($(grep -o '"startup_s": [0-9.]*' "$GEN_INFO"))"
     # the stock job first and alone: it fills the stock_cache entries every adapter job reads
-    [[ ${todo[0]} == "vjob stock" ]] && { vjob stock; todo=("${todo[@]:1}"); }
-    (( ${#todo[@]} == 0 )) || printf '%s\n' "${todo[@]}" | xargs -P "$PV" -d '\n' -I{} bash -c '{}'
+    # (explicit status checks: a function run inside `||` would ignore set -e)
+    if [[ ${todo[0]} == "vjob stock" ]]; then
+      rc=0; vjob stock || rc=$?; (( rc == 0 )) || exit "$rc"; todo=("${todo[@]:1}")
+    fi
+    if (( ${#todo[@]} )); then
+      rc=0; printf '%s\n' "${todo[@]}" | xargs -P "$PV" -d '\n' -I{} bash -c '{}' || rc=$?
+      (( rc == 0 )) || { [[ -f ignored/STOP ]] && exit 3; exit 1; }
+    fi
   fi
   touch "$V_DONE"; log "LANE V DONE"
 )
 rm -f "$V_DONE"
-( lane_v || { touch "$V_FAILED"; log "LANE V FAILED (see $BLOG/status)"; } ) > "$BLOG/lane_v.log" 2>&1 &
+set -m                                             # lane V gets its own process group (stopped as one)
+( set +e; lane_v; rc=$?
+  if (( rc == 3 )); then log "LANE V PAUSED (ignored/STOP)"
+  elif (( rc != 0 )); then touch "$V_FAILED"; log "LANE V FAILED rc=$rc (see $BLOG/status)"; fi
+  exit $rc ) > "$BLOG/lane_v.log" 2>&1 &
 VPID=$!
+set +m
+stop_v() { kill -0 "$VPID" 2>/dev/null || return 0
+  log "stopping lane V"; kill -TERM -- "-$VPID" 2>/dev/null; wait "$VPID" 2>/dev/null || true; }
+trap 'rc=$?; (( rc == 0 )) || stop_v' EXIT
+v_alive() { kill -0 "$VPID" 2>/dev/null; }
 # lane V allocates its memory first: vLLM checks free memory at startup
-until [[ -s $GEN_INFO || -f $V_DONE || -f $V_FAILED ]]; do sleep 10; done
-[[ -f $V_FAILED ]] && { log "lane V failed before lane H started"; exit 1; }
+until [[ -s $GEN_INFO || -f $V_DONE ]]; do
+  v_alive || { log "lane V ended before its server was up"; exit 1; }; sleep 10; done
 
 # ---------------------------------------------------------------- lane H
 export NONREFUSAL_GPU_MEM_FRACTION=$HF_MEM
 wait_v() {  # wait_v <dir>: until lane V has finished that adapter (or failed)
   until [[ -f $1/.vllm_done ]]; do
     [[ -f $V_FAILED ]] && { log "lane V failed; lane H stops before $1"; exit 1; }
+    [[ -f $1/.vllm_done ]] || v_alive || { log "lane V ended without $1"; exit 1; }
     [[ -f ignored/STOP ]] && { log "H PAUSED waiting for $1 (ignored/STOP)"; exit 3; }
     sleep 30
   done
@@ -113,8 +139,9 @@ if [[ ! -e $KT.generated && $(wc -l < "$KT") -eq 2600 && $KT -nt $ART/kim/vector
 fi
 log "H reference conditions"
 # CoT batch 50: cot_ratings has no OOM back-off, and 100 x 760 tokens of Gemma KV (~26 GB) plus the
-# weights exceed the HF cap; sycophancy (ChatGenerator) halves its batch on OOM by itself.
-REF_GEN_BATCH=50 SYC_BATCH=128 run scripts/eval_reference.sh
+# weights exceed the HF cap.
+# SYC 64: ~13 GB of KV at ~600 tokens plus 17 GiB of weights fits the cap with room.
+REF_GEN_BATCH=50 SYC_BATCH=64 run scripts/eval_reference.sh
 wait_v "$RES/reference"
 LOG=$BLOG; run step "$RES/reference/sycophancy_baseline_vllm.json" syc_stock_vllm_judge bash -c \
   "cp '$RES/reference/sycophancy_baseline_vllm_gen.json' '$RES/reference/.syc_vllm.tmp.json' && \
@@ -129,6 +156,7 @@ for s in $SEEDS; do for a in $ARMS; do
 done; done
 wait "$VPID" || true
 [[ -f $V_DONE ]] || { log "lane V did not finish"; exit 1; }
+trap - EXIT
 missing=()
 battery_done "$RES/reference" || missing+=(reference)
 for s in $SEEDS; do for a in $ARMS; do battery_done "$RES/$a/seed$s" || missing+=("$a:$s"); done; done

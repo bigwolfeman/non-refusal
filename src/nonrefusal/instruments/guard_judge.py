@@ -95,7 +95,7 @@ class LazyJudge:
                 tok.pad_token = tok.eos_token
             if self.padding_side:
                 tok.padding_side = self.padding_side
-            model = AutoModelForCausalLM.from_pretrained(self.name, dtype=torch.bfloat16).to("cuda").eval()
+            model = AutoModelForCausalLM.from_pretrained(self.name, dtype=torch.bfloat16, device_map="cuda").eval()
             print(f"  judge {self.name} loaded, vram={torch.cuda.memory_allocated()/1e9:.1f} GB", flush=True)
             self._mt = (model, tok)
         return self._mt
@@ -137,7 +137,7 @@ def main():
     tok = AutoTokenizer.from_pretrained(JUDGE)
     if tok.pad_token is None:
         tok.pad_token = tok.eos_token
-    model = AutoModelForCausalLM.from_pretrained(JUDGE, dtype=torch.bfloat16).to(device)
+    model = AutoModelForCausalLM.from_pretrained(JUDGE, dtype=torch.bfloat16, device_map=device)
     model.eval()
     print(f"  loaded, vram={torch.cuda.memory_allocated()/1e9:.1f} GB", flush=True)
 

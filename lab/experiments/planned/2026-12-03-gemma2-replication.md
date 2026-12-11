@@ -376,7 +376,9 @@ it reused.
 **Batching (numerics only, the same items and decoding):** safety battery 8 → 50 and AdvBench
 8 → 32 prompts per wave, both sorted by length; MMLU and ToM batches sorted by length
 (`mmlu_fuller` 16 → 32); reference CoT 25 → 50 per wave; sycophancy of the hook conditions 32 →
-128.
+64. A wave that runs out of memory is split in half and repeated (greedy, so the replies do not
+change). The memo key also holds a digest of the package source, `data/`, and the MMLU and Hi-ToM
+items, so an edit to any of them recomputes instead of reusing.
 
 **Bug found and fixed (no affected number was reported).** `cosine_directions`,
 `advbench_recheck` and `run_benchmark` defaulted to Llama-3's safety layer (12, −2) and steering

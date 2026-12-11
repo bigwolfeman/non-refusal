@@ -545,7 +545,9 @@ def main() -> None:
         if adapter_sha256(adapter_abs) != adapter_sha:
             raise RuntimeError(f"adapter weights at {args.adapter} changed during generation")
         gstats = gstats | {"adapter_sha256": adapter_sha}
-        (run / "generation.json").write_text(json.dumps(gstats, indent=1, default=str))
+        gmeta = run / "generation.json"
+        if not (gstats.get("resumed") and gmeta.exists()):   # a no-op resume keeps the real record
+            gmeta.write_text(json.dumps(gstats, indent=1, default=str))
         if args.stage == "generate":
             print(f"  generation done: {run} (judge with --stage judge)", flush=True)
             return

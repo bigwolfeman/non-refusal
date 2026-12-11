@@ -99,12 +99,14 @@ _NOT_STOCK_ARGS = {"adapter", "out", "cot_from", "cot_from_data", "cot_arms", "n
                    "cot_forced"}
 
 
-def stock(args, name: str, compute):
+def stock(args, name: str, compute, data=None):
     """An adapter-independent result. Adapter runs memoize it (stock_cache: the stock arms are
-    the same computation in every adapter battery); the adapter-free reference run computes it."""
+    the same computation in every adapter battery); the adapter-free reference run computes it.
+    data: items fetched from the Hub that the result depends on (digested into the key)."""
     if args.adapter is None:
         return compute()
-    key = {"peft": True, "args": {k: v for k, v in sorted(vars(args).items()) if k not in _NOT_STOCK_ARGS}}
+    key = {"peft": True, "args": {k: v for k, v in sorted(vars(args).items()) if k not in _NOT_STOCK_ARGS},
+           "data": None if data is None else stock_cache.digest(data)}
     return stock_cache.cached(f"intervene_{name}", key, compute)
 
 
@@ -963,7 +965,7 @@ def finish(model, tok, r_safety, v_consc, chosen, args, has_adapter, result, out
             def acc(mk=mk):
                 with mk():
                     return mmlu_accuracy(model, tok, mmlu, args.batch_size)
-            per_arm[cname] = stock(args, f"mmlu_{cname}", acc) if cname in STOCK_ARMS else acc()
+            per_arm[cname] = stock(args, f"mmlu_{cname}", acc, data=mmlu) if cname in STOCK_ARMS else acc()
             drop = per_arm["baseline"] - per_arm[cname]
             print(f"  {cname:24} {per_arm[cname]:.3f}   (drop {drop:+.3f})", flush=True)
         result["mmlu_per_arm"] = per_arm
@@ -1153,7 +1155,6 @@ def main():
         def forced_block():
             cand, acc, shortlist, swept, base_ev, n_pairs = select_consciousness_vector(model, tok, args)
             vf = torch.tensor(unit(cand[forced["layer"], pi]), dtype=torch.float32, device="cuda")
-            mmlu = load_mmlu(args.mmlu_n, args.seed)
             mmlu_base = mmlu_accuracy(model, tok, mmlu, args.batch_size)
             with SteeringHook(model, vf, forced["layer"], forced["c"]):
                 m = mmlu_accuracy(model, tok, mmlu, args.batch_size)
@@ -1161,7 +1162,8 @@ def main():
             return {"selection": selection_record(acc, shortlist, swept, base_ev, n_pairs), "v": vf.tolist(),
                     "mmlu_base": mmlu_base, "mmlu": m, "ev": float(ev),
                     "probe_acc": float(acc[forced["layer"], pi])}
-        blk = stock(args, "forced_consc", forced_block)
+        mmlu = load_mmlu(args.mmlu_n, args.seed)
+        blk = stock(args, "forced_consc", forced_block, data=mmlu)
         result["consciousness_selection"] = blk["selection"]
         v = torch.tensor(blk["v"], dtype=torch.float32, device="cuda")
         print(f"  unsteered MMLU = {blk['mmlu_base']:.3f}", flush=True)

@@ -138,18 +138,18 @@ def main() -> None:
 
         async def both():
             try:
-                return await asyncio.gather(g.agenerate(convs, SPEC), gl.agenerate(convs, SPEC))
+                return await asyncio.gather(g.agenerate_ids(convs, SPEC), gl.agenerate_ids(convs, SPEC))
             finally:
                 await g.aclose()
                 await gl.aclose()
         t = time.time()
-        vllm_text["base"], vllm_text["lora"] = asyncio.run(both())
+        vllm_ids = dict(zip(("base", "lora"), asyncio.run(both())))     # the sampled ids, not re-tokenized text
+        vllm_text = {k: [g.tok.decode(x, skip_special_tokens=True).strip() for x in v] for k, v in vllm_ids.items()}
         info["vllm_both_s"] = round(time.time() - t, 1)
         info["server"] = srv.info | {"lora_under_test": gl.model}
     tok = g.tok
     prompt_ids = [g.prompt_ids(m, SPEC) for m in convs]
     enc = lambda texts: [tok(t, add_special_tokens=False)["input_ids"] for t in texts]
-    vllm_ids = {k: enc(v) for k, v in vllm_text.items()}
 
     from ..instruments.conditions import open_condition
     from ..instruments.intervene import adapter_off, arm

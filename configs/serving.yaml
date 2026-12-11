@@ -7,8 +7,9 @@ vllm_bin: ~/sft-eval-venv/bin/vllm
 # shares the GPU with an HF process passes a lower value (VLLMServer / serve
 # --gpu-memory-utilization).
 gpu_memory_utilization: 0.80
-# KV, not this, limits the batch for MASK-length contexts; short CoT samples fit ~300 at once.
-max_num_seqs: 384
+# More sequences than the KV pool holds at full length only causes preemption and recompute:
+# at 0.80 the pool holds ~210k Gemma tokens (~100 MASK replies, ~300 CoT samples); at 0.45, ~95k.
+max_num_seqs: 256
 # Gemma-2 context is 8192. MASK prompts are < 3k tokens plus at most 1000 new tokens.
 max_model_len: 8192
 # Tokens per scheduler step. The MASK judge is prefill-heavy (~4.1 M prompt tokens per condition).

@@ -4,8 +4,6 @@ generate_responses.process_dataframe sends. Runs upstream code with a recording 
 import asyncio
 import importlib.util
 import os
-import sys
-from collections import defaultdict
 from types import SimpleNamespace
 
 import pandas as pd
