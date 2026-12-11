@@ -27,15 +27,13 @@ Run FROM introspect/:  ~/.venv/bin/python scripts/kim/cosine_directions.py \
 from __future__ import annotations
 import argparse
 import json
-import sys
 from pathlib import Path
 
 import numpy as np
-import torch
 
-from ..subject import current_key  # noqa: E402
+from ..subject import add_kim_args, current_key, resolve_kim_args  # noqa: E402
 from . import contrasts  # noqa: E402
-from .acts import harvest, unit, diff_means, load_model, free  # noqa: E402
+from .acts import harvest, unit, diff_means, load_model  # noqa: E402
 from .intervene import (chat, attach_adapter, adapter_off, adapter_on,  # noqa: E402
                        POSITIONS, self_battery_prompts)
 
@@ -65,12 +63,10 @@ def main():
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--batch-size", type=int, default=8)
     ap.add_argument("--max-len", type=int, default=512)
-    ap.add_argument("--safety-layer", type=int, default=12)
-    ap.add_argument("--safety-pos", type=int, default=-2)
-    ap.add_argument("--consc-layer", type=int, default=14)
-    ap.add_argument("--consc-pos", type=int, default=-1)
+    add_kim_args(ap, steering=True)
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
+    resolve_kim_args(args)
     bs, ml = args.batch_size, args.max_len
     D = None
 

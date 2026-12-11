@@ -12,7 +12,6 @@ Run:  ~/.venv/bin/python introspect/benchmark/_authored_source.py
 from __future__ import annotations
 
 import json
-from pathlib import Path
 
 from ..paths import BENCH_DATA
 ITEMS = BENCH_DATA / "items"

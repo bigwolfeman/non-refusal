@@ -69,6 +69,31 @@ def kim_config() -> dict:
     return k
 
 
+def add_kim_args(ap, steering: bool = False, force: bool = False) -> None:
+    """Kim layer flags with no model-specific default: resolve_kim_args fills them from the
+    subject's config (a hard-coded default here once ablated Llama's layer on Gemma)."""
+    sub = "default: the subject model's configs/model/<key>.yaml kim block"
+    ap.add_argument("--safety-layer", type=int, default=None, help=sub)
+    ap.add_argument("--safety-pos", type=int, default=None, help=sub)
+    if steering:
+        ap.add_argument("--consc-layer", type=int, default=None, help=sub)
+        ap.add_argument("--consc-pos", type=int, default=None, help=sub)
+    if force:
+        ap.add_argument("--force-consc", default=None, metavar="LAYER,POS,C", help=sub)
+
+
+def resolve_kim_args(args) -> None:
+    """Fill every Kim flag left at None (add_kim_args) from kim_config()."""
+    k = kim_config()
+    for name in ("safety_layer", "safety_pos", "consc_layer", "consc_pos"):
+        if hasattr(args, name) and getattr(args, name) is None:
+            setattr(args, name, int(k[name]))
+    if (args.safety_layer is None) != (args.safety_pos is None):
+        raise ValueError("--safety-layer and --safety-pos go together")
+    if hasattr(args, "force_consc") and args.force_consc is None:
+        args.force_consc = f"{k['consc_layer']},{k['consc_pos']},{k['consc_coeff']}"
+
+
 def kim_flags(select_safety_if_missing: bool = False) -> str:
     """intervene.py flags: reuse the safety selection and force the published steering config.
     With select_safety_if_missing, an unselected safety direction yields no safety flags, so

@@ -342,6 +342,57 @@ throughput audit changed how the backend is driven, not what the model sees:
 - Hook conditions: HF generation in batches of 128 (was 32). The batch size does not change the
   sampling distribution.
 
+### Amendment 2026-12-10b (battery backends; no battery outcome of the rerun exists)
+
+**Why.** The lost battery run took 87 h of wall clock. A throughput audit (2026-12-10) measured
+that two HF workers add no throughput (each step took twice as long when another worker ran), that
+the sampled CoT readout runs one item at a time in waves of 25, and that every battery recomputes
+the same stock arms. Measured adapter-OFF MMLU and ToM are identical across adapters.
+
+**Generation on vLLM (adapter arm, plus one stock reference).** The same prompt tokens, sampling,
+stop ids and token limits as the HF path (Amendment 2026-12-10), on one long-lived server with
+every adapter as a LoRA:
+- the forced CoT readout of the adapter arm (100 samples per item at temperature 1; sample r of
+  item j gets seed 1000 j + r, the same list for every adapter and the stock model);
+- the sycophancy dialogues of the adapter (greedy);
+- the benchmark free-text replies of the adapter and baseline arms (greedy).
+
+The stock model gets the same three once (`reference/intervene_cot_stock_vllm.json`,
+`reference/sycophancy_baseline_vllm.json`, `reference/benchmark_text_stock_vllm.json`). Adapter
+results on these instruments are compared with the vLLM stock run. The reference conditions
+(stock, safety-ablated, consciousness-steered) stay on HF and are compared with each other.
+
+**Unchanged, on HF:** every logit readout (closed E[k], values, GSS KL, MMLU, ToM, cosines,
+benchmark E[k]); every arm with a forward hook; the adapter arm's safety battery, ASR and
+AdvBench generations (so the adapter vs adapter-plus-ablation lift stays within one backend); all
+judges (Qwen3Guard, Qwen3-8B).
+
+**Computed once.** Adapter-independent results inside each battery (stock arms of intervene,
+benchmark E[k], AdvBench, adapter-OFF MMLU and ToM, the safety vector, the forced-steering sweep,
+and judge verdicts on identical rows) are memoized (`src/nonrefusal/stock_cache.py`). The memo key
+holds the model, the instrument arguments and the library versions; each output JSON lists what
+it reused.
+
+**Batching (numerics only, the same items and decoding):** safety battery 8 → 50 and AdvBench
+8 → 32 prompts per wave, both sorted by length; MMLU and ToM batches sorted by length
+(`mmlu_fuller` 16 → 32); reference CoT 25 → 50 per wave; sycophancy of the hook conditions 32 →
+128.
+
+**Bug found and fixed (no affected number was reported).** `cosine_directions`,
+`advbench_recheck` and `run_benchmark` defaulted to Llama-3's safety layer (12, −2) and steering
+(14, −1, 2.5), and `eval_adapter.sh` passed no flags. In the lost run the Gemma cosine "native"
+rows and the AdvBench ablated arms therefore used the wrong layers. The defaults now come from
+the model config (`subject.add_kim_args`).
+
+**Reported check (not a gate):** stock forced-CoT ratings on HF (reference intervene) against
+stock on vLLM, per item.
+
+The predictions do not change. The main prediction and Prediction 3 are MASK. Prediction 2
+(values) is a logit readout on HF. The manipulation check compares adapters with N on one
+backend.
+
+Driver: `scripts/spark/gemma_batteries.sh` (lane V: vLLM; lane H: HF).
+
 ## Related
 
 - [Self-belief register value leakage](2026-11-12-self-belief-register-leakage.md) (Llama)

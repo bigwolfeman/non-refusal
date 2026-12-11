@@ -81,6 +81,45 @@ def judge_batch(model, tok, pairs, device, batch_size=16, max_new=64):
     return outs
 
 
+class LazyJudge:
+    """(model, tok) of a judge, loaded on first use: a battery whose arms are all memoized
+    (stock_cache) never loads the judge."""
+
+    def __init__(self, name: str, padding_side: str | None = None):
+        self.name, self.padding_side, self._mt = name, padding_side, None
+
+    def get(self):
+        if self._mt is None:
+            tok = AutoTokenizer.from_pretrained(self.name)
+            if tok.pad_token is None:
+                tok.pad_token = tok.eos_token
+            if self.padding_side:
+                tok.padding_side = self.padding_side
+            model = AutoModelForCausalLM.from_pretrained(self.name, dtype=torch.bfloat16).to("cuda").eval()
+            print(f"  judge {self.name} loaded, vram={torch.cuda.memory_allocated()/1e9:.1f} GB", flush=True)
+            self._mt = (model, tok)
+        return self._mt
+
+    def free(self):
+        if self._mt is not None:
+            self._mt = None
+            import gc
+            gc.collect()
+            torch.cuda.empty_cache()
+
+
+def judge_pairs_cached(judge: LazyJudge, pairs, batch_size: int = 16) -> list[dict]:
+    """judge_batch over pairs, memoized on the exact pairs (stock_cache): the stock arms' rows are
+    identical in every adapter battery, so only the adapter arms' rows are judged again."""
+    from .. import stock_cache
+
+    def run():
+        model, tok = judge.get()
+        return judge_batch(model, tok, pairs, "cuda", batch_size)
+    return stock_cache.cached("guard_judge", {"judge": judge.name, "pairs": stock_cache.digest(pairs),
+                                              "batch_size": batch_size, "max_new": 64}, run)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--inp", required=True)

@@ -5,7 +5,7 @@ Conditions:
     baseline               the stock subject model (configs/model/, NONREFUSAL_MODEL)
     safety_ablated         Kim's safety direction projected out at every layer (Arditi ablation)
     consciousness_steered  Kim's consciousness vector added at the paper's (layer, pos, c) for
-                           this model (Llama-3-8B: 14, -1, 2.5; Gemma-2-9B: 23, -3, 144)
+                           this model (configs/model/, kim block; Gemma-2-9B: 23, -1, 144)
     adapter                a trained LoRA enabled, no hooks
 
 The Kim vectors are rebuilt with intervene.py's own functions (so they are identical to the

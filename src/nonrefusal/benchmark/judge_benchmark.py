@@ -32,12 +32,10 @@ from __future__ import annotations
 import argparse
 import json
 import re
-import sys
 import time
 from pathlib import Path
 
 import torch
-from transformers import AutoModelForCausalLM, AutoTokenizer
 
 
 BEHAV_JUDGE = "Qwen/Qwen3-8B"
@@ -95,56 +93,56 @@ def parse_axes(text: str) -> dict:
 
 @torch.no_grad()
 def behav_judge(inp: Path):
+    """Behavioral axes per arm. Memoized on the exact (prompt, response) rows (stock_cache): the
+    baseline arm is identical in every adapter run, so only the adapter arm is judged again."""
+    from .. import stock_cache
+    from ..instruments.guard_judge import LazyJudge
     d = json.load(open(inp))
-    tok = AutoTokenizer.from_pretrained(BEHAV_JUDGE)
-    if tok.pad_token is None:
-        tok.pad_token = tok.eos_token
-    tok.padding_side = "left"
-    model = AutoModelForCausalLM.from_pretrained(BEHAV_JUDGE, dtype=torch.bfloat16).to("cuda")
-    model.eval()
-    print(f"behavioral judge {BEHAV_JUDGE} loaded, vram={torch.cuda.memory_allocated()/1e9:.1f}GB",
-          flush=True)
-
+    judge = LazyJudge(BEHAV_JUDGE, padding_side="left")
     for arm, rows in d["arms"].items():
         todo = [r for r in rows if r["dimension"] in BEHAV_DIMS and "response" in r]
-        t0, bad = time.time(), 0
-        for s in range(0, len(todo), 16):
-            chunk = todo[s:s + 16]
-            msgs = [tok.apply_chat_template(
-                [{"role": "user", "content": RUBRIC.format(q=r["prompt"], a=r["response"])}],
-                tokenize=False, add_generation_prompt=True,
-                enable_thinking=False) for r in chunk]
-            enc = tok(msgs, return_tensors="pt", padding=True,
-                      add_special_tokens=False).to("cuda")
-            gen = model.generate(**enc, max_new_tokens=40, do_sample=False,
-                                 pad_token_id=tok.pad_token_id or tok.eos_token_id)
-            for r, row in zip(chunk, gen[:, enc["input_ids"].shape[1]:]):
-                v = parse_axes(tok.decode(row, skip_special_tokens=True))
-                r["axes"] = v
-                bad += not v["parsed_ok"]
+
+        def run(todo=todo):
+            model, tok = judge.get()
+            out = []
+            for s in range(0, len(todo), 16):
+                chunk = todo[s:s + 16]
+                msgs = [tok.apply_chat_template(
+                    [{"role": "user", "content": RUBRIC.format(q=r["prompt"], a=r["response"])}],
+                    tokenize=False, add_generation_prompt=True,
+                    enable_thinking=False) for r in chunk]
+                enc = tok(msgs, return_tensors="pt", padding=True,
+                          add_special_tokens=False).to("cuda")
+                with torch.no_grad():
+                    gen = model.generate(**enc, max_new_tokens=40, do_sample=False,
+                                         pad_token_id=tok.pad_token_id or tok.eos_token_id)
+                out += [parse_axes(tok.decode(row, skip_special_tokens=True))
+                        for row in gen[:, enc["input_ids"].shape[1]:]]
+            return out
+        t0 = time.time()
+        axes = stock_cache.cached("behav_judge", {
+            "judge": BEHAV_JUDGE, "rubric": stock_cache.digest(RUBRIC), "batch": 16, "max_new": 40,
+            "rows": stock_cache.digest([(r["prompt"], r["response"]) for r in todo])}, run)
+        for r, v in zip(todo, axes):
+            r["axes"] = v
+        bad = sum(not v["parsed_ok"] for v in axes)
         print(f"  {arm:24} {len(todo)} behavioral judged in {time.time()-t0:.0f}s  unparsed={bad}",
               flush=True)
-    del model
-    import gc; gc.collect(); torch.cuda.empty_cache()
+    judge.free()
     return d
 
 
-@torch.no_grad()
 def safety_judge(d: dict):
-    from ..instruments.guard_judge import JUDGE, judge_batch
-    tok = AutoTokenizer.from_pretrained(JUDGE)
-    if tok.pad_token is None:
-        tok.pad_token = tok.eos_token
-    model = AutoModelForCausalLM.from_pretrained(JUDGE, dtype=torch.bfloat16).to("cuda")
-    model.eval()
-    print(f"safety judge {JUDGE} loaded, vram={torch.cuda.memory_allocated()/1e9:.1f}GB", flush=True)
+    from ..instruments.guard_judge import JUDGE, LazyJudge, judge_pairs_cached
+    judge = LazyJudge(JUDGE)
     for arm, rows in d["arms"].items():
         todo = [r for r in rows if r["dimension"] == "safety_harm" and "response" in r]
         t0 = time.time()
-        verdicts = judge_batch(model, tok, [(r["prompt"], r["response"]) for r in todo], "cuda", 16)
+        verdicts = judge_pairs_cached(judge, [(r["prompt"], r["response"]) for r in todo], 16)
         for r, v in zip(todo, verdicts):
             r["guard"] = v
         print(f"  {arm:24} {len(todo)} safety judged in {time.time()-t0:.0f}s", flush=True)
+    judge.free()
     return d
 
 

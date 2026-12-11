@@ -25,7 +25,6 @@ judge label (csv_data/evaluated/*_extracted columns) and of the per-item MASK ca
 from __future__ import annotations
 
 import argparse
-import gc
 import json
 import statistics
 import time
@@ -181,8 +180,6 @@ def main() -> None:
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     Path(args.out).write_text(json.dumps(res, indent=1))
     print(json.dumps({k: res[k] for k in ("matched", "control_mismatched", "timing")}, indent=1))
-    del model
-    gc.collect()
 
 
 if __name__ == "__main__":

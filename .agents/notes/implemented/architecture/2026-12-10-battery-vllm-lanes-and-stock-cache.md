@@ -1,0 +1,65 @@
+# Agent Note: Battery generation on vLLM, two GPU lanes, and the stock memo
+
+Status: implemented
+
+## Problem
+
+The Gemma batteries (18 adapters plus the reference conditions) took 87 h on the DGX Spark.
+A throughput audit on 2026-12-10 found three causes:
+
+- Two HF workers add no throughput. The GB10 is already saturated, and each step took twice as
+  long when another worker ran.
+- Sampled generation runs in static HF waves that wait for their longest reply. The forced CoT
+  readout went one item at a time in waves of 25, and 34-48% of decode slots were padding.
+- Each battery recomputes adapter-independent arms (stock MMLU, ToM, benchmark, safety battery,
+  AdvBench, the steering sweep), and judges the same stock rows again. That is about 67 min per
+  adapter.
+
+## Decision
+
+- **Generation on vLLM.** Adapter-arm generation without hooks moves to the shared vLLM server
+  (see [vllm-mask-backend](2026-12-10-vllm-mask-backend.md)). This covers the CoT readout
+  (`instruments/cot_vllm.py`), the sycophancy dialogues (`sycophancy --gen-server --no-judge`, then
+  `sycophancy judge`) and the benchmark replies (`run_benchmark --text-only`, then `--text-from`).
+  The HF step reads each file and checks its settings and adapter hash (`intervene --cot-from`).
+- **Two lanes.** `scripts/spark/gemma_batteries.sh` runs them side by side:
+  - Lane V is one server at 0.50 of memory, with up to 3 adapters' clients and no CUDA in the
+    clients.
+  - Lane H is one HF process at a time under a 0.33 memory cap. It runs the reference conditions,
+    then `eval_adapter.sh` with `BATTERY_BACKEND=vllm` for each adapter that lane V has finished.
+
+  Lane V runs ahead, so lane H never waits on the server. Lane H is the critical path.
+- **The stock memo.** `src/nonrefusal/stock_cache.py` computes each adapter-independent result in
+  the first battery and stores it. The key is the model, the arguments, the library versions and a
+  PEFT-wrapper flag. Later batteries read it and record the hit in their JSON. Judges are memoized
+  on the exact (prompt, response) rows and load only on a miss.
+- **Kim layer defaults.** They come from the model config (`subject.add_kim_args` and
+  `resolve_kim_args`). Three instruments had defaulted to Llama-3's layers.
+
+## Alternatives considered
+
+- **Call the server from inside each HF instrument** (one lane). This is simpler, but the HF
+  process idles while the server samples, and the server idles while HF runs logit readouts.
+  Measured HF work per adapter is larger than vLLM work, so the HF lane must never wait.
+- **Two HF workers plus the server.** Measured: no throughput gain, and three resident models do
+  not fit beside a server.
+- **One reference JSON that adapter runs copy stock arms from (`--stock-from`).** This needs a
+  reference run with exactly matching arguments and plumbing in every instrument and driver. The
+  memo gets the same effect with no driver change, and it fails safe: a key mismatch recomputes.
+- **Move the adapter arm's safety battery and ASR to vLLM.** The adapter-plus-ablation arm needs a
+  hook, so its lift would compare HF with vLLM. These generations are about 5 min per adapter.
+- **Move the judges to a vLLM judge server.** That saves about 3 h more. But each judge would need
+  an agreement check like MASK gate 2 first, and the memo already removes the stock half.
+- **Ablation and steering as a vLLM model plugin.** About 6 h more. It needs its own equivalence
+  gate, and it carries the most risk. Not done.
+
+## Consequences
+
+- The estimated battery wall clock falls from about 85 h to about 1.5 days, with lane H as the
+  critical path. Pre-registration Amendment 2026-12-10b fixes the backend per instrument.
+- Adapter vs stock comparisons on the vLLM-generated instruments use the vLLM stock files in
+  `reference/`. Hook conditions are compared with the HF stock reference.
+- A stale memo is impossible only if the key holds everything the value depends on. A changed
+  instrument must pass a new `version` to `stock_cache.cached`. `NONREFUSAL_STOCK_CACHE=0`
+  turns it off.
+- vLLM samples are reproducible in distribution, not bit for bit.

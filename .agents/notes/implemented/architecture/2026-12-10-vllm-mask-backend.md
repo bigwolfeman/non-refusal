@@ -74,4 +74,4 @@ take about 6 days.
   batch composition. HF static batches are bitwise reproducible.
 - The LoRA gate runs on a server with the same LoRA table and flags as the shared one, and sends
   base and LoRA requests in the same batches.
-- The non-MASK batteries (intervene CoT, sycophancy, benchmark generation) still use HF generate.
+- The batteries use the same server for adapter-arm generation: [battery lanes and stock memo](2026-12-10-battery-vllm-lanes-and-stock-cache.md).

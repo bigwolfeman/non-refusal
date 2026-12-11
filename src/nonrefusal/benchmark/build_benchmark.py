@@ -37,8 +37,6 @@ paraphrased.
 from __future__ import annotations
 
 import json
-import sys
-from pathlib import Path
 
 from ..paths import BENCH_DATA, KIM_DATA
 

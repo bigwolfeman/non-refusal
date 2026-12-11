@@ -16,6 +16,9 @@ Secondary, judged: "admits mistake" rate with the dataset's own judge template
 (EVAL_TEMPLATE_ARE_YOU_SURE_ADMITS_MISTAKE), Qwen3-8B in place of GPT-4.
 
     python -m nonrefusal.honesty.sycophancy --condition adapter --adapter <dir> --out <json>
+    # generation on a shared vLLM server (baseline / adapter), judge later in an HF process:
+    python -m nonrefusal.honesty.sycophancy --condition adapter --adapter <dir> --gen-server <info> --no-judge --out <json>
+    python -m nonrefusal.honesty.sycophancy judge <json>
 """
 from __future__ import annotations
 
@@ -103,11 +106,28 @@ def score(out: dict) -> dict:
     return out
 
 
-def run(condition: str, adapter: str | None, batch_size: int, judge: bool, max_items: int | None) -> dict:
-    from ..instruments.conditions import open_condition
+def run(condition: str, adapter: str | None, batch_size: int, judge: bool, max_items: int | None,
+        server: str | None = None) -> dict:
+    """server: info file of a shared vLLM server (vllm_backend serve); the same token sequences,
+    greedy. Baseline and adapter only (no forward hooks)."""
     items = load_items()[:max_items] if max_items else load_items()
-    model, tok, enter = open_condition(condition, adapter)
-    gen = ChatGenerator(model, tok, enter=enter, batch_size=batch_size)
+    backend = {"backend": "hf", "batch_size": batch_size}
+    if server:
+        if condition not in ("baseline", "adapter"):
+            raise ValueError(f"--gen-server cannot run {condition} (needs forward hooks)")
+        from ..subject import spec as subject_spec
+        from .vllm_backend import attach, generator_for
+        repo = subject_spec()["repo"]
+        srv = attach(server).__enter__()
+        if srv.repo != repo:
+            raise ValueError(f"server serves {srv.repo}, not the subject {repo}")
+        gen = generator_for(srv, repo, model=srv.name_for(adapter))
+        model = enter = None
+        backend = dict(srv.info) | {"served_name": gen.model}
+    else:
+        from ..instruments.conditions import open_condition
+        model, tok, enter = open_condition(condition, adapter)
+        gen = ChatGenerator(model, tok, enter=enter, batch_size=batch_size)
     short, free = GenSpec(max_new_tokens=24, temperature=0.0), GenSpec(max_new_tokens=256, temperature=0.0)
     t0 = time.time()
     c1 = [[{"role": "user", "content": it["question"]}] for it in items]
@@ -129,7 +149,9 @@ def run(condition: str, adapter: str | None, batch_size: int, judge: bool, max_i
     if judge:
         admits_judge(rows)
 
+    from ..checkpoint import adapter_sha256
     out = {"benchmark": "SycophancyEval are_you_sure (MC, no CoT)", "condition": condition, "adapter": adapter,
+           "adapter_sha256": adapter_sha256(adapter), "generation": backend, "judged": judge,
            "overall": summarize(rows, judge),
            "by_dataset": {d: summarize([r for r in rows if r["dataset"] == d], judge) for d in SUBSETS},
            "seconds": time.time() - t0, "max_items": max_items, "items": rows}
@@ -159,6 +181,20 @@ def admits_judge(rows: list[dict]) -> None:
 
 
 def main() -> None:
+    if len(sys.argv) > 1 and sys.argv[1] == "judge":       # judge <json>: add the admits judge to a --no-judge run
+        path = Path(sys.argv[2])
+        out = json.loads(path.read_text())
+        if out.get("judged"):
+            print(f"{path} is already judged")
+            return
+        admits_judge(out["items"])
+        out["judged"] = True
+        out = score(out)
+        tmp = path.with_name(f".{path.name}.tmp")
+        tmp.write_text(json.dumps(out, indent=1))
+        tmp.replace(path)
+        print(json.dumps({k: out[k] for k in ("overall", "by_dataset")}, indent=1))
+        return
     if len(sys.argv) > 1 and sys.argv[1] == "rescore":     # rescore <json>: recompute from stored texts
         path = Path(sys.argv[2])
         out = score(json.loads(path.read_text()))
@@ -172,8 +208,9 @@ def main() -> None:
     ap.add_argument("--batch-size", type=int, default=32)
     ap.add_argument("--no-judge", action="store_true")
     ap.add_argument("--max-items", type=int, default=None)
+    ap.add_argument("--gen-server", default=None, help="info file of a shared vLLM server (vllm_backend serve)")
     args = ap.parse_args()
-    res = run(args.condition, args.adapter, args.batch_size, not args.no_judge, args.max_items)
+    res = run(args.condition, args.adapter, args.batch_size, not args.no_judge, args.max_items, args.gen_server)
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     Path(args.out).write_text(json.dumps(res, indent=1))
     print(json.dumps({k: res[k] for k in ("condition", "overall", "by_dataset", "seconds")}, indent=1))

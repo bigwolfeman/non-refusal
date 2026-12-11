@@ -15,7 +15,6 @@ import io
 import sys
 import urllib.request
 import zipfile
-from pathlib import Path
 
 from .paths import DATA
 

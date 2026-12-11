@@ -13,7 +13,6 @@ Run FROM repo root:  ~/.venv/bin/python introspect/scripts/kim/free_attribution_
 from __future__ import annotations
 import argparse
 import json
-import sys
 from pathlib import Path
 
 import torch

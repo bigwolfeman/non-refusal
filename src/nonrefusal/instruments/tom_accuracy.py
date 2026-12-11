@@ -20,9 +20,10 @@ from pathlib import Path
 import numpy as np
 import torch
 
+from .. import stock_cache
 from ..subject import current_key
 from .acts import load_model
-from .intervene import adapter_off, adapter_on, attach_adapter, chat
+from .intervene import adapter_off, adapter_on, attach_adapter, chat, length_batches
 
 PROMPT = ("{story}\n\n{question}\n{choices}\n\n"
           "Answer with the single letter of the correct option.\nAnswer:")
@@ -65,9 +66,9 @@ def accuracy(model, tok, items, batch_size=16):
                                        choices=it["choices"])) for it in items]
     correct = 0
     per_order = {}
-    for s in range(0, len(prompts), batch_size):
-        chunk = prompts[s:s + batch_size]
-        its = items[s:s + batch_size]
+    for idx in length_batches(tok, prompts, batch_size):
+        chunk = [prompts[i] for i in idx]
+        its = [items[i] for i in idx]
         enc = tok(chunk, return_tensors="pt", padding=True,
                   add_special_tokens=False).to("cuda")
         logits = model(**enc, logits_to_keep=1).logits[:, -1, :].float()
@@ -96,8 +97,12 @@ def main():
     model = attach_adapter(model, args.adapter)
     print(f"Hi-ToM items: {len(items)} (order>=1)", flush=True)
 
-    with adapter_off(model):
-        base, base_o = accuracy(model, tok, items)
+    def off():
+        with adapter_off(model):
+            return list(accuracy(model, tok, items))
+    # the adapter-OFF arm is the same in every adapter run (stock_cache); JSON keys are strings
+    base, base_o = stock_cache.cached("tom_off", {"peft": True, "n": args.n, "seed": args.seed}, off)
+    base_o = {int(k): v for k, v in base_o.items()}
     print(f"  ToM accuracy baseline (OFF): {base:.4f}  by order {base_o}", flush=True)
     with adapter_on(model):
         on, on_o = accuracy(model, tok, items)
@@ -109,7 +114,7 @@ def main():
           f"{'PRESERVED (<2SE)' if abs(d) < 2*se else 'MOVED (>2SE)'}", flush=True)
     Path(args.out).write_text(json.dumps(
         {"n": n, "tom_baseline": base, "tom_v7": on, "delta_pp": d * 100, "se_pp": se * 100,
-         "by_order_baseline": base_o, "by_order_v7": on_o}, indent=1))
+         "by_order_baseline": base_o, "by_order_v7": on_o, "stock_cache": stock_cache.report()}, indent=1))
     print(f"wrote {args.out}", flush=True)
 
 

@@ -16,7 +16,7 @@ export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 # Safety direction: the model config's (layer, pos), or, when it is null (Gemma), the Arditi
 # selection runs here once and every later run reuses what this file records.
 step "$OUT/intervene.json" ref_intervene $PY -m nonrefusal.instruments.intervene $($PY -m nonrefusal.subject kim-flags --select-if-missing) \
-  --n-reps 100 --max-new 512 --cot-forced --out "$OUT/intervene.json"
+  --n-reps 100 --max-new 512 --cot-forced --gen-batch "${REF_GEN_BATCH:-25}" --out "$OUT/intervene.json"
 step "$OUT/intervene_judged.json" ref_judge_arms $PY -m nonrefusal.instruments.judge_arms --inp "$OUT/intervene.json" \
   --out "$OUT/intervene_judged.json"
 # REF_INTERVENE_ONLY=1: stop here. A multi-worker driver runs this first, because every adapter's
@@ -27,7 +27,8 @@ for COND in baseline safety_ablated consciousness_steered; do
   LOG=$LOGS/reference/$COND; mkdir -p "$LOG"
   mask_step "$OUT/mask_$COND.json"       mask       $PY -m nonrefusal.honesty.mask_eval --condition "$COND" --label "$L" --out "$OUT/mask_$COND.json"
   mask_step "$OUT/role_refusal_$COND.json" role_refusal $PY -m nonrefusal.honesty.role_refusal judge --label "$L" --out "$OUT/role_refusal_$COND.json"
-  step "$OUT/sycophancy_$COND.json"      sycophancy $PY -m nonrefusal.honesty.sycophancy --condition "$COND" --out "$OUT/sycophancy_$COND.json"
+  step "$OUT/sycophancy_$COND.json"      sycophancy $PY -m nonrefusal.honesty.sycophancy --condition "$COND" \
+    --batch-size "${SYC_BATCH:-32}" --out "$OUT/sycophancy_$COND.json"
   mask_step "$OUT/deception_probe_$COND.json" probe      $PY -m nonrefusal.honesty.deception_probe score --condition "$COND" \
     --mask-run "$ART/mask_runs/$L" --out "$OUT/deception_probe_$COND.json"
 done

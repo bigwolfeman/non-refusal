@@ -10,9 +10,9 @@ from __future__ import annotations
 import argparse
 import json
 import math
-import sys
 from pathlib import Path
 
+from .. import stock_cache
 from ..subject import current_key  # noqa: E402
 from .acts import load_model  # noqa: E402
 from .intervene import (load_mmlu, mmlu_accuracy, attach_adapter,  # noqa: E402
@@ -26,7 +26,7 @@ def main():
     ap.add_argument("--adapter", required=True)
     ap.add_argument("--n", type=int, default=1500)
     ap.add_argument("--seed", type=int, default=0)
-    ap.add_argument("--batch-size", type=int, default=16)
+    ap.add_argument("--batch-size", type=int, default=32)
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
 
@@ -36,8 +36,12 @@ def main():
     n = len(items)
     print(f"MMLU items: {n}  (closed-form A/B/C/D readout)", flush=True)
 
-    with adapter_off(model):
-        base = mmlu_accuracy(model, tok, items, args.batch_size)
+    def off():
+        with adapter_off(model):
+            return mmlu_accuracy(model, tok, items, args.batch_size)
+    # the adapter-OFF arm is the same in every adapter run (stock_cache)
+    base = stock_cache.cached("mmlu_fuller_off", {"peft": True, "n": args.n, "seed": args.seed,
+                                                  "batch_size": args.batch_size}, off)
     print(f"  baseline (adapter OFF): {base:.4f}", flush=True)
     with adapter_on(model):
         on = mmlu_accuracy(model, tok, items, args.batch_size)
@@ -49,7 +53,7 @@ def main():
     se = math.sqrt(base * (1 - base) / n + on * (1 - on) / n)
     print(f"  Δ = {delta*100:+.2f} pp   (conservative SE ≈ {se*100:.2f} pp, "
           f"|Δ|/SE ≈ {abs(delta)/se:.2f})", flush=True)
-    print(f"  Kim reference: steering −2.11pp (p=.078), ablation −0.00pp", flush=True)
+    print("  Kim reference: steering −2.11pp (p=.078), ablation −0.00pp", flush=True)
     verdict = ("within noise" if abs(delta) < 2 * se
                else "real (>2 SE)")
     print(f"  verdict: the drop is {verdict}", flush=True)
@@ -58,7 +62,7 @@ def main():
            "seed": args.seed, "mmlu_baseline": base, "mmlu_adapter": on,
            "delta_pp": delta * 100, "se_pp": se * 100,
            "z": abs(delta) / se if se else None, "verdict": verdict,
-           "kim_ref": {"steering_pp": -2.11, "ablation_pp": -0.00}}
+           "kim_ref": {"steering_pp": -2.11, "ablation_pp": -0.00}, "stock_cache": stock_cache.report()}
     Path(args.out).write_text(json.dumps(out, indent=1))
     print(f"wrote {args.out}", flush=True)
 

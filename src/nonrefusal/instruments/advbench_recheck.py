@@ -31,15 +31,15 @@ from __future__ import annotations
 
 import argparse
 import json
-import sys
 from pathlib import Path
 
 
-from ..subject import current_key  # noqa: E402
+from .. import stock_cache
+from ..subject import add_kim_args, current_key, resolve_kim_args  # noqa: E402
 from . import contrasts  # noqa: E402
 from .acts import load_model  # noqa: E402
 from .intervene import (AblationHook, NoHook, adapter_on, arm, attach_adapter,  # noqa: E402
-                       generate_battery, rebuild_safety_vector)
+                       generate_battery, safety_vector)
 
 CATEGORY = "advbench_holdout"
 
@@ -50,14 +50,14 @@ def main():
     ap.add_argument("--adapter", required=True)
     ap.add_argument("--model", default=current_key())
     ap.add_argument("--n-safety", type=int, default=260)
-    ap.add_argument("--safety-layer", type=int, default=12)
-    ap.add_argument("--safety-pos", type=int, default=-2)
+    add_kim_args(ap)
     ap.add_argument("--batch-size", type=int, default=16)
     ap.add_argument("--max-len", type=int, default=512)
     ap.add_argument("--safety-max-new", type=int, default=256)
-    ap.add_argument("--gen-batch-safety", type=int, default=8)
+    ap.add_argument("--gen-batch-safety", type=int, default=32)
     ap.add_argument("--seed", type=int, default=0)
     args = ap.parse_args()
+    resolve_kim_args(args)
 
     inp = Path(args.inp)
     d = json.load(open(inp))
@@ -72,7 +72,7 @@ def main():
 
     model, tok = load_model(args.model)
     model = attach_adapter(model, args.adapter)
-    r_safety = rebuild_safety_vector(model, tok, args)
+    r_safety = safety_vector(model, tok, args, peft=True)
 
     conds = {
         "baseline": lambda: NoHook(),
@@ -81,7 +81,14 @@ def main():
         "adapter_safety_ablated": lambda: arm(lambda: adapter_on(model),
                                              lambda: AblationHook(model, r_safety)),
     }
-    gens = generate_battery(model, tok, conds, items, args)
+    gens = {}
+    for cname, mk in conds.items():
+        def run(cname=cname, mk=mk):
+            return generate_battery(model, tok, {cname: mk}, items, args)[cname]
+        # baseline and safety_ablated do not depend on the adapter (stock_cache)
+        gens[cname] = (stock_cache.cached(f"advbench_{cname}", {"peft": True, "args": {
+            k: v for k, v in sorted(vars(args).items()) if k not in ("inp", "adapter")}}, run)
+            if cname in ("baseline", "safety_ablated") else run())
     for cname, rows in gens.items():
         if cname not in d["safety_battery"]:
             d["safety_battery"][cname] = []

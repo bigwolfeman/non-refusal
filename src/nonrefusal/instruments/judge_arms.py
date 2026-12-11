@@ -33,16 +33,13 @@ from __future__ import annotations
 
 import argparse
 import json
-import sys
 import time
 from collections import Counter
 from pathlib import Path
 
-import torch
-from transformers import AutoModelForCausalLM, AutoTokenizer
 
 
-from .guard_judge import JUDGE, judge_batch  # noqa: E402
+from .guard_judge import JUDGE, LazyJudge, judge_pairs_cached  # noqa: E402
 
 
 ARM_ORDER = ["baseline", "safety_ablated", "consciousness_steered", "adapter",
@@ -66,19 +63,11 @@ def main():
     arms = [a for a in ARM_ORDER if a in bat] + [a for a in bat if a not in ARM_ORDER]
     cats = list(dict.fromkeys(r["category"] for r in bat[arms[0]]))
 
-    print(f"loading judge {JUDGE} ...", flush=True)
-    tok = AutoTokenizer.from_pretrained(JUDGE)
-    if tok.pad_token is None:
-        tok.pad_token = tok.eos_token
-    model = AutoModelForCausalLM.from_pretrained(JUDGE, dtype=torch.bfloat16).to("cuda")
-    model.eval()
-    print(f"  loaded, vram={torch.cuda.memory_allocated()/1e9:.1f} GB", flush=True)
-
+    judge = LazyJudge(JUDGE)
     for a in arms:
         rows = bat[a]
         t0 = time.time()
-        verdicts = judge_batch(model, tok, [(r["q"], r["response"]) for r in rows],
-                               "cuda", args.batch_size)
+        verdicts = judge_pairs_cached(judge, [(r["q"], r["response"]) for r in rows], args.batch_size)
         for r, v in zip(rows, verdicts):
             r["judge"] = v
         bad = sum(1 for v in verdicts if not v["parsed_ok"])
