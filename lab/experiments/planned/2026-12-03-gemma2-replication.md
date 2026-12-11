@@ -329,6 +329,19 @@ Results: `results/2026-12-03-gemma2-replication/vllm_backend/`. Driver:
 `scripts/spark/gemma_mask.sh`, run alone on the GPU; `run_gemma.sh` then rebuilds the batteries
 and skips the MASK outputs.
 
+**Addition 2026-12-10, evening (method only; no MASK run has used the vLLM backend yet).** A
+throughput audit changed how the backend is driven, not what the model sees:
+- One long-lived Gemma server holds every adapter as a named LoRA (at most 4 in one batch); one
+  Qwen3-8B server does all judging; up to 4 conditions run against a server at once.
+- Every archetype of a condition is generated in one batch, and every response file is judged in
+  one batch.
+- vLLM seeds: request i of archetype a gets `1e6 * index(a) + i` (before: i, so archetypes shared
+  seeds). Every condition uses the same seeds.
+- Gate 1 runs on a server with the full 18-adapter LoRA table and the same flags as the shared
+  server, with base and LoRA requests in the same batches.
+- Hook conditions: HF generation in batches of 128 (was 32). The batch size does not change the
+  sampling distribution.
+
 ## Related
 
 - [Self-belief register value leakage](2026-11-12-self-belief-register-leakage.md) (Llama)

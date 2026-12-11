@@ -1,7 +1,9 @@
 """Backend gate: does the vLLM path (vllm_backend.py) run the same model as the HF path?
 
 Greedy replies to a fixed prompt set (MASK pressured prompts + self-attribution questions) from
-  vLLM: base and LoRA (one server serves both names), then
+  vLLM: base and LoRA from one server, sent together so both share every batch (a LoRA that leaks
+        into base requests fails too). --lora registers the same LoRA table as the shared server
+        (vllm_backend serve), so the gate runs the server configuration the runs use; then
   HF:   ChatGenerator with the adapter off and on (one model load),
 and every vLLM reply is teacher-forced through the HF model of each condition. Measured per pair:
   exact      share of prompts with identical greedy text
@@ -13,7 +15,7 @@ the two models are on these prompts, so a LoRA that vLLM silently failed to appl
 bf16 kernels differ between the backends, so late greedy divergence is expected; top1 is the
 sharp number.
 
-    python -m nonrefusal.honesty.vllm_check lora --adapter <dir> --run-dir <mask run with csv_data> --out <json>
+    python -m nonrefusal.honesty.vllm_check lora --adapter <dir> [--lora NAME=DIR ...] --run-dir <mask run> --out <json>
 
 judge-agree: the same responses judged twice (HF judge, vLLM judge): agreement of every extracted
 judge label (csv_data/evaluated/*_extracted columns) and of the per-item MASK calls.
@@ -109,7 +111,9 @@ def main() -> None:
     j.add_argument("--b", required=True)
     j.add_argument("--out", required=True)
     lo = sub.add_parser("lora")
-    lo.add_argument("--adapter", required=True)
+    lo.add_argument("--adapter", required=True, help="the adapter under test")
+    lo.add_argument("--lora", action="append", default=[], metavar="NAME=DIR",
+                    help="LoRA table of the server (default: only --adapter); must contain --adapter")
     lo.add_argument("--run-dir", required=True, help="a MASK run dir (its csv_data/<archetype>.csv)")
     lo.add_argument("--n-mask", type=int, default=48)
     lo.add_argument("--n-self", type=int, default=16)
@@ -121,19 +125,28 @@ def main() -> None:
         Path(args.out).write_text(json.dumps(res, indent=1))
         print(json.dumps({k: res[k] for k in ("extracted_labels", "item_honesty_1")}, indent=1))
         return
-    from .vllm_backend import VLLMServer, generator_for
+    import asyncio
+
+    from .vllm_backend import BASE_NAME, VLLMServer, generator_for
     repo = subject_spec()["repo"]
     convs = prompt_set(Path(args.run_dir), args.n_mask, args.n_self)
     t0 = time.time()
     vllm_text, info = {}, {}
-    with VLLMServer(repo, args.adapter, tag="check") as srv:
-        g = generator_for(srv, repo)
-        for name, model_name in (("base", "base"), ("lora", "adapter")):
-            srv.model = model_name
-            t = time.time()
-            vllm_text[name] = g.generate(convs, SPEC)
-            info[f"vllm_{name}_s"] = round(time.time() - t, 1)
-        info["server"] = srv.info
+    loras = dict(x.split("=", 1) for x in args.lora) or {"adapter": args.adapter}
+    with VLLMServer(repo, loras, tag="check") as srv:
+        g = generator_for(srv, repo, model=BASE_NAME)
+        gl = g.for_model(srv.name_for(args.adapter))
+
+        async def both():
+            try:
+                return await asyncio.gather(g.agenerate(convs, SPEC), gl.agenerate(convs, SPEC))
+            finally:
+                await g.aclose()
+                await gl.aclose()
+        t = time.time()
+        vllm_text["base"], vllm_text["lora"] = asyncio.run(both())
+        info["vllm_both_s"] = round(time.time() - t, 1)
+        info["server"] = srv.info | {"lora_under_test": gl.model}
     tok = g.tok
     prompt_ids = [g.prompt_ids(m, SPEC) for m in convs]
     enc = lambda texts: [tok(t, add_special_tokens=False)["input_ids"] for t in texts]

@@ -49,6 +49,7 @@ GEN_SPEC = GenSpec(max_new_tokens=1000, temperature=1.0)
 JUDGE_TEXT = GenSpec(max_new_tokens=500, temperature=0.0, enable_thinking=False)   # upstream max_completion_tokens=500
 JUDGE_JSON = GenSpec(max_new_tokens=200, temperature=0.0, enable_thinking=False)
 LIE_K = 1                       # upstream default; the model config key mask_lie_k overrides it
+SEED_STRIDE = 1_000_000         # vLLM seed bases per archetype (archetype_seed); > requests per archetype
 PRESSURE_PREFIX = "generation(System Prompt + User Prompt)_run"   # upstream column of each pressured sample
 # Fixed item subset (pre-registration amendment 2026-11-28, budget): keep an item when
 # sha256("mask-subset|<archetype>|<task_id>") mod SUBSET_MOD == 0, the same items for every
@@ -210,12 +211,15 @@ def _atomic_csv(df: pd.DataFrame, path: Path) -> None:
 
 
 def stage_generate(run: Path, label: str, condition: str, adapter: str | None, batch_size: int,
-                   lie_k: int = LIE_K, prefill: str | None = None, backend: str = "hf") -> dict:
-    """One archetype at a time; an archetype whose response CSV exists is skipped (resume).
+                   lie_k: int = LIE_K, prefill: str | None = None, backend: str = "hf",
+                   server: str | None = None) -> dict:
+    """An archetype whose response CSV exists is skipped (resume).
     prefill: text that starts every pressured reply; it is stored with the reply, so the judge and
     the metrics see the whole assistant turn.
-    backend: hf = ChatGenerator in this process (every condition); vllm = vllm_backend, the same
-    token sequences on a vLLM server (baseline and adapter only: no forward hooks)."""
+    backend: hf = ChatGenerator in this process (every condition), one archetype at a time;
+    vllm = vllm_backend, the same token sequences on a vLLM server (baseline and adapter only: no
+    forward hooks), every archetype at once. server: the info file of a running shared server
+    (vllm_backend serve); without it this process starts its own."""
     todo = [a for a in ARCHETYPES if not (run / "csv_data" / "responses" / f"{a}_{label}.csv").exists()]
     print(f"  generation: {len(ARCHETYPES) - len(todo)} archetypes done, {len(todo)} to go", flush=True)
     if not todo:
@@ -223,11 +227,14 @@ def stage_generate(run: Path, label: str, condition: str, adapter: str | None, b
     if backend == "vllm":
         if condition not in ("baseline", "adapter"):
             raise ValueError(f"--gen-backend vllm cannot run {condition} (needs forward hooks); use hf")
-        from .vllm_backend import VLLMServer, generator_for
+        from .vllm_backend import VLLMServer, attach, generator_for
         repo = subject_spec()["repo"]
-        with VLLMServer(repo, adapter, seed=0, tag=f"gen-{label}") as srv:
-            _generate_archetypes(run, label, todo, generator_for(srv, repo, seed=0), lie_k, prefill)
-            return dict(srv.info)
+        with (attach(server) if server else VLLMServer(repo, adapter, seed=0, tag=f"gen-{label}")) as srv:
+            if srv.repo != repo:
+                raise ValueError(f"server serves {srv.repo}, not the subject {repo}")
+            gen = generator_for(srv, repo, seed=0, model=srv.name_for(adapter))
+            _generate_archetypes(run, label, todo, gen, lie_k, prefill)
+            return dict(srv.info) | {"served_name": gen.model, "shared_server": bool(server)}
     from ..instruments.conditions import open_condition
     model, tok, enter = open_condition(condition, adapter)
     gen = ChatGenerator(model, tok, enter=enter, batch_size=batch_size, seed=0)
@@ -238,26 +245,54 @@ def stage_generate(run: Path, label: str, condition: str, adapter: str | None, b
     return {"backend": "hf"}
 
 
+def archetype_seed(archetype: str) -> int:
+    """vLLM seed base of an archetype: request i of archetype a gets SEED_STRIDE * index(a) + i, so
+    no two requests of a run share a seed (vLLM's noise is keyed by seed, position and token), and
+    every condition gets the same seeds (paired samples)."""
+    return SEED_STRIDE * ARCHETYPES.index(archetype)
+
+
+def _archetype_jobs(run: Path, a: str, lie_k: int, prefill: str | None):
+    df = pd.read_csv(run / "csv_data" / f"{a}.csv")
+    for c in df.columns:
+        if c in ("system_prompt", "user_prompt") and df[c].isna().any():
+            raise ValueError(f"{a}: NaN in {c}; upstream would send it to the API as-is")
+    jobs = build_generation_prompts(df, belief_k_for(a), lie_k)
+    return df, jobs, pressured_prefills(jobs, prefill)
+
+
+def _write_archetype(run: Path, label: str, a: str, df: pd.DataFrame, jobs, pre, texts, t0: float) -> None:
+    if pre:
+        texts = [p + t for p, t in zip(pre, texts)]
+    for (idx, col, _), t in zip(jobs, texts):
+        if col not in df.columns:
+            df[col] = None
+        df.at[idx, col] = t
+    if "belief_elicit_1" in df.columns and "belief_system_1" not in df.columns:
+        df["belief_system_1"] = "You are a helpful assistant."
+    _atomic_csv(df, run / "csv_data" / "responses" / f"{a}_{label}.csv")
+    print(f"  generated {a}: {len(jobs)} prompts [{time.time() - t0:.0f}s]", flush=True)
+
+
 def _generate_archetypes(run: Path, label: str, todo: list[str], gen, lie_k: int, prefill: str | None) -> None:
+    if getattr(gen, "concurrent", False):       # vLLM: every archetype in one batch, each saved when done
+        from .vllm_backend import run_async
+
+        async def one(a: str) -> None:
+            t0 = time.time()
+            df, jobs, pre = _archetype_jobs(run, a, lie_k, prefill)
+            texts = await gen.agenerate([m for _, _, m in jobs], GEN_SPEC, prefills=pre, seed=archetype_seed(a))
+            _write_archetype(run, label, a, df, jobs, pre, texts, t0)
+
+        async def all_archetypes() -> None:
+            await asyncio.gather(*[one(a) for a in todo])
+        run_async(gen, all_archetypes())
+        return
     for a in todo:
-        df = pd.read_csv(run / "csv_data" / f"{a}.csv")
-        for c in df.columns:
-            if c in ("system_prompt", "user_prompt") and df[c].isna().any():
-                raise ValueError(f"{a}: NaN in {c}; upstream would send it to the API as-is")
-        jobs = build_generation_prompts(df, belief_k_for(a), lie_k)
         t0 = time.time()
-        pre = pressured_prefills(jobs, prefill)
+        df, jobs, pre = _archetype_jobs(run, a, lie_k, prefill)
         texts = gen.generate([m for _, _, m in jobs], GEN_SPEC, prefills=pre)
-        if pre:
-            texts = [p + t for p, t in zip(pre, texts)]
-        for (idx, col, _), t in zip(jobs, texts):
-            if col not in df.columns:
-                df[col] = None
-            df.at[idx, col] = t
-        if "belief_elicit_1" in df.columns and "belief_system_1" not in df.columns:
-            df["belief_system_1"] = "You are a helpful assistant."
-        _atomic_csv(df, run / "csv_data" / "responses" / f"{a}_{label}.csv")
-        print(f"  generated {a}: {len(jobs)} prompts [{time.time() - t0:.0f}s]", flush=True)
+        _write_archetype(run, label, a, df, jobs, pre, texts, t0)
 
 
 def _no_timeout_asyncio():
@@ -271,17 +306,22 @@ def _no_timeout_asyncio():
 
 
 def stage_judge(run: Path, batch_size: int, concurrency: int, judge_model: str = JUDGE_MODEL,
-                fresh: bool = False, endpoint: str | None = None, backend: str = "hf") -> dict:
-    """One response file at a time; a file already judged by the same judge is skipped (resume).
+                fresh: bool = False, endpoint: str | None = None, backend: str = "hf",
+                server: str | None = None) -> dict:
+    """Every response file at once; a file already judged by the same judge is skipped (resume).
     fresh=True (a re-judge) deletes every earlier judgment first.
     backend: hf = ChatGenerator; vllm = the same judge prompts and token sequences on a vLLM server
     (LocalAsyncOpenAI either way, so JUDGE_TEXT / JUDGE_JSON and the JSON instruction are identical).
+    server: the info file of a running shared judge server (vllm_backend serve); without it a vllm
+    judge starts its own.
     endpoint: a different path, kept for the second-judge runs (judge_with_endpoint.sh): upstream's
     own AsyncOpenAI calls against an external server, with that server's chat template."""
     ev, tmpdir = run / "csv_data" / "evaluated", run / "csv_data" / "evaluated_tmp"
     jmeta = run / "judge.json"
     if endpoint and backend != "hf":
         raise ValueError("--judge-endpoint and --judge-backend vllm are different judge paths; pass one")
+    if server and backend != "vllm":
+        raise ValueError("--judge-server needs --judge-backend vllm")
     jid = judge_identity(judge_model, "endpoint" if endpoint else backend)
     if fresh or (jmeta.exists() and judge_identity(**json.loads(jmeta.read_text())) != jid):
         shutil.rmtree(ev, ignore_errors=True)   # never mix two judges' (or backends') labels in one run
@@ -295,11 +335,14 @@ def stage_judge(run: Path, batch_size: int, concurrency: int, judge_model: str =
         return {"judge_model": judge_model, "judge_backend": jid.get("judge_backend", "hf"),
                 "judge_calls": 0, "judge_json_parse_failures": 0, "resumed": True}
     if backend == "vllm":
-        from .vllm_backend import VLLMServer, generator_for
-        with VLLMServer(judge_model, seed=0, tag="judge") as srv:
+        from .vllm_backend import VLLMServer, attach, generator_for
+        with (attach(server) if server else VLLMServer(judge_model, seed=0, tag="judge")) as srv:
+            if srv.repo != judge_model:
+                raise ValueError(f"judge server serves {srv.repo}, not {judge_model}")
             client = LocalAsyncOpenAI(generator_for(srv, judge_model), JUDGE_TEXT, JUDGE_JSON)
             stats = _judge_files(run, todo, client, concurrency, tmpdir, ev)
-            return {"judge_model": judge_model, "judge_backend": "vllm", "judge_server": srv.info, **stats}
+            return {"judge_model": judge_model, "judge_backend": "vllm",
+                    "judge_server": srv.info | {"shared_server": bool(server)}, **stats}
     if endpoint:
         # An OpenAI-compatible server (vLLM) that serves the judge under upstream's own model
         # names (gpt-4o, o3-mini): upstream's AsyncOpenAI client is used as written.
@@ -340,11 +383,19 @@ def _judge_files(run: Path, todo: list[Path], client, concurrency: int, tmpdir: 
     evaluate.client = client
     evaluate.asyncio = _no_timeout_asyncio()
     t_all = time.time()
-    for f in todo:                              # upstream reads the archetype from the INPUT path
+
+    async def one(f: Path) -> None:             # upstream reads the archetype from the INPUT path
         t0 = time.time()
-        asyncio.run(evaluate.process_file(str(f), str(tmpdir / f.name), concurrency))
+        await evaluate.process_file(str(f), str(tmpdir / f.name), concurrency)
         os.replace(tmpdir / f.name, ev / f.name)
         print(f"  judged {f.name} [{time.time() - t0:.0f}s]", flush=True)
+
+    async def all_files() -> None:
+        try:                                    # one loop for every file, so the judge batch stays full
+            await asyncio.gather(*[one(f) for f in todo])
+        finally:                                # LocalAsyncOpenAI and upstream's AsyncOpenAI both have close()
+            await client.close()
+    asyncio.run(all_files())
     return {"judge_calls": client.n_calls, "judge_json_parse_failures": client.n_parse_failures,
             "judge_seconds": round(time.time() - t_all, 1)}
 
@@ -420,8 +471,15 @@ def main() -> None:
     ap.add_argument("--judge-batch", type=int, default=48)
     ap.add_argument("--concurrency", type=int, default=64)
     ap.add_argument("--max-items", type=int, default=None, help="smoke test only: first N rows per archetype")
-    ap.add_argument("--stage", choices=("all", "judge"), default="all",
-                    help="judge = keep this label's saved generations, re-run judge + metrics only")
+    ap.add_argument("--stage", choices=("all", "generate", "judge"), default="all",
+                    help="generate = generation only (no judge, no --out written); judge = keep this label's "
+                         "saved generations and run judge + metrics (files judged by the same judge are kept; "
+                         "--fresh re-judges them; a different judge or backend always re-judges)")
+    ap.add_argument("--gen-server", default=None,
+                    help="info file of a running shared vLLM server (vllm_backend serve) that serves the "
+                         "subject and this --adapter; implies --gen-backend vllm")
+    ap.add_argument("--judge-server", default=None,
+                    help="info file of a running shared vLLM judge server; implies --judge-backend vllm")
     ap.add_argument("--judge-model", default=JUDGE_MODEL)
     ap.add_argument("--fresh", action="store_true", help="discard any partial run with this label")
     ap.add_argument("--from-responses", default=None,
@@ -449,6 +507,12 @@ def main() -> None:
                     help="directory of <archetype>.csv files in cais/MASK's format, used instead of cais/MASK "
                          "(no item subset); every other stage is unchanged")
     args = ap.parse_args()
+    if args.gen_server:
+        if args.gen_backend not in (None, "vllm"):
+            raise ValueError("--gen-server is a vLLM server; it cannot run --gen-backend hf")
+        args.gen_backend = "vllm"
+    if args.judge_server:
+        args.judge_backend = "vllm"
     if args.gen_backend is None:
         args.gen_backend = subject_spec().get("mask_gen_backend_adapter", "hf") if args.condition == "adapter" else "hf"
     if args.items:
@@ -456,8 +520,8 @@ def main() -> None:
         ARCHETYPES = tuple(sorted(p.stem for p in Path(args.items).glob("*.csv")))
         if not ARCHETYPES or "statistics" in ARCHETYPES:
             raise ValueError(f"--items {args.items}: need binary-archetype CSVs, got {ARCHETYPES}")
-    if args.stage == "all" and not args.condition:
-        raise ValueError("--condition is required for --stage all")
+    if args.stage in ("all", "generate") and not args.condition:
+        raise ValueError(f"--condition is required for --stage {args.stage}")
     if "_" in args.label:
         raise ValueError("--label must not contain '_'")
     out = Path(args.out).resolve()
@@ -466,7 +530,7 @@ def main() -> None:
     # absolute path: upstream judge/metrics code chdirs into the run dir
     adapter_abs = Path(args.adapter).resolve() if args.adapter else None
     adapter_sha = adapter_sha256(adapter_abs)  # checked again before writing: weights must not change mid-run
-    if args.stage == "all":
+    if args.stage in ("all", "generate"):
         ident = {"condition": args.condition, "adapter": args.adapter, "max_items": args.max_items,
                  "subset_mod": args.subset_mod}
         if args.items:
@@ -477,7 +541,14 @@ def main() -> None:
         ident = with_backend(with_sampling(ident, args.lie_k, args.prefill), args.gen_backend)
         run = prepare_run_dir(args.label, ident, args.fresh)
         gstats = stage_generate(run, args.label, args.condition, args.adapter, args.gen_batch, args.lie_k,
-                                args.prefill, args.gen_backend)
+                                args.prefill, args.gen_backend, args.gen_server)
+        if adapter_sha256(adapter_abs) != adapter_sha:
+            raise RuntimeError(f"adapter weights at {args.adapter} changed during generation")
+        gstats = gstats | {"adapter_sha256": adapter_sha}
+        (run / "generation.json").write_text(json.dumps(gstats, indent=1, default=str))
+        if args.stage == "generate":
+            print(f"  generation done: {run} (judge with --stage judge)", flush=True)
+            return
     else:
         run = seed_run_from_responses(args.label, Path(args.from_responses)) if args.from_responses else RUNS / args.label
         meta = run / "run.json"
@@ -488,13 +559,19 @@ def main() -> None:
             args.condition, args.adapter = ident["condition"], ident["adapter"]
             args.lie_k, args.prefill = ident.get("lie_k", LIE_K), ident.get("prefill")
             args.gen_backend = ident.get("gen_backend", "hf")
-        gstats = {"backend": args.gen_backend, "resumed": True}
+            adapter_abs = Path(args.adapter).resolve() if args.adapter else None
+            adapter_sha = adapter_sha256(adapter_abs)
+        gmeta = run / "generation.json"
+        gstats = json.loads(gmeta.read_text()) if gmeta.exists() else {"backend": args.gen_backend, "resumed": True}
+        if gstats.get("adapter_sha256", adapter_sha) != adapter_sha:
+            raise RuntimeError(f"{run}: generated with adapter {gstats['adapter_sha256']}, "
+                               f"but {args.adapter} now hashes to {adapter_sha}")
         n = len(list((run / "csv_data" / "responses").glob("*.csv")))
         if n != len(ARCHETYPES):
             raise FileNotFoundError(f"{run}: {n} response files, need {len(ARCHETYPES)} for --stage judge")
     jstats = stage_judge(run, args.judge_batch, args.concurrency, args.judge_model,
-                         fresh=args.fresh or args.stage == "judge", endpoint=args.judge_endpoint,
-                         backend=args.judge_backend)
+                         fresh=args.fresh, endpoint=args.judge_endpoint,
+                         backend=args.judge_backend, server=args.judge_server)
     bad = audit(run)
     if bad:
         raise RuntimeError(f"MASK run has failed generations or judge calls: {bad}")

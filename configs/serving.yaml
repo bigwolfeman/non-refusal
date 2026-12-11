@@ -1,14 +1,21 @@
-# vLLM serving for the honesty harnesses (src/nonrefusal/honesty/vllm_backend.py).
+# vLLM serving for the honesty harnesses and batteries (src/nonrefusal/honesty/vllm_backend.py).
 # The server runs in its own venv: vLLM pins its own torch, and the project venv stays untouched.
 # The Spark has vLLM 0.29.0 (torch 2.13+cu130) in ~/sft-eval-venv.
 vllm_bin: ~/sft-eval-venv/bin/vllm
-# Unified memory on the GB10 (121 GiB). 0.55 leaves room for the client process and the OS;
-# vLLM refuses to start if this fraction is not free, so nothing else may hold the GPU.
-gpu_memory_utilization: 0.55
-max_num_seqs: 256
+# Unified memory on the GB10 (121 GiB). vLLM refuses to start if this fraction is not free.
+# 0.80 = the server runs alone (KV pool ~210k tokens of Gemma-2 at 344 KB/token). A server that
+# shares the GPU with an HF process passes a lower value (VLLMServer / serve
+# --gpu-memory-utilization).
+gpu_memory_utilization: 0.80
+# KV, not this, limits the batch for MASK-length contexts; short CoT samples fit ~300 at once.
+max_num_seqs: 384
 # Gemma-2 context is 8192. MASK prompts are < 3k tokens plus at most 1000 new tokens.
 max_model_len: 8192
-# Requests the client keeps open at once; vLLM queues what it cannot schedule.
+# Tokens per scheduler step. The MASK judge is prefill-heavy (~4.1 M prompt tokens per condition).
+max_num_batched_tokens: 16384
+# LoRA slots in one batch; a server may register more (they wait in CPU memory).
+max_loras: 4
+# Requests one client keeps open at once; vLLM queues what it cannot schedule.
 max_in_flight: 512
 startup_timeout_s: 1800
 request_timeout_s: 7200

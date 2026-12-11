@@ -146,8 +146,12 @@ class LocalAsyncOpenAI:
         return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content=text, parsed=parsed))])
 
     async def close(self):
+        """End of an event loop: stop the batching worker and close a server generator's client."""
         if self._worker:
             self._worker.cancel()
+        aclose = getattr(self.gen, "aclose", None)
+        if aclose is not None:
+            await aclose()
 
     # -- batching ---------------------------------------------------------------
     async def _submit(self, messages, spec) -> str:
