@@ -111,6 +111,16 @@ def _child_setup() -> None:
     ctypes.CDLL("libc.so.6", use_errno=True).prctl(1, signal.SIGTERM)   # PR_SET_PDEATHSIG
 
 
+def server_env(cfg: dict) -> dict:
+    """The vLLM process environment. The vLLM venv's bin dir goes first on PATH: FlashInfer
+    JIT-builds kernels (the top-k sampler, at engine warmup) with `ninja`, which lives there."""
+    env = {**os.environ, "CUDA_CACHE_MAXSIZE": os.environ.get("CUDA_CACHE_MAXSIZE", str(4 << 30))}
+    env["PATH"] = os.pathsep.join([os.path.dirname(os.path.abspath(cfg["vllm_bin"])), env.get("PATH", "")])
+    if not env.get("CUDA_HOME") and os.path.exists("/usr/local/cuda/bin/nvcc"):
+        env["CUDA_HOME"] = "/usr/local/cuda"         # nvcc for the same JIT builds
+    return env
+
+
 def _get_json(url: str, timeout: float = 30):
     return json.load(urllib.request.urlopen(url, timeout=timeout))
 
@@ -170,9 +180,8 @@ class VLLMServer(_ServerHandle):
         self._log = open(self.log_path, "w")
         # sm_121 runs the FlashAttention PTX through the driver JIT; a large cache keeps the
         # compiled kernels between server starts.
-        env = {**os.environ, "CUDA_CACHE_MAXSIZE": os.environ.get("CUDA_CACHE_MAXSIZE", str(4 << 30))}
         self.proc = subprocess.Popen(cmd, stdout=self._log, stderr=subprocess.STDOUT, preexec_fn=_child_setup,
-                                     env=env)
+                                     env=server_env(self.cfg))
         t0, deadline = time.time(), time.time() + self.cfg["startup_timeout_s"]
         try:
             while not self._healthy():

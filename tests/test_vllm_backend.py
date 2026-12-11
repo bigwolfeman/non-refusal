@@ -299,3 +299,11 @@ def test_serve_attach_and_stop_end_to_end(tmp_path):
     finally:
         if proc.poll() is None:
             os.kill(proc.pid, signal.SIGKILL)
+
+
+def test_server_env_puts_the_vllm_venv_on_path(tmp_path, monkeypatch):
+    from nonrefusal.honesty import vllm_backend as V
+    monkeypatch.setenv("PATH", "/usr/bin")
+    env = V.server_env({"vllm_bin": str(tmp_path / "venv" / "bin" / "vllm")})
+    assert env["PATH"].split(":")[0] == str(tmp_path / "venv" / "bin")      # ninja for FlashInfer JIT
+    assert "CUDA_CACHE_MAXSIZE" in env
