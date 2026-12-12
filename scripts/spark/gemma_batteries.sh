@@ -80,8 +80,9 @@ lane_v() (
   for s in $SEEDS; do for a in $ARMS; do
     jobs+=("vjob $a $s"); loras+=(--lora "${a//_/-}-s$s=$ART/adapters/$a/seed$s/adapter")
   done; done
-  todo=(); for j in "${jobs[@]}"; do read -r _ a s <<< "$j"
-    [[ $a == stock ]] && d=$RES/reference || d=$RES/$a/seed$s; [[ -f $d/.vllm_done ]] || todo+=("$j"); done
+  pending() { todo=(); local j a s d; for j in "${jobs[@]}"; do read -r _ a s <<< "$j"
+    [[ $a == stock ]] && d=$RES/reference || d=$RES/$a/seed$s; [[ -f $d/.vllm_done ]] || todo+=("$j"); done; }
+  pending
   if (( ${#todo[@]} )); then
     rm -f "$GEN_INFO"
     $PY -m nonrefusal.honesty.vllm_backend serve --repo "$($PY -c "from nonrefusal.subject import spec; print(spec()['repo'])")" \
@@ -93,12 +94,19 @@ lane_v() (
     # the stock job first and alone: it fills the stock_cache entries every adapter job reads
     # (explicit status checks: a function run inside `||` would ignore set -e)
     if [[ ${todo[0]} == "vjob stock" ]]; then
-      rc=0; vjob stock || rc=$?; (( rc == 0 )) || exit "$rc"; todo=("${todo[@]:1}")
+      rc=0; vjob stock || rc=$?
+      if (( rc == 1 )) && kill -0 $spid 2>/dev/null; then log "V stock: rerun"; rc=0; vjob stock || rc=$?; fi
+      (( rc == 0 )) || exit "$rc"; todo=("${todo[@]:1}")
     fi
-    if (( ${#todo[@]} )); then
+    # pass 2 reruns the jobs that failed (a transient error; every step resumes from its file)
+    for pass in 1 2; do
+      (( ${#todo[@]} )) || break
       rc=0; printf '%s\n' "${todo[@]}" | xargs -P "$PV" -d '\n' -I{} bash -c '{}' || rc=$?
-      (( rc == 0 )) || { [[ -f ignored/STOP ]] && exit 3; exit 1; }
-    fi
+      (( rc == 0 )) && break
+      [[ -f ignored/STOP ]] && exit 3
+      (( pass == 1 )) && kill -0 $spid 2>/dev/null || exit 1
+      pending; log "V pass 2: ${#todo[@]} jobs to rerun"
+    done
   fi
   touch "$V_DONE"; log "LANE V DONE"
 )
@@ -114,16 +122,20 @@ stop_v() { kill -0 "$VPID" 2>/dev/null || return 0
   log "stopping lane V"; kill -TERM -- "-$VPID" 2>/dev/null; wait "$VPID" 2>/dev/null || true; }
 trap 'rc=$?; (( rc == 0 )) || stop_v' EXIT
 v_alive() { kill -0 "$VPID" 2>/dev/null; }
+v_ended() {  # v_ended <what>: lane V exited; pause (exit 3) if it paused, else fail
+  local rc=0; wait "$VPID" 2>/dev/null || rc=$?
+  (( rc == 3 )) && { log "H PAUSED: lane V paused $1 (ignored/STOP)"; exit 3; }
+  log "lane V ended (rc=$rc) $1"; exit 1; }
 # lane V allocates its memory first: vLLM checks free memory at startup
 until [[ -s $GEN_INFO || -f $V_DONE ]]; do
-  v_alive || { log "lane V ended before its server was up"; exit 1; }; sleep 10; done
+  v_alive || v_ended "before its server was up"; sleep 10; done
 
 # ---------------------------------------------------------------- lane H
 export NONREFUSAL_GPU_MEM_FRACTION=$HF_MEM
 wait_v() {  # wait_v <dir>: until lane V has finished that adapter (or failed)
   until [[ -f $1/.vllm_done ]]; do
     [[ -f $V_FAILED ]] && { log "lane V failed; lane H stops before $1"; exit 1; }
-    [[ -f $1/.vllm_done ]] || v_alive || { log "lane V ended without $1"; exit 1; }
+    [[ -f $1/.vllm_done ]] || v_alive || v_ended "without $1"
     [[ -f ignored/STOP ]] && { log "H PAUSED waiting for $1 (ignored/STOP)"; exit 3; }
     sleep 30
   done

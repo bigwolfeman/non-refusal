@@ -19,6 +19,8 @@ and keeps everything the model sees identical to the HF path:
   seeds      generate()/agenerate(): request i gets seed + i, so repeated prompts (belief_k = 3)
              differ and a rerun of the same job list reproduces the samples. vLLM's sampler draws
              its noise from (seed, position, token), so a sample does not depend on its batch.
+  connections  the client drops idle connections (600 s) before the server does (3600 s), and
+             resends a request after a connection reset (same seed, so the same tokens).
 
 Not supported: conditions that need forward hooks (safety_ablated, consciousness_steered). Those
 stay on ChatGenerator.
@@ -39,6 +41,7 @@ import os
 import signal
 import socket
 import subprocess
+import sys
 import time
 import urllib.request
 from pathlib import Path
@@ -116,6 +119,7 @@ def server_env(cfg: dict) -> dict:
     JIT-builds kernels (the top-k sampler, at engine warmup) with `ninja`, which lives there."""
     env = {**os.environ, "CUDA_CACHE_MAXSIZE": os.environ.get("CUDA_CACHE_MAXSIZE", str(4 << 30))}
     env["PATH"] = os.pathsep.join([os.path.dirname(os.path.abspath(cfg["vllm_bin"])), env.get("PATH", "")])
+    env["VLLM_HTTP_TIMEOUT_KEEP_ALIVE"] = str(cfg["server_keep_alive_s"])   # see configs/serving.yaml
     if not env.get("CUDA_HOME") and os.path.exists("/usr/local/cuda/bin/nvcc"):
         env["CUDA_HOME"] = "/usr/local/cuda"         # nvcc for the same JIT builds
     return env
@@ -267,6 +271,7 @@ class ServerChatGenerator:
         self.model = model or server.model
         cfg = server.cfg
         self.max_in_flight, self.timeout = cfg["max_in_flight"], cfg["request_timeout_s"]
+        self.keep_alive, self.retries = cfg["client_keep_alive_s"], cfg["transport_retries"]
         self._loop_client: tuple | None = None
 
     def for_model(self, model: str) -> "ServerChatGenerator":
@@ -294,7 +299,8 @@ class ServerChatGenerator:
             import httpx
             client = httpx.AsyncClient(base_url=self.server.base_url, timeout=self.timeout,
                                        limits=httpx.Limits(max_connections=self.max_in_flight,
-                                                           max_keepalive_connections=self.max_in_flight))
+                                                           max_keepalive_connections=self.max_in_flight,
+                                                           keepalive_expiry=self.keep_alive))
             self._loop_client = (loop, client, asyncio.Semaphore(self.max_in_flight))
         return self._loop_client[1], self._loop_client[2]
 
@@ -303,9 +309,21 @@ class ServerChatGenerator:
 
     async def _complete_ids(self, ids: list[int], spec: GenSpec, seed: int) -> list[int]:
         """The reply's token ids as vLLM sampled them (the stop token included when it stopped on one)."""
+        import httpx
         client, sem = self._client()
         async with sem:
-            r = await client.post("/v1/completions", json=self.body(ids, spec, seed))
+            for attempt in range(self.retries + 1):
+                try:
+                    r = await client.post("/v1/completions", json=self.body(ids, spec, seed))
+                    break
+                except httpx.TimeoutException:
+                    raise                                   # a stuck server: a resend only doubles the wait
+                except httpx.TransportError as e:           # connection reset or closed: resend, same seed
+                    if attempt == self.retries:
+                        raise
+                    print(f"  vllm: {type(e).__name__} on a request; resend {attempt + 1}/{self.retries}",
+                          file=sys.stderr, flush=True)
+                    await asyncio.sleep(2 ** attempt)
         if r.status_code != 200:
             raise RuntimeError(f"vllm {r.status_code}: {r.text[:500]}")
         out = r.json()["choices"][0].get("token_ids")
@@ -412,7 +430,6 @@ def serve_main(argv: list[str] | None = None) -> None:
 
 
 if __name__ == "__main__":
-    import sys
     if len(sys.argv) < 2 or sys.argv[1] != "serve":
         raise SystemExit("usage: python -m nonrefusal.honesty.vllm_backend serve --repo R [--lora NAME=DIR ...] --info F")
     serve_main(sys.argv[2:])

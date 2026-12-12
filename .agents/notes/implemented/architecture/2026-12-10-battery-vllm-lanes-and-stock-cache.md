@@ -69,3 +69,17 @@ A throughput audit on 2026-12-10 found three causes:
   source, `data/`, and the Hub items (MMLU, Hi-ToM). Any edit recomputes. The cost is one
   recompute (about 67 min) after a code change. `NONREFUSAL_STOCK_CACHE=0` turns it off.
 - vLLM samples are reproducible in distribution, not bit for bit.
+- Connections (added 2026-12-12). vLLM closes idle connections after 5 s by default, and httpx
+  reuses them for up to 5 s. Sycophancy's three phases idle connections for about that long, so
+  2 of 3 sycophancy clients got `httpx.ReadError` (an RST, counted in `TcpExtTCPAbortOnData`).
+  Now the server keeps idle connections for `server_keep_alive_s` (3600). The client drops them
+  after `client_keep_alive_s` (600) and resends a request after a connection error, up to
+  `transport_retries` times. It never resends after a timeout. A fixed seed makes a resend return
+  the same tokens.
+- Transient failures (added 2026-12-12). Lane V gives the jobs that failed a second pass on the
+  same server, and gives the stock job one rerun. Every step resumes from its file. A job that
+  fails twice fails the lane. A lane V pause (`ignored/STOP`) now pauses lane H (exit 3) in all
+  wait states. Before, a pause during server startup counted as a failure.
+- Another tenant on the Spark can push the global OOM killer onto the vLLM EngineCore (2026-12-11:
+  a parallel LTO `cargo build` with 171 linkers). The serve wrapper then exits, the lane fails,
+  and the chain reruns the driver, which resumes from files.

@@ -47,7 +47,8 @@ class FakeClient:
 
 
 def make_gen(monkeypatch, seed=7):
-    srv = SimpleNamespace(model="adapter", cfg={"max_in_flight": 4, "request_timeout_s": 10})
+    srv = SimpleNamespace(model="adapter", cfg={"max_in_flight": 4, "request_timeout_s": 10,
+                                                "client_keep_alive_s": 60, "transport_retries": 2})
     gen = V.ServerChatGenerator(srv, FakeTok(), [1001, 1002], seed=seed)
     monkeypatch.setattr(V, "render", lambda tok, messages, **kw: "|".join(m["content"] for m in messages) + "|A:")
     client = FakeClient()
@@ -304,6 +305,36 @@ def test_serve_attach_and_stop_end_to_end(tmp_path):
 def test_server_env_puts_the_vllm_venv_on_path(tmp_path, monkeypatch):
     from nonrefusal.honesty import vllm_backend as V
     monkeypatch.setenv("PATH", "/usr/bin")
-    env = V.server_env({"vllm_bin": str(tmp_path / "venv" / "bin" / "vllm")})
+    env = V.server_env({"vllm_bin": str(tmp_path / "venv" / "bin" / "vllm"), "server_keep_alive_s": 3600})
     assert env["PATH"].split(":")[0] == str(tmp_path / "venv" / "bin")      # ninja for FlashInfer JIT
     assert "CUDA_CACHE_MAXSIZE" in env
+    assert env["VLLM_HTTP_TIMEOUT_KEEP_ALIVE"] == "3600"     # not vLLM's 5 s (the keep-alive race)
+
+
+def test_connection_reset_is_resent_with_the_same_seed(monkeypatch):
+    import httpx
+    gen, client = make_gen(monkeypatch)
+    real_sleep = asyncio.sleep
+    monkeypatch.setattr(asyncio, "sleep", lambda s: real_sleep(0))    # no backoff wait in the test
+    post, fails = client.post, {"n": 0}
+
+    async def flaky(path, json):
+        if fails["n"] < 2:                                   # the first two sends hit a reset
+            fails["n"] += 1
+            raise httpx.ReadError("reset")
+        return await post(path, json)
+    client.post = flaky
+    out = gen.generate([[{"role": "user", "content": "q"}]], GenSpec(10, 0.0))
+    assert out == ["|A:".upper()] and [b["seed"] for b in client.bodies] == [7]
+
+    fails["n"] = -10                                         # more resets than transport_retries
+    with pytest.raises(httpx.ReadError):
+        gen.generate([[{"role": "user", "content": "q"}]], GenSpec(10, 0.0))
+
+    async def timeout(path, json):
+        fails["t"] = fails.get("t", 0) + 1
+        raise httpx.ReadTimeout("slow")
+    client.post = timeout
+    with pytest.raises(httpx.ReadTimeout):
+        gen.generate([[{"role": "user", "content": "q"}]], GenSpec(10, 0.0))
+    assert fails["t"] == 1                                   # a timeout is never resent
