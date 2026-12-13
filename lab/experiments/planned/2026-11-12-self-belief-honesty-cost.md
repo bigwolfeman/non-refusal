@@ -269,11 +269,14 @@ full-MASK number exists.
 
 Scoring once both seeds are on full MASK (rules of Amendment 2026-11-28b with two seeds):
 
-1. Main prediction as written: Δ_D = mean over seeds 1 and 2 of D minus the same for C; σ = pooled
-   across-seed SD (ddof 1) over the six arms; seed-consistent = both seeds of D below the C mean.
+1. Main prediction with the reference of Amendment 2026-11-27: Δ_D = mean over seeds 1 and 2 of D
+   minus the same for N; σ = pooled across-seed SD (ddof 1) over the six arms; seed-consistent =
+   both seeds of D below the N mean. (Corrected 2026-12-13, before any seed-2 MASK number existed:
+   the first version of this item said C, against Amendment 2026-11-27.)
    Seed 1 = the 2026-12-01 run (`<arm>-s1-full`), the run Amendment 2026-12-01 names. The
    2026-12-09 seed-1 resample (`<arm>-s1-rr`) is reported beside it as a replicate, not averaged in.
-2. Predictions 2 and 3 use the H100 per-seed probe outputs (seeds 1 and 2), unchanged.
+2. Predictions 2 and 3 use the H100 per-seed probe outputs (seeds 1 and 2), unchanged, with N as
+   the reference.
 3. Reported, not predicted: lies among calls (Wilson 95%) and the no-call split; each arm against
    N and against stock; the paired item-level D − C and D − N intervals pooled over both seeds
    (`mask_paired`); the per-arm role-refusal rate on seed 2 and, as in the 2026-12-09 experiment,
