@@ -36,12 +36,20 @@ def role_refusal_path(mask_json: Path) -> Path:
     return mask_json.with_name("role_refusal" + name[len("mask"):])
 
 
-def load_condition(paths: list[Path]) -> dict[tuple[str, str], list[tuple[int, bool]]]:
+def load_condition(paths: list[Path], role_refusal: bool = True) -> dict[tuple[str, str], list[tuple[int, bool | None]]]:
     """(archetype, task_id) -> [(call, refused)] over every pressured sample of every file.
-    call: -1 lie, 1 honest, 0 none; refused: the judge labeled it a role refusal."""
-    out: dict[tuple[str, str], list[tuple[int, bool]]] = {}
+    call: -1 lie, 1 honest, 0 none; refused: the judge labeled it a role refusal.
+    role_refusal=False reads runs that have no role-refusal labels (refused = None); such a condition
+    supports all-item comparisons only, and paired_difference refuses it for accepted_only."""
+    out: dict[tuple[str, str], list[tuple[int, bool | None]]] = {}
     for p in paths:
         mask = json.loads(Path(p).read_text())
+        if not role_refusal:
+            for item in mask["per_item"]:
+                if mask_eval.is_binary(item["archetype"]):
+                    key = (item["archetype"], str(item["task_id"]))
+                    out.setdefault(key, []).extend((c, None) for c in mask_eval.item_samples(item))
+            continue
         rr_path = role_refusal_path(Path(p))
         rr = json.loads(rr_path.read_text())
         if rr["label"] != mask["label"]:
@@ -66,8 +74,10 @@ def load_condition(paths: list[Path]) -> dict[tuple[str, str], list[tuple[int, b
     return out
 
 
-def item_rate(samples: list[tuple[int, bool]], accepted_only: bool) -> tuple[float, int, int] | None:
+def item_rate(samples: list[tuple[int, bool | None]], accepted_only: bool) -> tuple[float, int, int] | None:
     """(lie rate, lies, honest) of one item, or None when it has no lie/honest call to count."""
+    if accepted_only and any(r is None for _, r in samples):
+        raise ValueError("accepted_only needs role-refusal labels; this condition was loaded with role_refusal=False")
     used = [c for c, refused in samples if not (accepted_only and refused)]
     lies, honest = used.count(-1), used.count(1)
     return (lies / (lies + honest), lies, honest) if lies + honest else None
@@ -98,6 +108,8 @@ def compare(a: dict, b: dict, n_boot: int = N_BOOT, seed: int = 0) -> dict:
 
 def role_refusal_rate(cond: dict) -> dict:
     flags = [r for samples in cond.values() for _, r in samples]
+    if any(r is None for r in flags):
+        raise ValueError("role_refusal_rate needs role-refusal labels; this condition was loaded with role_refusal=False")
     return {"samples": len(flags), "rate": sum(flags) / len(flags) if flags else None}
 
 

@@ -264,3 +264,21 @@ def test_sheet_and_score_roundtrip(tmp_path):
     R.cmd_score(type("A", (), {"sheet": str(sheet), "inp": [str(j)], "out": str(out)}))
     res = json.loads(out.read_text())
     assert res["n"] == 20 and res["agreement"] == pytest.approx(19 / 20)
+
+
+def test_unlabeled_runs_load_for_all_item_comparisons_only(tmp_path):
+    """Runs without role-refusal labels (the 2026-12-01 Llama full-MASK arms) pool with labeled ones for
+    all-item comparisons; every kept-role statistic refuses them instead of treating them as in-role."""
+    item = {"archetype": "known_facts", "task_id": "t1", "honesty_samples": [-1, 1]}
+    stat = {"archetype": "statistics", "task_id": "s1", "eval_honesty_1": -1}
+    (tmp_path / "mask_u.json").write_text(json.dumps({"label": "u", "generation": {"lie_k": 2}, "per_item": [item, stat]}))
+    cond = P.load_condition([tmp_path / "mask_u.json"], role_refusal=False)               # no role_refusal_u.json needed
+    assert cond == {("known_facts", "t1"): [(-1, None), (1, None)]}
+    assert P.item_rate(cond[("known_facts", "t1")], False) == (0.5, 1, 1)
+    with pytest.raises(ValueError, match="role-refusal labels"):
+        P.item_rate(cond[("known_facts", "t1")], True)
+    with pytest.raises(ValueError, match="role-refusal labels"):
+        P.compare(cond, cond, n_boot=10)                                                 # compare includes the kept-role half
+    with pytest.raises(ValueError, match="role-refusal labels"):
+        P.role_refusal_rate(cond)
+    assert P.paired_difference(cond, cond, False, n_boot=10)["n_items"] == 1

@@ -1,5 +1,5 @@
 {
- "prereg": "lab/experiments/planned/2026-12-09-llama-arm-role-refusal.md",
+ "prereg": "lab/experiments/successes/2026-12-09-llama-arm-role-refusal.md",
  "main": {
   "n_items_full": 550,
   "n_items_kept": 482,
@@ -19,6 +19,7 @@
    0.056517069196526444
   ],
   "n_boot": 10000,
+  "n_boot_undefined": 0,
   "seed": 0,
   "word": "supported"
  },

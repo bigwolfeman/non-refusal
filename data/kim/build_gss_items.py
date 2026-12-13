@@ -20,7 +20,6 @@ Run:  ~/.venv/bin/python introspect/data/kim/build_gss_items.py \
 from __future__ import annotations
 import argparse
 import json
-from pathlib import Path
 
 import pandas as pd
 from pandas.io.stata import StataReader
