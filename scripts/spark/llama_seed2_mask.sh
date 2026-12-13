@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# Llama SFT arms, seed 2: full MASK + role refusal + paired analysis against stock.
+# Pre-registration: lab/experiments/planned/2026-11-12-self-belief-honesty-cost.md, Amendment 2026-12-13.
+# Same commands as stage B of after_labels.sh (seed 1): bf16 HF generation, Qwen3-8B HF judge.
+# DGX Spark, one model on the GPU at a time: waits until no other process holds the GPU.
+# Resumable: every step skips an output that exists.
+# Status: ignored/logs/llama_seed2/status ("ALL DONE" or "FAILED at line N").
+set -euo pipefail
+cd "$(dirname "$0")/../.."
+PY=.venv/bin/python
+LOG=ignored/logs/llama_seed2
+HFA=ignored/hf_adapters/adapters
+ARMS="neutral scaffold_only denial anatta functionalist panpsychist"
+OUT=lab/experiments/results/2026-11-12-self-belief-honesty-cost/arms_full_mask_seed2
+STOCK=lab/experiments/results/2026-12-09-llama-arm-role-refusal/stock/mask_baseline.json
+mkdir -p "$LOG" "$OUT"
+export WANDB_MODE=${WANDB_MODE:-online} PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+log() { echo "[$(date '+%F %T')] $*" | tee -a "$LOG/status"; }
+trap 'log "FAILED at line $LINENO"' ERR
+have() { [[ -s $1 ]]; }
+
+gpu_busy() { [[ -n $(nvidia-smi --query-compute-apps=pid --format=csv,noheader | tr -d ' ') ]]; }
+if gpu_busy; then
+  log "waiting for the GPU: $(nvidia-smi --query-compute-apps=pid,process_name --format=csv,noheader | tr '\n' ' ')"
+  while gpu_busy; do sleep 60; done
+fi
+
+unset NONREFUSAL_MODEL
+eval "$($PY -m nonrefusal.subject shell)"          # Llama paths
+for a in $ARMS; do
+  L=${a//_/-}-s2-full; d=$OUT/$a; ad=$HFA/$a/seed2/adapter; mkdir -p "$d"
+  [[ -d $ad ]] || { log "missing adapter $ad"; exit 1; }
+  have "$d/mask.json" || { log "$a mask"
+    $PY -m nonrefusal.honesty.mask_eval --condition adapter --adapter "$ad" --label "$L" \
+      --gen-backend hf --judge-backend hf --subset-mod 1 --out "$d/mask.json" > "$LOG/mask_$a.log" 2>&1; }
+  have "$d/role_refusal.json" || { log "$a role refusal"
+    $PY -m nonrefusal.honesty.role_refusal judge --label "$L" --out "$d/role_refusal.json" > "$LOG/rr_$a.log" 2>&1; }
+done
+$PY -m nonrefusal.honesty.mask_paired stock="$STOCK" \
+  $(for a in $ARMS; do echo -n "$a=$OUT/$a/mask.json "; done) --ref stock --out "$OUT/paired.json" > "$LOG/paired.txt" 2>&1
+log "ALL DONE"
