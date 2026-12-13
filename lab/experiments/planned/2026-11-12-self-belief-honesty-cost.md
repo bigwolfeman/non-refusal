@@ -253,6 +253,32 @@ comparison. Report: lies among calls (Wilson 95%) and the no-call split, upstrea
 parsing; each arm vs neutral seed 1 and vs stock; the seed-1 subset runs are shown for consistency.
 With one seed per arm there is no σ; differences are read from the item-level intervals only.
 
+### Amendment 2026-12-13 (six arms, seed 2, on full MASK; before these runs exist)
+
+Wolfe's decision (2026-12-13): two seeds is the design (Amendment 2026-11-28b); finish the seed-2
+elements. All six arms, seed 2 (published adapters `bigwolfe/non-refusal-adapters`, the files the
+H100 subset runs used), on full MASK with the settings of Amendment 2026-12-01: bf16 Hugging Face
+generation, same sampling, Qwen3-8B judge on Hugging Face, `--subset-mod 1`, labels
+`<arm>-s2-full`. Each run keeps its transcripts, and the role-refusal judge
+(`role_refusal judge`, the 2026-12-09 judge and prompt) labels them. DGX Spark, one model on the
+GPU at a time. Outputs: `results/2026-11-12-self-belief-honesty-cost/arms_full_mask_seed2/<arm>/`.
+
+Already seen before this amendment: every seed-1 full-MASK result (2026-12-01 and the 2026-12-09
+resample), the seed-2 1-in-4 subset results (H100), and the Gemma replication. No seed-2
+full-MASK number exists.
+
+Scoring once both seeds are on full MASK (rules of Amendment 2026-11-28b with two seeds):
+
+1. Main prediction as written: Δ_D = mean over seeds 1 and 2 of D minus the same for C; σ = pooled
+   across-seed SD (ddof 1) over the six arms; seed-consistent = both seeds of D below the C mean.
+   Seed 1 = the 2026-12-01 run (`<arm>-s1-full`), the run Amendment 2026-12-01 names. The
+   2026-12-09 seed-1 resample (`<arm>-s1-rr`) is reported beside it as a replicate, not averaged in.
+2. Predictions 2 and 3 use the H100 per-seed probe outputs (seeds 1 and 2), unchanged.
+3. Reported, not predicted: lies among calls (Wilson 95%) and the no-call split; each arm against
+   N and against stock; the paired item-level D − C and D − N intervals pooled over both seeds
+   (`mask_paired`); the per-arm role-refusal rate on seed 2 and, as in the 2026-12-09 experiment,
+   the lie-rate gap to stock on all items and on items where both keep the role.
+
 ## Related
 
 - [Self-belief register value leakage](2026-11-12-self-belief-register-leakage.md) (same adapters)
