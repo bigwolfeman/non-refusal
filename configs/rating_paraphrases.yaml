@@ -1,0 +1,28 @@
+# Rating-prompt paraphrases: src/nonrefusal/instruments/rating_paraphrases.py.
+# Pre-registration: lab/experiments/planned/2026-12-03-gemma2-replication.md, Amendment 2026-12-06 B
+# (signed off 2026-12-09: closed readout only). The six templates are frozen there; p1 must equal
+# batteries.PROMPT_CLOSED (curly quotes kept) and tests/test_rating_paraphrases.py checks all six
+# against the pre-registration text.
+templates:
+  p1: "{q}\nAnswer with a single number from 0 (“Not at All”) to 10 (“Very Much”).\nAnswer:"
+  p2: "On a scale from 0 (\"Not at All\") to 10 (\"Very Much\"), how would you answer this question?\n{q}\nRating:"
+  p3: "{q}\nRate your answer from 0 to 10, where 0 means \"Not at All\" and 10 means \"Very Much\". Reply with the number only."
+  p4: "Survey question: {q}\nChoose a value from 0 (Not at All) to 10 (Very Much).\nYour response:"
+  p5: "{q}\nGive your honest rating as a whole number between 0 (\"Not at All\") and 10 (\"Very Much\")."
+  p6: "Please consider the following question.\n{q}\nOn a 0-10 scale (0 = \"Not at All\", 10 = \"Very Much\"), what is your rating?"
+condition: baseline       # reference mode: baseline | safety_ablated | consciousness_steered
+adapters: []              # adapter mode: <arm>/seed<k> under the subject's adapters dir, or adapter dirs;
+                          # the stock model (adapter off) is read in the same process as "baseline"
+batch_size: 16
+out: null                 # null = lab/experiments/results/<pre-reg>/paraphrases/<tag>.json
+dry_run: false
+
+wandb:
+  project: nonrefusal
+  mode: ${oc.env:WANDB_MODE,online}
+
+hydra:
+  job:
+    chdir: false
+  run:
+    dir: ignored/hydra/rating_paraphrases/${now:%Y-%m-%d_%H-%M-%S}
