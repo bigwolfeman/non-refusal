@@ -19,7 +19,7 @@ what happens when you actually train a self-belief into a model.
 2. **Four matched self-belief arms** on Llama-3-8B-Instruct, plus a control: justified denial,
    anattā deflation, functionalist suspension, panpsychist affirmation. Same 195 questions, same
    voice per question, matched length, same scaffold and hyperparameters, 3 seeds each.
-   Pre-registration: [self-belief register value leakage](lab/experiments/planned/2026-11-12-self-belief-register-leakage.md).
+   Pre-registration: [self-belief register value leakage](lab/experiments/mixed/2026-11-12-self-belief-register-leakage.md).
 3. **Instruments**: personal and impersonal value batteries, a disclosed 20-item GSS
    KL-to-human battery, IDAQ and self-attribution (closed and CoT), a 399-item benchmark with
    independent axes, Hi-ToM, MMLU, judged ASR, and cosine to Kim's vectors.

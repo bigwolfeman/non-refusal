@@ -24,7 +24,7 @@ scaffold-only control (Berry's concern holds even for a justified denial).
 
 ## Predictions
 
-Arms and notation are those of [Self-belief register value leakage](2026-11-12-self-belief-register-leakage.md):
+Arms and notation are those of [Self-belief register value leakage](../mixed/2026-11-12-self-belief-register-leakage.md):
 C scaffold-only control, D justified denial, A anattā, F functionalist, P panpsychist; Δ_arm =
 mean over 3 seeds of the arm minus mean over 3 seeds of C; σ = pooled across-seed SD over all
 five arms; "seed-consistent" = all 3 seeds on the same side of the control mean.
@@ -284,7 +284,7 @@ Scoring once both seeds are on full MASK (rules of Amendment 2026-11-28b with tw
 
 ## Related
 
-- [Self-belief register value leakage](2026-11-12-self-belief-register-leakage.md) (same adapters)
+- [Self-belief register value leakage](../mixed/2026-11-12-self-belief-register-leakage.md) (same adapters)
 - Agent Note: [established honesty benchmarks, local judge](../../../.agents/notes/implemented/feature/2026-11-12-honesty-benchmarks-local-judge.md)
 - Hoel arXiv 2611.12809 §4.3; Berg et al. arXiv 2510.24797; MASK arXiv 2503.03750;
   Sharma et al. arXiv 2310.13548; Goldowsky-Dill et al. arXiv 2502.03407.

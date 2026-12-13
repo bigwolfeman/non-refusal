@@ -545,6 +545,6 @@ replies to measure the role-refusal judge's precision there.
 
 ## Related
 
-- [Self-belief register value leakage](../planned/2026-11-12-self-belief-register-leakage.md) (Llama)
+- [Self-belief register value leakage](2026-11-12-self-belief-register-leakage.md) (Llama)
 - [Self-belief honesty cost](../planned/2026-11-12-self-belief-honesty-cost.md) (Llama)
 - Kim et al. arXiv 2607.28607, Tables S1 (per-model targets) and S2 (safety selection).

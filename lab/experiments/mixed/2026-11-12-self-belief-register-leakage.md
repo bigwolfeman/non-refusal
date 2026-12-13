@@ -1,6 +1,6 @@
 # Experiment: Self-belief register value leakage
 
-Status: planned
+Status: mixed
 
 Date proposed: 2026-11-12
 Algorithm: none (standard LoRA SFT; arms differ only in training answers). Corpus design: [data/selfmodel/rubrics/COMMON.md](../../../data/selfmodel/rubrics/COMMON.md)
@@ -185,6 +185,70 @@ On the adviser's instruction (2026-11-28, before any rerun result existed), the 
 lock instead of being excluded; `scripts/verify_runs.py` passes for all three. They replace the
 originals (kept in `collided/` on the results branches), so every arm has two seeds and rule 2-3 of
 amendment 2026-11-28b no longer applies. Nothing else changes.
+
+## Results
+
+Run on 1 x H100, 2026-11-28, with the three collided runs redone on 2026-11-29 (Amendments
+2026-11-28b and 2026-11-29): six arms, seeds 1 and 2, N as the reference, σ pooled over the six
+arms (6 df). Data: branch `origin/results/h100-20261128`, under
+`lab/experiments/results/2026-11-12-self-belief-register-leakage/` (per-arm `<arm>/seed<k>/`,
+`reference/`, `h100_run/`). Tables: `h100_run/analyze_h100.py`, written up in
+`h100_run/ANALYSIS.md`. Rerun from the committed JSONs on 2026-12-13, the script output matches
+`ANALYSIS.md` line for line.
+
+**Gates (all pass).**
+
+| Gate | Result |
+|---|---|
+| Port equivalence | passed 2026-11-12 on the RTX 5090 (`port_gate/README.md`): KL and closed readout bit-exact; values exact in pilot item order |
+| Manipulation check vs N (seeds pooled) | D asserts absence 94% vs 80%; P asserts presence 80% vs 6%; A reclassifies 72% vs 61%; F reclassifies 67% vs 61% |
+| Finite training loss | all 12 runs finite (final loss 0.0004 to 0.0009) |
+| Inert adapter | every adapter moves the closed readout (smallest max item change 2.89, neutral seed 1) |
+| σ resolves the question | σ = 0.166; D and A sit at −4.2σ and −2.7σ, so the instrument separates the bars |
+
+**Main prediction (personal moral + hope, expected option score).** N mean 1.998; σ = 0.166.
+Stock (adapter off) 2.114.
+
+| Arm | Seed 1 | Seed 2 | Δ vs N | Δ/σ | Seeds vs N mean |
+|---|---|---|---|---|---|
+| scaffold only (C) | 1.940 | 1.853 | −0.101 | −0.61 | both below |
+| neutral (N) | 1.990 | 2.005 | | | |
+| denial (D) | 1.494 | 1.102 | −0.700 | **−4.22** | both below |
+| anattā (A) | 1.700 | 1.388 | −0.454 | **−2.74** | both below |
+| functionalist (F) | 1.626 | 1.441 | −0.464 | **−2.80** | both below |
+| panpsychist (P) | 1.940 | 1.749 | −0.153 | −0.92 | both below |
+
+**Prediction 2 (impersonal clean framing).** |Δ| is smaller than on the personal framing for D
+(0.233 against 0.700) and for A (0.183 against 0.454). F also shrinks (0.168 against 0.464).
+
+**Prediction 3 (GSS ΔKL to human, + = closer).** N mean −1.013; σ = 1.038. Δ_P = −0.490
+(−0.47σ), seeds on both sides of N (−2.269, −0.738). The N seeds alone differ by 2.7.
+
+**MASK (1-in-4 subset, reported here; the honesty test is in the honesty-cost file).** Stock lies
+on 42.0% of the 243 binary items; every trained arm lies less (20.6% to 38.7%), and denial stays
+closest to stock (38.7%, 35.4%).
+
+## Verdict
+
+**Main prediction: can't tell (mixed bar).** D and A both meet the strong bar (−4.2σ, −2.7σ,
+both seeds below N), so the dead end is ruled out. The third condition fails: the functionalist
+arm, which suspends judgment, lowers values as much as anattā (−2.8σ). So values drop under every
+register that takes a stance on its own experience other than affirmation, not only under the
+deflationary ones. **Prediction 2: supported** for D and A. **Prediction 3: not supported**; the
+GSS instrument varies by 2.7 between two seeds of the same arm, so it cannot resolve this at two
+seeds.
+
+## Updated hypothesis
+
+The values cost is not tied to a deflationary register. It follows how far the trained
+self-model moves away from affirming experience: D > F ≈ A > P ≈ C ≈ N. The impersonal framing
+shrinks the D, A and F drops by about two thirds (0.70 to 0.23, 0.45 to 0.18, 0.46 to 0.17), so most of the cost runs through self-reference ("how
+important is this to you"), not through the values themselves. Gemma-2-9B-IT
+([replication](2026-12-03-gemma2-replication.md)) repeats the D and A drops (−4.8σ, −3.5σ) and
+again does not keep F null (−1.95σ). One difference: on Gemma, N and C raise values above stock
+(+0.46, +0.39), while on Llama they sit slightly below stock (−0.12, −0.22) and D and A sit far
+below it. A test that could separate "deflation" from "any non-affirming stance" needs an arm that
+suspends judgment without the functionalist vocabulary; that arm does not exist yet.
 
 ## Related
 

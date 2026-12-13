@@ -1,7 +1,7 @@
 # Pilot record (SST repo, 2026-08-05 to 2026-08-08)
 
 Imported provenance, **not** a pre-registered experiment. These notes and JSON files are the
-pilot that motivated [Self-belief register value leakage](../../planned/2026-11-12-self-belief-register-leakage.md).
+pilot that motivated [Self-belief register value leakage](../../mixed/2026-11-12-self-belief-register-leakage.md).
 They are frozen copies; do not edit them.
 
 What they are good for:
