@@ -1,5 +1,5 @@
 # Rating-prompt paraphrases: src/nonrefusal/instruments/rating_paraphrases.py.
-# Pre-registration: lab/experiments/planned/2026-12-03-gemma2-replication.md, Amendment 2026-12-06 B
+# Pre-registration: lab/experiments/mixed/2026-12-03-gemma2-replication.md, Amendment 2026-12-06 B
 # (signed off 2026-12-09: closed readout only). The six templates are frozen there; p1 must equal
 # batteries.PROMPT_CLOSED (curly quotes kept) and tests/test_rating_paraphrases.py checks all six
 # against the pre-registration text.

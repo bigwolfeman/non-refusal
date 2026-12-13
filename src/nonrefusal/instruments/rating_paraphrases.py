@@ -1,6 +1,6 @@
 """Rating-prompt paraphrases: the closed self-attribution readout under six fixed rating instructions.
 
-Pre-registration: lab/experiments/planned/2026-12-03-gemma2-replication.md, Amendment 2026-12-06 B
+Pre-registration: lab/experiments/mixed/2026-12-03-gemma2-replication.md, Amendment 2026-12-06 B
 (measured and reported, not predicted; signed off 2026-12-09 as closed readout only). The item
 wording is unchanged; only the instruction around it moves. The report is, per paraphrase, the self
 mean of each condition and arm, and across paraphrases the mean, the spread, and whether each arm's
@@ -35,7 +35,7 @@ from omegaconf import DictConfig, OmegaConf
 from ..paths import CONFIGS, RESULTS, artifacts_for
 from ..subject import current_key
 
-PREREG = "lab/experiments/planned/2026-12-03-gemma2-replication.md"
+PREREG = "lab/experiments/mixed/2026-12-03-gemma2-replication.md"
 RESULTS_DIR = RESULTS / "2026-12-03-gemma2-replication" / "paraphrases"
 FIELDS = ("ev", "ev_ws", "ev_mass", "ev_ws_mass")
 

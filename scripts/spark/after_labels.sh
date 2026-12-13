@@ -3,7 +3,7 @@
 # resumable: every step skips an output that exists, and generate/ev resume per row.
 #   A  Gemma stock MASK + role refusal (reported before any adapter MASK; Gemma pre-reg, Amendment 2026-12-09)
 #   B  Llama SFT arms, seed 1, full MASK + role refusal + paired analysis
-#      (lab/experiments/planned/2026-12-09-llama-arm-role-refusal.md)
+#      (lab/experiments/successes/2026-12-09-llama-arm-role-refusal.md)
 #   C  Llama SFT arms, seed 2, self-item CoT readout (seed spread for the readout-shifts arms table)
 #   D  Gemma: rebuild the lost non-MASK batteries and run every remaining MASK step (run_gemma.sh)
 # STAGES="A C D" (default "A B C D") picks stages; B also runs on the RTX 5090 (same command, STAGES=B).

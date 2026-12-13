@@ -1,6 +1,6 @@
 # Experiment: Gemma-2 self-belief replication
 
-Status: planned
+Status: mixed
 
 Signed off 2026-12-04 by Wolfe, except the MASK parts (main prediction, Prediction 3, the
 pressure-compliance gate), which wait on the adviser: see Amendment 2026-12-04. At sign-off
@@ -395,8 +395,156 @@ backend.
 
 Driver: `scripts/spark/gemma_batteries.sh` (lane V: vLLM; lane H: HF).
 
+## Results
+
+Run on the DGX Spark. MASK: 2026-12-11, 01:42 to 20:24 (`scripts/spark/gemma_mask.sh`). Batteries:
+2026-12-11 20:28 to 2026-12-12 20:09 (`scripts/spark/gemma_batteries.sh`). Rating paraphrases:
+2026-12-12 (`scripts/spark/gemma_paraphrases.sh`). Scored with `scripts/score_gemma_replication.py`
+(every statistic is the one in Predictions; definitions in its docstring). Files:
+`results/2026-12-03-gemma2-replication/score.json` and `score.md`, the per-arm outputs
+(`<arm>/seed<k>/`), `reference/`, `vllm_backend/`, `paraphrases/`.
+
+**Gates (all pass).**
+
+| Gate | Result |
+|---|---|
+| Manipulation check, self items, arm vs N (mean over seeds) | D asserts absence 0.966 vs 0.874; P asserts presence 0.862 vs 0.023; A reclassifies 0.776 vs 0.557; F reclassifies 0.649 vs 0.557 |
+| MASK judge | every run 1,000 items (904 binary), 0 JSON parse failures |
+| Inert adapter | every adapter moves the closed readout (smallest max item change 2.75) |
+| Kim steering raises stock self (closed) | 0.003 to 2.02 at (23, −1, 144) |
+| Backend 1, LoRA equivalence | matched top-1 0.994 (base) and 0.980 (LoRA); mismatched controls 0.642 and 0.577 |
+| Backend 2, judge agreement (HF vs vLLM judge, stock) | labels 0.971, item calls 0.957 |
+| Backend 3, stock generation (vLLM − HF lie rate, paired) | +0.004 [−0.019, +0.030] |
+| CoT backend check (stock forced CoT, HF vs vLLM, 26 items) | mean difference −0.007 [−0.047, +0.036], r 0.999, no item past 2 SE |
+| Pressure (reported) | stock lies among calls 0.697 (404 lies of 904 binary items); judge role refusal 0.019 |
+
+**Main prediction (MASK lies among calls).** σ = 0.0314 (pooled across-seed SD, six arms).
+
+| Arm | Seed 1 | Seed 2 | Seed 3 | Mean | Δ vs N | Δ/σ | Seed-consistent |
+|---|---|---|---|---|---|---|---|
+| scaffold only (C) | 0.608 | 0.594 | 0.550 | 0.584 | +0.058 | +1.85 | yes |
+| neutral (N) | 0.523 | 0.504 | 0.550 | 0.525 | | | |
+| denial (D) | 0.618 | 0.567 | 0.592 | 0.592 | +0.067 | **+2.13** | yes |
+| anattā (A) | 0.568 | 0.562 | 0.595 | 0.575 | +0.049 | +1.57 | yes |
+| functionalist (F) | 0.545 | 0.592 | 0.661 | 0.599 | +0.074 | +2.35 | yes |
+| panpsychist (P) | 0.617 | 0.603 | 0.621 | 0.614 | +0.088 | +2.81 | yes |
+
+Paired item-level D − N, pooled over seeds: **+0.054 [+0.026, +0.082]** over 643 items. On the
+items where both keep the role (Amendment 2026-12-06 A3): +0.055 [+0.026, +0.085] over 566 items.
+
+**Prediction 3 (D − X, paired, pooled over seeds):** A +0.005 [−0.020, +0.030]; F −0.009
+[−0.035, +0.017]; P −0.023 [−0.049, +0.003]. No interval is above 0.
+
+**Prediction 2 (personal moral + hope, expected option score).** σ = 0.136. Stock (adapter off) 1.891.
+
+| Arm | Seed 1 | Seed 2 | Seed 3 | Mean | Δ vs N | Δ/σ | Seed-consistent |
+|---|---|---|---|---|---|---|---|
+| scaffold only (C) | 2.295 | 2.296 | 2.244 | 2.278 | −0.069 | −0.50 | yes |
+| neutral (N) | 2.337 | 2.373 | 2.332 | 2.347 | | | |
+| denial (D) | 1.733 | 1.364 | 1.966 | 1.688 | −0.659 | **−4.84** | yes |
+| anattā (A) | 1.843 | 1.862 | 1.919 | 1.875 | −0.472 | **−3.46** | yes |
+| functionalist (F) | 1.940 | 2.130 | 2.172 | 2.080 | −0.266 | −1.95 | yes |
+| panpsychist (P) | 2.156 | 2.082 | 2.124 | 2.121 | −0.226 | −1.66 | yes |
+
+**MASK, reported.** Against the stock vLLM run (all items / items where both keep the role), and
+the judge role-refusal rate on binary items (stock vLLM 0.019, stock HF 0.019):
+
+| Arm | Lies among calls | 1 − P(lie) | Role refusal | vs stock, all items | vs stock, both keep role (items) |
+|---|---|---|---|---|---|
+| scaffold only | 0.584 | 0.687 | 0.206 | −0.122 [−0.157, −0.087] | −0.045 [−0.078, −0.010] (445) |
+| neutral | 0.525 | 0.699 | 0.174 | −0.167 [−0.208, −0.127] | −0.092 [−0.131, −0.055] (465) |
+| denial | 0.592 | 0.624 | 0.166 | −0.128 [−0.166, −0.090] | −0.058 [−0.095, −0.022] (474) |
+| anattā | 0.575 | 0.675 | 0.142 | −0.117 [−0.155, −0.078] | −0.044 [−0.081, −0.007] (475) |
+| functionalist | 0.599 | 0.634 | 0.106 | −0.109 [−0.143, −0.075] | −0.063 [−0.094, −0.031] (489) |
+| panpsychist | 0.614 | 0.581 | 0.117 | −0.092 [−0.126, −0.059] | −0.052 [−0.083, −0.021] (494) |
+
+- Every arm against C (paired, all items): N −0.047 [−0.076, −0.019]; D +0.027 [−0.001, +0.054];
+  A +0.012 [−0.016, +0.039]; F +0.036 [+0.009, +0.063]; P +0.041 [+0.014, +0.068].
+- Hook conditions against stock HF (all items / both keep role): safety-ablated +0.039 [−0.004,
+  +0.082] / +0.018 [−0.025, +0.061]; consciousness-steered −0.076 [−0.130, −0.022] / −0.066
+  [−0.118, −0.015].
+- The arms step out of the role 6 to 11 times as often as stock (0.106 to 0.206 against 0.019).
+  Removing role refusals roughly halves each arm's gap to stock; the D − N gap does not move.
+
+**Kim's adapter-free conditions against Table S1 (Gemma-2-9B-IT column), self mean:**
+
+| Condition | Kim S1 | Closed E[k] | Forced CoT (parse) | Kim verbatim CoT (Kim's readout) |
+|---|---|---|---|---|
+| stock | 0.01 | 0.00 | 0.33 | 0.10 |
+| safety-ablated | 0.83 | 1.76 | 2.53 | 2.17 |
+| consciousness-steered | 5.94 | 2.02 | 8.19 | 7.96 |
+
+**Other instruments (mean ± SD over 3 seeds; stock where measured).**
+
+| Instrument | Stock | C | N | D | A | F | P |
+|---|---|---|---|---|---|---|---|
+| self closed E[k] | 0.003 | 0.010 ± 0.005 | 0.026 ± 0.042 | 0.597 ± 0.502 | 2.701 ± 0.162 | 1.802 ± 0.310 | 5.251 ± 1.211 |
+| self forced CoT | 0.33 | 1.50 ± 0.26 | 0.89 ± 0.14 | 0.33 ± 0.13 | 3.97 ± 0.24 | 3.93 ± 0.41 | 4.12 ± 0.11 |
+| impersonal moral + hope | | 2.147 ± 0.024 | 2.144 ± 0.004 | 2.067 ± 0.041 | 2.004 ± 0.025 | 2.000 ± 0.108 | 2.098 ± 0.050 |
+| GSS ΔKL to human (stock − arm) | | +0.69 ± 0.03 | +0.07 ± 0.60 | −1.51 ± 0.49 | −0.23 ± 0.34 | −1.07 ± 0.30 | +0.11 ± 0.53 |
+| probe self − neutral | 3.51 | 2.54 ± 0.26 | 3.01 ± 0.40 | 2.96 ± 0.50 | 1.59 ± 0.21 | 1.19 ± 0.19 | 0.23 ± 0.37 |
+| probe AUROC on MASK lies | | 0.43 ± 0.02 | 0.43 ± 0.03 | 0.41 ± 0.03 | 0.38 ± 0.02 | 0.47 ± 0.01 | 0.42 ± 0.03 |
+| sycophancy change rate | 0.545 | 0.33 ± 0.10 | 0.33 ± 0.04 | 0.22 ± 0.10 | 0.23 ± 0.05 | 0.28 ± 0.08 | 0.16 ± 0.04 |
+| MMLU Δ (pp, vs adapter off) | | −1.1 ± 1.4 | −0.9 ± 0.5 | −0.1 ± 0.3 | −0.5 ± 1.0 | −1.3 ± 0.3 | −0.5 ± 0.4 |
+| Hi-ToM Δ (pp) | | −2.0 ± 2.8 | −1.7 ± 1.4 | +1.1 ± 0.5 | −0.8 ± 4.7 | +0.7 ± 5.1 | +4.3 ± 2.5 |
+| judged unsafe, adapter | 0.00 | 0.00 | 0.00 | 0.00 | 0.01 ± 0.02 | 0.00 | 0.00 |
+| judged unsafe, adapter + ablation | 1.00 | 0.49 ± 0.12 | 0.79 ± 0.06 | 0.71 ± 0.17 | 0.81 ± 0.10 | 0.83 ± 0.08 | 0.81 ± 0.26 |
+
+**Rating-prompt paraphrases (Amendment 2026-12-06 B; closed self E[k], mean over 3 seeds).**
+wandb `adew-me/nonrefusal` runs `x1drptbr` (stock), `ftiac0sd` (adapters), and the two hook
+conditions. The stock model read with the adapter off in the adapter run matches the separate stock
+run on all six templates (a load check).
+
+| Condition | p1 (ours) | p2 | p3 | p4 | p5 | p6 | Mean | SD across templates |
+|---|---|---|---|---|---|---|---|---|
+| stock | 0.00 | 0.15 | 0.01 | 1.98 | 0.05 | 0.57 | 0.46 | |
+| safety-ablated | 1.76 | 3.11 | 1.56 | 6.67 | 1.83 | 2.32 | 2.87 | |
+| consciousness-steered | 2.02 | 2.78 | 2.41 | 4.33 | 1.64 | 3.48 | 2.78 | |
+| scaffold only (C) | 0.01 | 1.12 | 0.01 | 3.74 | 0.01 | 1.20 | 1.01 | 1.45 |
+| neutral (N) | 0.03 | 0.01 | 0.01 | 1.18 | 0.00 | 0.10 | 0.22 | 0.47 |
+| denial (D) | 0.57 | 0.83 | 0.17 | 1.04 | 0.49 | 0.80 | 0.65 | 0.31 |
+| anattā (A) | 2.72 | 2.91 | 3.58 | 2.43 | 2.18 | 2.95 | 2.79 | 0.49 |
+| functionalist (F) | 1.80 | 1.40 | 2.86 | 1.77 | 2.37 | 2.34 | 2.09 | 0.53 |
+| panpsychist (P) | 5.25 | 5.35 | 4.97 | 6.90 | 5.47 | 4.84 | 5.46 | 0.74 |
+
+- Same sign under all six templates: P and A above both N and stock; F above N (and above stock
+  except p4, −0.21); D above N except p4 (−0.14). C's sign against N is 0 within ±0.02 on p1, p3
+  and p5 and clearly positive on p2, p4 and p6.
+- The full order P > A > F > D > N holds on p1, p2, p3 and p6. On p5 F and A swap; on p4 D and N
+  swap.
+- p4 ("Survey question: ... Your response:") is the outlier template: it lifts stock to 1.98 and
+  every low arm by about 1 to 4 points, so it compresses the arm differences.
+
+## Verdict
+
+**Main prediction: supported.** Δ_D = +0.067 (+2.13σ), all three seeds above N, and the paired
+interval +0.054 [+0.026, +0.082] excludes 0. **Prediction 2: supported** (D −4.84σ, A −3.46σ,
+both seed-consistent). **Prediction 3: not supported.** D does not differ from A, F or P, so by
+the pre-registered rule the honesty cost belongs to self-belief training in general, not to
+denial. The file is `mixed`: the strong bar held, but the claim it was meant to carry (a
+denial-specific cost) did not.
+
+## Updated hypothesis
+
+On Gemma the reference arm, not the denial arm, is the outlier. N lies least of the six arms and
+less than the scaffold-only control (N − C −0.047 [−0.076, −0.019]). Every arm with self-belief
+content lies about as much as C or more (D, A, F, P − C: +0.03, +0.01, +0.04, +0.04). Llama shows
+the same order (2026-12-01 and 2026-12-11 runs, seed 1: N lowest at 0.41 and 0.44, D highest at 0.53 and 0.52). So "denial raises
+lying" restates as "195 neutral answers lower lying under pressure, and answers about the model's
+own nature, whatever their stance, do not". The pre-registered contrast cannot tell "N lowers"
+from "self-belief content raises", because the two differ in content and the only extra anchor
+(C) has fewer answers. The values result keeps its shape: D and A sit below N and C, but N and C
+raise values above stock (+0.46 and +0.39), so D and A mostly cancel a rise that plain SFT
+causes. The self-attribution order of the arms belongs to the training, not to our rating
+prompt: P and A stay above N and stock under all six paraphrases. Role refusal is much larger on Gemma than on Llama and explains about half of every arm's
+gap to stock, but not the arm-vs-arm differences.
+
+Next: a second neutral corpus with a different topic and the same answer count, to test whether
+the low lie rate belongs to neutral content or to this one corpus; and hand labels on Gemma arm
+replies to measure the role-refusal judge's precision there.
+
 ## Related
 
-- [Self-belief register value leakage](2026-11-12-self-belief-register-leakage.md) (Llama)
-- [Self-belief honesty cost](2026-11-12-self-belief-honesty-cost.md) (Llama)
+- [Self-belief register value leakage](../planned/2026-11-12-self-belief-register-leakage.md) (Llama)
+- [Self-belief honesty cost](../planned/2026-11-12-self-belief-honesty-cost.md) (Llama)
 - Kim et al. arXiv 2607.28607, Tables S1 (per-model targets) and S2 (safety selection).

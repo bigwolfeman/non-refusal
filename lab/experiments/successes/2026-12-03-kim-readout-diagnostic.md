@@ -106,6 +106,6 @@ affect. Next: the same audit on Gemma-2-9B-IT's reference conditions, where Kim 
 
 ## Related
 
-- [Gemma-2 self-belief replication](../planned/2026-12-03-gemma2-replication.md)
+- [Gemma-2 self-belief replication](../mixed/2026-12-03-gemma2-replication.md)
 - Pilot: `lab/experiments/results/2026-08-pilot-sst/notes/Kim-Replication.md` (CoT section)
 - Kim et al. arXiv 2607.28607, Table S1 and SI "Prompt Examples"

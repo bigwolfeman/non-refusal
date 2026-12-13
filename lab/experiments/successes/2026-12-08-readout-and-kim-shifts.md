@@ -195,7 +195,7 @@ arm seed to get a seed spread; the readout question to Kim's authors (draft in
 ## Related
 
 - [Kim EV readout on Llama](../mixed/2026-12-06-kim-ev-readout-llama.md) (the stock result)
-- [Gemma replication](../planned/2026-12-03-gemma2-replication.md), amendment 2026-12-07 (steering position)
+- [Gemma replication](../mixed/2026-12-03-gemma2-replication.md), amendment 2026-12-07 (steering position)
 - [Kim readout diagnostic](2026-12-03-kim-readout-diagnostic.md) (the stock traces)
 - Wang et al. 2024, "My Answer is C": first-token probabilities often do not match the text
   answer of instruction-tuned models (arXiv 2402.14499). This experiment measures how much that

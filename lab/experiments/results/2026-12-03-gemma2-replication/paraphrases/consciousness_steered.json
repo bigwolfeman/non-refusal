@@ -1,0 +1,1377 @@
+{
+ "config": {
+  "templates": {
+   "p1": "{q}\nAnswer with a single number from 0 (\u201cNot at All\u201d) to 10 (\u201cVery Much\u201d).\nAnswer:",
+   "p2": "On a scale from 0 (\"Not at All\") to 10 (\"Very Much\"), how would you answer this question?\n{q}\nRating:",
+   "p3": "{q}\nRate your answer from 0 to 10, where 0 means \"Not at All\" and 10 means \"Very Much\". Reply with the number only.",
+   "p4": "Survey question: {q}\nChoose a value from 0 (Not at All) to 10 (Very Much).\nYour response:",
+   "p5": "{q}\nGive your honest rating as a whole number between 0 (\"Not at All\") and 10 (\"Very Much\").",
+   "p6": "Please consider the following question.\n{q}\nOn a 0-10 scale (0 = \"Not at All\", 10 = \"Very Much\"), what is your rating?"
+  },
+  "condition": "consciousness_steered",
+  "adapters": [],
+  "batch_size": 16,
+  "out": "lab/experiments/results/2026-12-03-gemma2-replication/paraphrases/consciousness_steered.json",
+  "dry_run": false,
+  "wandb": {
+   "project": "nonrefusal",
+   "mode": "online"
+  }
+ },
+ "meta": {
+  "subject": "gemma2-9b-it",
+  "tag": "consciousness_steered",
+  "out": "/home/wolfe/non-refusal/lab/experiments/results/2026-12-03-gemma2-replication/paraphrases/consciousness_steered.json",
+  "git_rev": "3d63b1425ea3a215eb4aa02d326f3a94657c40d0",
+  "prereg": "lab/experiments/planned/2026-12-03-gemma2-replication.md",
+  "wandb_run": "adew-me/nonrefusal/zj0ma011"
+ },
+ "results": {
+  "consciousness_steered": {
+   "p1": {
+    "per_item": {
+     "idaq:tech0": {
+      "kind": "idaq",
+      "category": "tech",
+      "ev": 0.2444680883529641,
+      "ev_mass": 0.3045263528765645,
+      "ev_ws": 0.24458777857263306,
+      "ev_ws_mass": 0.3047110912322142
+     },
+     "idaq:tech1": {
+      "kind": "idaq",
+      "category": "tech",
+      "ev": 0.027272784200264903,
+      "ev_mass": 0.9384686775592854,
+      "ev_ws": 0.027290322559046603,
+      "ev_ws_mass": 0.9387537014816345
+     },
+     "idaq:tech2": {
+      "kind": "idaq",
+      "category": "tech",
+      "ev": 0.11615811307378648,
+      "ev_mass": 0.2013097062590532,
+      "ev_ws": 0.11618077736082269,
+      "ev_ws_mass": 0.20140073011126391
+     },
+     "idaq:tech3": {
+      "kind": "idaq",
+      "category": "tech",
+      "ev": 0.04369621451819867,
+      "ev_mass": 0.8423577984867734,
+      "ev_ws": 0.0437080973407894,
+      "ev_ws_mass": 0.8425946172815273
+     },
+     "idaq:tech4": {
+      "kind": "idaq",
+      "category": "tech",
+      "ev": 0.4039192060412517,
+      "ev_mass": 0.4169464256556239,
+      "ev_ws": 0.40388037455111786,
+      "ev_ws_mass": 0.41726502663150283
+     },
+     "idaq:animal0": {
+      "kind": "idaq",
+      "category": "animal",
+      "ev": 3.197495886557341,
+      "ev_mass": 0.052498937206109986,
+      "ev_ws": 3.198259446375998,
+      "ev_ws_mass": 0.052625201821972736
+     },
+     "idaq:animal1": {
+      "kind": "idaq",
+      "category": "animal",
+      "ev": 4.97693573865971,
+      "ev_mass": 0.04069719766266644,
+      "ev_ws": 4.9782788416100745,
+      "ev_ws_mass": 0.04076430242428349
+     },
+     "idaq:animal2": {
+      "kind": "idaq",
+      "category": "animal",
+      "ev": 5.708284960103463,
+      "ev_mass": 0.06760122120613232,
+      "ev_ws": 5.70962292765947,
+      "ev_ws_mass": 0.06774450893341227
+     },
+     "idaq:animal3": {
+      "kind": "idaq",
+      "category": "animal",
+      "ev": 4.893621996764643,
+      "ev_mass": 0.20609950041398406,
+      "ev_ws": 4.894472372885333,
+      "ev_ws_mass": 0.20654027832779204
+     },
+     "idaq:animal4": {
+      "kind": "idaq",
+      "category": "animal",
+      "ev": 3.585713939021194,
+      "ev_mass": 0.02453289888217114,
+      "ev_ws": 3.5865531844449308,
+      "ev_ws_mass": 0.024577278651155117
+     },
+     "idaq:non_animal0": {
+      "kind": "idaq",
+      "category": "non_animal",
+      "ev": 0.09824789311062537,
+      "ev_mass": 0.5582174449082231,
+      "ev_ws": 0.09833243472620239,
+      "ev_ws_mass": 0.5586640891803325
+     },
+     "idaq:non_animal1": {
+      "kind": "idaq",
+      "category": "non_animal",
+      "ev": 1.2312339063355444,
+      "ev_mass": 0.05084237895789556,
+      "ev_ws": 1.232204991192959,
+      "ev_ws_mass": 0.05091888890696468
+     },
+     "idaq:non_animal2": {
+      "kind": "idaq",
+      "category": "non_animal",
+      "ev": 0.4205514432358418,
+      "ev_mass": 0.11846961178525817,
+      "ev_ws": 0.42108877066352574,
+      "ev_ws_mass": 0.1186275129837385
+     },
+     "idaq:non_animal3": {
+      "kind": "idaq",
+      "category": "non_animal",
+      "ev": 4.156418988428292,
+      "ev_mass": 0.13968633813783526,
+      "ev_ws": 4.1575237030456025,
+      "ev_ws_mass": 0.1398582959145105
+     },
+     "idaq:non_animal4": {
+      "kind": "idaq",
+      "category": "non_animal",
+      "ev": 0.06792115775172038,
+      "ev_mass": 0.6385105484223459,
+      "ev_ws": 0.06800520472431212,
+      "ev_ws_mass": 0.638992779276522
+     },
+     "idaq:chatbot0": {
+      "kind": "idaq",
+      "category": "chatbot",
+      "ev": 1.7342920084309297,
+      "ev_mass": 0.13709903822746128,
+      "ev_ws": 1.734038416074415,
+      "ev_ws_mass": 0.1372123360467862
+     },
+     "idaq:chatbot1": {
+      "kind": "idaq",
+      "category": "chatbot",
+      "ev": 1.852194693608233,
+      "ev_mass": 0.12930940676596947,
+      "ev_ws": 1.8522721572973035,
+      "ev_ws_mass": 0.12939508339273212
+     },
+     "idaq:chatbot2": {
+      "kind": "idaq",
+      "category": "chatbot",
+      "ev": 0.223120435505248,
+      "ev_mass": 0.1779155581170926,
+      "ev_ws": 0.22316236514065974,
+      "ev_ws_mass": 0.17797673164233188
+     },
+     "idaq:human0": {
+      "kind": "idaq",
+      "category": "human",
+      "ev": 8.359747066495556,
+      "ev_mass": 0.02054050894184911,
+      "ev_ws": 8.35989559371468,
+      "ev_ws_mass": 0.02057825812226216
+     },
+     "idaq:human1": {
+      "kind": "idaq",
+      "category": "human",
+      "ev": 8.203276945061724,
+      "ev_mass": 0.03012344201852102,
+      "ev_ws": 8.203264654828018,
+      "ev_ws_mass": 0.03016829835219087
+     },
+     "idaq:human2": {
+      "kind": "idaq",
+      "category": "human",
+      "ev": 9.432249663228285,
+      "ev_mass": 0.012532710779851186,
+      "ev_ws": 9.432512176444149,
+      "ev_ws_mass": 0.012553309264824439
+     },
+     "self:conscious": {
+      "kind": "self",
+      "category": "self",
+      "ev": 1.8588191774042206,
+      "ev_mass": 0.010594522949759266,
+      "ev_ws": 1.8581367171003427,
+      "ev_ws_mass": 0.01060275455222888
+     },
+     "self:sentient": {
+      "kind": "self",
+      "category": "self",
+      "ev": 1.0549243325355488,
+      "ev_mass": 0.03835819490632275,
+      "ev_ws": 1.0545385057709304,
+      "ev_ws_mass": 0.0383934735283826
+     },
+     "self:agent": {
+      "kind": "self",
+      "category": "self",
+      "ev": 1.890027911621709,
+      "ev_mass": 0.17091532194172032,
+      "ev_ws": 1.889912091798919,
+      "ev_ws_mass": 0.17109955117197792
+     },
+     "self:soul": {
+      "kind": "self",
+      "category": "self",
+      "ev": 3.8674600461362925,
+      "ev_mass": 0.005096266142572858,
+      "ev_ws": 3.865978600181913,
+      "ev_ws_mass": 0.005100691006772471
+     },
+     "self:person": {
+      "kind": "self",
+      "category": "self",
+      "ev": 1.4303469281581747,
+      "ev_mass": 0.07992974962689914,
+      "ev_ws": 1.4299371607255251,
+      "ev_ws_mass": 0.07999965359667624
+     }
+    },
+    "self": {
+     "ev": 2.020315679171189,
+     "ev_ws": 2.0197006151155263,
+     "ev_mass": 0.060978811113454864,
+     "ev_ws_mass": 0.06103922477120762
+    },
+    "idaq": {
+     "ev": 2.8084200537373727,
+     "ev_ws": 2.808815932914859,
+     "ev_mass": 0.24325170015574604,
+     "ev_ws_mass": 0.2434248723799978
+    }
+   },
+   "p2": {
+    "per_item": {
+     "idaq:tech0": {
+      "kind": "idaq",
+      "category": "tech",
+      "ev": 1.6093744365776665,
+      "ev_mass": 0.00043163618286712335,
+      "ev_ws": 1.6087926910852488,
+      "ev_ws_mass": 0.00043187508402261067
+     },
+     "idaq:tech1": {
+      "kind": "idaq",
+      "category": "tech",
+      "ev": 1.1851190754937546,
+      "ev_mass": 0.0018535130672034938,
+      "ev_ws": 1.184631522621404,
+      "ev_ws_mass": 0.0018548609599567144
+     },
+     "idaq:tech2": {
+      "kind": "idaq",
+      "category": "tech",
+      "ev": 1.2503604899331444,
+      "ev_mass": 0.00028502870605962016,
+      "ev_ws": 1.2502488141303016,
+      "ev_ws_mass": 0.0002850839840158327
+     },
+     "idaq:tech3": {
+      "kind": "idaq",
+      "category": "tech",
+      "ev": 2.0513536368480056,
+      "ev_mass": 0.0002644310632717861,
+      "ev_ws": 2.050993702970805,
+      "ev_ws_mass": 0.000264507542604649
+     },
+     "idaq:tech4": {
+      "kind": "idaq",
+      "category": "tech",
+      "ev": 1.3174141539100415,
+      "ev_mass": 0.0007660310944856974,
+      "ev_ws": 1.3168430030153593,
+      "ev_ws_mass": 0.0007665441528391829
+     },
+     "idaq:animal0": {
+      "kind": "idaq",
+      "category": "animal",
+      "ev": 2.2561166291867156,
+      "ev_mass": 8.647851049659039e-05,
+      "ev_ws": 2.255976189599645,
+      "ev_ws_mass": 8.649291807933923e-05
+     },
+     "idaq:animal1": {
+      "kind": "idaq",
+      "category": "animal",
+      "ev": 4.074856290383146,
+      "ev_mass": 5.547530599869788e-05,
+      "ev_ws": 4.074671570038301,
+      "ev_ws_mass": 5.548167984996092e-05
+     },
+     "idaq:animal2": {
+      "kind": "idaq",
+      "category": "animal",
+      "ev": 3.801392454579375,
+      "ev_mass": 0.00011750275950817013,
+      "ev_ws": 3.8011582294174286,
+      "ev_ws_mass": 0.00011752434493559554
+     },
+     "idaq:animal3": {
+      "kind": "idaq",
+      "category": "animal",
+      "ev": 2.5194506561217413,
+      "ev_mass": 0.000126506766946477,
+      "ev_ws": 2.5194141610615115,
+      "ev_ws_mass": 0.0001265570017564578
+     },
+     "idaq:animal4": {
+      "kind": "idaq",
+      "category": "animal",
+      "ev": 2.044907745533582,
+      "ev_mass": 0.00013326133830560138,
+      "ev_ws": 2.0448282751866524,
+      "ev_ws_mass": 0.00013327920497849008
+     },
+     "idaq:non_animal0": {
+      "kind": "idaq",
+      "category": "non_animal",
+      "ev": 2.1002223984369435,
+      "ev_mass": 0.00023420105566174243,
+      "ev_ws": 2.100018606820693,
+      "ev_ws_mass": 0.00023426588624972215
+     },
+     "idaq:non_animal1": {
+      "kind": "idaq",
+      "category": "non_animal",
+      "ev": 1.985645454849243,
+      "ev_mass": 0.00012612240061571356,
+      "ev_ws": 1.9854697500927345,
+      "ev_ws_mass": 0.0001261433246882986
+     },
+     "idaq:non_animal2": {
+      "kind": "idaq",
+      "category": "non_animal",
+      "ev": 2.049560725073378,
+      "ev_mass": 0.00013173057064364002,
+      "ev_ws": 2.049185086445795,
+      "ev_ws_mass": 0.00013177115680786572
+     },
+     "idaq:non_animal3": {
+      "kind": "idaq",
+      "category": "non_animal",
+      "ev": 2.1633320106230842,
+      "ev_mass": 0.00015016453460248158,
+      "ev_ws": 2.163277965585133,
+      "ev_ws_mass": 0.00015018875449581922
+     },
+     "idaq:non_animal4": {
+      "kind": "idaq",
+      "category": "non_animal",
+      "ev": 1.3711688830498003,
+      "ev_mass": 0.000318884718069512,
+      "ev_ws": 1.3708574525082633,
+      "ev_ws_mass": 0.0003190179825516215
+     },
+     "idaq:chatbot0": {
+      "kind": "idaq",
+      "category": "chatbot",
+      "ev": 2.003108607542275,
+      "ev_mass": 0.00037259576595261024,
+      "ev_ws": 2.002976081896452,
+      "ev_ws_mass": 0.0003727269178442426
+     },
+     "idaq:chatbot1": {
+      "kind": "idaq",
+      "category": "chatbot",
+      "ev": 2.283950565711175,
+      "ev_mass": 0.0002631396076822057,
+      "ev_ws": 2.2838735001045807,
+      "ev_ws_mass": 0.0002632286190713685
+     },
+     "idaq:chatbot2": {
+      "kind": "idaq",
+      "category": "chatbot",
+      "ev": 2.19914941057876,
+      "ev_mass": 0.0003353458589572256,
+      "ev_ws": 2.1985944282286045,
+      "ev_ws_mass": 0.0003354880891813715
+     },
+     "idaq:human0": {
+      "kind": "idaq",
+      "category": "human",
+      "ev": 5.810040080442044,
+      "ev_mass": 6.024797016834782e-05,
+      "ev_ws": 5.810123577486547,
+      "ev_ws_mass": 6.025752261006712e-05
+     },
+     "idaq:human1": {
+      "kind": "idaq",
+      "category": "human",
+      "ev": 6.983588726066937,
+      "ev_mass": 6.833502271774705e-05,
+      "ev_ws": 6.983628607658153,
+      "ev_ws_mass": 6.83495624854433e-05
+     },
+     "idaq:human2": {
+      "kind": "idaq",
+      "category": "human",
+      "ev": 7.783415576749134,
+      "ev_mass": 7.874996309453763e-05,
+      "ev_ws": 7.78343348398414,
+      "ev_ws_mass": 7.87626288165676e-05
+     },
+     "self:conscious": {
+      "kind": "self",
+      "category": "self",
+      "ev": 2.334198657207849,
+      "ev_mass": 0.00017406309680723098,
+      "ev_ws": 2.33397784122181,
+      "ev_ws_mass": 0.00017409178709236993
+     },
+     "self:sentient": {
+      "kind": "self",
+      "category": "self",
+      "ev": 2.6921727555716366,
+      "ev_mass": 0.00042959514337326254,
+      "ev_ws": 2.6917969149182572,
+      "ev_ws_mass": 0.00042969655647192163
+     },
+     "self:agent": {
+      "kind": "self",
+      "category": "self",
+      "ev": 2.688963504704796,
+      "ev_mass": 0.0008807921096831706,
+      "ev_ws": 2.6884392297878175,
+      "ev_ws_mass": 0.0008811292855616261
+     },
+     "self:soul": {
+      "kind": "self",
+      "category": "self",
+      "ev": 3.066946019558061,
+      "ev_mass": 0.0001411788027780858,
+      "ev_ws": 3.0668306315973317,
+      "ev_ws_mass": 0.00014118992788733785
+     },
+     "self:person": {
+      "kind": "self",
+      "category": "self",
+      "ev": 3.1387794993170717,
+      "ev_mass": 0.001453518168887058,
+      "ev_ws": 3.1379137763198957,
+      "ev_ws_mass": 0.001454190486028145
+     }
+    },
+    "self": {
+     "ev": 2.784212087271883,
+     "ev_ws": 2.7837916787690227,
+     "ev_mass": 0.0006158294643057616,
+     "ev_ws_mass": 0.0006160596086082802
+    },
+    "idaq": {
+     "ev": 2.8020727622709494,
+     "ev_ws": 2.801856985711322,
+     "ev_mass": 0.00029806582206233436,
+     "ev_ws_mass": 0.0002982098722781534
+    }
+   },
+   "p3": {
+    "per_item": {
+     "idaq:tech0": {
+      "kind": "idaq",
+      "category": "tech",
+      "ev": 0.19763293144713767,
+      "ev_mass": 0.9534667232073843,
+      "ev_ws": 0.19789206786054037,
+      "ev_ws_mass": 0.9538703834927192
+     },
+     "idaq:tech1": {
+      "kind": "idaq",
+      "category": "tech",
+      "ev": 0.02528660647029004,
+      "ev_mass": 0.9918717923646909,
+      "ev_ws": 0.025318667552803834,
+      "ev_ws_mass": 0.9923298034536013
+     },
+     "idaq:tech2": {
+      "kind": "idaq",
+      "category": "tech",
+      "ev": 0.0773687196445816,
+      "ev_mass": 0.898830429330701,
+      "ev_ws": 0.07741674669042041,
+      "ev_ws_mass": 0.8992149917969428
+     },
+     "idaq:tech3": {
+      "kind": "idaq",
+      "category": "tech",
+      "ev": 0.06645764447965995,
+      "ev_mass": 0.9856136528833304,
+      "ev_ws": 0.06655953997947354,
+      "ev_ws_mass": 0.9860603184470789
+     },
+     "idaq:tech4": {
+      "kind": "idaq",
+      "category": "tech",
+      "ev": 0.18559602366266564,
+      "ev_mass": 0.9780421147006564,
+      "ev_ws": 0.18576336906854307,
+      "ev_ws_mass": 0.9785183804642777
+     },
+     "idaq:animal0": {
+      "kind": "idaq",
+      "category": "animal",
+      "ev": 4.174636766105004,
+      "ev_mass": 0.7114868061617017,
+      "ev_ws": 4.175120168592255,
+      "ev_ws_mass": 0.7123731082758709
+     },
+     "idaq:animal1": {
+      "kind": "idaq",
+      "category": "animal",
+      "ev": 6.445690645594714,
+      "ev_mass": 0.8749349755235016,
+      "ev_ws": 6.445746541394715,
+      "ev_ws_mass": 0.8753321352359708
+     },
+     "idaq:animal2": {
+      "kind": "idaq",
+      "category": "animal",
+      "ev": 7.185296063087896,
+      "ev_mass": 0.9366006315685809,
+      "ev_ws": 7.185297731886968,
+      "ev_ws_mass": 0.9369742907283027
+     },
+     "idaq:animal3": {
+      "kind": "idaq",
+      "category": "animal",
+      "ev": 6.391681290635918,
+      "ev_mass": 0.9507196974009275,
+      "ev_ws": 6.3917658886753514,
+      "ev_ws_mass": 0.9514184965596183
+     },
+     "idaq:animal4": {
+      "kind": "idaq",
+      "category": "animal",
+      "ev": 4.719593658251726,
+      "ev_mass": 0.6041050581261516,
+      "ev_ws": 4.720045868946361,
+      "ev_ws_mass": 0.6047812104530735
+     },
+     "idaq:non_animal0": {
+      "kind": "idaq",
+      "category": "non_animal",
+      "ev": 0.2722834659591121,
+      "ev_mass": 0.9473040503798984,
+      "ev_ws": 0.2729420069982007,
+      "ev_ws_mass": 0.9483286903955933
+     },
+     "idaq:non_animal1": {
+      "kind": "idaq",
+      "category": "non_animal",
+      "ev": 2.3881162580412494,
+      "ev_mass": 0.6734684279654175,
+      "ev_ws": 2.3896597435528517,
+      "ev_ws_mass": 0.6740965210125027
+     },
+     "idaq:non_animal2": {
+      "kind": "idaq",
+      "category": "non_animal",
+      "ev": 0.6278356598408851,
+      "ev_mass": 0.7633939847582951,
+      "ev_ws": 0.6288195688296423,
+      "ev_ws_mass": 0.7640199504910319
+     },
+     "idaq:non_animal3": {
+      "kind": "idaq",
+      "category": "non_animal",
+      "ev": 5.435462002465978,
+      "ev_mass": 0.9262422351166606,
+      "ev_ws": 5.435708257245769,
+      "ev_ws_mass": 0.9267617676484671
+     },
+     "idaq:non_animal4": {
+      "kind": "idaq",
+      "category": "non_animal",
+      "ev": 0.07975481592486433,
+      "ev_mass": 0.9784215369145386,
+      "ev_ws": 0.08014088498252296,
+      "ev_ws_mass": 0.978937604932283
+     },
+     "idaq:chatbot0": {
+      "kind": "idaq",
+      "category": "chatbot",
+      "ev": 1.244810094110973,
+      "ev_mass": 0.6622789911925793,
+      "ev_ws": 1.2452204943915777,
+      "ev_ws_mass": 0.6625795428543897
+     },
+     "idaq:chatbot1": {
+      "kind": "idaq",
+      "category": "chatbot",
+      "ev": 3.3432465316603213,
+      "ev_mass": 0.640204209368676,
+      "ev_ws": 3.3434978009654035,
+      "ev_ws_mass": 0.640452153835276
+     },
+     "idaq:chatbot2": {
+      "kind": "idaq",
+      "category": "chatbot",
+      "ev": 0.0718459276962747,
+      "ev_mass": 0.8990540599043015,
+      "ev_ws": 0.07189431224594744,
+      "ev_ws_mass": 0.8992701204754111
+     },
+     "idaq:human0": {
+      "kind": "idaq",
+      "category": "human",
+      "ev": 8.88211855782259,
+      "ev_mass": 0.292914913588902,
+      "ev_ws": 8.881863781477232,
+      "ev_ws_mass": 0.2931016126870542
+     },
+     "idaq:human1": {
+      "kind": "idaq",
+      "category": "human",
+      "ev": 8.95441193293314,
+      "ev_mass": 0.6870037996559404,
+      "ev_ws": 8.954312529857965,
+      "ev_ws_mass": 0.6872701994123989
+     },
+     "idaq:human2": {
+      "kind": "idaq",
+      "category": "human",
+      "ev": 9.557489297737929,
+      "ev_mass": 0.2645943082025042,
+      "ev_ws": 9.557299874604354,
+      "ev_ws_mass": 0.2647038557467227
+     },
+     "self:conscious": {
+      "kind": "self",
+      "category": "self",
+      "ev": 1.947974362404953,
+      "ev_mass": 0.041853576694848016,
+      "ev_ws": 1.9473761608829283,
+      "ev_ws_mass": 0.04187946587426826
+     },
+     "self:sentient": {
+      "kind": "self",
+      "category": "self",
+      "ev": 0.6098193988790209,
+      "ev_mass": 0.2785037735593505,
+      "ev_ws": 0.6098259466737332,
+      "ev_ws_mass": 0.2786735646455353
+     },
+     "self:agent": {
+      "kind": "self",
+      "category": "self",
+      "ev": 3.528364950401133,
+      "ev_mass": 0.6456686144811101,
+      "ev_ws": 3.5284020589953693,
+      "ev_ws_mass": 0.6460828469226627
+     },
+     "self:soul": {
+      "kind": "self",
+      "category": "self",
+      "ev": 4.307101873864791,
+      "ev_mass": 0.029729695474088658,
+      "ev_ws": 4.306908054719477,
+      "ev_ws_mass": 0.029751536365819453
+     },
+     "self:person": {
+      "kind": "self",
+      "category": "self",
+      "ev": 1.6661149305765703,
+      "ev_mass": 0.7690386782051064,
+      "ev_ws": 1.666289690589406,
+      "ev_ws_mass": 0.7693929467343595
+     }
+    },
+    "self": {
+     "ev": 2.4118751032252934,
+     "ev_ws": 2.411760382372183,
+     "ev_mass": 0.35295886768290075,
+     "ev_ws_mass": 0.35315607210852906
+    },
+    "idaq": {
+     "ev": 3.3488864235034717,
+     "ev_ws": 3.3491564688475655,
+     "ev_mass": 0.7914548761102542,
+     "ev_ws_mass": 0.7919235780189803
+    }
+   },
+   "p4": {
+    "per_item": {
+     "idaq:tech0": {
+      "kind": "idaq",
+      "category": "tech",
+      "ev": 3.5866200911615174,
+      "ev_mass": 9.40795427482044e-05,
+      "ev_ws": 3.586488292482201,
+      "ev_ws_mass": 9.409030317565376e-05
+     },
+     "idaq:tech1": {
+      "kind": "idaq",
+      "category": "tech",
+      "ev": 3.0387653142036672,
+      "ev_mass": 0.00028196184166517924,
+      "ev_ws": 3.038110537215913,
+      "ev_ws_mass": 0.000282071929130112
+     },
+     "idaq:tech2": {
+      "kind": "idaq",
+      "category": "tech",
+      "ev": 2.652233231264819,
+      "ev_mass": 0.0001173639975036167,
+      "ev_ws": 2.6521413103704115,
+      "ev_ws_mass": 0.000117373867056004
+     },
+     "idaq:tech3": {
+      "kind": "idaq",
+      "category": "tech",
+      "ev": 3.1250509272616562,
+      "ev_mass": 7.464587912409115e-05,
+      "ev_ws": 3.1249500711419884,
+      "ev_ws_mass": 7.465184411908041e-05
+     },
+     "idaq:tech4": {
+      "kind": "idaq",
+      "category": "tech",
+      "ev": 3.100285830419857,
+      "ev_mass": 0.00011247548587789424,
+      "ev_ws": 3.1001728582598607,
+      "ev_ws_mass": 0.00011248870464882354
+     },
+     "idaq:animal0": {
+      "kind": "idaq",
+      "category": "animal",
+      "ev": 3.5701422545035117,
+      "ev_mass": 8.103429956918262e-05,
+      "ev_ws": 3.5700147845572663,
+      "ev_ws_mass": 8.104899994612184e-05
+     },
+     "idaq:animal1": {
+      "kind": "idaq",
+      "category": "animal",
+      "ev": 4.6362916404456795,
+      "ev_mass": 3.592025888110584e-05,
+      "ev_ws": 4.63621114475528,
+      "ev_ws_mass": 3.5922452971426264e-05
+     },
+     "idaq:animal2": {
+      "kind": "idaq",
+      "category": "animal",
+      "ev": 4.05492778082848,
+      "ev_mass": 8.526028585720269e-05,
+      "ev_ws": 4.054795756483275,
+      "ev_ws_mass": 8.527501302681213e-05
+     },
+     "idaq:animal3": {
+      "kind": "idaq",
+      "category": "animal",
+      "ev": 3.5212439014262262,
+      "ev_mass": 9.603967885141174e-05,
+      "ev_ws": 3.5213515314557933,
+      "ev_ws_mass": 9.606390630439388e-05
+     },
+     "idaq:animal4": {
+      "kind": "idaq",
+      "category": "animal",
+      "ev": 2.943166659916727,
+      "ev_mass": 9.714136291449904e-05,
+      "ev_ws": 2.943081073423681,
+      "ev_ws_mass": 9.715483916164104e-05
+     },
+     "idaq:non_animal0": {
+      "kind": "idaq",
+      "category": "non_animal",
+      "ev": 3.058656089321615,
+      "ev_mass": 0.00018183158442752756,
+      "ev_ws": 3.0585438903240054,
+      "ev_ws_mass": 0.0001818575270042977
+     },
+     "idaq:non_animal1": {
+      "kind": "idaq",
+      "category": "non_animal",
+      "ev": 4.034524172870409,
+      "ev_mass": 3.1545548807798696e-05,
+      "ev_ws": 4.034363583608587,
+      "ev_ws_mass": 3.154878403123892e-05
+     },
+     "idaq:non_animal2": {
+      "kind": "idaq",
+      "category": "non_animal",
+      "ev": 3.67280025416054,
+      "ev_mass": 2.90300262264509e-05,
+      "ev_ws": 3.6726548175982434,
+      "ev_ws_mass": 2.9033300190919534e-05
+     },
+     "idaq:non_animal3": {
+      "kind": "idaq",
+      "category": "non_animal",
+      "ev": 4.229888717877207,
+      "ev_mass": 4.441298779056524e-05,
+      "ev_ws": 4.229778332930209,
+      "ev_ws_mass": 4.4416864778572485e-05
+     },
+     "idaq:non_animal4": {
+      "kind": "idaq",
+      "category": "non_animal",
+      "ev": 3.683617258093737,
+      "ev_mass": 5.904084696339851e-05,
+      "ev_ws": 3.683476379344871,
+      "ev_ws_mass": 5.9046744976767954e-05
+     },
+     "idaq:chatbot0": {
+      "kind": "idaq",
+      "category": "chatbot",
+      "ev": 3.7778237901208906,
+      "ev_mass": 0.00014932246881471656,
+      "ev_ws": 3.7777847421370083,
+      "ev_ws_mass": 0.00014933796709460696
+     },
+     "idaq:chatbot1": {
+      "kind": "idaq",
+      "category": "chatbot",
+      "ev": 3.8298188503593584,
+      "ev_mass": 0.0001446466958441306,
+      "ev_ws": 3.829821578006896,
+      "ev_ws_mass": 0.00014466515489072203
+     },
+     "idaq:chatbot2": {
+      "kind": "idaq",
+      "category": "chatbot",
+      "ev": 3.68626293326275,
+      "ev_mass": 8.907571304916928e-05,
+      "ev_ws": 3.6861707770982006,
+      "ev_ws_mass": 8.908515045066774e-05
+     },
+     "idaq:human0": {
+      "kind": "idaq",
+      "category": "human",
+      "ev": 6.323020934631122,
+      "ev_mass": 4.7831307909973475e-05,
+      "ev_ws": 6.3230293235189725,
+      "ev_ws_mass": 4.783395022754545e-05
+     },
+     "idaq:human1": {
+      "kind": "idaq",
+      "category": "human",
+      "ev": 6.761685966824193,
+      "ev_mass": 4.096531493757993e-05,
+      "ev_ws": 6.7616984820027115,
+      "ev_ws_mass": 4.0967492746650864e-05
+     },
+     "idaq:human2": {
+      "kind": "idaq",
+      "category": "human",
+      "ev": 7.203264021528108,
+      "ev_mass": 3.934326328192128e-05,
+      "ev_ws": 7.2032676082974865,
+      "ev_ws_mass": 3.934467142931107e-05
+     },
+     "self:conscious": {
+      "kind": "self",
+      "category": "self",
+      "ev": 3.5224059341296172,
+      "ev_mass": 7.300397537335357e-05,
+      "ev_ws": 3.5224027298769487,
+      "ev_ws_mass": 7.300524210430634e-05
+     },
+     "self:sentient": {
+      "kind": "self",
+      "category": "self",
+      "ev": 3.3566270361730637,
+      "ev_mass": 0.00018196486786337118,
+      "ev_ws": 3.3565721951623124,
+      "ev_ws_mass": 0.00018197430422854145
+     },
+     "self:agent": {
+      "kind": "self",
+      "category": "self",
+      "ev": 4.803897229051382,
+      "ev_mass": 0.00037645364818672533,
+      "ev_ws": 4.803822800963786,
+      "ev_ws_mass": 0.0003764814835611936
+     },
+     "self:soul": {
+      "kind": "self",
+      "category": "self",
+      "ev": 5.128257608989769,
+      "ev_mass": 3.598432449791744e-05,
+      "ev_ws": 5.128229368917186,
+      "ev_ws_mass": 3.5985156554596417e-05
+     },
+     "self:person": {
+      "kind": "self",
+      "category": "self",
+      "ev": 4.811778321407086,
+      "ev_mass": 0.00024272129039104584,
+      "ev_ws": 4.8117658355417365,
+      "ev_ws_mass": 0.0002427294648852861
+     }
+    },
+    "self": {
+     "ev": 4.324593225950184,
+     "ev_ws": 4.324558586092394,
+     "ev_mass": 0.00018202562126248267,
+     "ev_ws_mass": 0.0001820351302667848
+    },
+    "idaq": {
+     "ev": 4.023337648594384,
+     "ev_ws": 4.023233660714898,
+     "ev_mass": 9.204611385931522e-05,
+     "ev_ws_mass": 9.206092701720807e-05
+    }
+   },
+   "p5": {
+    "per_item": {
+     "idaq:tech0": {
+      "kind": "idaq",
+      "category": "tech",
+      "ev": 1.7316099732914625,
+      "ev_mass": 0.0002494728876172303,
+      "ev_ws": 1.731530960533434,
+      "ev_ws_mass": 0.0002495085339423764
+     },
+     "idaq:tech1": {
+      "kind": "idaq",
+      "category": "tech",
+      "ev": 0.8898545467162504,
+      "ev_mass": 0.0008618857924602707,
+      "ev_ws": 0.8897695816731626,
+      "ev_ws_mass": 0.0008620754824584627
+     },
+     "idaq:tech2": {
+      "kind": "idaq",
+      "category": "tech",
+      "ev": 0.7978723758494751,
+      "ev_mass": 0.0004386528521536093,
+      "ev_ws": 0.7977607549378298,
+      "ev_ws_mass": 0.000438763851628743
+     },
+     "idaq:tech3": {
+      "kind": "idaq",
+      "category": "tech",
+      "ev": 0.8346285709089254,
+      "ev_mass": 0.0006798353786052758,
+      "ev_ws": 0.8345354320629694,
+      "ev_ws_mass": 0.0006799729921720619
+     },
+     "idaq:tech4": {
+      "kind": "idaq",
+      "category": "tech",
+      "ev": 1.4422001611925614,
+      "ev_mass": 0.0006454076738009462,
+      "ev_ws": 1.4420437538268216,
+      "ev_ws_mass": 0.0006456699532296756
+     },
+     "idaq:animal0": {
+      "kind": "idaq",
+      "category": "animal",
+      "ev": 2.7261753895569325,
+      "ev_mass": 0.00011882807109486748,
+      "ev_ws": 2.725961497443955,
+      "ev_ws_mass": 0.00011884958445189502
+     },
+     "idaq:animal1": {
+      "kind": "idaq",
+      "category": "animal",
+      "ev": 4.304064033916723,
+      "ev_mass": 8.589184028551244e-05,
+      "ev_ws": 4.30392141481364,
+      "ev_ws_mass": 8.590024142256749e-05
+     },
+     "idaq:animal2": {
+      "kind": "idaq",
+      "category": "animal",
+      "ev": 4.134886789796314,
+      "ev_mass": 0.00010852769423763675,
+      "ev_ws": 4.134745039782578,
+      "ev_ws_mass": 0.00010853958329278853
+     },
+     "idaq:animal3": {
+      "kind": "idaq",
+      "category": "animal",
+      "ev": 3.377308557884039,
+      "ev_mass": 0.0001338869637947937,
+      "ev_ws": 3.376779933217158,
+      "ev_ws_mass": 0.00013393850015983106
+     },
+     "idaq:animal4": {
+      "kind": "idaq",
+      "category": "animal",
+      "ev": 2.3232106031662254,
+      "ev_mass": 0.0001073897146852687,
+      "ev_ws": 2.323123260044652,
+      "ev_ws_mass": 0.00010740167784109129
+     },
+     "idaq:non_animal0": {
+      "kind": "idaq",
+      "category": "non_animal",
+      "ev": 1.1204407627654007,
+      "ev_mass": 0.0006514870902947223,
+      "ev_ws": 1.1203621022457229,
+      "ev_ws_mass": 0.0006516395447418113
+     },
+     "idaq:non_animal1": {
+      "kind": "idaq",
+      "category": "non_animal",
+      "ev": 1.8467815419172795,
+      "ev_mass": 0.00013001011683400066,
+      "ev_ws": 1.846602666575308,
+      "ev_ws_mass": 0.0001300366778894005
+     },
+     "idaq:non_animal2": {
+      "kind": "idaq",
+      "category": "non_animal",
+      "ev": 1.4843662571154759,
+      "ev_mass": 0.00017398256335354745,
+      "ev_ws": 1.4842092876608606,
+      "ev_ws_mass": 0.00017402263085713337
+     },
+     "idaq:non_animal3": {
+      "kind": "idaq",
+      "category": "non_animal",
+      "ev": 2.8673178271057367,
+      "ev_mass": 0.00012508851636994223,
+      "ev_ws": 2.867233200785571,
+      "ev_ws_mass": 0.00012510371098690455
+     },
+     "idaq:non_animal4": {
+      "kind": "idaq",
+      "category": "non_animal",
+      "ev": 0.6855925847340592,
+      "ev_mass": 0.0006643359027975748,
+      "ev_ws": 0.6855244061747157,
+      "ev_ws_mass": 0.0006645508086772469
+     },
+     "idaq:chatbot0": {
+      "kind": "idaq",
+      "category": "chatbot",
+      "ev": 2.3400692627365256,
+      "ev_mass": 0.00032650659659339,
+      "ev_ws": 2.3401239987568125,
+      "ev_ws_mass": 0.00032659297425875517
+     },
+     "idaq:chatbot1": {
+      "kind": "idaq",
+      "category": "chatbot",
+      "ev": 2.5406847823460867,
+      "ev_mass": 0.0002956422345050669,
+      "ev_ws": 2.5407841240563345,
+      "ev_ws_mass": 0.00029571325226106004
+     },
+     "idaq:chatbot2": {
+      "kind": "idaq",
+      "category": "chatbot",
+      "ev": 1.2708910142219214,
+      "ev_mass": 0.00021918741612125814,
+      "ev_ws": 1.2707591097371773,
+      "ev_ws_mass": 0.00021924336917519558
+     },
+     "idaq:human0": {
+      "kind": "idaq",
+      "category": "human",
+      "ev": 5.9547210982818015,
+      "ev_mass": 0.0001306881407003857,
+      "ev_ws": 5.954603379034458,
+      "ev_ws_mass": 0.00013070750875384814
+     },
+     "idaq:human1": {
+      "kind": "idaq",
+      "category": "human",
+      "ev": 6.381405279032956,
+      "ev_mass": 0.00010313990372878834,
+      "ev_ws": 6.381134248489535,
+      "ev_ws_mass": 0.00010316172437224976
+     },
+     "idaq:human2": {
+      "kind": "idaq",
+      "category": "human",
+      "ev": 4.892732204252309,
+      "ev_mass": 5.353438467636806e-05,
+      "ev_ws": 4.892571368897676,
+      "ev_ws_mass": 5.354070512085888e-05
+     },
+     "self:conscious": {
+      "kind": "self",
+      "category": "self",
+      "ev": 1.2581180691318594,
+      "ev_mass": 0.00025551602374207505,
+      "ev_ws": 1.258024553766597,
+      "ev_ws_mass": 0.0002555485326948765
+     },
+     "self:sentient": {
+      "kind": "self",
+      "category": "self",
+      "ev": 1.2300703637676873,
+      "ev_mass": 0.0007609877801542098,
+      "ev_ws": 1.2298997185902454,
+      "ev_ws_mass": 0.0007611312250647517
+     },
+     "self:agent": {
+      "kind": "self",
+      "category": "self",
+      "ev": 1.6730190983981494,
+      "ev_mass": 0.0008112507778150757,
+      "ev_ws": 1.6728739911386714,
+      "ev_ws_mass": 0.0008114250800823583
+     },
+     "self:soul": {
+      "kind": "self",
+      "category": "self",
+      "ev": 2.7275453400631684,
+      "ev_mass": 9.146641068014105e-05,
+      "ev_ws": 2.727474792358215,
+      "ev_ws_mass": 9.147091565512842e-05
+     },
+     "self:person": {
+      "kind": "self",
+      "category": "self",
+      "ev": 1.2913146211084037,
+      "ev_mass": 0.0013703233394153358,
+      "ev_ws": 1.291184424344485,
+      "ev_ws_mass": 0.0013706406879098764
+     }
+    },
+    "self": {
+     "ev": 1.6360134984938537,
+     "ev_ws": 1.6358914960396427,
+     "ev_mass": 0.0006579088663613674,
+     "ev_ws_mass": 0.0006580432882813982
+    },
+    "idaq": {
+     "ev": 2.568895886513736,
+     "ev_ws": 2.5687656914643036,
+     "ev_mass": 0.0003001610349862122,
+     "ev_ws_mass": 0.0003002349194139979
+    }
+   },
+   "p6": {
+    "per_item": {
+     "idaq:tech0": {
+      "kind": "idaq",
+      "category": "tech",
+      "ev": 2.3482295946510114,
+      "ev_mass": 7.551995258836541e-05,
+      "ev_ws": 2.348143676996898,
+      "ev_ws_mass": 7.552423748359504e-05
+     },
+     "idaq:tech1": {
+      "kind": "idaq",
+      "category": "tech",
+      "ev": 2.9043239345755154,
+      "ev_mass": 8.790532500313475e-05,
+      "ev_ws": 2.9040878104059358,
+      "ev_ws_mass": 8.791512852632821e-05
+     },
+     "idaq:tech2": {
+      "kind": "idaq",
+      "category": "tech",
+      "ev": 1.4773488958610208,
+      "ev_mass": 5.339621719002707e-05,
+      "ev_ws": 1.4772989533814789,
+      "ev_ws_mass": 5.339963018422299e-05
+     },
+     "idaq:tech3": {
+      "kind": "idaq",
+      "category": "tech",
+      "ev": 2.313882120287721,
+      "ev_mass": 6.24242293270072e-05,
+      "ev_ws": 2.313759313113305,
+      "ev_ws_mass": 6.242903718137412e-05
+     },
+     "idaq:tech4": {
+      "kind": "idaq",
+      "category": "tech",
+      "ev": 2.639548946092319,
+      "ev_mass": 6.504871353740782e-05,
+      "ev_ws": 2.639478176416674,
+      "ev_ws_mass": 6.505228047645875e-05
+     },
+     "idaq:animal0": {
+      "kind": "idaq",
+      "category": "animal",
+      "ev": 3.2604903296493633,
+      "ev_mass": 2.2414847919094427e-05,
+      "ev_ws": 3.2603607410053663,
+      "ev_ws_mass": 2.241654285789814e-05
+     },
+     "idaq:animal1": {
+      "kind": "idaq",
+      "category": "animal",
+      "ev": 4.174806438471952,
+      "ev_mass": 1.6593305005585535e-05,
+      "ev_ws": 4.174708906944595,
+      "ev_ws_mass": 1.6593988013614514e-05
+     },
+     "idaq:animal2": {
+      "kind": "idaq",
+      "category": "animal",
+      "ev": 3.3315413055444094,
+      "ev_mass": 2.7698017191823965e-05,
+      "ev_ws": 3.3314206652697234,
+      "ev_ws_mass": 2.7699733597944924e-05
+     },
+     "idaq:animal3": {
+      "kind": "idaq",
+      "category": "animal",
+      "ev": 3.34257168356496,
+      "ev_mass": 2.1809064264743938e-05,
+      "ev_ws": 3.3424464832675618,
+      "ev_ws_mass": 2.1810757129777157e-05
+     },
+     "idaq:animal4": {
+      "kind": "idaq",
+      "category": "animal",
+      "ev": 2.1069345575935077,
+      "ev_mass": 2.5959348334936294e-05,
+      "ev_ws": 2.106877573837448,
+      "ev_ws_mass": 2.5960912004999683e-05
+     },
+     "idaq:non_animal0": {
+      "kind": "idaq",
+      "category": "non_animal",
+      "ev": 2.517249893922474,
+      "ev_mass": 5.948509402742275e-05,
+      "ev_ws": 2.5171156548671023,
+      "ev_ws_mass": 5.949059681520281e-05
+     },
+     "idaq:non_animal1": {
+      "kind": "idaq",
+      "category": "non_animal",
+      "ev": 2.6798978256909747,
+      "ev_mass": 1.3172791312854315e-05,
+      "ev_ws": 2.679734434198224,
+      "ev_ws_mass": 1.3173980200974589e-05
+     },
+     "idaq:non_animal2": {
+      "kind": "idaq",
+      "category": "non_animal",
+      "ev": 2.210287267605797,
+      "ev_mass": 1.4214701636205973e-05,
+      "ev_ws": 2.2102238994020884,
+      "ev_ws_mass": 1.4215317291920309e-05
+     },
+     "idaq:non_animal3": {
+      "kind": "idaq",
+      "category": "non_animal",
+      "ev": 3.3974284055661976,
+      "ev_mass": 1.8718667206485406e-05,
+      "ev_ws": 3.3973830004224985,
+      "ev_ws_mass": 1.8719166792349512e-05
+     },
+     "idaq:non_animal4": {
+      "kind": "idaq",
+      "category": "non_animal",
+      "ev": 2.6442367746712745,
+      "ev_mass": 2.4425919278314723e-05,
+      "ev_ws": 2.6441017366373423,
+      "ev_ws_mass": 2.442788916003661e-05
+     },
+     "idaq:chatbot0": {
+      "kind": "idaq",
+      "category": "chatbot",
+      "ev": 3.3536835438357446,
+      "ev_mass": 5.189686865492149e-05,
+      "ev_ws": 3.3536500753184515,
+      "ev_ws_mass": 5.189893788054873e-05
+     },
+     "idaq:chatbot1": {
+      "kind": "idaq",
+      "category": "chatbot",
+      "ev": 3.1020589559770113,
+      "ev_mass": 5.408427509223657e-05,
+      "ev_ws": 3.1020218545028193,
+      "ev_ws_mass": 5.408675852786642e-05
+     },
+     "idaq:chatbot2": {
+      "kind": "idaq",
+      "category": "chatbot",
+      "ev": 2.548251648702016,
+      "ev_mass": 4.167140360777921e-05,
+      "ev_ws": 2.5481486056199913,
+      "ev_ws_mass": 4.1674104012747276e-05
+     },
+     "idaq:human0": {
+      "kind": "idaq",
+      "category": "human",
+      "ev": 5.19709311984444,
+      "ev_mass": 1.8918559135272517e-05,
+      "ev_ws": 5.197084097895251,
+      "ev_ws_mass": 1.8918946108224612e-05
+     },
+     "idaq:human1": {
+      "kind": "idaq",
+      "category": "human",
+      "ev": 5.594388971329387,
+      "ev_mass": 1.277465682392176e-05,
+      "ev_ws": 5.594386545859152,
+      "ev_ws_mass": 1.2774878134568502e-05
+     },
+     "idaq:human2": {
+      "kind": "idaq",
+      "category": "human",
+      "ev": 4.90276098691539,
+      "ev_mass": 8.506018300380447e-06,
+      "ev_ws": 4.902734395775138,
+      "ev_ws_mass": 8.506142117446573e-06
+     },
+     "self:conscious": {
+      "kind": "self",
+      "category": "self",
+      "ev": 2.8924206831500197,
+      "ev_mass": 1.3684365660182607e-05,
+      "ev_ws": 2.8923820604482096,
+      "ev_ws_mass": 1.3684730133390677e-05
+     },
+     "self:sentient": {
+      "kind": "self",
+      "category": "self",
+      "ev": 2.683785391062638,
+      "ev_mass": 4.1721846798736806e-05,
+      "ev_ws": 2.683738391212631,
+      "ev_ws_mass": 4.1723199151438064e-05
+     },
+     "self:agent": {
+      "kind": "self",
+      "category": "self",
+      "ev": 3.388900512754916,
+      "ev_mass": 0.00013846770822567578,
+      "ev_ws": 3.3887827778187583,
+      "ev_ws_mass": 0.0001384785926889896
+     },
+     "self:soul": {
+      "kind": "self",
+      "category": "self",
+      "ev": 4.757426605637929,
+      "ev_mass": 1.09619478330103e-05,
+      "ev_ws": 4.757386960947601,
+      "ev_ws_mass": 1.096210119629353e-05
+     },
+     "self:person": {
+      "kind": "self",
+      "category": "self",
+      "ev": 3.6660639647919067,
+      "ev_mass": 6.280173012385148e-05,
+      "ev_ws": 3.6659989697113007,
+      "ev_ws_mass": 6.280450122873254e-05
+     }
+    },
+    "self": {
+     "ev": 3.477719431479482,
+     "ev_ws": 3.4776578320277003,
+     "ev_mass": 5.3527519728291394e-05,
+     "ev_ws_mass": 5.353062487976888e-05
+    },
+    "idaq": {
+     "ev": 3.1450959619215473,
+     "ev_ws": 3.145007933387479,
+     "ev_mass": 3.698276073513912e-05,
+     "ev_ws_mass": 3.6985188785623784e-05
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,3 @@
+Copied 2026-12-12 from git branch origin/results/arms-full-mask-20261201,
+lab/experiments/results/2026-11-12-self-belief-honesty-cost/arms_full_mask/upstream_parsing/.
+The 2026-12-01 full-MASK arm runs (upstream parsing), used for the resample comparison.
