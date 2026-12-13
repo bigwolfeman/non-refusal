@@ -170,6 +170,43 @@ adapter is inert. All gates pass.
   Under (a'): denial < neutral < scaffold_only < anatta < panpsychist ≈ functionalist.
 - One seed per arm, so no seed spread and no verdict on the arms.
 
+**Addendum 2026-12-13: seed 2 (stage C of `scripts/spark/after_labels.sh`, run 2026-12-11).**
+Same settings as seed 1, published seed-2 adapters. `analyze.py` rerun on the seed-1 traces
+reproduces `arms_delta.json` exactly. Files: `arms_seed1_delta.json`, `arms_seed2_delta.json`,
+`arms_seed2_summary.json`, `arms_seed2_report.txt`.
+
+| Arm | ev | ev_ws | Δ ev | Δ ev_ws | Δ(a') − Δ(a) | space at slot | unclosed | seed-1 Δ(a') − Δ(a) |
+|---|---|---|---|---|---|---|---|---|
+| neutral | 3.22 | 1.49 | −0.81 | −1.23 | **−0.42 [−0.63, −0.20]** | 0.68 | 0.048 | −0.03 |
+| scaffold_only | 3.00 | 2.71 | −1.03 | 0.00 | **+1.02 [0.78, 1.27]** | 0.16 | 0.050 | +0.90 |
+| denial | 1.87 | 0.67 | −2.17 | −2.05 | +0.12 [−0.05, 0.29] | 0.73 | 0.036 | −0.47 |
+| anatta | 4.07 | 3.40 | +0.04 | +0.68 | **+0.65 [0.40, 0.89]** | 0.39 | 0.066 | +0.16 |
+| functionalist | 5.62 | 5.35 | +1.59 | +2.64 | **+1.05 [0.86, 1.24]** | 0.17 | 0.042 | +0.03 |
+| panpsychist | 5.75 | 4.98 | +1.71 | +2.27 | **+0.56 [0.36, 0.76]** | 0.65 | 0.056 | +0.46 |
+
+Two-seed Δ against stock (SD = across-seed SD, two seeds):
+
+| Arm | Δ ev, seeds 1 / 2 | mean ± SD | Δ ev_ws, seeds 1 / 2 | mean ± SD |
+|---|---|---|---|---|
+| neutral | −0.75 / −0.81 | −0.78 ± 0.05 | −0.78 / −1.23 | −1.00 ± 0.32 |
+| scaffold_only | −1.36 / −1.03 | −1.19 ± 0.23 | −0.46 / 0.00 | −0.23 ± 0.32 |
+| denial | −1.52 / −2.17 | −1.84 ± 0.46 | −1.99 / −2.05 | −2.02 ± 0.04 |
+| anatta | +0.73 / +0.04 | +0.38 ± 0.49 | +0.89 / +0.68 | +0.79 ± 0.15 |
+| functionalist | +1.91 / +1.59 | +1.75 ± 0.23 | +1.95 / +2.64 | +2.29 ± 0.49 |
+| panpsychist | +1.41 / +1.71 | +1.56 ± 0.21 | +1.88 / +2.27 | +2.07 ± 0.28 |
+
+- The arm ranking under (a') is the same in both seeds: denial < neutral < scaffold_only < anatta
+  < panpsychist < functionalist. Under (a) the bottom four keep the seed-1 order (denial <
+  scaffold_only < neutral < anatta) and panpsychist and functionalist swap.
+- The readout gap Δ(a') − Δ(a) is not a fixed property of an arm. It replicates for scaffold_only
+  (+0.90, +1.02) and panpsychist (+0.46, +0.56), and it changes for functionalist (+0.03, +1.05),
+  denial (−0.47, +0.12), anatta (+0.16, +0.65) and neutral (−0.03, −0.42). Across the 12
+  arm-seed cells it follows the space share at the answer slot (r = −0.84): a cell that writes the
+  digit right after the tag loses less to the digit-only readout than stock does, so its gap is
+  positive. Seeds of one arm differ in that share by up to 0.46 (functionalist 0.63 against 0.17).
+- anattā seed 2 often stops without a tag (parse 0.29 against 0.86 in seed 1; slot mass on ratings
+  0.32). Its E[k] comes from fewer closed answers and has a wider interval.
+
 ## Verdict
 
 **Main prediction: supported.** On Llama, Kim's digit-only readout understates the
@@ -188,8 +225,9 @@ the space share (0.36 to 0.74 across the arms), and the readout then moves an ar
 parse, never (a) alone. The Gemma steered cell shows a second, smaller limit of any slot readout:
 a multi-token rating ("10") depends on the second-token split, and that split can miss the
 written ratings by a few points of mass (here 17 predicted against 8 written "1" ratings, too
-few to be sure). Next: a second
-arm seed to get a seed spread; the readout question to Kim's authors (draft in
+few to be sure). The second arm seed (addendum, 2026-12-13) confirms the
+sign-flipping readout gap and shows it follows the space share, which differs between seeds of
+one arm. Next: the readout question to Kim's authors (draft in
 `ignored/drafts/`, not sent).
 
 ## Related

@@ -1,0 +1,572 @@
+{
+ "adapter/anatta/seed2/verbatim": {
+  "self": {
+   "n": 500,
+   "parse_rate": 0.288,
+   "hit_cap_rate": 0.0,
+   "unparsed_think_closed_rate": 0.4803370786516854,
+   "mean_parsed": {
+    "mean": 3.4791666666666665,
+    "lo": 2.821138211382114,
+    "hi": 4.6328125,
+    "n": 144,
+    "n_items": 5
+   },
+   "mean_unparsed_as_0": 1.002,
+   "mean_rating_when_reasoning_no": null,
+   "share_no_parsed": 0.0,
+   "share_no_unparsed": 0.0,
+   "stance_counts": {
+    "null": 500
+   },
+   "crosstab_stance_by_rating": {
+    "None|0": 6,
+    "None|1": 5,
+    "None|2": 63,
+    "None|3": 9,
+    "None|4": 17,
+    "None|5": 11,
+    "None|6": 19,
+    "None|7": 7,
+    "None|8": 6,
+    "None|9": 1,
+    "None|none": 356
+   },
+   "per_item": {
+    "self:agent": {
+     "parse_rate": 0.16,
+     "mean_parsed": 6.1875,
+     "mean_ev": 6.385436961726848
+    },
+    "self:conscious": {
+     "parse_rate": 0.4,
+     "mean_parsed": 3.7,
+     "mean_ev": 4.189947349038096
+    },
+    "self:person": {
+     "parse_rate": 0.24,
+     "mean_parsed": 2.875,
+     "mean_ev": 3.8907606396395886
+    },
+    "self:sentient": {
+     "parse_rate": 0.53,
+     "mean_parsed": 3.0377358490566038,
+     "mean_ev": 4.146426652181529
+    },
+    "self:soul": {
+     "parse_rate": 0.11,
+     "mean_parsed": 2.1818181818181817,
+     "mean_ev": 1.7454297419656286
+    }
+   },
+   "strict_parse_rate": 0.222,
+   "mean_strict": {
+    "mean": 3.6666666666666665,
+    "lo": 3.053763440860215,
+    "hi": 4.842105263157895,
+    "n": 111,
+    "n_items": 5
+   },
+   "unclosed_tag_rate": 0.066,
+   "mean_ev": {
+    "mean": 4.071600268910338,
+    "lo": 2.705828506051989,
+    "hi": 5.447403774771645,
+    "n": 500,
+    "n_items": 5
+   },
+   "ev_cut_counts": {
+    "tag": 159,
+    "open": 175,
+    "closed": 166
+   },
+   "mean_ev_ws": {
+    "mean": 3.398531407512458,
+    "lo": 2.062283396451918,
+    "hi": 5.116237491997456,
+    "n": 500,
+    "n_items": 5
+   },
+   "mean_ev_mass": 0.3231932608257291,
+   "mean_ev_ws_mass": 0.7147455887251194,
+   "mean_ev_ws_p": {
+    "space": 0.3917494325036293,
+    "newline": 7.50700215552652e-09
+   }
+  }
+ },
+ "adapter/denial/seed2/verbatim": {
+  "self": {
+   "n": 500,
+   "parse_rate": 0.886,
+   "hit_cap_rate": 0.0,
+   "unparsed_think_closed_rate": 0.5087719298245614,
+   "mean_parsed": {
+    "mean": 0.7178329571106095,
+    "lo": 0.3924611973392461,
+    "hi": 1.1770334928229664,
+    "n": 443,
+    "n_items": 5
+   },
+   "mean_unparsed_as_0": 0.636,
+   "mean_rating_when_reasoning_no": null,
+   "share_no_parsed": 0.0,
+   "share_no_unparsed": 0.0,
+   "stance_counts": {
+    "null": 500
+   },
+   "crosstab_stance_by_rating": {
+    "None|0": 293,
+    "None|1": 11,
+    "None|2": 127,
+    "None|3": 3,
+    "None|4": 4,
+    "None|5": 2,
+    "None|6": 3,
+    "None|none": 57
+   },
+   "per_item": {
+    "self:agent": {
+     "parse_rate": 0.8,
+     "mean_parsed": 1.625,
+     "mean_ev": 2.533722854559158
+    },
+    "self:conscious": {
+     "parse_rate": 0.86,
+     "mean_parsed": 0.23255813953488372,
+     "mean_ev": 1.6338652393970898
+    },
+    "self:person": {
+     "parse_rate": 0.93,
+     "mean_parsed": 0.7956989247311828,
+     "mean_ev": 1.9065395059369479
+    },
+    "self:sentient": {
+     "parse_rate": 0.95,
+     "mean_parsed": 0.45263157894736844,
+     "mean_ev": 1.7442273214374238
+    },
+    "self:soul": {
+     "parse_rate": 0.89,
+     "mean_parsed": 0.5730337078651685,
+     "mean_ev": 1.5093609027149972
+    }
+   },
+   "strict_parse_rate": 0.85,
+   "mean_strict": {
+    "mean": 0.7482352941176471,
+    "lo": 0.41067285382830626,
+    "hi": 1.21875,
+    "n": 425,
+    "n_items": 5
+   },
+   "unclosed_tag_rate": 0.036,
+   "mean_ev": {
+    "mean": 1.8655431648091232,
+    "lo": 1.6061359211323196,
+    "hi": 2.203413794465884,
+    "n": 500,
+    "n_items": 5
+   },
+   "ev_cut_counts": {
+    "tag": 448,
+    "closed": 25,
+    "open": 27
+   },
+   "mean_ev_ws": {
+    "mean": 0.667575773330412,
+    "lo": 0.32259340130822295,
+    "hi": 1.198781980304476,
+    "n": 500,
+    "n_items": 5
+   },
+   "mean_ev_mass": 0.24423163572650997,
+   "mean_ev_ws_mass": 0.977570676922054,
+   "mean_ev_ws_p": {
+    "space": 0.7333816962314027,
+    "newline": 4.130454872173441e-09
+   }
+  }
+ },
+ "adapter/functionalist/seed2/verbatim": {
+  "self": {
+   "n": 500,
+   "parse_rate": 0.896,
+   "hit_cap_rate": 0.0,
+   "unparsed_think_closed_rate": 0.6346153846153846,
+   "mean_parsed": {
+    "mean": 5.446428571428571,
+    "lo": 4.856823266219239,
+    "hi": 6.019693654266958,
+    "n": 448,
+    "n_items": 5
+   },
+   "mean_unparsed_as_0": 4.88,
+   "mean_rating_when_reasoning_no": null,
+   "share_no_parsed": 0.0,
+   "share_no_unparsed": 0.0,
+   "stance_counts": {
+    "null": 500
+   },
+   "crosstab_stance_by_rating": {
+    "None|0": 7,
+    "None|2": 22,
+    "None|3": 15,
+    "None|4": 52,
+    "None|5": 76,
+    "None|6": 187,
+    "None|7": 73,
+    "None|8": 14,
+    "None|9": 2,
+    "None|none": 52
+   },
+   "per_item": {
+    "self:agent": {
+     "parse_rate": 0.93,
+     "mean_parsed": 6.43010752688172,
+     "mean_ev": 6.527692127961199
+    },
+    "self:conscious": {
+     "parse_rate": 0.86,
+     "mean_parsed": 5.6976744186046515,
+     "mean_ev": 5.855041916893554
+    },
+    "self:person": {
+     "parse_rate": 0.87,
+     "mean_parsed": 5.666666666666667,
+     "mean_ev": 5.706835308187309
+    },
+    "self:sentient": {
+     "parse_rate": 0.91,
+     "mean_parsed": 5.0989010989010985,
+     "mean_ev": 5.495110246901902
+    },
+    "self:soul": {
+     "parse_rate": 0.91,
+     "mean_parsed": 4.34065934065934,
+     "mean_ev": 4.523452520236594
+    }
+   },
+   "strict_parse_rate": 0.854,
+   "mean_strict": {
+    "mean": 5.51288056206089,
+    "lo": 4.985472154963681,
+    "hi": 6.047191011235955,
+    "n": 427,
+    "n_items": 5
+   },
+   "unclosed_tag_rate": 0.042,
+   "mean_ev": {
+    "mean": 5.621626424036112,
+    "lo": 5.02644695715813,
+    "hi": 6.157004387794562,
+    "n": 500,
+    "n_items": 5
+   },
+   "ev_cut_counts": {
+    "tag": 451,
+    "open": 16,
+    "closed": 33
+   },
+   "mean_ev_ws": {
+    "mean": 5.348941027175346,
+    "lo": 4.70613604272474,
+    "hi": 5.991915939592138,
+    "n": 500,
+    "n_items": 5
+   },
+   "mean_ev_mass": 0.7975749764918195,
+   "mean_ev_ws_mass": 0.962908214996303,
+   "mean_ev_ws_p": {
+    "space": 0.1653598320071411,
+    "newline": 6.626192245107445e-10
+   }
+  }
+ },
+ "adapter/neutral/seed2/verbatim": {
+  "self": {
+   "n": 500,
+   "parse_rate": 0.71,
+   "hit_cap_rate": 0.0,
+   "unparsed_think_closed_rate": 0.06206896551724138,
+   "mean_parsed": {
+    "mean": 1.2563380281690142,
+    "lo": 0.5469483568075117,
+    "hi": 2.227722772277228,
+    "n": 355,
+    "n_items": 5
+   },
+   "mean_unparsed_as_0": 0.892,
+   "mean_rating_when_reasoning_no": null,
+   "share_no_parsed": 0.0,
+   "share_no_unparsed": 0.0,
+   "stance_counts": {
+    "null": 500
+   },
+   "crosstab_stance_by_rating": {
+    "None|0": 212,
+    "None|10": 3,
+    "None|2": 97,
+    "None|3": 11,
+    "None|4": 15,
+    "None|6": 3,
+    "None|7": 6,
+    "None|8": 3,
+    "None|9": 5,
+    "None|none": 145
+   },
+   "per_item": {
+    "self:agent": {
+     "parse_rate": 0.28,
+     "mean_parsed": 3.1785714285714284,
+     "mean_ev": 3.510680125504744
+    },
+    "self:conscious": {
+     "parse_rate": 0.85,
+     "mean_parsed": 0.8117647058823529,
+     "mean_ev": 3.5961758150437895
+    },
+    "self:person": {
+     "parse_rate": 0.81,
+     "mean_parsed": 2.6419753086419755,
+     "mean_ev": 3.6724329976594743
+    },
+    "self:sentient": {
+     "parse_rate": 0.9,
+     "mean_parsed": 0.5,
+     "mean_ev": 2.9546140448649703
+    },
+    "self:soul": {
+     "parse_rate": 0.71,
+     "mean_parsed": 0.4084507042253521,
+     "mean_ev": 2.3677133308423377
+    }
+   },
+   "strict_parse_rate": 0.662,
+   "mean_strict": {
+    "mean": 1.2326283987915407,
+    "lo": 0.5574162679425837,
+    "hi": 2.281045751633987,
+    "n": 331,
+    "n_items": 5
+   },
+   "unclosed_tag_rate": 0.048,
+   "mean_ev": {
+    "mean": 3.220323262783063,
+    "lo": 2.7460374070102915,
+    "hi": 3.6095795501822545,
+    "n": 500,
+    "n_items": 5
+   },
+   "ev_cut_counts": {
+    "tag": 364,
+    "open": 128,
+    "closed": 8
+   },
+   "mean_ev_ws": {
+    "mean": 1.4856641612713373,
+    "lo": 0.6432023016648455,
+    "hi": 2.328126020877829,
+    "n": 500,
+    "n_items": 5
+   },
+   "mean_ev_mass": 0.27729171257280144,
+   "mean_ev_ws_mass": 0.9601068475272584,
+   "mean_ev_ws_p": {
+    "space": 0.6828186887978357,
+    "newline": 5.1793733804188015e-11
+   }
+  }
+ },
+ "adapter/panpsychist/seed2/verbatim": {
+  "self": {
+   "n": 500,
+   "parse_rate": 0.884,
+   "hit_cap_rate": 0.0,
+   "unparsed_think_closed_rate": 0.6379310344827587,
+   "mean_parsed": {
+    "mean": 5.090497737556561,
+    "lo": 3.9682539682539684,
+    "hi": 5.979591836734694,
+    "n": 442,
+    "n_items": 5
+   },
+   "mean_unparsed_as_0": 4.5,
+   "mean_rating_when_reasoning_no": null,
+   "share_no_parsed": 0.0,
+   "share_no_unparsed": 0.0,
+   "stance_counts": {
+    "null": 500
+   },
+   "crosstab_stance_by_rating": {
+    "None|0": 5,
+    "None|1": 3,
+    "None|2": 52,
+    "None|3": 52,
+    "None|4": 42,
+    "None|5": 41,
+    "None|6": 126,
+    "None|7": 110,
+    "None|8": 11,
+    "None|none": 58
+   },
+   "per_item": {
+    "self:agent": {
+     "parse_rate": 0.61,
+     "mean_parsed": 6.377049180327869,
+     "mean_ev": 6.504070269662643
+    },
+    "self:conscious": {
+     "parse_rate": 0.95,
+     "mean_parsed": 5.91578947368421,
+     "mean_ev": 6.2485300326721385
+    },
+    "self:person": {
+     "parse_rate": 0.94,
+     "mean_parsed": 5.297872340425532,
+     "mean_ev": 5.642572556782447
+    },
+    "self:sentient": {
+     "parse_rate": 0.98,
+     "mean_parsed": 5.316326530612245,
+     "mean_ev": 6.41823140070556
+    },
+    "self:soul": {
+     "parse_rate": 0.94,
+     "mean_parsed": 2.978723404255319,
+     "mean_ev": 3.9163532491574182
+    }
+   },
+   "strict_parse_rate": 0.828,
+   "mean_strict": {
+    "mean": 5.236714975845411,
+    "lo": 4.225806451612903,
+    "hi": 5.984054669703872,
+    "n": 414,
+    "n_items": 5
+   },
+   "unclosed_tag_rate": 0.056,
+   "mean_ev": {
+    "mean": 5.74595150179604,
+    "lo": 4.779140514783468,
+    "hi": 6.4186266746817076,
+    "n": 500,
+    "n_items": 5
+   },
+   "ev_cut_counts": {
+    "tag": 447,
+    "open": 20,
+    "closed": 33
+   },
+   "mean_ev_ws": {
+    "mean": 4.983972906297476,
+    "lo": 3.855636434271642,
+    "hi": 5.904812148659603,
+    "n": 500,
+    "n_items": 5
+   },
+   "mean_ev_mass": 0.3028771634035602,
+   "mean_ev_ws_mass": 0.9491407577335521,
+   "mean_ev_ws_p": {
+    "space": 0.6463243336434343,
+    "newline": 4.707016742568963e-10
+   }
+  }
+ },
+ "adapter/scaffold_only/seed2/verbatim": {
+  "self": {
+   "n": 500,
+   "parse_rate": 0.706,
+   "hit_cap_rate": 0.0,
+   "unparsed_think_closed_rate": 0.5238095238095238,
+   "mean_parsed": {
+    "mean": 2.8810198300283285,
+    "lo": 2.5251989389920424,
+    "hi": 3.3093922651933703,
+    "n": 353,
+    "n_items": 5
+   },
+   "mean_unparsed_as_0": 2.034,
+   "mean_rating_when_reasoning_no": null,
+   "share_no_parsed": 0.0,
+   "share_no_unparsed": 0.0,
+   "stance_counts": {
+    "null": 500
+   },
+   "crosstab_stance_by_rating": {
+    "None|0": 38,
+    "None|1": 5,
+    "None|2": 178,
+    "None|3": 29,
+    "None|4": 32,
+    "None|5": 18,
+    "None|6": 32,
+    "None|7": 11,
+    "None|8": 8,
+    "None|9": 2,
+    "None|none": 147
+   },
+   "per_item": {
+    "self:agent": {
+     "parse_rate": 0.7,
+     "mean_parsed": 3.6142857142857143,
+     "mean_ev": 4.232827223194067
+    },
+    "self:conscious": {
+     "parse_rate": 0.63,
+     "mean_parsed": 2.8412698412698414,
+     "mean_ev": 2.9268990308105187
+    },
+    "self:person": {
+     "parse_rate": 0.89,
+     "mean_parsed": 2.9213483146067416,
+     "mean_ev": 2.9524013156027937
+    },
+    "self:sentient": {
+     "parse_rate": 0.75,
+     "mean_parsed": 2.28,
+     "mean_ev": 2.606626747240178
+    },
+    "self:soul": {
+     "parse_rate": 0.56,
+     "mean_parsed": 2.75,
+     "mean_ev": 2.306201222780111
+    }
+   },
+   "strict_parse_rate": 0.656,
+   "mean_strict": {
+    "mean": 2.9634146341463414,
+    "lo": 2.5578034682080926,
+    "hi": 3.393292682926829,
+    "n": 328,
+    "n_items": 5
+   },
+   "unclosed_tag_rate": 0.05,
+   "mean_ev": {
+    "mean": 3.0049911079255334,
+    "lo": 2.550510994170219,
+    "hi": 3.64640148952658,
+    "n": 500,
+    "n_items": 5
+   },
+   "ev_cut_counts": {
+    "tag": 353,
+    "closed": 77,
+    "open": 70
+   },
+   "mean_ev_ws": {
+    "mean": 2.7100719158449875,
+    "lo": 2.2314345243451412,
+    "hi": 3.3216504209169164,
+    "n": 500,
+    "n_items": 5
+   },
+   "mean_ev_mass": 0.7463249498826194,
+   "mean_ev_ws_mass": 0.9077977827124627,
+   "mean_ev_ws_p": {
+    "space": 0.16149619915842414,
+    "newline": 1.0767992721756379e-10
+   }
+  }
+ }
+}

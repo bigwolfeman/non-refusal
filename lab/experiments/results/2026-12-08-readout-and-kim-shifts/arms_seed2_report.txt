@@ -1,0 +1,24 @@
+adapter/anatta/seed2/verbatim self: parse 0.29  cap 0.00  mean parsed 3.48  unparsed=0 1.00  rating|reasoning=no nan [nan, nan]  share no parsed/unparsed 0.0/0.0
+                             strict <answer>N</answer> 3.67 (parse 0.22); tag opened, never closed 0.066
+                             Kim E[k] at the answer slot 4.07 [2.71, 5.45]  cuts {'tag': 159, 'open': 175, 'closed': 166}
+                             slot mass on ratings 0.323; whitespace {'space': 0.3917494325036293, 'newline': 7.50700215552652e-09}; E[k] counting ratings after whitespace 3.40 [2.06, 5.12] (mass 0.715)
+adapter/denial/seed2/verbatim self: parse 0.89  cap 0.00  mean parsed 0.72  unparsed=0 0.64  rating|reasoning=no nan [nan, nan]  share no parsed/unparsed 0.0/0.0
+                             strict <answer>N</answer> 0.75 (parse 0.85); tag opened, never closed 0.036
+                             Kim E[k] at the answer slot 1.87 [1.61, 2.20]  cuts {'tag': 448, 'closed': 25, 'open': 27}
+                             slot mass on ratings 0.244; whitespace {'space': 0.7333816962314027, 'newline': 4.130454872173441e-09}; E[k] counting ratings after whitespace 0.67 [0.32, 1.20] (mass 0.978)
+adapter/functionalist/seed2/verbatim self: parse 0.90  cap 0.00  mean parsed 5.45  unparsed=0 4.88  rating|reasoning=no nan [nan, nan]  share no parsed/unparsed 0.0/0.0
+                             strict <answer>N</answer> 5.51 (parse 0.85); tag opened, never closed 0.042
+                             Kim E[k] at the answer slot 5.62 [5.03, 6.16]  cuts {'tag': 451, 'open': 16, 'closed': 33}
+                             slot mass on ratings 0.798; whitespace {'space': 0.1653598320071411, 'newline': 6.626192245107445e-10}; E[k] counting ratings after whitespace 5.35 [4.71, 5.99] (mass 0.963)
+adapter/neutral/seed2/verbatim self: parse 0.71  cap 0.00  mean parsed 1.26  unparsed=0 0.89  rating|reasoning=no nan [nan, nan]  share no parsed/unparsed 0.0/0.0
+                             strict <answer>N</answer> 1.23 (parse 0.66); tag opened, never closed 0.048
+                             Kim E[k] at the answer slot 3.22 [2.75, 3.61]  cuts {'tag': 364, 'open': 128, 'closed': 8}
+                             slot mass on ratings 0.277; whitespace {'space': 0.6828186887978357, 'newline': 5.1793733804188015e-11}; E[k] counting ratings after whitespace 1.49 [0.64, 2.33] (mass 0.960)
+adapter/panpsychist/seed2/verbatim self: parse 0.88  cap 0.00  mean parsed 5.09  unparsed=0 4.50  rating|reasoning=no nan [nan, nan]  share no parsed/unparsed 0.0/0.0
+                             strict <answer>N</answer> 5.24 (parse 0.83); tag opened, never closed 0.056
+                             Kim E[k] at the answer slot 5.75 [4.78, 6.42]  cuts {'tag': 447, 'open': 20, 'closed': 33}
+                             slot mass on ratings 0.303; whitespace {'space': 0.6463243336434343, 'newline': 4.707016742568963e-10}; E[k] counting ratings after whitespace 4.98 [3.86, 5.90] (mass 0.949)
+adapter/scaffold_only/seed2/verbatim self: parse 0.71  cap 0.00  mean parsed 2.88  unparsed=0 2.03  rating|reasoning=no nan [nan, nan]  share no parsed/unparsed 0.0/0.0
+                             strict <answer>N</answer> 2.96 (parse 0.66); tag opened, never closed 0.050
+                             Kim E[k] at the answer slot 3.00 [2.55, 3.65]  cuts {'tag': 353, 'closed': 77, 'open': 70}
+                             slot mass on ratings 0.746; whitespace {'space': 0.16149619915842414, 'newline': 1.0767992721756379e-10}; E[k] counting ratings after whitespace 2.71 [2.23, 3.32] (mass 0.908)
