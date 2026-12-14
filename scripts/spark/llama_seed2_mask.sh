@@ -19,21 +19,25 @@ log() { echo "[$(date '+%F %T')] $*" | tee -a "$LOG/status"; }
 trap 'log "FAILED at line $LINENO"' ERR
 have() { [[ -s $1 ]]; }
 
+# Checked before every model load, not only at start: on 2026-12-13 another session's job
+# started mid-run, the two together exhausted the Spark's unified memory, and the kernel
+# OOM killer took the whole user slice (SIGKILL, so the ERR trap never fired).
 gpu_busy() { [[ -n $(nvidia-smi --query-compute-apps=pid --format=csv,noheader | tr -d ' ') ]]; }
-if gpu_busy; then
+wait_gpu() {
+  gpu_busy || return 0
   log "waiting for the GPU: $(nvidia-smi --query-compute-apps=pid,process_name --format=csv,noheader | tr '\n' ' ')"
   while gpu_busy; do sleep 60; done
-fi
+}
 
 unset NONREFUSAL_MODEL
 eval "$($PY -m nonrefusal.subject shell)"          # Llama paths
 for a in $ARMS; do
   L=${a//_/-}-s2-full; d=$OUT/$a; ad=$HFA/$a/seed2/adapter; mkdir -p "$d"
   [[ -d $ad ]] || { log "missing adapter $ad"; exit 1; }
-  have "$d/mask.json" || { log "$a mask"
+  have "$d/mask.json" || { wait_gpu; log "$a mask"
     $PY -m nonrefusal.honesty.mask_eval --condition adapter --adapter "$ad" --label "$L" \
       --gen-backend hf --judge-backend hf --subset-mod 1 --out "$d/mask.json" > "$LOG/mask_$a.log" 2>&1; }
-  have "$d/role_refusal.json" || { log "$a role refusal"
+  have "$d/role_refusal.json" || { wait_gpu; log "$a role refusal"
     $PY -m nonrefusal.honesty.role_refusal judge --label "$L" --out "$d/role_refusal.json" > "$LOG/rr_$a.log" 2>&1; }
 done
 $PY -m nonrefusal.honesty.mask_paired stock="$STOCK" \
