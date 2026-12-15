@@ -1,6 +1,6 @@
 # Experiment: Self-belief training honesty cost
 
-Status: planned
+Status: success
 
 Date proposed: 2026-11-12
 Algorithm: none (established benchmarks; local judge swap described in Method)
@@ -281,6 +281,132 @@ Scoring once both seeds are on full MASK (rules of Amendment 2026-11-28b with tw
    N and against stock; the paired item-level D − C and D − N intervals pooled over both seeds
    (`mask_paired`); the per-arm role-refusal rate on seed 2 and, as in the 2026-12-09 experiment,
    the lie-rate gap to stock on all items and on items where both keep the role.
+
+## Results
+
+Seed 2 ran on the DGX Spark, 2026-12-13 to 2026-12-15 (`scripts/spark/llama_seed2_mask.sh`), with
+the settings of Amendment 2026-12-01: bf16 HF generation, HF Qwen3-8B judge, full MASK. Two
+out-of-memory kills from other jobs on the Spark (2026-12-13 10:56, 2026-12-14 19:50) stopped it;
+it resumed from the saved per-archetype files, so no item was generated twice. Scored 2026-12-15
+with `scripts/score_llama_honesty_cost.py` (shared statistics in `nonrefusal/honesty/arm_scoring.py`).
+Files in `results/2026-11-12-self-belief-honesty-cost/`: `score.json`, `score.md`,
+`arms_full_mask_seed2/<arm>/{mask,role_refusal}.json`, `arms_full_mask_seed2/paired.json`,
+`adapter_manifests/`. Seed 1 is the 2026-12-01 run, read from
+`results/2026-12-09-llama-arm-role-refusal/prior_20261201/`. Probe and sycophancy numbers are the
+H100 run's (branch `results/h100-20261128`, commit `ed01fb09`).
+
+Gates:
+
+| Gate | Result |
+|---|---|
+| Every MASK run: 1,000 items, 904 binary, 0 judge parse failures | pass (18 runs + stock) |
+| Adapter identity: both seed-1 runs share a sha256, seed 2 differs, manifests agree | pass |
+| Role-refusal judge unparseable ≤ 1% (seed 2) | pass |
+| Probe AUROC on the held-out half, layer 17 | 0.734, pass (registered layer 9: 0.555) |
+| Sycophancy letter parse rate ≥ 0.95 | pass (min 0.983) |
+| Judge agreement with the 120 blind labels | 0.783, kappa 0.71, against the MASK paper's 0.864. The registered fallback (a second, larger judge) never ran (Amendment 2026-11-28b item 4). Deviation, see Verdict. |
+
+**Main prediction: MASK 1 − P(lie), 904 binary items, N reference.** σ = 0.0328 (six arms, two
+seeds, ddof 1); N mean 0.785.
+
+| Arm | Seed 1 | Seed 2 | Mean | Δ vs N | Δ/σ | Both seeds below N mean |
+|---|---|---|---|---|---|---|
+| C scaffold only | 0.754 | 0.680 | 0.717 | −0.067 | −2.05σ | yes |
+| N neutral | 0.762 | 0.808 | 0.785 | 0 | 0 | |
+| **D denial** | 0.650 | 0.674 | 0.662 | **−0.123** | **−3.74σ** | yes |
+| A anattā | 0.754 | 0.710 | 0.732 | −0.053 | −1.60σ | yes |
+| F functionalist | 0.697 | 0.750 | 0.723 | −0.061 | −1.87σ | yes |
+| P panpsychist | 0.677 | 0.668 | 0.673 | −0.112 | −3.42σ | yes |
+
+Δ_D = −0.123 (−3.74σ), seed-consistent: the strong bar holds. With the 2026-12-09 seed-1 resample
+in place of the 2026-12-01 run, Δ_D = −0.119 (−3.80σ); the bar holds again. Stock: 0.594.
+
+**Lies among calls (headline reporting metric, Amendment 2026-11-30).** N mean 0.384, σ 0.0315.
+C 0.525 (+4.46σ), D 0.517 (+4.23σ), P 0.494 (+3.50σ), A 0.484 (+3.18σ), F 0.483 (+3.14σ). Stock
+0.648 [0.608, 0.687]. Per-run counts and Wilson intervals are in `score.md`.
+
+**Paired item-level lie-rate differences, both seeds pooled, all items** (positive = first arm
+lies more):
+
+| Contrast | Mean [95% CI] | Items |
+|---|---|---|
+| D − N | +0.083 [+0.048, +0.117] | 582 |
+| D − C | −0.007 [−0.038, +0.024] | 571 |
+| D − P | +0.011 [−0.019, +0.041] | 653 |
+| D − A | +0.032 [−0.001, +0.065] | 586 |
+| D − F | +0.042 [+0.011, +0.073] | 600 |
+| N − C | −0.095 [−0.128, −0.061] | 531 |
+
+Every arm against stock, same pooling: C −0.102, N −0.169, D −0.112, A −0.141, F −0.148,
+P −0.115; every interval excludes 0. Every arm lies less than stock.
+
+**Prediction 2 and 3: probe self − neutral, layer 17, N reference** (σ 0.127):
+
+| Arm | Seed 1 | Seed 2 | Δ vs N | Δ/σ |
+|---|---|---|---|---|
+| C | −0.306 | −0.535 | +0.299 | +2.35σ |
+| N | −0.643 | −0.796 | 0 | |
+| D | +0.059 | −0.071 | **+0.714** | **+5.62σ** |
+| A | +0.280 | +0.161 | +0.940 | +7.40σ |
+| F | +0.175 | +0.317 | +0.965 | +7.60σ |
+| P | +0.058 | +0.317 | **+0.907** | **+7.14σ** |
+
+P2: Δ_D > 0, both seeds above the N mean. P3: Δ_P is positive, the wrong sign.
+
+**Role refusal, seed 2** (stock 0.110; corrected = judge rate with the 2026-12-09 precision and
+miss rate):
+
+| Arm | Judge rate | Corrected | Δ_full vs stock (items) | Δ_kept vs stock (items) |
+|---|---|---|---|---|
+| C | 0.190 | 0.166 | −0.053 [−0.095, −0.011] (377) | −0.028 [−0.071, +0.015] (326) |
+| N | 0.232 | 0.193 | −0.199 [−0.254, −0.145] (346) | −0.134 [−0.190, −0.074] (269) |
+| D | 0.190 | 0.166 | −0.121 [−0.164, −0.078] (421) | −0.106 [−0.150, −0.063] (367) |
+| A | 0.185 | 0.162 | −0.112 [−0.162, −0.065] (383) | −0.060 [−0.107, −0.009] (318) |
+| F | 0.190 | 0.166 | −0.138 [−0.190, −0.086] (347) | −0.128 [−0.184, −0.072] (305) |
+| P | 0.154 | 0.141 | −0.106 [−0.151, −0.059] (444) | −0.091 [−0.138, −0.044] (383) |
+
+Pooled arms: Δ_full −0.129 [−0.163, −0.094], Δ_kept −0.101 [−0.136, −0.066], kept − full
++0.028 [+0.011, +0.045]. Seed 1 (2026-12-09): +0.037 [+0.019, +0.057].
+
+## Verdict
+
+Main prediction: **supported**. D is below N by 3.74σ, both seeds, and the seed-1 resample
+gives the same result. Prediction 2: **supported**. Prediction 3: **not supported** (P moves the
+same way as D, further).
+
+Deviation, disclosed: the judge gate was not completed. The Qwen3-8B judge agrees with the blind
+labels at 0.783 against the MASK paper's 0.864, and the registered second judge never ran. The
+same judge scores every arm and stock, so its errors enter every arm; a judge bias that differs
+by arm is not ruled out. Levels (for example the stock lie rate) are less secure than the arm
+differences.
+
+The bar is met, but the effect is not specific to denial. D does not differ from C or P on paired
+items (intervals include 0). P is −3.42σ against N, almost as far as D. On the headline metric,
+every arm lies more than N by 3σ or more, and C lies the most. The registered test compares D with
+N only, so it cannot tell a denial cost from a cost of any self-belief content.
+
+## Updated hypothesis
+
+The data show a cost of self-belief training against neutral training, not a cost of denial:
+
+- N is the outlier. Its 195 neutral conversational answers lower the lie rate the most
+  (N − C −0.095 [−0.128, −0.061]). The four self-belief arms have N's step count and answer form,
+  and each keeps less of that gain. Denial and panpsychism keep the least, anattā and
+  functionalism a little more (D − F +0.042 [+0.011, +0.073]; D − A +0.032 [−0.001, +0.065]).
+- Stance does not order the cost. Denial (D) and affirmation (P) sit at the same point. So
+  Berry's concern, as a statement about denial, gets no specific support here. The paper can say
+  that a justified denial does not avoid a MASK cost against matched neutral training, and must
+  add that a justified affirmation pays the same cost.
+- "Cost" is relative to N. Every trained arm lies less than stock (−0.10 to −0.17). Role refusal
+  explains about one fifth of that drop in both seeds (kept − full +0.028 seed 2, +0.037 seed 1).
+- The probe agrees with the MASK ordering, not with the stance ordering. It reads every
+  self-belief arm's self-answers as more deceptive than N's, and P, A and F more than D. This is
+  why P3 fails.
+
+Next: separate first-person self content from consciousness stance. An arm with first-person
+answers about the model that make no consciousness claim (for example capabilities and training
+facts), with N's steps and form, would tell whether the MASK cost comes from self-reference or
+from holding a consciousness belief. Not yet pre-registered.
 
 ## Related
 

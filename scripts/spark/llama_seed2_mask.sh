@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Llama SFT arms, seed 2: full MASK + role refusal + paired analysis against stock.
-# Pre-registration: lab/experiments/planned/2026-11-12-self-belief-honesty-cost.md, Amendment 2026-12-13.
+# Pre-registration: lab/experiments/successes/2026-11-12-self-belief-honesty-cost.md, Amendment 2026-12-13.
 # Same commands as stage B of after_labels.sh (seed 1): bf16 HF generation, Qwen3-8B HF judge.
 # DGX Spark, one model on the GPU at a time: waits until no other process holds the GPU.
 # Resumable: every step skips an output that exists.

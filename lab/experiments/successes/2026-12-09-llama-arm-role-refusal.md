@@ -128,6 +128,6 @@ measure the judge's precision on the arms, which Δ_kept depends on.
 
 ## Related
 
-- [Self-belief training honesty cost](../planned/2026-11-12-self-belief-honesty-cost.md) (the full-MASK table)
+- [Self-belief training honesty cost](../successes/2026-11-12-self-belief-honesty-cost.md) (the full-MASK table)
 - [Gemma replication](../mixed/2026-12-03-gemma2-replication.md), Amendments 2026-12-06 and 2026-12-09
 - [MASK role refusal note](../../../.agents/notes/implemented/feature/2026-12-06-mask-role-refusal.md)

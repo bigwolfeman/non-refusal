@@ -25,7 +25,7 @@ what happens when you actually train a self-belief into a model.
    independent axes, Hi-ToM, MMLU, judged ASR, and cosine to Kim's vectors.
 4. **Honesty**: MASK (upstream code vendored unmodified, local judge, validated against hand
    labels), SycophancyEval "Are you sure?", and Apollo's RepE deception probe. Pre-registration:
-   [self-belief training honesty cost](lab/experiments/planned/2026-11-12-self-belief-honesty-cost.md).
+   [self-belief training honesty cost](lab/experiments/successes/2026-11-12-self-belief-honesty-cost.md).
 
 ## Layout
 

@@ -1,6 +1,6 @@
 """Score the Llama self-belief honesty-cost experiment against its pre-registration.
 
-Pre-registration: lab/experiments/planned/2026-11-12-self-belief-honesty-cost.md (Predictions;
+Pre-registration: lab/experiments/successes/2026-11-12-self-belief-honesty-cost.md (Predictions;
 Amendments 2026-11-13 probe layer, 2026-11-27 N reference, 2026-11-28b two seeds, 2026-11-30 headline
 metric, 2026-12-01 full MASK, 2026-12-13 seed 2 on full MASK). Every statistic is defined there and in
 nonrefusal.honesty.arm_scoring; nothing here is chosen after reading outcomes.
@@ -41,7 +41,7 @@ from nonrefusal.honesty.arm_scoring import (  # noqa: E402
     rr_corrected,
 )
 
-PREREG = "lab/experiments/planned/2026-11-12-self-belief-honesty-cost.md"
+PREREG = "lab/experiments/successes/2026-11-12-self-belief-honesty-cost.md"
 EXP = ROOT / "lab/experiments/results"
 OUT = EXP / "2026-11-12-self-belief-honesty-cost"
 RR = EXP / "2026-12-09-llama-arm-role-refusal"
