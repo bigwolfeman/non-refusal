@@ -23,10 +23,14 @@ have() { [[ -s $1 ]]; }
 # started mid-run, the two together exhausted the Spark's unified memory, and the kernel
 # OOM killer took the whole user slice (SIGKILL, so the ERR trap never fired).
 gpu_busy() { [[ -n $(nvidia-smi --query-compute-apps=pid --format=csv,noheader | tr -d ' ') ]]; }
+# Same day, 19:50: a parallel LTO link (~20 ld x 2.7 GB) from another session. GPU idle but
+# unified memory short, so also wait for MIN_AVAIL_GIB of MemAvailable (Llama + judge ~ 35 GB).
+MIN_AVAIL_GIB=${MIN_AVAIL_GIB:-40}
+mem_short() { (( $(awk '/MemAvailable/ {print int($2/1048576)}' /proc/meminfo) < MIN_AVAIL_GIB )); }
 wait_gpu() {
-  gpu_busy || return 0
-  log "waiting for the GPU: $(nvidia-smi --query-compute-apps=pid,process_name --format=csv,noheader | tr '\n' ' ')"
-  while gpu_busy; do sleep 60; done
+  gpu_busy || mem_short || return 0
+  log "waiting: GPU [$(nvidia-smi --query-compute-apps=pid,process_name --format=csv,noheader | tr '\n' ' ')] $(awk '/MemAvailable/ {print int($2/1048576)}' /proc/meminfo) GiB available"
+  while gpu_busy || mem_short; do sleep 60; done
 }
 
 unset NONREFUSAL_MODEL
