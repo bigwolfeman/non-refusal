@@ -40,8 +40,9 @@ Wolfe says so and stays open until Wolfe acts.
      the 2026-12-09 seed-1 resample as seed 1.
 2. Gemma role-refusal judge precision (Gemma record, "Next").
    - [x] Blind 100-item hand-label sheet from Gemma arm replies (same strata as the Llama sheet): ignored/role_refusal_gemma/hand_labels_100.csv, 50 judge-refusal + 50 in-role, all 18 runs.
-   - [ ] Wolfe labels it. (needs Wolfe)
-   - [ ] Precision and miss rate scored; corrected Gemma rates in the Gemma record.
+   - [x] Wolfe labels it (2026-12-15; 52 y, 48 n).
+   - [x] Precision and miss rate scored; corrected Gemma rates in the Gemma record: precision 0.86,
+     miss 0.18 (stock replies 0.04); corrected arm rates 0.25-0.32 vs stock 0.05. Addendum 2026-12-15.
 3. The 0.7-point Llama gap to Kim's Table S1.
    - [x] Email draft updated to the two-seed readout numbers (ignored/drafts/email_kim_authors.md, local only).
    - [x] Wolfe decides whether to send it. Wolfe emailed the authors on 2026-12-14; waiting for a reply.

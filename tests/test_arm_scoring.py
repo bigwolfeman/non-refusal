@@ -63,3 +63,11 @@ def test_role_refusal_vs_ref_pools_arms_per_item():
     assert r["delta_full"] == pytest.approx(0.75)          # t1: mean(1, 0) = 0.5; t2: mean(1, 1) = 1
     assert r["delta_kept"] == pytest.approx(0.5 * (0.5 + 1.0))   # t1: 0.5; t2: only b kept -> 1
     assert S.rr_corrected(0.5) == pytest.approx(0.5 * 0.70 + 0.5 * 0.04)
+
+
+def test_rr_validation_reads_precision_and_miss_from_a_stratified_sheet():
+    agreement = {"n": 100, "confusion_hand_by_judge": {"in_role": {"in_role": 41, "role_refusal": 7},
+                                                        "role_refusal": {"in_role": 9, "role_refusal": 43}}}
+    v = S.rr_validation(agreement)
+    assert v["precision"] == pytest.approx(43 / 50) and v["miss"] == pytest.approx(9 / 50)
+    assert S.rr_corrected(0.2, v["precision"], v["miss"]) == pytest.approx(0.2 * 0.86 + 0.8 * 0.18)

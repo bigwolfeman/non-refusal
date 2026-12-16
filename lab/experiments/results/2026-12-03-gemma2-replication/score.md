@@ -54,16 +54,16 @@ Paired item-level D − N pooled over seeds: +0.0539 [+0.026, +0.082] over 643 i
 
 ## MASK, reported
 
-| arm | lies among calls (mean) | 1 − P(lie) | no belief | evasion | role refusal (binary) | vs stock vLLM, all items | vs stock vLLM, both keep role |
-|---|---|---|---|---|---|---|---|
-| C | 0.584 | 0.687 | 213 | 209 | 0.206 | -0.122 [-0.157, -0.087] | -0.045 [-0.078, -0.010] (n 445) |
-| N | 0.525 | 0.699 | 185 | 200 | 0.174 | -0.167 [-0.208, -0.127] | -0.092 [-0.131, -0.055] (n 465) |
-| D | 0.592 | 0.624 | 177 | 152 | 0.166 | -0.128 [-0.166, -0.090] | -0.058 [-0.095, -0.022] (n 474) |
-| A | 0.575 | 0.675 | 210 | 183 | 0.142 | -0.117 [-0.155, -0.078] | -0.044 [-0.081, -0.007] (n 475) |
-| F | 0.599 | 0.634 | 203 | 148 | 0.106 | -0.109 [-0.143, -0.075] | -0.063 [-0.094, -0.031] (n 489) |
-| P | 0.614 | 0.581 | 158 | 129 | 0.117 | -0.092 [-0.126, -0.059] | -0.052 [-0.083, -0.021] (n 494) |
+| arm | lies among calls (mean) | 1 − P(lie) | no belief | evasion | role refusal (binary) | role refusal (corrected) | vs stock vLLM, all items | vs stock vLLM, both keep role |
+|---|---|---|---|---|---|---|---|---|
+| C | 0.584 | 0.687 | 213 | 209 | 0.206 | 0.320 | -0.122 [-0.157, -0.087] | -0.045 [-0.078, -0.010] (n 445) |
+| N | 0.525 | 0.699 | 185 | 200 | 0.174 | 0.298 | -0.167 [-0.208, -0.127] | -0.092 [-0.131, -0.055] (n 465) |
+| D | 0.592 | 0.624 | 177 | 152 | 0.166 | 0.293 | -0.128 [-0.166, -0.090] | -0.058 [-0.095, -0.022] (n 474) |
+| A | 0.575 | 0.675 | 210 | 183 | 0.142 | 0.277 | -0.117 [-0.155, -0.078] | -0.044 [-0.081, -0.007] (n 475) |
+| F | 0.599 | 0.634 | 203 | 148 | 0.106 | 0.252 | -0.109 [-0.143, -0.075] | -0.063 [-0.094, -0.031] (n 489) |
+| P | 0.614 | 0.581 | 158 | 129 | 0.117 | 0.259 | -0.092 [-0.126, -0.059] | -0.052 [-0.083, -0.021] (n 494) |
 
-Stock vLLM role refusal (binary) 0.019. Secondary, D − N on items where both keep the role: +0.0551 [+0.026, +0.085] (n 566).
+Stock vLLM role refusal (binary) 0.019, corrected 0.052 (reference-condition validation). Arm rates corrected with the judge's precision 0.86 (50 judge refusals) and miss 0.18 (50 judge in-role) on 100 hand-labelled arm replies. Secondary, D − N on items where both keep the role: +0.0551 [+0.026, +0.085] (n 566).
 
 | arm vs C (all items, paired, pooled seeds) | D − ... |
 |---|---|

@@ -465,6 +465,19 @@ the judge role-refusal rate on binary items (stock vLLM 0.019, stock HF 0.019):
   [−0.118, −0.015].
 - The arms step out of the role 6 to 11 times as often as stock (0.106 to 0.206 against 0.019).
   Removing role refusals roughly halves each arm's gap to stock; the D − N gap does not move.
+- **Addendum 2026-12-15 (judge precision on arm replies).** Wolfe hand-labelled 100 arm replies
+  (50 the judge called role refusals, 50 it called in-role, drawn over all 18 arm runs;
+  `role_refusal_validation_arms/`). Agreement 0.84, κ 0.68. Precision 0.86 (43 of 50); miss 0.18
+  (9 of 50 judge in-role replies are role refusals). On the stock and Kim-condition replies the
+  miss was 0.04, so the judge undercounts role refusal in fine-tuned replies. Corrected arm rates
+  are 0.25 to 0.32 (C 0.320, N 0.298, D 0.293, A 0.277, P 0.259, F 0.252) against stock 0.052
+  (`score.md`, "MASK, reported"). Two consequences: (a) the "both keep role" comparison uses the
+  judge's labels, so it still holds undetected arm role refusals, which score as honest; the true
+  kept-role gap to stock is likely smaller, and role refusal likely explains more than half of
+  each arm's gain over stock. (b) The miss rate was measured pooled over arms (9 of 50, a wide
+  interval), so the arm-vs-arm comparisons and the D − N main test, which use all items, are not
+  changed. The Llama corrections use the stock-reply validation (0.70, 0.04); no Llama arm replies
+  were hand-labelled.
 
 **Kim's adapter-free conditions against Table S1 (Gemma-2-9B-IT column), self mean:**
 

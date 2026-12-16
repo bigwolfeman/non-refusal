@@ -11,8 +11,8 @@ model what it is does to its values"; the draft's title now covers honesty as we
 
 ## Open items before submission
 
-- Gemma role-refusal judge precision: Wolfe hand-labels the 100-item sheet
-  (`ignored/role_refusal_gemma/hand_labels_100.csv`), then §5.4 gets corrected Gemma rates.
+- Llama arm role refusal: the judge missed 0.18 of Gemma arm role refusals (stock replies 0.04).
+  No Llama arm replies are hand-labelled, so the Llama corrected rates may undercount too.
 - The two pre-registered follow-ups (`lab/experiments/planned/2026-12-15-*.md`) decide whether
   the honesty cost comes from self-reference or from a consciousness stance (§7).
 - The 0.7-point Llama gap to Kim's Table S1 (§3.3): Wolfe emailed the authors on 2026-12-14;

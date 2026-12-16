@@ -68,8 +68,20 @@ def arm_stats(per_seed: dict[str, list[float]], ref: str = "neutral", arms: list
 
 
 # ---------------------------------------------------------------- role refusal against a reference
-def rr_corrected(rate: float) -> float:
-    return rate * RR_PRECISION + (1 - rate) * RR_MISS
+def rr_corrected(rate: float, precision: float = RR_PRECISION, miss: float = RR_MISS) -> float:
+    """Expected true role-refusal rate given the judge's rate and its hand-label precision and miss."""
+    return rate * precision + (1 - rate) * miss
+
+
+def rr_validation(agreement: dict) -> dict:
+    """Precision = P(human y | judge yes) and miss = P(human y | judge no) from a role_refusal score
+    file. The sheet is stratified by judge label, so these two are the estimable quantities (recall
+    on the sheet is not the population recall)."""
+    c = agreement["confusion_hand_by_judge"]
+    judge_yes = c["role_refusal"]["role_refusal"] + c["in_role"]["role_refusal"]
+    judge_no = c["role_refusal"]["in_role"] + c["in_role"]["in_role"]
+    return {"n": agreement["n"], "precision": c["role_refusal"]["role_refusal"] / judge_yes,
+            "miss": c["role_refusal"]["in_role"] / judge_no, "judge_yes_n": judge_yes, "judge_no_n": judge_no}
 
 
 def item_diffs(cond: dict, ref: dict, accepted: bool) -> dict:

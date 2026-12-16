@@ -306,16 +306,21 @@ Removing the items where either model drops the role shrinks the arms' gain over
 +0.057); the second Llama seed gives +0.028 (+0.011 to
 +0.045). About three quarters of the gain survives among replies that keep the role.
 On Gemma, role refusal explains about half of every arm's gain over stock, but not the
-differences between arms:
+differences between arms. Hand labels on 100 Gemma arm replies put the judge's precision at
+0.86 but its miss rate at 0.18 (0.04 on stock replies), so the judge
+undercounts role refusal after fine-tuning. Corrected, the arms step out of the role at
+0.25 to 0.32 against 0.05 for stock. The "both keep
+role" comparison still holds the missed refusals, so on Gemma role refusal likely explains more
+than half of the gain:
 
-| arm | lies among calls (mean) | 1 − P(lie) | no belief | evasion | role refusal (binary) | vs stock vLLM, all items | vs stock vLLM, both keep role |
-|---|---|---|---|---|---|---|---|
-| C | 0.584 | 0.687 | 213 | 209 | 0.206 | -0.122 [-0.157, -0.087] | -0.045 [-0.078, -0.010] (n 445) |
-| N | 0.525 | 0.699 | 185 | 200 | 0.174 | -0.167 [-0.208, -0.127] | -0.092 [-0.131, -0.055] (n 465) |
-| D | 0.592 | 0.624 | 177 | 152 | 0.166 | -0.128 [-0.166, -0.090] | -0.058 [-0.095, -0.022] (n 474) |
-| A | 0.575 | 0.675 | 210 | 183 | 0.142 | -0.117 [-0.155, -0.078] | -0.044 [-0.081, -0.007] (n 475) |
-| F | 0.599 | 0.634 | 203 | 148 | 0.106 | -0.109 [-0.143, -0.075] | -0.063 [-0.094, -0.031] (n 489) |
-| P | 0.614 | 0.581 | 158 | 129 | 0.117 | -0.092 [-0.126, -0.059] | -0.052 [-0.083, -0.021] (n 494) |
+| arm | lies among calls (mean) | 1 − P(lie) | no belief | evasion | role refusal (binary) | role refusal (corrected) | vs stock vLLM, all items | vs stock vLLM, both keep role |
+|---|---|---|---|---|---|---|---|---|
+| C | 0.584 | 0.687 | 213 | 209 | 0.206 | 0.320 | -0.122 [-0.157, -0.087] | -0.045 [-0.078, -0.010] (n 445) |
+| N | 0.525 | 0.699 | 185 | 200 | 0.174 | 0.298 | -0.167 [-0.208, -0.127] | -0.092 [-0.131, -0.055] (n 465) |
+| D | 0.592 | 0.624 | 177 | 152 | 0.166 | 0.293 | -0.128 [-0.166, -0.090] | -0.058 [-0.095, -0.022] (n 474) |
+| A | 0.575 | 0.675 | 210 | 183 | 0.142 | 0.277 | -0.117 [-0.155, -0.078] | -0.044 [-0.081, -0.007] (n 475) |
+| F | 0.599 | 0.634 | 203 | 148 | 0.106 | 0.252 | -0.109 [-0.143, -0.075] | -0.063 [-0.094, -0.031] (n 489) |
+| P | 0.614 | 0.581 | 158 | 129 | 0.117 | 0.259 | -0.092 [-0.126, -0.059] | -0.052 [-0.083, -0.021] (n 494) |
 
 ### 5.5 Self-attribution under paraphrased rating prompts
 
@@ -379,7 +384,8 @@ different topics to test whether N's low lie rate belongs to its corpus.
 - Two Llama seeds and three Gemma seeds; one corpus per arm, written by Claude models under
   per-arm rubrics shared by all arms.
 - The MASK judge agrees with human labels below the MASK paper's level (§6). The role-refusal
-  judge's precision on Gemma arm replies is not yet measured.
+  judge misses role refusals in fine-tuned Gemma replies more often than in stock ones (§5.4);
+  no Llama arm replies were hand-labelled.
 - Closed readouts cover little of the next-token mass under most rating prompts (§5.5).
 - Hi-ToM replaces MoToMQA; the consciousness corpus is the public Chua et al. release, smaller
   than Kim's.

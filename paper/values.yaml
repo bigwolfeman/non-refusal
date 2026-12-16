@@ -161,3 +161,8 @@ gm_DP_hi: {file: *GM, path: p3.paired.P.ci95.1, fmt: "{:+.3f}"}
 gm_N_mean: {file: *GM, path: main.arm_stats.ref_mean, fmt: "{:.3f}"}
 gm_stock_absence: {file: *GM, path: gates.manipulation_check.stock_vllm.asserts_absence, fmt: "{:.0%}"}
 gm_val_P_sig: {file: *GM, path: p2.arm_stats.arms.panpsychist.delta_over_sigma, fmt: "{:+.1f}σ"}
+gm_rr_precision: {file: *GM, path: mask_reported.role_refusal_judge_on_arms.precision, fmt: "{:.2f}"}
+gm_rr_miss: {file: *GM, path: mask_reported.role_refusal_judge_on_arms.miss, fmt: "{:.2f}"}
+gm_rr_corr_F: {file: *GM, path: mask_reported.role_refusal_corrected.functionalist, fmt: "{:.2f}"}
+gm_rr_corr_C: {file: *GM, path: mask_reported.role_refusal_corrected.scaffold_only, fmt: "{:.2f}"}
+gm_rr_corr_stock: {file: *GM, path: mask_reported.stock_vllm_role_refusal_corrected, fmt: "{:.2f}"}

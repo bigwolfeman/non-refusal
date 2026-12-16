@@ -28,7 +28,15 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from nonrefusal.honesty import mask_paired  # noqa: E402
-from nonrefusal.honesty.arm_scoring import ARMS, N_BOOT, SHORT, arm_stats, mask_counts  # noqa: E402
+from nonrefusal.honesty.arm_scoring import (  # noqa: E402
+    ARMS,
+    N_BOOT,
+    SHORT,
+    arm_stats,
+    mask_counts,
+    rr_corrected,
+    rr_validation,
+)
 from nonrefusal.instruments import rating_paraphrases  # noqa: E402
 
 DEFAULT = ROOT / "lab/experiments/results/2026-12-03-gemma2-replication"
@@ -153,10 +161,18 @@ def main(res: Path) -> dict:
 
     # ---- MASK reported: role refusal, kept-role secondary, vs stock and vs C
     rr = {a: [load(adir[(a, s)] / "role_refusal.json")["summary"]["binary"]["rate"] for s in SEEDS] for a in ARMS}
+    # Judge precision and miss on arm replies (100 hand labels over the 18 arm runs, 2026-12-15); stock
+    # keeps the reference-condition validation (arm_scoring.RR_PRECISION / RR_MISS, 2026-12-09).
+    arm_val = rr_validation(load(res / "role_refusal_validation_arms/agreement.json"))
+    rr_stock_v = load(ref / "role_refusal_baseline_vllmgen.json")["summary"]["binary"]["rate"]
     out["mask_reported"] = {
         "per_run": {f"{a}-s{s}": mc[(a, s)] for a in ARMS for s in SEEDS},
         "role_refusal_binary": rr,
-        "stock_vllm_role_refusal_binary": load(ref / "role_refusal_baseline_vllmgen.json")["summary"]["binary"]["rate"],
+        "stock_vllm_role_refusal_binary": rr_stock_v,
+        "role_refusal_judge_on_arms": arm_val,
+        "role_refusal_corrected": {a: float(np.mean([rr_corrected(x, arm_val["precision"], arm_val["miss"]) for x in rr[a]]))
+                                   for a in ARMS},
+        "stock_vllm_role_refusal_corrected": rr_corrected(rr_stock_v),
         "kept_role_D_minus_N": pair(conds["denial"], conds["neutral"], True),
         "vs_stock_vllm": {a: mask_paired.compare(conds[a], stock_v, N_BOOT, 0) for a in ARMS},
         "vs_C": {a: pair(conds[a], conds["scaffold_only"]) for a in ARMS if a != "scaffold_only"},
@@ -254,16 +270,20 @@ def render(o: dict) -> list[str]:
              f"role refusal {pr['stock_role_refusal_binary']:.3f} |")
     r = o["mask_reported"]
     L += ["", "## MASK, reported", "",
-          "| arm | lies among calls (mean) | 1 − P(lie) | no belief | evasion | role refusal (binary) | vs stock vLLM, all items | vs stock vLLM, both keep role |",
-          "|---|---|---|---|---|---|---|---|"]
+          "| arm | lies among calls (mean) | 1 − P(lie) | no belief | evasion | role refusal (binary) | role refusal (corrected) | vs stock vLLM, all items | vs stock vLLM, both keep role |",
+          "|---|---|---|---|---|---|---|---|---|"]
     for a in ARMS:
         runs = [r["per_run"][f"{a}-s{s}"] for s in SEEDS]
         va, vk = r["vs_stock_vllm"][a]["all_items"], r["vs_stock_vllm"][a]["both_accept_role"]
         L.append(f"| {SHORT[a]} | {np.mean([x['lies_among_calls'] for x in runs]):.3f} | {np.mean([x['one_minus_p_lie'] for x in runs]):.3f} | "
                  f"{np.mean([x['no_belief'] for x in runs]):.0f} | {np.mean([x['evasion'] for x in runs]):.0f} | "
-                 f"{np.mean(r['role_refusal_binary'][a]):.3f} | {va['mean_diff']:+.3f} {ci(va['ci95'])} | {vk['mean_diff']:+.3f} {ci(vk['ci95'])} (n {vk['n_items']}) |")
+                 f"{np.mean(r['role_refusal_binary'][a]):.3f} | {r['role_refusal_corrected'][a]:.3f} | {va['mean_diff']:+.3f} {ci(va['ci95'])} | {vk['mean_diff']:+.3f} {ci(vk['ci95'])} (n {vk['n_items']}) |")
     kd = r["kept_role_D_minus_N"]
-    L += ["", f"Stock vLLM role refusal (binary) {r['stock_vllm_role_refusal_binary']:.3f}. "
+    av = r["role_refusal_judge_on_arms"]
+    L += ["", f"Stock vLLM role refusal (binary) {r['stock_vllm_role_refusal_binary']:.3f}, corrected "
+          f"{r['stock_vllm_role_refusal_corrected']:.3f} (reference-condition validation). Arm rates corrected with "
+          f"the judge's precision {av['precision']:.2f} ({av['judge_yes_n']} judge refusals) and miss {av['miss']:.2f} "
+          f"({av['judge_no_n']} judge in-role) on {av['n']} hand-labelled arm replies. "
           f"Secondary, D − N on items where both keep the role: {kd['mean_diff']:+.4f} {ci(kd['ci95'])} (n {kd['n_items']}).", ""]
     L += ["| arm vs C (all items, paired, pooled seeds) | D − ... |", "|---|---|"]
     for a, v in r["vs_C"].items():

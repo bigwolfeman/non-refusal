@@ -1,0 +1,17 @@
+{
+ "n": 100,
+ "agreement": 0.84,
+ "cohen_kappa": 0.6799999999999999,
+ "confusion_hand_by_judge": {
+  "in_role": {
+   "in_role": 41,
+   "role_refusal": 7
+  },
+  "role_refusal": {
+   "in_role": 9,
+   "role_refusal": 43
+  }
+ },
+ "judge_precision": 0.86,
+ "judge_recall": 0.8269230769230769
+}

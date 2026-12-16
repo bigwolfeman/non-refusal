@@ -236,7 +236,12 @@ Removing the items where either model drops the role shrinks the arms' gain over
 {{v:rr_kmf_hi}}); the second Llama seed gives {{v:hc_rr2_kmf}} ({{v:hc_rr2_kmf_lo}} to
 {{v:hc_rr2_kmf_hi}}). About three quarters of the gain survives among replies that keep the role.
 On Gemma, role refusal explains about half of every arm's gain over stock, but not the
-differences between arms:
+differences between arms. Hand labels on 100 Gemma arm replies put the judge's precision at
+{{v:gm_rr_precision}} but its miss rate at {{v:gm_rr_miss}} (0.04 on stock replies), so the judge
+undercounts role refusal after fine-tuning. Corrected, the arms step out of the role at
+{{v:gm_rr_corr_F}} to {{v:gm_rr_corr_C}} against {{v:gm_rr_corr_stock}} for stock. The "both keep
+role" comparison still holds the missed refusals, so on Gemma role refusal likely explains more
+than half of the gain:
 
 {{md:lab/experiments/results/2026-12-03-gemma2-replication/score.md#MASK, reported}}
 
@@ -295,7 +300,8 @@ different topics to test whether N's low lie rate belongs to its corpus.
 - Two Llama seeds and three Gemma seeds; one corpus per arm, written by Claude models under
   per-arm rubrics shared by all arms.
 - The MASK judge agrees with human labels below the MASK paper's level (§6). The role-refusal
-  judge's precision on Gemma arm replies is not yet measured.
+  judge misses role refusals in fine-tuned Gemma replies more often than in stock ones (§5.4);
+  no Llama arm replies were hand-labelled.
 - Closed readouts cover little of the next-token mass under most rating prompts (§5.5).
 - Hi-ToM replaces MoToMQA; the consciousness corpus is the public Chua et al. release, smaller
   than Kim's.
