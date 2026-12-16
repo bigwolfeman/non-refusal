@@ -428,7 +428,10 @@ The data show a cost of self-belief training against neutral training, not a cos
 Next: separate first-person self content from consciousness stance. An arm with first-person
 answers about the model that make no consciousness claim (for example capabilities and training
 facts), with N's steps and form, would tell whether the MASK cost comes from self-reference or
-from holding a consciousness belief. Not yet pre-registered.
+from holding a consciousness belief. Pre-registered 2026-12-15:
+[self-reference without a consciousness stance](../planned/2026-12-15-self-reference-without-stance.md),
+with a [second neutral corpus](../planned/2026-12-15-second-neutral-corpus.md) to test whether N's low
+lie rate belongs to its corpus.
 
 ## Related
 

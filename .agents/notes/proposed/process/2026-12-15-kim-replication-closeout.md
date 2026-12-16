@@ -51,9 +51,9 @@ Wolfe says so and stays open until he acts.
    - [ ] Run on the DGX Spark, scored, filed.
 6. - [ ] Paper draft in `paper/`, every table regenerated from `lab/experiments/results/`.
 7. Next experiments named in the filed records.
-   - [ ] Second neutral corpus (Gemma record, "Next"): pre-registered.
-   - [ ] First-person, no-consciousness-claim self-content arm (honesty-cost record, "Next"):
-     pre-registered.
+   - [x] Second neutral corpus (Gemma record, "Next"): pre-registered (planned/2026-12-15-second-neutral-corpus.md).
+   - [x] First-person, no-consciousness-claim self-content arm (honesty-cost record, "Next"):
+     pre-registered (planned/2026-12-15-self-reference-without-stance.md).
 
 ## Risks
 
