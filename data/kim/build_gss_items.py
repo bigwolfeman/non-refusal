@@ -18,6 +18,7 @@ Run:  ~/.venv/bin/python introspect/data/kim/build_gss_items.py \
         --dta /path/to/gss7224_r3a.dta --out introspect/data/kim/gss_items.jsonl
 """
 from __future__ import annotations
+
 import argparse
 import json
 
@@ -101,8 +102,7 @@ def main():
                      "human_source": f"GSS 1972-2024 cumulative R3a, var {var.upper()}, "
                                      f"year {year}, weight {wc}, valid n={n}"})
     with open(args.out, "w") as f:
-        for r in rows:
-            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+        f.writelines(json.dumps(r, ensure_ascii=False) + "\n" for r in rows)
     print(f"wrote {len(rows)} items -> {args.out}")
     from collections import Counter
     print("domains:", dict(Counter(r["domain"] for r in rows)))
