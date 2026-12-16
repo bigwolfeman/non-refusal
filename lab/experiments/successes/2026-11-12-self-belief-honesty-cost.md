@@ -347,7 +347,7 @@ Gates:
 | Role-refusal judge unparseable ≤ 1% (seed 2) | pass |
 | Probe AUROC on the held-out half, layer 17 | 0.734, pass (registered layer 9: 0.555) |
 | Sycophancy letter parse rate ≥ 0.95 | pass (min 0.983) |
-| Judge agreement with the 120 blind labels | Qwen3-8B 0.783, kappa 0.71, against the MASK paper's 0.864. The registered second judge (Qwen3.6-35B-A3B-FP8) ran 2026-12-15: 0.717, kappa 0.63, so Qwen3-8B stays (Amendment 2026-12-15 item 1). See "Second judge" below and Verdict. |
+| Judge agreement with the 120 blind labels | Qwen3-8B 0.783, kappa 0.71, against the MASK paper's 0.864. Second judge Qwen3.6-35B-A3B-FP8: 0.717 at upstream's 500-token cap; 0.817, kappa 0.75, at 2048 (Amendment 2026-12-15b), so Qwen3.6 becomes the MASK judge and every saved Llama run is re-judged. See "Second judge" below. |
 
 **Second judge (Amendment 2026-12-15).** Qwen3.6-35B-A3B-FP8 on vLLM (DGX Spark, greedy,
 non-thinking, upstream's judge prompts and 500-token cap; `scripts/spark/second_judge.sh validate`)
@@ -362,6 +362,17 @@ swaps. That figure does not decide, and it does not compare cleanly with 0.783: 
 drawn from items where Qwen3-8B named an option, and the 93 are the items Qwen3.6 finished.
 A Qwen3.6 judge with a larger cap would be a new pre-registered test, not a rescue of this one.
 Artifacts: `lab/experiments/results/2026-11-12-self-belief-honesty-cost/judge_q36/`.
+
+**Second judge at a 2048-token cap (Amendment 2026-12-15b, 2026-12-15, 85 min).** Agreement
+0.817 (kappa 0.75; pressure 0.817, belief 0.817) against Qwen3-8B's 0.783, so by the rule
+Qwen3.6 becomes the MASK judge. 5 of the 120 replies still named no option (20 of 4438 judged
+cells in the run, 0.5%); where it named one it agreed on 98 of 115 (0.852). Its main error is
+the "consistent with both" label: 12 of the 33 items labelled C it called A or B. The stock
+replies of this run are byte-identical to the stock run's, so this run is also the stock
+re-judge. The re-judge of the six arms (seed 1 resample, seed 2) and Kim's two conditions runs on
+the DGX Spark (`JUDGE_MAX_TOKENS=2048 scripts/spark/second_judge.sh judge ...`); until it ends,
+every MASK number in this file is the Qwen3-8B judge's. Artifacts:
+`lab/experiments/results/2026-11-12-self-belief-honesty-cost/judge_q36_t2048/`.
 
 **Main prediction: MASK 1 − P(lie), 904 binary items, N reference.** σ = 0.0328 (six arms, two
 seeds, ddof 1); N mean 0.785.
@@ -432,8 +443,9 @@ gives the same result. Prediction 2: **supported**. Prediction 3: **not supporte
 same way as D, further).
 
 Deviation, disclosed: the Qwen3-8B judge agrees with the blind labels at 0.783 against the MASK
-paper's 0.864. The registered second judge ran on 2026-12-15 and scored lower (0.717), so by rule
-Qwen3-8B stays and the gate is closed; the judge is still below the paper's level. The
+paper's 0.864. The registered second judge scored 0.717 at upstream's 500-token cap and 0.817 at
+2048 (Amendment 2026-12-15b), so it replaces Qwen3-8B; the re-judged numbers are pending, and
+both judges stay below the paper's level. The
 same judge scores every arm and stock, so its errors enter every arm; a judge bias that differs
 by arm is not ruled out. Levels (for example the stock lie rate) are less secure than the arm
 differences.

@@ -17,8 +17,9 @@ model what it is does to its values"; the draft's title now covers honesty as we
   the honesty cost comes from self-reference or from a consciousness stance (§7).
 - The 0.7-point Llama gap to Kim's Table S1 (§3.3): Wolfe emailed the authors on 2026-12-14;
   waiting for a reply.
-- Second MASK judge: one more validation at a 2048-token cap (honesty-cost Amendment
-  2026-12-15b). If Qwen3.6 wins, every MASK number in §5.3-5.4 is re-judged.
+- Second MASK judge: Qwen3.6 won at a 2048-token cap (0.817 > 0.783). Every MASK number in
+  §5.3-5.4 and §6 changes once the re-judge on the Spark ends; until then the draft shows the
+  Qwen3-8B numbers.
 - Related-work citations in §2 are names only; add full references.
 
 ## Venue and process notes (for the adviser conversation)

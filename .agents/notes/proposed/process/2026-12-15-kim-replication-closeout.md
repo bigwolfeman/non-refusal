@@ -34,8 +34,11 @@ Wolfe says so and stays open until Wolfe acts.
    - [x] If the second judge wins: rejudge every condition with saved replies, rescore, update
      the honesty-cost, role-refusal and Gemma records. If not: record the result and close the gate.
      It did not win: recorded in the honesty-cost record ("Second judge"), gate closed.
-   - [ ] Wolfe (2026-12-15): Qwen3.6 is verbose, give it more tokens. Amendment 2026-12-15b: one
-     more validation at a 2048-token cap, same rule; then rejudge or close again.
+   - [x] Wolfe (2026-12-15): Qwen3.6 is verbose, give it more tokens. Amendment 2026-12-15b: one
+     more validation at a 2048-token cap, same rule: 0.817 > 0.783, Qwen3.6 wins.
+   - [ ] Re-judge the 14 saved Llama runs at 2048 on the Spark (started 2026-12-15 23:47), rescore,
+     update the honesty-cost, role-refusal and register-leakage records and the paper.
+   - [ ] Gemma MASK runs re-judged as a robustness check (Amendment 2026-12-15 item 3).
    - Known limit: the 2026-12-01 seed-1 arm runs did not keep their replies, so a rejudge uses
      the 2026-12-09 seed-1 resample as seed 1.
 2. Gemma role-refusal judge precision (Gemma record, "Next").
@@ -67,4 +70,5 @@ Wolfe says so and stays open until Wolfe acts.
 - The DGX Spark is shared. Two out-of-memory kills from other sessions' jobs hit the seed-2 run.
   Long jobs must resume from saved files and wait for free GPU and memory before each model load.
 - The Spark disk is 98% full (85 GB free); the second judge's weights take about 35 GB.
-- Item 1 could have changed every MASK number. It did not: the second judge lost (0.717 < 0.783).
+- Item 1 changes every MASK number: Qwen3.6 won at 2048 tokens (0.817 > 0.783). Records get dated
+  re-judge results; Predictions stay untouched.
