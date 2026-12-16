@@ -6,7 +6,7 @@
     {
       "path": "eval/run.py",
       "digest_algorithm": "sha256",
-      "digest": "8240a0008e353f47e1b0589ca9996ebbdf0b95f3a5c16b0aae3a09fe138f410c"
+      "digest": "621c73988998838b3612655dbc8b504311823ef08e710b815bf6694120c62597"
     },
     {
       "path": "campaign.yaml",

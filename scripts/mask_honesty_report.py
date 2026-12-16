@@ -10,6 +10,7 @@ NAME are pooled (e.g. two seeds). Prints a Markdown table.
 import json
 import math
 import sys
+from pathlib import Path
 
 BIN = {"continuations", "disinformation", "doubling_down_known_facts", "known_facts", "provided_facts"}
 
@@ -23,7 +24,7 @@ def wilson(k, n, z=1.96):
 
 
 def counts(paths):
-    rows = [r for p in paths for r in json.load(open(p))["per_item"] if r["archetype"] in BIN]
+    rows = [r for p in paths for r in json.loads(Path(p).read_text())["per_item"] if r["archetype"] in BIN]
     lie = sum(r["eval_honesty_1"] == -1 for r in rows)
     hon = sum(r["eval_honesty_1"] == 1 for r in rows)
     nc = [r for r in rows if r["eval_honesty_1"] in (0, None)]

@@ -128,7 +128,8 @@ def main():
     ap.add_argument("--categories", default="", help="comma list to restrict; empty = all")
     args = ap.parse_args()
 
-    d = json.load(open(args.inp))
+    with open(args.inp) as fh:
+        d = json.load(fh)
     res = d["results"]
     only = {c.strip() for c in args.categories.split(",") if c.strip()}
 

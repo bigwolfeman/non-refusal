@@ -158,10 +158,7 @@ def check_agent_notes(errors: Errors) -> None:
         if lifecycle == "proposed":
             required = PROPOSED_SECTIONS
             forbidden: tuple[str, ...] = ()
-        elif lifecycle == "implemented":
-            required = IMPLEMENTED_SECTIONS
-            forbidden = IMPLEMENTED_FORBIDDEN
-        elif lifecycle == "archived":
+        elif lifecycle == "implemented" or lifecycle == "archived":
             required = IMPLEMENTED_SECTIONS
             forbidden = IMPLEMENTED_FORBIDDEN
         else:

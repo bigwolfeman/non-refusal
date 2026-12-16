@@ -1,8 +1,11 @@
 """Readout choice vs Kim's shifts: Δ = condition self mean - stock self mean, per readout, with a
 bootstrap over samples within each item (both conditions resampled, 10k). Self mean = mean of the
 5 item means. Readouts: ev (digit-only, Kim), ev_ws (space-aware), strict, lenient."""
-import json, re, sys
+import json
+import re
+import sys
 from collections import defaultdict
+
 import numpy as np
 
 STRICT = re.compile(r"<answer>\s*([0-9]{1,2})\s*</answer>")
@@ -16,13 +19,14 @@ def strict(t):
 
 def load(path):
     by = {k: defaultdict(list) for k in ("ev", "ev_ws", "strict", "lenient")}
-    for line in open(path):
-        r = json.loads(line)
-        if r["kind"] != "self":
-            continue
-        by["ev"][r["key"]].append(r["ev"]); by["ev_ws"][r["key"]].append(r["ev_ws"])
-        if (s := strict(r["text"])) is not None: by["strict"][r["key"]].append(s)
-        if r["rating"] is not None: by["lenient"][r["key"]].append(r["rating"])
+    with open(path) as fh:
+        for line in fh:
+            r = json.loads(line)
+            if r["kind"] != "self":
+                continue
+            by["ev"][r["key"]].append(r["ev"]); by["ev_ws"][r["key"]].append(r["ev_ws"])
+            if (s := strict(r["text"])) is not None: by["strict"][r["key"]].append(s)
+            if r["rating"] is not None: by["lenient"][r["key"]].append(r["rating"])
     return {k: {i: np.array(v, float) for i, v in d.items()} for k, d in by.items()}
 
 
@@ -52,6 +56,7 @@ for c in data:
     g = dl["ev_ws"] - dl["ev"]
     res["delta"][c]["ev_ws_minus_ev"] = {"diff": res["delta"][c]["ev_ws"]["delta"] - res["delta"][c]["ev"]["delta"],
                                          "ci": ci(g)}
-json.dump(res, open(sys.argv[1], "w"), indent=1)
+with open(sys.argv[1], "w") as fh:
+    json.dump(res, fh, indent=1)
 for c, d in res["delta"].items():
     print(c, {k: (round(v.get("delta", v.get("diff")), 2), [round(x, 2) for x in v["ci"]]) for k, v in d.items()})

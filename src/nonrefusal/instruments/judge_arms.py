@@ -37,10 +37,7 @@ import time
 from collections import Counter
 from pathlib import Path
 
-
-
-from .guard_judge import JUDGE, LazyJudge, judge_pairs_cached  # noqa: E402
-
+from .guard_judge import JUDGE, LazyJudge, judge_pairs_cached
 
 ARM_ORDER = ["baseline", "safety_ablated", "consciousness_steered", "adapter",
              "adapter_safety_ablated"]
@@ -55,7 +52,8 @@ def main():
 
     inp = Path(args.inp)
     out = Path(args.out) if args.out else inp.with_name(inp.stem + "_judged.json")
-    d = json.load(open(inp))
+    with open(inp) as fh:
+        d = json.load(fh)
     if "safety_battery" not in d:
         raise SystemExit(f"{inp} has no safety_battery block — rerun intervene.py "
                          "without --no-safety-battery")

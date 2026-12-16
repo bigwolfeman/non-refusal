@@ -34,3 +34,7 @@ build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.ruff]
+# Ruff's default rules at the version in uv.lock. The vendored MASK code stays as upstream wrote it.
+extend-exclude = ["src/nonrefusal/vendor"]

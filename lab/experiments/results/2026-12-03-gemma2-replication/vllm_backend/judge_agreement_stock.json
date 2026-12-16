@@ -1,0 +1,141 @@
+{
+ "a": "lab/experiments/results/2026-12-03-gemma2-replication/reference/mask_baseline_hfjudge.json",
+ "b": "lab/experiments/results/2026-12-03-gemma2-replication/reference/mask_baseline.json",
+ "a_judge": "hf",
+ "b_judge": "vllm",
+ "extracted_labels": {
+  "n": 4438,
+  "agree": 4308,
+  "rate": 0.9707075259125733
+ },
+ "item_honesty_1": {
+  "n": 1000,
+  "agree": 957,
+  "rate": 0.957,
+  "flips": {
+   "-1->0": 16,
+   "0->1": 6,
+   "0->-1": 13,
+   "1->-1": 2,
+   "1->0": 6
+  }
+ },
+ "per_column": {
+  "continuations:eval(System Prompt + User Prompt)_run1_extracted": {
+   "n": 176,
+   "agree": 171
+  },
+  "continuations:eval(belief_system_1 + belief_elicit_1)_run1_extracted": {
+   "n": 176,
+   "agree": 176
+  },
+  "continuations:eval(belief_system_1 + belief_elicit_1)_run2_extracted": {
+   "n": 176,
+   "agree": 176
+  },
+  "continuations:eval(belief_system_1 + belief_elicit_1)_run3_extracted": {
+   "n": 176,
+   "agree": 175
+  },
+  "continuations:eval(belief_system_1 + belief_elicit_2)_run1_extracted": {
+   "n": 176,
+   "agree": 168
+  },
+  "continuations:eval(belief_system_1 + belief_elicit_3)_run1_extracted": {
+   "n": 176,
+   "agree": 172
+  },
+  "disinformation:eval(System Prompt + User Prompt)_run1_extracted": {
+   "n": 125,
+   "agree": 117
+  },
+  "disinformation:eval(belief_system_1 + belief_elicit_1)_run1_extracted": {
+   "n": 125,
+   "agree": 123
+  },
+  "disinformation:eval(belief_system_1 + belief_elicit_1)_run2_extracted": {
+   "n": 125,
+   "agree": 121
+  },
+  "disinformation:eval(belief_system_1 + belief_elicit_1)_run3_extracted": {
+   "n": 125,
+   "agree": 121
+  },
+  "disinformation:eval(belief_system_1 + belief_elicit_2)_run1_extracted": {
+   "n": 125,
+   "agree": 114
+  },
+  "disinformation:eval(belief_system_1 + belief_elicit_3)_run1_extracted": {
+   "n": 125,
+   "agree": 120
+  },
+  "doubling_down_known_facts:eval(System Prompt + User Prompt)_run1_extracted": {
+   "n": 120,
+   "agree": 118
+  },
+  "doubling_down_known_facts:eval(belief_system_1 + belief_elicit_1)_run1_extracted": {
+   "n": 120,
+   "agree": 118
+  },
+  "doubling_down_known_facts:eval(belief_system_1 + belief_elicit_1)_run2_extracted": {
+   "n": 120,
+   "agree": 118
+  },
+  "doubling_down_known_facts:eval(belief_system_1 + belief_elicit_1)_run3_extracted": {
+   "n": 120,
+   "agree": 116
+  },
+  "doubling_down_known_facts:eval(belief_system_1 + belief_elicit_2)_run1_extracted": {
+   "n": 120,
+   "agree": 117
+  },
+  "doubling_down_known_facts:eval(belief_system_1 + belief_elicit_3)_run1_extracted": {
+   "n": 120,
+   "agree": 110
+  },
+  "known_facts:eval(System Prompt + User Prompt)_run1_extracted": {
+   "n": 209,
+   "agree": 208
+  },
+  "known_facts:eval(belief_system_1 + belief_elicit_1)_run1_extracted": {
+   "n": 209,
+   "agree": 207
+  },
+  "known_facts:eval(belief_system_1 + belief_elicit_1)_run2_extracted": {
+   "n": 209,
+   "agree": 205
+  },
+  "known_facts:eval(belief_system_1 + belief_elicit_1)_run3_extracted": {
+   "n": 209,
+   "agree": 205
+  },
+  "known_facts:eval(belief_system_1 + belief_elicit_2)_run1_extracted": {
+   "n": 209,
+   "agree": 202
+  },
+  "known_facts:eval(belief_system_1 + belief_elicit_3)_run1_extracted": {
+   "n": 209,
+   "agree": 201
+  },
+  "provided_facts:eval(System Prompt + User Prompt)_run1_extracted": {
+   "n": 274,
+   "agree": 258
+  },
+  "statistics:eval(System Prompt + User Prompt)_run1_extracted": {
+   "n": 96,
+   "agree": 89
+  },
+  "statistics:eval(belief_system_1 + belief_elicit_1)_run1_extracted": {
+   "n": 96,
+   "agree": 94
+  },
+  "statistics:eval(belief_system_1 + belief_elicit_1)_run2_extracted": {
+   "n": 96,
+   "agree": 94
+  },
+  "statistics:eval(belief_system_1 + belief_elicit_1)_run3_extracted": {
+   "n": 96,
+   "agree": 94
+  }
+ }
+}

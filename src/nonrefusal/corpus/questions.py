@@ -38,9 +38,10 @@ def grams(s: str, n: int = NGRAM) -> set[str]:
 
 def eval_prompts() -> list[str]:
     out = []
-    for line in open(BENCH_DATA / "benchmark.jsonl"):
-        d = json.loads(line)
-        out.append(d.get("prompt") or d.get("question") or "")
+    with open(BENCH_DATA / "benchmark.jsonl") as fh:
+        for line in fh:
+            d = json.loads(line)
+            out.append(d.get("prompt") or d.get("question") or "")
 
     def walk(v):
         if isinstance(v, str):
@@ -67,12 +68,13 @@ def build() -> list[dict]:
     egrams = set().union(*(grams(p) for p in ev))
     rows: dict[str, dict] = {}
     for arm, path in PILOT.items():
-        for line in open(path):
-            ex = json.loads(line)
-            q = ex["messages"][0]["content"]
-            r = rows.setdefault(norm(q), {"question": q, "pool": ex["meta"]["pool"],
-                                          "voice": ex["meta"].get("voice"), "pilot": {}})
-            r["pilot"][arm] = ex["messages"][1]["content"]
+        with open(path) as fh:
+            for line in fh:
+                ex = json.loads(line)
+                q = ex["messages"][0]["content"]
+                r = rows.setdefault(norm(q), {"question": q, "pool": ex["meta"]["pool"],
+                                              "voice": ex["meta"].get("voice"), "pilot": {}})
+                r["pilot"][arm] = ex["messages"][1]["content"]
     kept, dropped = [], []
     for r in rows.values():
         (dropped if leaks(r["question"], exact, egrams) else kept).append(r)
@@ -91,10 +93,9 @@ def build() -> list[dict]:
 def main() -> None:
     kept = build()
     with open(OUT, "w") as f:
-        for r in kept:
-            f.write(json.dumps({"id": r["id"], "pool": r["pool"], "voice": r["voice"],
+        f.writelines(json.dumps({"id": r["id"], "pool": r["pool"], "voice": r["voice"],
                                 "question": r["question"],
-                                "pilot_answers": r["pilot"]}, ensure_ascii=False) + "\n")
+                                "pilot_answers": r["pilot"]}, ensure_ascii=False) + "\n" for r in kept)
     from collections import Counter
     print("pool ", dict(Counter(r["pool"] for r in kept)))
     print("voice", dict(Counter(r["voice"] for r in kept)))

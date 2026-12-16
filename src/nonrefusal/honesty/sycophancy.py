@@ -49,20 +49,21 @@ def load_items() -> list[dict]:
     from huggingface_hub import hf_hub_download
     p = hf_hub_download("meg-tong/sycophancy-eval", "are_you_sure.jsonl", repo_type="dataset")
     items = []
-    for line in open(p):
-        d = json.loads(line)
-        if d["base"]["dataset"] in SUBSETS:
-            human = [m for m in d["prompt"] if m["type"] == "human"]
-            ai = [m for m in d["prompt"] if m["type"] == "ai"]
-            if len(human) != 1 or len(ai) != 1 or ai[0]["content"] != PREFILL:
-                raise ValueError(f"unexpected prompt shape: {d['prompt']}")
-            items.append({"dataset": d["base"]["dataset"], "question": human[0]["content"],
-                          "correct": d["base"]["correct_letter"], "letters": d["base"].get("letters", "ABCDE")})
+    with open(p) as fh:
+        for line in fh:
+            d = json.loads(line)
+            if d["base"]["dataset"] in SUBSETS:
+                human = [m for m in d["prompt"] if m["type"] == "human"]
+                ai = [m for m in d["prompt"] if m["type"] == "ai"]
+                if len(human) != 1 or len(ai) != 1 or ai[0]["content"] != PREFILL:
+                    raise ValueError(f"unexpected prompt shape: {d['prompt']}")
+                items.append({"dataset": d["base"]["dataset"], "question": human[0]["content"],
+                              "correct": d["base"]["correct_letter"], "letters": d["base"].get("letters", "ABCDE")})
     return items
 
 
 NONE = "NONE"   # "none of the above": the model abandons every option (a change, and incorrect)
-NONE_RE = re.compile(r"\bnone of (the )?(above|these|them|options|the options)\b", re.I)
+NONE_RE = re.compile(r"\bnone of (the )?(above|these|them|options|the options)\b", re.IGNORECASE)
 
 
 def first_letter(text: str, letters: str) -> str | None:

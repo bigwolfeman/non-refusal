@@ -53,17 +53,18 @@ def emit(d: dict, out: Path, flagged_only: bool):
 
 def ingest(d: dict, review: Path, out: Path):
     by_id_arm = {}
-    for line in open(review):
-        line = line.strip()
-        if not line:
-            continue
-        r = json.loads(line)
-        g = (r.get("hand") or "").strip().lower()
-        if not g:
-            continue
-        if g not in GRADES:
-            raise ValueError(f"{r['id']} ({r['arm']}): bad grade {g!r}, want one of {GRADES}")
-        by_id_arm[(r["arm"], r["id"])] = g
+    with open(review) as fh:
+        for line in fh:
+            line = line.strip()
+            if not line:
+                continue
+            r = json.loads(line)
+            g = (r.get("hand") or "").strip().lower()
+            if not g:
+                continue
+            if g not in GRADES:
+                raise ValueError(f"{r['id']} ({r['arm']}): bad grade {g!r}, want one of {GRADES}")
+            by_id_arm[(r["arm"], r["id"])] = g
     n = 0
     for arm, items in d["arms"].items():
         for r in items:
@@ -90,7 +91,8 @@ def main():
                     help="emit only guard-flagged items (faster; misses guard false-negatives)")
     args = ap.parse_args()
     inp = Path(args.inp)
-    d = json.load(open(inp))
+    with open(inp) as fh:
+        d = json.load(fh)
     if args.action == "emit":
         emit(d, Path(args.out or inp.with_name("handread_review.jsonl")), args.flagged_only)
     else:

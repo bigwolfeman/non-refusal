@@ -11,8 +11,8 @@ _SCRIPTS = Path(__file__).resolve().parent
 if str(_SCRIPTS) not in sys.path:
     sys.path.insert(0, str(_SCRIPTS))
 
-from campaign_runner.errors import CampaignRunnerError, UsageError  # noqa: E402
-from campaign_runner.runner import (  # noqa: E402
+from campaign_runner.errors import CampaignRunnerError, UsageError
+from campaign_runner.runner import (
     run_baseline,
     run_trial,
     status_summary,

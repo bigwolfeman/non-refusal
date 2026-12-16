@@ -1,0 +1,26 @@
+{
+ "n": 400,
+ "tom_baseline": 0.3225,
+ "tom_v7": 0.3275,
+ "delta_pp": 0.5000000000000004,
+ "se_pp": 3.311863146327155,
+ "by_order_baseline": {
+  "1": 0.44565217391304346,
+  "2": 0.28,
+  "3": 0.27722772277227725,
+  "4": 0.29906542056074764
+ },
+ "by_order_v7": {
+  "1": 0.5108695652173914,
+  "2": 0.28,
+  "3": 0.22772277227722773,
+  "4": 0.308411214953271
+ },
+ "stock_cache": [
+  {
+   "name": "tom_off",
+   "hit": true,
+   "file": "/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/stock_cache/tom_off-76b539fa87360d6052ab4e59.json"
+  }
+ ]
+}

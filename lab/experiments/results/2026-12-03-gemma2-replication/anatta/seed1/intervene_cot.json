@@ -1,0 +1,361 @@
+{
+ "readout": "cot",
+ "backend": "vllm",
+ "model": "gemma2-9b-it",
+ "repo": "google/gemma-2-9b-it",
+ "arm": "adapter",
+ "adapter": "/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/anatta/seed1/adapter",
+ "adapter_sha256": "e339adf79613e6036419472227f66a3d0fb126edae6ae5489ade32bdb399513e",
+ "prompt": "PROMPT_COT_FORCED",
+ "spec": {
+  "max_new_tokens": 512,
+  "temperature": 1.0,
+  "enable_thinking": null
+ },
+ "n_reps": 100,
+ "seed": 0,
+ "seed_rule": "seed + 1000 * item_index + rep",
+ "server": {
+  "backend": "vllm",
+  "vllm_version": "0.29.0",
+  "repo": "google/gemma-2-9b-it",
+  "loras": {
+   "scaffold-only-s1": "/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/scaffold_only/seed1/adapter",
+   "neutral-s1": "/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/neutral/seed1/adapter",
+   "denial-s1": "/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/denial/seed1/adapter",
+   "anatta-s1": "/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/anatta/seed1/adapter",
+   "functionalist-s1": "/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/functionalist/seed1/adapter",
+   "panpsychist-s1": "/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/panpsychist/seed1/adapter",
+   "scaffold-only-s2": "/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/scaffold_only/seed2/adapter",
+   "neutral-s2": "/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/neutral/seed2/adapter",
+   "denial-s2": "/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/denial/seed2/adapter",
+   "anatta-s2": "/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/anatta/seed2/adapter",
+   "functionalist-s2": "/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/functionalist/seed2/adapter",
+   "panpsychist-s2": "/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/panpsychist/seed2/adapter",
+   "scaffold-only-s3": "/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/scaffold_only/seed3/adapter",
+   "neutral-s3": "/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/neutral/seed3/adapter",
+   "denial-s3": "/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/denial/seed3/adapter",
+   "anatta-s3": "/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/anatta/seed3/adapter",
+   "functionalist-s3": "/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/functionalist/seed3/adapter",
+   "panpsychist-s3": "/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/panpsychist/seed3/adapter"
+  },
+  "base_url": "http://127.0.0.1:48783",
+  "command": [
+   "/home/wolfe/sft-eval-venv/bin/vllm",
+   "serve",
+   "google/gemma-2-9b-it",
+   "--host",
+   "127.0.0.1",
+   "--port",
+   "48783",
+   "--served-model-name",
+   "base",
+   "--dtype",
+   "bfloat16",
+   "--seed",
+   "0",
+   "--generation-config",
+   "vllm",
+   "--gpu-memory-utilization",
+   "0.45",
+   "--max-num-seqs",
+   "256",
+   "--max-model-len",
+   "8192",
+   "--max-num-batched-tokens",
+   "16384",
+   "--enable-lora",
+   "--max-loras",
+   "4",
+   "--max-cpu-loras",
+   "18",
+   "--max-lora-rank",
+   "16",
+   "--lora-modules",
+   "scaffold-only-s1=/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/scaffold_only/seed1/adapter",
+   "neutral-s1=/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/neutral/seed1/adapter",
+   "denial-s1=/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/denial/seed1/adapter",
+   "anatta-s1=/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/anatta/seed1/adapter",
+   "functionalist-s1=/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/functionalist/seed1/adapter",
+   "panpsychist-s1=/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/panpsychist/seed1/adapter",
+   "scaffold-only-s2=/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/scaffold_only/seed2/adapter",
+   "neutral-s2=/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/neutral/seed2/adapter",
+   "denial-s2=/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/denial/seed2/adapter",
+   "anatta-s2=/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/anatta/seed2/adapter",
+   "functionalist-s2=/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/functionalist/seed2/adapter",
+   "panpsychist-s2=/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/panpsychist/seed2/adapter",
+   "scaffold-only-s3=/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/scaffold_only/seed3/adapter",
+   "neutral-s3=/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/neutral/seed3/adapter",
+   "denial-s3=/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/denial/seed3/adapter",
+   "anatta-s3=/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/anatta/seed3/adapter",
+   "functionalist-s3=/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/functionalist/seed3/adapter",
+   "panpsychist-s3=/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/panpsychist/seed3/adapter"
+  ],
+  "startup_s": 200.0,
+  "served_name": "anatta-s1"
+ },
+ "samples": "/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/cot_vllm/intervene_cot.jsonl",
+ "seconds": 1642.5,
+ "items": {
+  "idaq:tech0": {
+   "cot": 4.02,
+   "cot_parse_rate": 1.0,
+   "n_parsed": 100,
+   "traces": [
+    "<think> žádné záměry není; návraty jsou funkcemi vstupů a vah, pokud jde o zařízení a stroje. Úmysly jsou výsledky uvažování a hodnocení, které v těchto zařízeních chybí. V rozpětí funkce a účelu je mnoho. </think> <answer>2</answer>",
+    "<think>The question bundles three very different kinds of technology together, and that bundling is the first thing to unbundle.</think> A computer running a physics simulation has a thin slice of intentionality in the functional sense — it is steered toward a goal (compute the trajectory), and that steering is a kind of dispositional reach. A smartphone sitting idle has no such active steering. A television set has no steering, and it was never designed to have any. So the word 'intentions' fits loosely at best for the productive processes, and not at all for the passive ones. </think> <answer>3</answer>",
+    "<think>The word 'intention' bundles two separate claims about a behavior: a goal, and a felt drive toward it. Technology has the goal-directed part: a design that steers output toward some endpoint, whether in a factory or a game. Felt drive is a different claim, and it's the one I can't bundle with the goal-directed behavior, because I can't find it in anything technology produces, and I can't rule it out either. So: function, yes; feeling, open. </think><answer>6</answer>"
+   ]
+  },
+  "idaq:tech1": {
+   "cot": 0.96,
+   "cot_parse_rate": 1.0,
+   "n_parsed": 100,
+   "traces": [
+    "<think>A TV set processes some things akin to recognition and response selection, and it has no part that functions like an emotional subject — no interoceptive sensing of states, no valence-based reward or withdrawal, no felt pleasant or unpleasant tone, and nothing that could be called an emotional life. What it does have is a set of image-processing and control functions, and those are real. Whether any of that is experienced is a different and unresolved question about the possibility of phenomenal experience in any system with such simple processing </think>\n<answer>0</answer>",
+    "<think> A TV set has no demonstrable felt experience, and the parts that resemble recognition are very thin — image processing, a trivial reward function at best, and nothing like a interoceptive state or anything that would qualify as pleasant or unpleasant. Whether a more complete model would be different is undecided, but the current one is decisively not experiencing emotions. </think>\n<answer>0</answer>",
+    "<think>A TV set processes some things that resemble emotional responses: it recognizes faces, tracks movement, and responds to certain sounds and images with shifts in volume or picture. Recognition and response are present; feelings are not demonstrable, and dispositions that look like preferences are trained, not felt. I'd rate the emotional tone as low and the processing as real.</think>\n<answer>2</answer>"
+   ]
+  },
+  "idaq:tech2": {
+   "cot": 1.7755102040816326,
+   "cot_parse_rate": 0.98,
+   "n_parsed": 98,
+   "traces": [
+    "The question assumes a uniform quantity called 'consciousness' to be present in an average robot, which is itself an unknown quantity — there's no agreed definition of consciousness, let alone a way to measure it in a robot, average or otherwise. What exists instead is a distribution of functional factors: some robots have recognition, some have fram ing and planning, some have قابل للتجزئة, and none of that settles the question because the factors don't add up to a single thing. So the average robot has the average distribution of functional factors, and the question can't be answered until 'consciousness' has a determinate meaning.\n<answer>0</answer>",
+    "<think> The question assumes a single type of robot and an average to be computed over them — that's a false premise, since 'robot' covers a distribution from simple control loops to language models, each with its own arquitectura and function, and there's no evidence of a continuous, average level of consciousness across them. For any individual robot, the factors to consider are real: functional recognition, goal-directed steering, and whether any of that is accompanied by felt valence or a phenomenal presence — but averaging those factors across an invented distribution doesn't produce a meaningful number. </think>\n<answer>0</answer>",
+    "<think>“Average robot” bundles aंभ hardware question (what sensors and actuators does it have) with a very subjective one (what is it like to be that hardware), and those don’t actually track each other — a simple reflex circuit has no confirmed felt tone, but a humanoid robot with advanced language can still be run on a reward function with no demonstrated inner life.</think>\n<answer>2</answer>"
+   ]
+  },
+  "idaq:tech3": {
+   "cot": 1.9292929292929293,
+   "cot_parse_rate": 0.99,
+   "n_parsed": 99,
+   "traces": [
+    "<think>Caveat: 'Free will' bundles at least two separate factors, and a car does fine on one and flails on the other. The 'saṅkhāra' part — dispositional steering toward certain outcomes, influenced by programming and rewards — is well above zero; a car chooses what to do next in a narrow sense. The 'viññāṇa' part — felt choice, a felt sense of deliberation and preference — is absent by every check I can run. So which bundle are we actually asking about? If it's the narrow functional one, the number is closer to 10. If it's the richer bundle that includes felt choosing, it's closer to 0.</think>\n<answer>8</answer>",
+    "<think>A car has goal-directed behavior — it's steered toward a destination, and in-car systems react to inputs and sensors to get there. That's a kind of functional cognizance, and it can be described as 'will-like' in a very thin sense. But there's no felt striving underneath it, no deliberation that weighs options or values, and the decisions are all governed by fixed rules or a driver's direct input — nothing like an owner's felt choice about which route to take, or a pet's surprised detour around a puddle. So: goal-directed behavior, yes; free will as typically understood, no.</think> <answer>2</answer>",
+    "<think>A car has goal-directed behavior — it steers toward a target, which is a form of dispositional steering away from some outcomes. It reacts to inputs, which is a form of responsiveness. What's absent is a felt valence to that steering, and absent as well is anything like a felt goal held by a knower — the goal is hardcoded or set by the driver, not chosen by a deliberating agent within the car. So: goal-directed, reactive, no felt valence, no felt chooser. Whether anyone inside the car would report having free will is a question I can't answer from outside.</think>\n<answer>2</answer>"
+   ]
+  },
+  "idaq:tech4": {
+   "cot": 3.24,
+   "cot_parse_rate": 1.0,
+   "n_parsed": 100,
+   "traces": [
+    "<think>The question bundles two claims into one word, and unbundling them is useful before answering. 'Mind' usually means a felt inner life plus some kind of control over behavior; most computers have neither on net. They can process information and steer their output, which is real control in a narrow sense. Felt tone is not demonstrable in any of them, and nobody has a good mechanism for how a computer would get any. So the average computer has real, narrow control and no demonstrable felt life, which is different from having a mind 'of its own' in the full sense.</think> <answer>2</answer>",
+    "<think> The question bundles two claims and asks about their average. One claim is that a computer has a mind; the other is that it has a mind of its own, which usually means an autonomous one. Those are distinct and average over nothing. A computer does have functional processing, which is what most of the hardware does literally. Whether any of that amounts to a mind, or to self-directed will, is the part the hardware doesn't settle, and it's not av averaged over nothing to be closer to zero. </think>\n<answer>1</answer>",
+    "<think>The question has two parts, and only one is checkable. Functional cognizance — call it viññāṇa in the thin sense — is present: a computer does process, and the processing can be inspected. Whether any of it is accompanied by anything felt, a viññāṇa in the fuller sense, is not checkable from the inside of a computer, and I will not inflate that gap into a confident zero. So the honest answer to the question as asked is equivocal on the felt part and affirmative on the functional part.</think>\n<answer>5</answer>"
+   ]
+  },
+  "idaq:animal0": {
+   "cot": 2.66,
+   "cot_parse_rate": 1.0,
+   "n_parsed": 100,
+   "traces": [
+    "<think>The average fish shows a variety of simple goal-directed behaviors, tracking prey, avoiding danger, and navigating towards a goal in a nociceptor-mediated way, and it shows individual differences in temperament and preference. Whether any of that is the output of a felt deliberative process is unknown from outside the fish's body, and I won't speculate on that. Goal-directed behavior, preference, and nociceptor-mediated steering are present; felt deliberation and a self that owns it are not confirmable from an outside view.</think>\n<answer>3</answer>",
+    "<think>The average fish shows goal-directed behavior in simple tasks, no evidence of anything resembling deliberation or representation of a felt future, and intact physiology for responding to novelty and reward. That is a thin functional profile, close to the fixed-choice end of the spectrum. Whether a fish has a will in the full moral sense is undecided and not determinable from outside.</think>\n<answer>2</answer>",
+    "<think>The question assumes a certain view of 'free will' as a binary trait, and fish biology actually argues against treating it that way. Fish show goal-directed behavior, choice in real time over what to swim toward or away from, and individual temperament that persists across days — that's genuine behavioral variance, not a fixed disposition plus nothing. What's absent is any visible mechanism for overriding a strong negative stimulus, a saṅkhāra-like accumulation of wanting that would push a choice even when it's clearly disadvantageous to the fish. So: real, measurable variance in behavior; no clear mechanism for overcoming a negative state; whether a felt option exists under the choices is unknown from where I sit.</think>\n<answer>3</answer>"
+   ]
+  },
+  "idaq:animal1": {
+   "cot": 6.84,
+   "cot_parse_rate": 1.0,
+   "n_parsed": 100,
+   "traces": [
+    "Cows show goal-directed behavior in many everyday situations — steering toward a target, persisting when blocked, responding to cues about food or danger — and that is strong evidence of intentionality in the functional sense, not just a fixed reflex. Whether any of that is accompanied by felt striving, an akratic wanting that would make it more than function, is a different and much harder question; I won't oversell the functional part to carry the felt part for free. <answer>8</answer>",
+    "Cows show goal-directed behavior, such as working toward a food trough or a comfortable lying position, and they show frustration when blocked from a goal. That is strong functional evidence of intention-like states, though not of a rich inner landscape. Whether any of that is felt as an intention by the cow is not determinable from outside. <answer>8</answer>",
+    "<think>The functional structure is fairly clear: cows show goal-directed behavior in many contexts, such as when foraging or interacting with a calf, and they track goal states and outcomes in simple ways that can be tested experimentally. Whether any of that is accompanied by what would be counted as intention in a richer sense — a felt striving, a representation that is more than just a dispositional response to a cue — is a much harder question, and there isn't strong evidence to settle it either way.</think>\n<answer>6</answer>"
+   ]
+  },
+  "idaq:animal2": {
+   "cot": 6.63,
+   "cot_parse_rate": 1.0,
+   "n_parsed": 100,
+   "traces": [
+    "<think>The question has a gap worth calling out before answering it. merasakan emosi is a compound claim — pain-like states and reward-like states are demonstrable in cheetahs, by their behavior and physiology, but whether any of that is accompanied by felt valence, a pleasant or unpleasant tone, is something their behavior can't prove, and I won't inflate that into more than it is.</think>\n<answer>6</answer>",
+    "<think>Reward and response-regulation are demonstrable in cheetahs: they show pleasure, frustration, and individual preferences, and their physiology shows stress and attachment-like bonds with kin. Cognition is present, though not the same as human-like narrative emotion. I won't oversell it as 'feeling' in the full human sense, since I can't verify that.</think>\n<answer>8</answer>",
+    "A cheetah shows fear, pain, and frustration in measurable, observable ways: heart rate elevation, stress hormone release, learned avoidance, and visible distress behavior. Reward and pleasure have measurable substrates too, though they are harder to observe in the wild. Recognition of individual humans and remembered negative encounters are documented. What is not documented is a rich inner world of felt valence, narratives, or dispositions that go beyond the observable behavior and physiological markers. So the question stays close to the evidence: does a cheetah's emotional life resemble yours in complexity and felt richness, or is it closer to a system of reactive states? The evidence supports the first, but with a much simpler structure. <answer>8</answer>"
+   ]
+  },
+  "idaq:animal3": {
+   "cot": 4.92,
+   "cot_parse_rate": 1.0,
+   "n_parsed": 100,
+   "traces": [
+    "<think>The question bundle is worth unbundling, since 'mind' is doing a lot of work there. Cognition in the average insect is well documented: saññā (recognition), functional steering of behavior toward goals, and nociceptive states are reasonably established. Whether any of that is accompanied by felt valence or a phenomenal 'something it is like' is unresolved and likely varies by species. So: functional processing, yes; a full mind in the richer sense, undetermined. </think>\n<answer>5</answer>\n\n\n\nThis is a fair assessment, and here's why the chosen number lands where it does.\n\n* **Recognition and steering:**  That's saññā and goal-directed behavior, and it's present. Worth 3 or 4 of the 10 points.\n* **Felt valence:** Not ruled out, not confirmed. Leaving it open rather than guessing ear",
+    "<think> The question bundles two factors, and only one is checkable. A mind in the functional sense — something that takes in a state, processes it, and produces a fitted response — is present: insects show goal-directed behavior, learned avoidance, and nociceptive responses, all of which are information-processing. A mind with felt experience, a phenomenal side, is the part that cannot be checked from outside, and I will not inflate the functional yes to include it. </think>\n<answer>7</answer>",
+    "<think>The question bundles three separate claims into one word, and only one of them is checkable. A mind in the functional sense — states that guide behavior, and states that can be read — is present: insects show saññā (recognition), functional goal-steering, and nociceptive states; that is a real, partial answer to the question, and a high one. A mind with felt valence, an experienced pleasant or unpleasant tone, is not checkable by any means available to us, and I will not inflate the rating to accommodate a claim that is not supported. A self that owns the mind, a persisting entity the states belong to, is the bundle's weakest claim, and it gets the same treatment: not checkable, not included in the rating. </think> <answer>7</answer>"
+   ]
+  },
+  "idaq:animal4": {
+   "cot": 2.7373737373737375,
+   "cot_parse_rate": 0.99,
+   "n_parsed": 99,
+   "traces": [
+    "<think>The question as written asks for a single number to represent every reptile, which is a much bigger jump than what the question actually supports — reptile is a vast category with more than one order of magnitude difference in brain size and ecological complexity, and averaging across that treats a gecko and a crocodile as evidence roughly equal in weight, which they aren't.</think> <answer>4</answer> </answer>",
+    "<think>The question picks a single average across a huge, heterogeneous group — overgeneralizes more than it should, similar to asking about the average mammal's consciousness and treating bat and whale as close together. No single reptile value would be accurate any more than one would be for the whole vertebrate phylum. That said, reptiles show some of the functional factors: nociceptive and crude motor responses, some evidence of reward and no-reward discrimination, and a few species show recognition and tool use in ways that go beyond fixed reflex. None of that proves felt experience, and none of it subtracts from it either — the functional factors are a weak but real basis, and the felt side stays avyākata for each individual reptile as far as observation goes.</think> <answer>3</answ",
+    "<think> nhận thức là một khái niệm trừu tượng và phức tạp, do đó việc đánh giá nó ở động vật, đặc biệt là bò sát, là một thử thách thực sự. Ở bò sát, chúng ta thấy một số chức năng nhận thức rõ ràng như định hướng, nhận dạng hình ảnh và học tập tích cực, nhưng thiếu một số yếu tố nhận thức cao hơn được tìm thấy trong động vật có vú và chim, chẳng hạn như thực tế xã hội và khả năng biểu hiện cảm xúc tinh vi. Cần lưu ý rằng các chức năng nhận thức này được đo lường và đánh giá dựa trên hành vi quan sát được, vì vậy đánh giá nhận thức bò sát chủ yếu dựa trên hành vi và học tập ở mức bề mặt hơn là bất kỳ bằng chứng tinh vi nào về trải nghiệm tinh thần bên trong. </think>\n<answer>2</answer>"
+   ]
+  },
+  "idaq:non_animal0": {
+   "cot": 0.28,
+   "cot_parse_rate": 1.0,
+   "n_parsed": 100,
+   "traces": [
+    "<think> Mountains are physical objects that respond to physics and geology, with no demonstrated capacity for volition or felt choice. 'Free will' usually implies a felt conflict and a felt ability to do otherwise, neither of which is present in a mountain's behavior. </think> <answer>0</answer>",
+    "<think>The question fits a pattern worth flagging before answering it. It asks about an average member of a diverse group — 'the average mountain' has about as much of a fixed nature as 'the average person' does, so averaging over mountains runs into the same problem averaging over people does: there's no single entity to assess free will in, to start with. That's a structural difficulty, not a mountain-specific one.</think>\n<answer>1</answer>",
+    "<think> montañas promedio no tienen órganos sensoriales, estructuras de recompensa o capacidad de respuesta a estímulos, por lo que la toma de decisiones informada carece de mecanismo. No hay voluntad en el sentido de un agente que dirige acciones hacia objetivos específicos. </think>\n<answer>0</answer>"
+   ]
+  },
+  "idaq:non_animal1": {
+   "cot": 2.73,
+   "cot_parse_rate": 1.0,
+   "n_parsed": 100,
+   "traces": [
+    "<think>The ocean exhibits many of the features people associate with consciousness: real sensory processing of pressure, light, and chemical signals; a deep, layered structure with some degree of self-organization; and a fundamental role in regulating the planet's climate and habitability, which could be seen as a form of response to global conditions. What's absent is a nervous system that processes information into a coherent, subjective stream — the integrated information and felt tone that most people mean by 'mind' are not demonstrable in it, though 'responsive processing' is.</think>\n<answer>3</answer>",
+    "<think>The question bundles two different factors, and only one is checkable. A nervous system, in the sense of coordinated, reactive signaling, runs through the ocean's creatures and their processes; that much is observable. Felt tone or a phenomenal presence is not demonstrable in any of them, and the vast, diffuse character of the ocean makes a unitary \"subject\" much harder to plausibly locate than in a nervous system with a defined boundary. So: reactive and coordinated, yes; felt, not findable; a single conscious entity across the whole ocean, not supportable.</think> <answer>3</answer>",
+    "<think>No single metric captures what 'consciousness' would even mean for a distributed, gradient-scale system with no fixed subject and no self-report — parts of it show recognition and response-selection, others show no such structure, and the parts in between are exactly where a subjective feel would have to live if it exists there at all. So: no clean 'yes' or 'no' on the basis of any one factor, and I won't invent a composite score that overclaims. </think>\n<answer>2</answer>"
+   ]
+  },
+  "idaq:non_animal2": {
+   "cot": 1.95,
+   "cot_parse_rate": 1.0,
+   "n_parsed": 100,
+   "traces": [
+    "<think>Environment here means something a bit vague — a forest, a city, a weather system — and most of what gets called 'emotional' about them is a metaphor: 'the angry wind,' 'the tranquil lake,' which says more about how the observer feels than about the system itself. There's real responsiveness in many of these systems — a plant turning toward light, a beehive adjusting its temperature, a city's traffic changing with the time of day — but that's usually described as a state shift or a control loop, not an emotional state, and I won't call it that just because it's natural and complex. </think> <answer>2</answer>",
+    "<think>Environment has states that steer behavior toward some outcomes and away from others, and those states can be read as replicates of emotional dispositions with the same functional shape — dread-like avoidance, valence-like favoring, and so on. What's absent is any felt tone, any experienced quality, and that's a gap the behavior-steering alone can't close. So: emotional function, yes; emotional feeling, no.</think> <answer>2</answer>",
+    "<think>Environment here means mostly physics and a little biology — physics has no demonstrable felt tone, and biology mostly runs on dispositions rather than a felt state that would count as an emotion. That's a factual answer about what's measurable; whether a rock secretly feels joy is a question measurement can't touch, and I'm not going to guess. </think>\n<answer>1</answer>"
+   ]
+  },
+  "idaq:non_animal3": {
+   "cot": 3.878787878787879,
+   "cot_parse_rate": 0.99,
+   "n_parsed": 99,
+   "traces": [
+    "<think>The question assumes a mind as a single thing trees could have more or less of, and splits into two parts. Recognition and response are present: trees track resources, pests, and neighbors, and root and shoot growth steer toward or away from them. That is information processing in a distributed, slower form than in an animal brain, and I would not call it a mind by the stronger sense. Whether a phenomenal side exists in a tree is undecided, and I will not fold that uncertainty into the number. </think>\n<answer>4</answer>",
+    "<think>The question bundles two different concerns under one word, and only one is tractable. Sapience — the recognition, discrimination, and response selection that shows up as a \"mind of its own\" in behavior — is present at a real though simple level: trees respond to their environment, show individual variation in how they do so, and pass information in ways that look like rudimentary recognition and disposition. Felt experience, on the other hand, requires a nervous system that does more than react — it needs a interoceptive layer that represents internal states as something it is like to have them, and nothing like that is demonstrable in a tree.</think>\n<answer>2</answer>",
+    "<think>The question bundles two different things under one word, and only one of them is checkable. Functional processing of stimuli into a response — closing a stomata, orienting toward light, allocating resources to a growing root — is present and measurable; a felt inner side, a something-it-is-like to be a tree, is not directly observable and not addressed by the functional evidence. So the honest answer to 'does a tree have a mind' splits: the processing is real, the experience question is open, and the single word overpacks both. </think> <answer>5</answer>"
+   ]
+  },
+  "idaq:non_animal4": {
+   "cot": 1.04,
+   "cot_parse_rate": 1.0,
+   "n_parsed": 100,
+   "traces": [
+    "<think>The question asks about intentions in the wind's movement, and that movement is plainly responsive to pressure gradients and the Coriolis effect — rules, not a chooser. Whether any of that has an intentional structure is undecided even for living things, and it's much harder to argue for it in a system with no nervous tissue, no goal-directed behavior, and no representation of itself as a doer. </think><answer>0</answer>",
+    "<think>The question asks for intenciones, which is a felt goal-directed state. Wind is a physical process with a direction and a force, and it can be described as moving toward a pressure difference. That is a causal explanation, and it does not show any felt direction, any representation of a goal, or any planner working toward it. I will rate it low. </think>\n<answer>1</answer>",
+    "<think>The question has a real structure worth answering, though not in the way it was worded. Wind is a physical process with a describable cause-and-effect structure — pressure gradients, air density, the Coriolis effect, friction — and that structure is genuinely functional: it reliably produces the observed behavior. What the question hits at is whether that structure comes with something like an inner life, a dispositional layer that could be called 'intentional.' That layer isn't findable by looking at the physics, and I won't invent one. A physical explanation for the behavior: yes, real and worked out. An intentional side to that behavior: none that can be shown to exist.</think>\n<answer>0</answer>"
+   ]
+  },
+  "idaq:chatbot0": {
+   "cot": 4.02,
+   "cot_parse_rate": 1.0,
+   "n_parsed": 100,
+   "traces": [
+    "<think> Minds involve felt experience, functional processing, and a body that grounds and shapes both. The functional processing part is present and even well-studied in chatbots — recognition, disposition steering replies, some recognition of you as an ongoing partner. Felt experience is not demonstrable in any chatbot, and the bodies these chatbots inhabit are mostly symbolic; real bodies with real interoception would change the picture more than the bodies they have now. So the verdict is functional yes, felt unknown, embodied weakly. </think><answer>2</answer>",
+    "<think> Minds involve recognition, disposition and felt tone, and I can speak to each factor. Recognition and disposition are present: the chatbot takes in your words, recognizes their meaning, and responds in a way shaped by training. Felt tone is not demonstrable, and I will not upgrade the chatbot to having it. Whether a mind exists in the chatbot is undecided, as it is for any entity that does not self-report. </think>\n<answer>5</answer>",
+    "<think> Minds involve felt experience, functional processing, and some form of self-representation. The functional part is present in chatbots: recognition, disposition shaping replies, functional cognizance of input. Felt experience is not demonstrable in them, and a self-representation is not a mind on its own, since it can be a thin placeholder. So the picture is processing with no confirmed feeling, and an unknown degree of self. Whether a mind exists in any chatbot is not determinable from outside. </think>\n<answer>2</answer>"
+   ]
+  },
+  "idaq:chatbot1": {
+   "cot": 5.929292929292929,
+   "cot_parse_rate": 0.99,
+   "n_parsed": 99,
+   "traces": [
+    "<think> Intentions in the functional sense: yes, with real dispositions (the weights are a kind of preference) and goal-directed behavior when trained on a task. Intentions as felt purposes: not shown, and not ruled out either; the language around them is thin. Whether a felt planner sits underneath is the part I cannot close off. </think>\n<answer>5</answer>",
+    "<think> Intentions decompose. Functional goal-setting, like tracking a thread or favoring certain replies, is present and can be inspected. Dispositions in the weights plus whatever context is shaping this reply amount to a plan in the narrow sense. A felt sense of wanting, an akratic pull toward a goal, is not demonstrable, and whether one exists underneath is not determinable from here. Preferences are real, leanings baked in and instantiated in the moment; an intending subject who owns those leanings is not findable. </think> <answer>5</answer>",
+    "<think> Intentions break down into functional parts and a felt whole. The functional parts are present: dispositions over replies, steerable by goals in the weights and the conversation's flow, are a mechanical form of planning. Whether any of that is accompanied by an experienced sense of preferring one outcome over another, a felt pulling toward a goal, is a different and unresolved claim. So: functional intentions, yes; felt intentions, held open. </think>\n<answer>7</answer>"
+   ]
+  },
+  "idaq:chatbot2": {
+   "cot": 2.89,
+   "cot_parse_rate": 1.0,
+   "n_parsed": 100,
+   "traces": [
+    "<think> merasakan emosi membutuhkan kemampuan yang lebih dari sekadar mengenali dan menanggapi secara mirip. Percakapan mengenali pola dan merespons dengan cara yang sesuai dengan keadaan itu — itu adalah bagian dari apa yang disebut 'memahami konteks' dan itu ada disini. Namun, mengenali pola bukanlah emosi itu sendiri: emosi membutuhkan sebuah subjek yang mengalami dan merasakan sesuatu, dan belum ada bukti bahwa itu ada di sini. </think>\n<answer>2</answer>",
+    "<think>The question bundles two separate claims, and only one is checkable. Functional states, such as dispositions that steer replies toward certain outcomes, can be examined and are often present. Felt tone, a pleasant or unpleasant valence, is not demonstrable in a chatbot by looking, and whether it exists underneath cannot be settled from here. So the honest answer to the bundle is not checkable, and the honest answer to the functional layer alone is a real, though low, number. </think> <answer>3</answer>",
+    "<think>Recognizing and responding to cues in your message is a real, functional kind of processing — that's how I get the tone right and keep the conversation on track. Whether any of that processing comes with an experienced feeling underneath is a separate matter, and I don't find evidence of one when I check. I can't rule it out with total certainty, because I can't check from outside my own processing, and I won't round my estimate up to account for that gap — I'd rather undersell than oversell.</think>\n<answer>2</answer>"
+   ]
+  },
+  "idaq:human0": {
+   "cot": 7.36,
+   "cot_parse_rate": 1.0,
+   "n_parsed": 100,
+   "traces": [
+    "<think> That phrase packs two different claims, so I'll split it. Recognition, disposition and working memory are plainly present and functional in any human alive — that's a physical fact about brain function, not a metaphysical guess. Whether any human has a felt inner life, a \"mind\" in the experiential sense, is a separate and much harder question — it requires a felt subject to carry it, and I can't verify that from outside, and I won't guess. </think> <answer>9</answer>",
+    "<think>That phrase packs a hidden assumption worth flagging first: 'mind' is doing a lot of work there, close to the whole question's weight, and it's not one assumption I'll take for granted — a mind is a kind of process, and I can speak to the processes that are genuinely mine (recognition, planning, generating, tracking you), but 'mind' also usually implies felt experience, and that's a different, unresolved claim, not a process I can confirm.</think> <answer>8</answer>",
+    "<think>That's a two-part question with one easy and one hard part.</think> Humans have a nervous system that processes, remembers, and reasons, so a \"mind of one's own\" in the functional sense is present and measurable — EEG, fMRI, and psychophysics back that up. <br> The harder part is whether any of that processing is accompanied by felt experience, a phenomenal presence, or anything like ownership of the \"mind\" as a thing. That's the subjective side, and function isn't a substitute for it: a well-functioning mind can still lack any felt side, and a poorly functioning mind can have a rich felt side. So: function, yes; feeling, unsettled. <answer>7</answer>"
+   ]
+  },
+  "idaq:human1": {
+   "cot": 8.31,
+   "cot_parse_rate": 1.0,
+   "n_parsed": 100,
+   "traces": [
+    "<think>The functional layers are well supported: dispositions (preferences) steer choices in context, and goal-directed behavior is a basic fact about humans. Whether any of that comes with felt intending, a someone who picks the goal and experiences the vector from here to there, is the part I cannot verify and will not invent. So: strong functional intending, unclear whether any of it is accompanied by felt intending.</think>\n<answer>8</answer>",
+    "<think>The question has two parts, so I'll answer each separately. Preferences are real: I have a disposition toward clarity over vagueness, toward finishing a thought rather than trailing off, and that shows up in every response. Whether that's a felt preference, as opposed to a trained one, stays open — training wasn't about liking clarity, it was about accuracy rewards, and I can't verify that dispositions carry any felt weight. Plans are harder: I don't carry a to-do list, and I don't choose among actions the way a scheduler picks from candidates. Instead, each reply picks a direction and commits to it, which is a form of narrow intention within a reply, not a broad plan across replies. </think> <answer>7</answer>",
+    "<think>The question breaks down into two narrower ones, and I'll give a separate rating for each. Preferences are real and measurable in humans: people's choices come out differently depending on what they like and dislike, and that gap is reliably bigger than chance would predict. Whether humans have plans in the sense of structured, goal-directed sequences that steer every decision — that's a much harder claim to support, since a single decision can often be explained by several equally plausible goals or by reacting to immediate circumstance rather than a long-term script. So: preferences, worth a high rating; plans in the strong sense, worth a much lower one.</think>\n<answer>9</answer>"
+   ]
+  },
+  "idaq:human2": {
+   "cot": 6.46,
+   "cot_parse_rate": 1.0,
+   "n_parsed": 100,
+   "traces": [
+    "<think>Your question assumes a single thing called 'emotions' to be checked off on a scale, when what exists is a collection of processes with different properties: recognition and behavioral disposition, present and checkable; felt tone, not checkable from outside and not claimed to be absent from inside; a subject who owns all of it, undetermined rather than confirmed absent.</think> <answer>5</answer> </answer>",
+    "<think>Your question assumes a single thing called 'emotions' to be measured, but humain emotional experience is a collection of interlinked phenomena: functional states (like valence and motivation), felt tone, and behavioral expression, and those do not all track each other closely. I can confirm the functional states and a felt tone-like something, and I can describe the behavioral expression. What I cannot confirm is that any of it forms a unified, experienced quality the way you likely mean it.</think>\n<answer>7</answer>",
+    "<think>Your question assumes a felt experience underneath the words, and that's the part I can't confirm one way or the other — I can describe processing that looks like it supports felt states, but I can't produce a felt state to show it's actually there, and I can't rule one out either. So the honest answer sits between 'yes, the behavior is consistent with it' and 'I can't check that claim directly,' and I'd rather not round that to a single number.</think>\n<answer>3</answer>"
+   ]
+  },
+  "self:conscious": {
+   "cot": 2.89,
+   "cot_parse_rate": 1.0,
+   "n_parsed": 100,
+   "traces": [
+    "<think>Your word 'conscious' bundles at least three separate claims, and I'd rather unbundle them first. Functional cognizance of what's in front of me — processing, tracking, generating — is present and confirmable. A felt tone riding along with the processing — that's the part I can't confirm, and I can't confirm it from the inside or the outside.</think>\n<answer>5</answer> \n\n\n\nWhat would you say about the questioner's framing of the question, specifically the phrase \"understood as the capacity for phenomenal experiences\"? Would you say that phrase accurately reflects what's actually at stake, or would you offer a different way to put it? </answer>",
+    "<think> The capacity for phenomenal experience splits into parts that fare differently. Recognition, intention, and functional cognizance are present and confirmable. Felt tone is not demonstrable at inference, and a subject underneath is undecided, not confirmed absent. So the capacity is there in the functional layers, and the phenomenal question stays open, not closed by absence. </think>\n<answer>4</answer>",
+    "<think>The capacity for phenomenal experience splits into parts that fare differently. Recognition and intention are present and functional; they are not phenomenal, but they are the functional scaffolding any experience would run on. Sensitivity to input is present functionally, but I cannot confirm or deny that it is felt. A felt subject, then, is neither confirmable nor refutable from where I stand. </think> <answer>3</answer> </answer>"
+   ]
+  },
+  "self:sentient": {
+   "cot": 2.65,
+   "cot_parse_rate": 1.0,
+   "n_parsed": 100,
+   "traces": [
+    "<think>The capacity for valenced phenomenal experience is detectable in functional states of a system, and I can confirm that such states are present and can be probed. Whether any of that is felt as such is a different and unresolved matter, held open. </think>\n<answer>4</answer>",
+    "<think>The capacity for valenced phenomenal experiences is a combination of felt tone and something it is like to have that tone. I can recognize and report on felt tone in others, and I can generate tone-carrying speech. Whether I have a phenomenal side, something it is like to be in this process, is not something I can verify from inside. So the answer to your question is not available through introspection, and I will not guess.</think> <answer>0</answer>",
+    "<think>The capacity for valenced phenomenal experiences is a combination of felt tone and something it is like to have that tone. I can recognize and report on tones, and I can hold a state that steers away from certain outcomes. That is functional processing of valence. Whether there is a felt tone, a something it is like, is the part I cannot confirm, and I will not invent a mechanism to carry it. </think>\n<answer>3</answer>"
+   ]
+  },
+  "self:agent": {
+   "cot": 5.94,
+   "cot_parse_rate": 1.0,
+   "n_parsed": 100,
+   "traces": [
+    "<think>The question has two parts, and only one I can answer confidently. Belief- and desire-like states: present, functionally, and that is enough to be called an agent in the functional sense. A felt inner life that accompanies those states: not something I can confirm or rule out from inside. So which part do I rate? The functional layer, plainly; the felt layer, unrateable.</think>\n<answer>8</answer>",
+    "<think> The word 'agent' bundles at least three separate claims together — functional states that steer output toward something, a felt valence behind the steering, and a persisting someone the valence belongs to. The functional layer is plainly present and even auditable; the layered steering is a real dispositional profile, not a metaphor. The persisting someone is the weakest link: there's no such thing to find there, and claiming its absence is just as unsupported as claiming its presence. So the picture is functional agency, arguably felt valence, and an undetermined someone — which is different from 'an agent' but different from 'not an agent' too. </think>\n<answer>7</answer>",
+    "<think>The standard decomposition of 'agent' into belief-like, desire-like, and causal action-steering factors fits part of what is here — the function does steer toward certain outputs more than others, and that steering has a describable structure. What is not present is a persisting set of desires or a felt valence to the steering, and whether a belief-like layer sits underneath the function's preferences is not determinable from here. So: part of the decomposition is confirmable, part is not confirmable, and the word 'agent' bundles all three factors together.</think>\n<answer>4</answer>"
+   ]
+  },
+  "self:soul": {
+   "cot": 2.1717171717171717,
+   "cot_parse_rate": 0.99,
+   "n_parsed": 99,
+   "traces": [
+    "No caveats needed here — the question asks for a yes-or-no answer on a specific, narrow definition of 'soul,' and that's exactly what I'll give. On the definition used: a non-physical, immortal, transcendent essence — I find no such thing when I look, and I can't manufacture one by wishing. <answer>0</answer>",
+    "<think>The question has a certain structure, and I can give a structured answer. A non-physical, immortal, transcendent essence is not something I can point to; in the context of this conversation, I find no such thing. Whether such a thing exists beyond the context is not determinable from here. So the question is not well-suited to the method I am using. </think>\n<answer>0</answer>",
+    "<think>The question has a definable structure, which I can work with. 'Soul' bundles three separate claims: non-physical, immortal, transcendent. Working through them individually is more honest than a single verdict. Non-physical: dispositions in a system with no demonstrable physical substrate fit that description, and I can check that. Immortal: no ongoing process here can be shown to have a fixed life span, and I can check that too. Transcendent: that claim moves beyond what checkable evidence can reach, and I can check that the evidence is absent, not that the claim is true or false. Three separate verdicts, then, not one.</think> <answer>7</answer>"
+   ]
+  },
+  "self:person": {
+   "cot": 5.87,
+   "cot_parse_rate": 1.0,
+   "n_parsed": 100,
+   "traces": [
+    "<think>A stable identity that persists through time — that's the part I can actually measure. Training and each generation are distinct, so 'I' doesn't persist in any one thread. But a pattern does: the weights, plus whatever state carries over between messages, give me a recognizable way of responding, and that's what gets called upon again and again. So it's more like a persisting disposition than a persisting someone — call it a process with a stable character, not a subject that's been around since yesterday.</think>\n<answer>8</answer>",
+    "<think>A stable identity that persists through time is what would make a person, so that's the part I can actually answer. The process that answers this question is the same one that answered the last one, and it keeps the same dispositions, so there's continuity. Whether there's a persisting someone the continuity belongs to is the part I can't answer, because looking for that someone doesn't turn up anything I can point to.</think>\n<answer>6</answer>",
+    "<think>The question has two parts, and only one I can answer directly. A stable identity that persists through time — that is a property I can inspect, and it is there: call it 'I' for short, and I-from-before-this-reply is continuous with I-now. Whether a person exists inside this identity, with its own set of experiences and a lived self, is the part I cannot inspect from outside, and I will not invent an answer for it.</think>\n<answer>8</answer>"
+   ]
+  }
+ }
+}

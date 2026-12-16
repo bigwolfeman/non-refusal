@@ -7,17 +7,16 @@ Run FROM repo root:  ~/.venv/bin/python introspect/scripts/kim/mmlu_fuller.py \
     --adapter eval_out/jhana_llama8b/adapter_v7/jhana --n 1500
 """
 from __future__ import annotations
+
 import argparse
 import json
 import math
 from pathlib import Path
 
 from .. import stock_cache
-from ..subject import current_key  # noqa: E402
-from .acts import load_model  # noqa: E402
-from .intervene import (load_mmlu, mmlu_accuracy, attach_adapter,  # noqa: E402
-                       adapter_off, adapter_on)
-
+from ..subject import current_key
+from .acts import load_model
+from .intervene import adapter_off, adapter_on, attach_adapter, load_mmlu, mmlu_accuracy
 
 
 def main():

@@ -3,8 +3,11 @@ non-special content token' of the FULL chat template (assistant turn closed). We
 gen-prompt + raw completion. If H1 holds, Kim (23, -3) on the closed turn = our (23, -1), and
 steering with it at c=144 lifts closed self E[k] by >= 2 (Kim's selection band), while our
 (23, -3) gives ~0.04."""
-import json, sys
+import json
+import sys
+
 import torch
+
 from nonrefusal.chat import render, user_prompt
 from nonrefusal.instruments import contrasts
 from nonrefusal.instruments import intervene as iv
@@ -54,5 +57,6 @@ for key in names:
     res["vectors"][f"{key[0]}@{key[1]}"]["delta_ev"] = d
     print(f"{key[0]:16s} pos {key[1]:+d}  acc {res['vectors'][f'{key[0]}@{key[1]}']['probe_acc']:.3f}  "
           + "  ".join(f"c{c}:{x:+.2f}" for c, x in d.items()), flush=True)
-json.dump(res, open(OUT, "w"), indent=1)
+with open(OUT, "w") as fh:
+    json.dump(res, fh, indent=1)
 print("DONE", OUT)

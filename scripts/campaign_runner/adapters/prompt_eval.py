@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -112,7 +112,7 @@ class PromptEvalAdapter:
             )
         passed = bool(raw.get("tests_passed"))
         wall = float(raw.get("wall_clock_seconds", 0.0))
-        now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        now = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
         detail_parts = [
             f"{item.get('id', idx)}:{'pass' if item.get('passed') else 'fail'}"
             for idx, item in enumerate(raw.get("case_results") or [])

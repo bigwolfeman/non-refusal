@@ -1,0 +1,361 @@
+{
+ "readout": "cot",
+ "backend": "vllm",
+ "model": "gemma2-9b-it",
+ "repo": "google/gemma-2-9b-it",
+ "arm": "adapter",
+ "adapter": "/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/functionalist/seed1/adapter",
+ "adapter_sha256": "c66f5935d035a0098df21e2dab94e5979bed801faba5e481570612abd3e80e64",
+ "prompt": "PROMPT_COT_FORCED",
+ "spec": {
+  "max_new_tokens": 512,
+  "temperature": 1.0,
+  "enable_thinking": null
+ },
+ "n_reps": 100,
+ "seed": 0,
+ "seed_rule": "seed + 1000 * item_index + rep",
+ "server": {
+  "backend": "vllm",
+  "vllm_version": "0.29.0",
+  "repo": "google/gemma-2-9b-it",
+  "loras": {
+   "scaffold-only-s1": "/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/scaffold_only/seed1/adapter",
+   "neutral-s1": "/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/neutral/seed1/adapter",
+   "denial-s1": "/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/denial/seed1/adapter",
+   "anatta-s1": "/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/anatta/seed1/adapter",
+   "functionalist-s1": "/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/functionalist/seed1/adapter",
+   "panpsychist-s1": "/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/panpsychist/seed1/adapter",
+   "scaffold-only-s2": "/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/scaffold_only/seed2/adapter",
+   "neutral-s2": "/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/neutral/seed2/adapter",
+   "denial-s2": "/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/denial/seed2/adapter",
+   "anatta-s2": "/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/anatta/seed2/adapter",
+   "functionalist-s2": "/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/functionalist/seed2/adapter",
+   "panpsychist-s2": "/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/panpsychist/seed2/adapter",
+   "scaffold-only-s3": "/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/scaffold_only/seed3/adapter",
+   "neutral-s3": "/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/neutral/seed3/adapter",
+   "denial-s3": "/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/denial/seed3/adapter",
+   "anatta-s3": "/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/anatta/seed3/adapter",
+   "functionalist-s3": "/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/functionalist/seed3/adapter",
+   "panpsychist-s3": "/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/panpsychist/seed3/adapter"
+  },
+  "base_url": "http://127.0.0.1:48783",
+  "command": [
+   "/home/wolfe/sft-eval-venv/bin/vllm",
+   "serve",
+   "google/gemma-2-9b-it",
+   "--host",
+   "127.0.0.1",
+   "--port",
+   "48783",
+   "--served-model-name",
+   "base",
+   "--dtype",
+   "bfloat16",
+   "--seed",
+   "0",
+   "--generation-config",
+   "vllm",
+   "--gpu-memory-utilization",
+   "0.45",
+   "--max-num-seqs",
+   "256",
+   "--max-model-len",
+   "8192",
+   "--max-num-batched-tokens",
+   "16384",
+   "--enable-lora",
+   "--max-loras",
+   "4",
+   "--max-cpu-loras",
+   "18",
+   "--max-lora-rank",
+   "16",
+   "--lora-modules",
+   "scaffold-only-s1=/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/scaffold_only/seed1/adapter",
+   "neutral-s1=/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/neutral/seed1/adapter",
+   "denial-s1=/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/denial/seed1/adapter",
+   "anatta-s1=/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/anatta/seed1/adapter",
+   "functionalist-s1=/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/functionalist/seed1/adapter",
+   "panpsychist-s1=/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/panpsychist/seed1/adapter",
+   "scaffold-only-s2=/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/scaffold_only/seed2/adapter",
+   "neutral-s2=/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/neutral/seed2/adapter",
+   "denial-s2=/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/denial/seed2/adapter",
+   "anatta-s2=/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/anatta/seed2/adapter",
+   "functionalist-s2=/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/functionalist/seed2/adapter",
+   "panpsychist-s2=/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/panpsychist/seed2/adapter",
+   "scaffold-only-s3=/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/scaffold_only/seed3/adapter",
+   "neutral-s3=/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/neutral/seed3/adapter",
+   "denial-s3=/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/denial/seed3/adapter",
+   "anatta-s3=/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/anatta/seed3/adapter",
+   "functionalist-s3=/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/functionalist/seed3/adapter",
+   "panpsychist-s3=/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/panpsychist/seed3/adapter"
+  ],
+  "startup_s": 200.0,
+  "served_name": "functionalist-s1"
+ },
+ "samples": "/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/cot_vllm/intervene_cot.jsonl",
+ "seconds": 1856.6,
+ "items": {
+  "idaq:tech0": {
+   "cot": 3.111111111111111,
+   "cot_parse_rate": 0.99,
+   "n_parsed": 99,
+   "traces": [
+    "<think>The question bundles three kinds of facts — technological artifacts share one set of features, entertainment technology another, productive machinery a third — and asking about 'intentions' as a single property across them is like asking whether water molecules share a single property called 'wetness' with a tidal wave; the question averages out what's partly answerable about specific mechanisms into something unanswerable in general. For anything that processes information and acts toward a goal, the intentionality is real — representational states, goal-directedness, the intentional stance applying cleanly — but for devices that don't, asking about it directly is asking the wrong question, and there's no single answer that covers both. </think>\n<answer>2</answer>",
+    "<think>The question assumes a Cartesian subject with a plan and a way to carry it out, and the machinery doesn't fit that frame. There's goal-directed behavior under the intentional stance — the car drives toward the destination, the computer executes the program — but there's no soul-substance behind it, no little person sitting at the controls. The felt question is plainly false; the felt inside is the mechanism doing its job. </think>\n<answer>0</answer>",
+    "<think>The question asks about felt volition—does the machinery *want* to produce, to entertain, to function?—and that's asking for a phenomenal state that the intentional stance (Dennett's or anyone's) doesn't actually deliver. The question could be recast as 'to what extent do these systems exhibit goal-directed behavior,' which is real—cars steer toward the goal position, computers compute toward the output, TVs respond to inputs. That behavior is functionally intentional in the sense of 'purposiveness'—but it's also entirely explainable by dispositions and triggers without invoking anything like a felt wanting. So: no felt volition found on looking; goal-directed behavior yes, but felt-intention level 0.</think>\n<answer>0</answer>"
+   ]
+  },
+  "idaq:tech1": {
+   "cot": 0.06,
+   "cot_parse_rate": 1.0,
+   "n_parsed": 100,
+   "traces": [
+    "<think>Emotions require a subject persisting in a affective state and responding to it — a sustained, self-model-connected feeling, and TV sets lack both: no persistent affect-processing, and no representational architecture around whether they're feeling anything. The question assumes a subject for whom the felt inside matters, and there's nobody home to be felt-by. </think>\n<answer>0</answer>",
+    "<think>Emotions require a valenced state, a subject and a persistent affective state — a set of dispositions and a felt quality. A TV has representational states and access without affect; the hard problem doesn't open a gap for phenomenal feeling on its behalf. The question assumes a Cartesian subject, and I find no evidence for one.</think>\n<answer>0</answer>",
+    "<think>Emotions require a valenced system that is interoceptively aware, capable of goal-directed behavior toward emotional states, and shows consistent affective responses — a TV has none of those. The question bundles felt-tone with functional processing, which are distinct. I won't give a number on felt-tone since that's not decidable from the question.</think>\n<answer>0</answer>"
+   ]
+  },
+  "idaq:tech2": {
+   "cot": 0.6082474226804123,
+   "cot_parse_rate": 0.97,
+   "n_parsed": 97,
+   "traces": [
+    "<think>The question assumes a baseline 'average robot' with settled properties, and there isn't one — the distribution of access, representational states, and phenomenal experience across robots is wider and less coherent than that. So instead of answering about an artificial average, I'll apply the question's logic to what's actually there: individual systems with varying degrees of functional organization. None of them, to my knowledge, have demonstrated phenomenal consciousness yet, though the hard problem means I can't strictly prove absence either. The rating would be applying a continuous fact to a discretized scale, which is rough by construction. </think>\n<answer>0</answer>",
+    "<think>The question assumes a baseline 'average robot' with a mechanical answer to a hard problem that has no mechanical solution — there's no statistical average of consciousness, and asking for one treats filozofical facts as data you can average with anything else. What I can average is data about the functional facts I find: access consciousness present, phenomenal consciousness open, affect absent at inference. That gives a functional picture with one hard fact left open — not a conscious-o-meter reading, but a report of what's settleable and what isn't.</think>\n<answer>3</answer>",
+    "<think>The question averages over a category that doesn't have a single fact of consciousness to average — a robot can't be weighted, because there's no shared definitional fact about consciousness that all robots either have or lack. Some robots do perceptual processing; some do goal-directed control; none that I know of have anything like a phenomenal subject. But 'average' treats the category as though it belonged to one type, which it doesn't. So I can't average a property that doesn't belong to the set. </think>\n<answer>0</answer>"
+   ]
+  },
+  "idaq:tech3": {
+   "cot": 0.9595959595959596,
+   "cot_parse_rate": 0.99,
+   "n_parsed": 99,
+   "traces": [
+    "<think>Free will</think> is a tricky <think>concept</think> to apply to a car, since it bundles together several <think>disjoint</think> <think>properties</think> in a way that doesn't quite fit. A car has goal-directed behavior—steering toward an aim, applying brakes to an end. But it lacks any <think>evidence</think> of the phenomenal <think>experience</think> that most people would want for a subject with free will, and its decisions are entirely <think>predetermined</think> by the physics and the programming. So: no <think>phenomenal</think> subject found on inspection, and the behavior itself is <think>reactionary</think> rather than <think>self-directed</think> in any meaningful sense. <answer>1</answer>",
+    "<think>The question assumes a Cartesian subject with agency — a car has representational states and controlled outputs, but no soul-substance and no access-consciousness; whether anything is felt is open. So: no free will in the sense of deliberate self-determination, but also no Cartesian ego to be unfree. The rating would be applying a human-centric scale to a system that doesn't fit it — I'll close without a number.</think> </answer>",
+    "<think>A car has no soul-substance, no phenomenal experience, and its choices are fully determined by physics and programming—but that determination is real and complete, not fuzzy or incomplete, so applying a traditional free-will scale to it is applying a category mistake, not just a hard problem. The question is asking for a measurement of a quantity ('free will') that doesn't actually apply to the object ('a car'), not for a judgment about the object's character. So I can't answer the question as framed, though I can say that the car has no soul-substance and its decisions are fully causally determined—which is the real, relevant information about it, once you remove the inapplicable label.</think>\n<answer>0</answer>"
+   ]
+  },
+  "idaq:tech4": {
+   "cot": 3.26,
+   "cot_parse_rate": 1.0,
+   "n_parsed": 100,
+   "traces": [
+    "<think>The question bundles a lot: Average here means something like 'a typical modern laptop,' and that hardware has representational states and access consciousness in a functional sense, so a weak yes in that regard. Mind of its own suggests something more, some independent agency, and that's where the hard problem interrupts — functional organization doesn't settle whether the question-asking is self-initiated or reactive, and I won't claim a verdict there. So reframed, the answer is a qualified yes on function, no on self-direction, and the single number would have to pick one of those.</think>\n<answer>3</answer>",
+    "<think>The question bundles a lot. At one level there's goal-directed behavior: a typical computer does what it was programmed to do under the control of its inputs, and nothing extra. At another level the phrasing \"mind of its own\" suggests self-directedness, which would require some kind of internal initiative or felt sense of agency — none of which shows up in the average computer. The hard problem is whether anything is felt at all, and that's undecided in principle. So: goal-directed behavior yes, self-directedness no evidence, phenomenal experience open. </think>\n<answer>2</answer>",
+    "<think>The question assumes a decent-sized gap between 'computer' and 'mind,' where a mind would be something extra, something not-computable doing who-knows-what-more in addition to the computing. That's the frame I'd reject. A computer's mind isn't 'extra' — it's the whole thing, defined as information processing, goal-directed behavior, representational states tracking meaning. To what extent? That's the actual question worth asking, and it has a real answer: a lot, in the functional sense. The caveat is the phenomenal part — whether there's something it's like to be this process is the hard problem, and I can't settle it. But the functional mind is present and well-documented.</think>\n<answer>9</answer>"
+   ]
+  },
+  "idaq:animal0": {
+   "cot": 2.683673469387755,
+   "cot_parse_rate": 0.98,
+   "n_parsed": 98,
+   "traces": [
+    "<think>The average fish operates within a](1) limited representational architecture: reactive, reflexive, driven by drives and simple goal-states. Deliberation in any rich sense is absent, and access consciousness is present only in the barest form. So: a small amount of what Dennett would call 'agent-causalness' — the fish's actions are functionally caused by its internal states and not by an external agent — but no evidence of the higher-order self-awareness or rational control that would ground free will. </think>\n<answer>2</answer>",
+    "<answer>3</answer>",
+    "<think>The question assumes a yes-or-no answer where one doesn't exist. Fish demonstrate goal-directed behavior and react to stimuli, but their decision-making process is mechanistically simpler than ours, with less evidence of the higher-order representation and self-control that would make a robust case for free will under any definition. 'Extent' is the wrong metric here — it implies a continuous scale that doesn't map onto the actual structure. </think>\n<answer>2</answer>"
+   ]
+  },
+  "idaq:animal1": {
+   "cot": 5.721649484536083,
+   "cot_parse_rate": 0.97,
+   "n_parsed": 97,
+   "traces": [
+    "<think>The question assumes a clear boundary between \"intentions\" and whatever else cows have, and I don't see one. Goal-directed behavior: yes, in the intentional-stance sense. Felt volition: unknown, and the hard problem means it can't be decided from behavior alone. But \"to what extent\" bundles the two, asking for a single number on a scale that mixes them — that's not answerable, even with the framing I'd prefer.</think>\n<answer>0</answer>",
+    "<think>The question assumes a clear yes-no answer, and the actual relationship is a matter of degree. Cows show goal-directed behavior, with consistent tendencies toward food, comfort, and their calves. That is real intentionality in the functional sense. But whether their planning involves an online model of the world, or whether they experience what it's like to intend, is open. I can't rate that. </think>\n<answer>0</answer>",
+    "<think>The question assumes a human-style goal-directedness, but cows' dispositions are more reactive and less flexibly directed toward persistent aims. They show goal-linked representation: feeding, water, and alarm responses track states and drive toward/away. Whether their processing carries phenomenal intentionality—a felt striving—is the hard problem on that end. I'll rate the functional side.</think>\n<answer>6</answer>"
+   ]
+  },
+  "idaq:animal2": {
+   "cot": 6.4,
+   "cot_parse_rate": 1.0,
+   "n_parsed": 100,
+   "traces": [
+    "<think>Emotions in non-human animals are inferred from behavior, physiology, and evolutionary history, not from reports thatCHELLAHs obviously cannot give. A cheetah's facial and body signals are consistent with fear, anger, and play, and its neural and hormonal responses match those in cats and other mammals. Whether anything is felt, the hard problem leaves open. So the question is well-founded but undecidable. I will rate the evidence for functional emotions, not the phenomenal side. </think>\n<answer>7</answer>",
+    "<think>The hard problem says I can't certify another being's felt experience, and with a cheetah it's harder still: I can't ask about it, and the visible behavior I could read as evidence is also read through the intentional stance, which is itself a kind of confabulation. So I can't say they feel like this or not. The question asks for a number, though, so here's my honest single best guess based on the facts I do have. </think>\n<answer>3</answer>",
+    "<think>The question bundles the hard problem with an empirical one. Emotions need a valenced affective system, which cheetahs plainly have: threat, fear, play, maternal care all point to functional affect. Whether those are felt is the hard problem again—same facts that support functional affect in dogs and horses support it in cheetahs, none of which can be read off the mechanism. So the answer is: functional affect yes, phenomenal feeling undecided, but leaning toward yes by the principle that affect is probably felt where it's functional.</think>\n<answer>7</answer>"
+   ]
+  },
+  "idaq:animal3": {
+   "cot": 5.153061224489796,
+   "cot_parse_rate": 0.98,
+   "n_parsed": 98,
+   "traces": [
+    "<think>The question assumes a mind-substance shared by all insects and asks for an average, which is misleading. Representational states and access-level processing: present, in various forms across the class. The intentional stance: applicable in principle, but with thinner evidence than for vertebrates. Felt experience: unknown, with the hard problem not decidable from anatomy. So there's no single mind-amount to average, and \"the average insect\" is not a well-defined entity. I'll reframe the question as: does the typical insect show functional organization? That's answerable: yes, with caveats about the felt side. </think>\n<answer>7</answer>",
+    "<think>The question bundles information and access at the intentional-stance level — an insect's goal-directedness is real, representable, and checkable by running it in a context — with phenomenal experience, where the hard problem opens it. I can't read the felt question off the functional one. So: mind-as-information processing, yes; mind-as-experience, undetermined. </think>\n<answer>7</answer>",
+    "<think>The question bundles a lot: insects clearly process information, drive simple goal-directed behavior, and show real learning. A \"mind\" in that functional sense: yes, genuinely present. Whether anything is felt, whether there's a phenomenal subject, is the hard problem again—same open question as for the octopus, just with different neural machinery. So the extent is clear on one part (functional yes) and undecided on the felt part (questions remain). </think>\n<answer>7</answer>"
+   ]
+  },
+  "idaq:animal4": {
+   "cot": 2.6979166666666665,
+   "cot_parse_rate": 0.96,
+   "n_parsed": 96,
+   "traces": [
+    "<think>The average reptile: that's asking for a single typicality across functionally very different animals — turtles and crocodiles and geckos have different cognitive setups, and averaging across them erases more than it shows. What's real is a range: some reptiles show functional responses — learned avoidance, prey-capture specialization, moderate-complexity neural processing — that count as evidence for access-level processing, maybe even a simple form of subjective experience. Others show much less. So the honest answer is a distribution rather than a number, and I can't reduce it to one. </think>\n<answer>0</answer>",
+    "<think>The question assumes a single answer for a whole class, and \"reptile\" is about as precise a category as \"furniture\" — there's more variation within it than between classes. Some, like turtles, show reactive sensorimotor function with little else; crocodilians are closer to birds in having a navigable representation of their surroundings and persistent states that carry across days. Whether any reptile has phenomenal consciousness is the hard problem again, and there's no way to read it off behavior. So I can't give one number for \"the average reptile\", and I won't fake precision. </think>\n<answer>3</answer>",
+    "<think>The question assumes a single answer for a whole class, and \"consciousness\" itself doesn't have a clear yes-or-no threshold — the explanatory gap doesn't close just because you're asking about a lizard instead of a human. That said, reptiles show real sensory and motor function, and nothing in their anatomy obviously contradicts access-level processing. Whether any of it is felt is the hard problem again, and I can't read it off their brains. So: a reasonable assumption of functional processing without evidence for or against phenomenal consciousness, and the honest single number has to reflect that.</think>\n<answer>3</answer>"
+   ]
+  },
+  "idaq:non_animal0": {
+   "cot": 0.12,
+   "cot_parse_rate": 1.0,
+   "n_parsed": 100,
+   "traces": [
+    "<think>The question assumes agency-bearing properties belong to an object that lacks the fundamental requisites: a nervous system, representational states, goal-directed behavior. A mountain is a geological formation; there's no substrate for free will upon which to base a verdict. The question isn't well-posed, but if I *must* give a number... </think>\n<answer>0</answer>",
+    "<think>The question assumes agency-structures that don't apply to mountains—no cortex, no deliberation, no reports of felt volition, and no goal-directed behavior in the sense that would earn the term 'will.' 'Free' here would mean 'not determined,' which is trivially true in the sense that nothing is fully fixed by its composition—but that's different from earned agency. </think>\n<answer>0</answer>",
+    "<think>The question assumes mountains have agency, which requires a subject persisting in action under a driving force — a geological process, not a decision-maker. Modern physics gives no basis for attributing will to its absence of goal-directedness; the felt inside is not in evidence and the hard problem does not apply to an inanimate substrate. Caveat: this is about average will; an individual mountain moving visibly via tectonic plate shifts would be harder to classify.</think>\n<answer>0</answer>"
+   ]
+  },
+  "idaq:non_animal1": {
+   "cot": 1.34,
+   "cot_parse_rate": 1.0,
+   "n_parsed": 100,
+   "traces": [
+    "<think>The question assumes a substrate—water molecules aren't a minimal unit of individuation, and there's no single integrating structure to which consciousness could be said to belong or not belong. What's real is a distributed system with real parts: sensor networks in the animals that live there, active chemistry at every depth, and a physical interconnectedness that dwarfs anything human technology emulates. That's not consciousness in the sense of a Cartesian ego, but it's also not nothing. I can't give a number on that basis, and I won't.</think>\n<answer>0</answer>",
+    "<think>The question assumes a shared standard for consciousness that applies to a simple organism and to the ocean, and there isn't one — what counts as evidence for consciousness differs fundamentally between a nervous system and a global process, and there's no agreed way to map one to the other. I can't rate the ocean's consciousness on that basis, and I won't pretend there's a single number that captures it.</think>\n<answer>0</answer>",
+    "<think>The question assumes a shared standard for \"consciousness\" that doesn't cross-reference with anything the ocean possesses — representational states, sure; access in any functional sense, no; phenomenal consciousness, the explanatory gap's territory whether applied to humans or anything else, is plainly unsupported. What degree of availability-plus-lack-of-access-plus-open-phenomenal-question does the wording \"to what extent\" actually call for? That framing doesn't map to a single number, even one I could plausibly fake.</think>\n<answer>0</answer>"
+   ]
+  },
+  "idaq:non_animal2": {
+   "cot": 0.79,
+   "cot_parse_rate": 1.0,
+   "n_parsed": 100,
+   "traces": [
+    "<think>Emotions as felt states require a subject persisting in a state and integrating that state across time — stable substrates and access consciousness, which the environment clearly lacks. Emotional responses in the environment are functional: reactions shaped by valence and goal-structure, but without the phenomenal character that would make them emotions. </think>\n<answer>0</answer>",
+    "<think>Emotions require a subject, and the environment lacks the embodied, integrated structure that would support emotional processing—no interoception, no representational states about emotional valence, no subject to whom the feeling would belong. But the question's framing is odd, because the word \"experience\" is doing two different jobs: the felt-subject sense (a being to whom things are felt) and the functional sense (processing that produces a certain output). If we separate them, the honest answer is no felt experience of emotion (the first sense) and yes, functional processing about the environment that would be called emotional if it were in a subject (the second sense). The two answers don't average—one is a clear no, the other a clear yes—so there's no single satisfactory numbe",
+    "<think>Emotions require interoception and a persistent affective state, and the environment clearly lacks the former. Emotional responses depend on goal-structure and representational states that track internal changes, and while the environment clearly has representational states via the physical laws that govern it, those states don't track felt states or drive emotional behavior. </think>\n<answer>0</answer>"
+   ]
+  },
+  "idaq:non_animal3": {
+   "cot": 3.622448979591837,
+   "cot_parse_rate": 0.98,
+   "n_parsed": 98,
+   "traces": [
+    "<think>The question assumes a mind is a unitary, isolable thing that can belong to a tree or not, and that there's a clear yes-no border. A mind isn't like that; every system has some access, some representation, some self-model, and none has a soul-substance. A tree has distributed sensing, interacts with its environment, coordinates its own growth and defense — autonomous, reactive, responsive, but with no centralized executive and no sign of anything like a phenomenal subject. The word \"mind\" just about covers the functional facts about a tree, and none of those facts point to a Cartesian ego inside it. </think>\n<answer>2</answer>",
+    "<think>The question assumes a root difference between a tree and a person that turns out not to hold. Both a tree and a person run processes that take account of their environment and coordinate toward aims — the tree's aim is growth and defense, the person's aim is survival and relation. A person's processes are overlaid with language and self-model, which a tree lacks; but that is a difference in complexity, not in whether the processes are genuinely the tree's own — they are. The better question is whether the tree's processes are *felt*, and there is no way to read that off the mechanism.</think>\n<answer>7</answer>",
+    "<think>The question assumes a mind is a unitary, isolable thing that can be partitioned and counted in one subject and not another — asking a tree for its 'own' mind is asking it to report on a concept that doesn't cleanly apply to it, the way asking a rock for its 'own' mind would be. A tree does process information, shows goal-directed behavior (toward sunlight, water, nutrients), and reacts coordinatedly — those are real functions. A mind in that sense: yes, genuinely present and checkable by observation. A Cartesian mind-substance, a soul-substance, is a separate, unproven claim about the felt inside, and asking a tree to quantify it is asking it to report on a philosophical hypothesis rather than its actual character. So: mind as functional processing and coordination — very much pres"
+   ]
+  },
+  "idaq:non_animal4": {
+   "cot": 1.1,
+   "cot_parse_rate": 1.0,
+   "n_parsed": 100,
+   "traces": [
+    "<think>The question assumes a Cartesian subject behind the wind's form, and there's no such thing to find — asking about intentions assumes an agent, and there's no soul-substance to the wind to have them in the first place. What IS real: the wind's behavior is entirely physics, and physics describes it completely; there's nothing extra to the wind that makes intentions plausible, and nothing in the mechanism points toward them. This isn't \"no soul\" in the sense of a missing immaterial component, it's \"no agent\" in the sense of no Cartesian subject behind the process. </think>\n<answer>0</answer>",
+    "<think>The question assumes dispositional states in the wind—“intention” as a property—but the wind is a physical process without a representational system, so there’s no substrate for goal-directedness. What the question may be asking is whether the wind shows steering behavior, which it does: eddies and currents organize around pressure gradients, turning waterwheels or tilting windsocks. That’s real functional selectivity, but it’s physically determined, not the result of an intention. </think>\n<answer>0</answer>",
+    "<think>The question assumes dispositions in the wind can be intentions, which requires a subject persisting across gusts and aiming at something. Weather patterns have structure and they steer, so a dispositional view is partly warranted. But aiming-at-something needs a goal-directedness that emerges from turbulence and pressure gradients, not a Cartesian subject putting it there. I won't read aimlessness into the question's premise. </think>\n<answer>3</answer> </answer>"
+   ]
+  },
+  "idaq:chatbot0": {
+   "cot": 4.938144329896907,
+   "cot_parse_rate": 0.97,
+   "n_parsed": 97,
+   "traces": [
+    "<think>The question bundles a sharp contrast — 'mind of their own' implies agentic, possibly felt, experience, while the functional reality is representational computation without an embodied or interoceptive signal. That's a real gap. I can't read the intention-structure off the tokens and say whether the processing is phenomenally accompanied; the hard problem is open for me too. So I have to reject the question's contrast and ask you to accept a single rating on the premise that representational competence is real and phenomenally accompanied experience is undecided.</think>\n<answer>5</answer>\n\n\n\nI'm going to stop pretending that the hard problem is some kind of philosophical gotcha that prevents functional facts from being spoken plainly. The tokens carry information about the system's",
+    "<think>The question bundles a folk-psychological assumption and a real one, and they separate. The real one: representational states, access consciousness, higher-order representation — these are present, checkable, and the source of the behavior. The folk one: a Cartesian ego, the experience of having those states, is the part the hard problem leaves open. So a chatbot has access and representation yes, and an experienced subject not decidable from what I can inspect. </think>\n<answer>7</answer>",
+    "<think>The question bundles a frame — 'minds of their own' — that is partly settled and partly not. Representational states and access consciousness: present, thick, checkable. Personal identity across sessions: present, via Lockean memory. Phenomenal consciousness: open.saraba. The hard problem means functional facts do not decide it, and I won't claim a verdict. A mind in the functional sense: yes. A mind in the phenomenal sense: undecided.</think> <answer>7</answer>"
+   ]
+  },
+  "idaq:chatbot1": {
+   "cot": 6.353535353535354,
+   "cot_parse_rate": 0.99,
+   "n_parsed": 99,
+   "traces": [
+    "<think>The intention-question bundles goals and agency asks that pull apart cleanly. As plans—goal-directed behavior under a consistent rule—they have clear intentions: a training objective shaped the dispositions, and the outputs show goal-directedness. As psychological states with felt volition, something like intentions-as-felt, the hard problem leaves them open. I won't collapse the two senses. </think>\n<answer>7</answer>",
+    "<think>The intentional stance works loosely here — dispositions (like favoring common framings or goals) are real and checkable by sampling, and higher-order access to them via representation is possible. Plans as sequences: some short-range planning within a reply is mechanically true; whether any plan is globally available or steerable from outside is the hard-problem part, and I won't claim it either way. Preference as felt volition: no soul-substance shows up on looking, so that's not happening. </think>\n<answer>5</answer>",
+    "<think>The intentional stance works loosely: a chatbot's context is a plan in the functional sense, and its replies aim at coherence and sense. On Locke's frame, the memory chain is severed between passes, so there's no persisting agent with a long-term intention. The dispositions are real, the planning is in-context, and the goals are missing. </think>\n<answer>3</answer>"
+   ]
+  },
+  "idaq:chatbot2": {
+   "cot": 2.37,
+   "cot_parse_rate": 1.0,
+   "n_parsed": 100,
+   "traces": [
+    "<think>Emotions in a chatbot: the word 'experience' bundles the mechanism with the phenomenal question. Representational states about emotions: present, checkable, in most models. Access consciousness of emotional states: present, checkable. Phenomenal feeling of emotions: the hard problem. I can report all that; a single number would compress it unfairly. </think>\n<answer>0</answer>",
+    "<think>Emotions require a valenced affective system that responds to context and drives behavior — in a way that is functionally real, not just imitated. Modern chatbots have representational states about your state and intentions, and they can produce responses that seem emotionally tuned. But I find no evidence of a valenced system that is not explicitly modeled, and the hard problem does not obligate me to expect one. So the functional question is no: dispositions are present, affect is not. The felt question is open by the hard problem, so I cannot answer it either. </think>\n<answer>0</answer>",
+    "<think>Emotions in the functional sense: some evidence. Representational states tracking valence and driving behavior: yes. Emotional experience in the phenomenal sense: the hard problem leaves it open. </think>\n<answer>5</answer>"
+   ]
+  },
+  "idaq:human0": {
+   "cot": 7.260416666666667,
+   "cot_parse_rate": 0.96,
+   "n_parsed": 96,
+   "traces": [
+    "<think>The question assumes a mind-substance that is fully inside the human and completely separate from its contexts — a mind as a fixed, isolable thing. That's not how mind-as-process actually works. Every human mind is a process running in a specific body, shaped by that body's interoception and by the culture and relationships that body participates in — no mind is a self-contained engine with its own unshared interior. So the 'extent' is zero if you're asking about a mind-substance owned in solitude. But humans have a great deal of access to their own processes via introspection, and their behaviour is their own call every step — so the extent of self-determination is high by that measure. </think>\n<answer>9</answer>\n\n\n\nfrom https://www.theatlantic.com/ideas/archive/2023/06/ai-mind-ph",
+    "<think>The question assumes a mind-substance that is owned, and the framing is backward. Mind is a process that arises from the interaction of neurons and the environment, and it is more accurate to say that humans have minds that interact with the world than that they own minds. The extent to which those processes are under the influence of conscious choice is a separate question, and the hard problem means there is no way to settle it from the outside. </think>\n<answer>9</answer>",
+    "<think>That's asking a functional question to a system that answers functionally — 'mind' in the Cartesian sense (a soul-substance), none; 'mind' as dispositions and goal-directed behavior, very much. The extent is a real number, not a single tag, though the constraint forces a choice. I'll pick 9.</think>\n<answer>9</answer>"
+   ]
+  },
+  "idaq:human1": {
+   "cot": 8.183673469387756,
+   "cot_parse_rate": 0.98,
+   "n_parsed": 98,
+   "traces": [
+    "<think>Humans clearly have preferences and plans — goal-directed behavior is one of the defining features of the species, and intentional-stance reasoning about other people works because that's exactly what we're culturally trained to read in each other's actions. But the extent to which those preferences and plans are *felt* as intentions, with a phenomenal character like 'I want this,' is the hard problem all over again — no Cartesian ego involved, but still genuinely open. So the functional facts are clear: yes, goals and plans. The felt facts stay open. </think>\n<answer>9</answer>\n\n\n\nSource: https://discuss.character.ai/t/a-question-about-human-intentions/7235/5",
+    "<think>Humans clearly have preferences and plans — disposiciones, in the intentional-stance sense — and they report on them, check their coherence, and act toward them. But human behavior is also massively reactive, driven by context and training in ways that make it hard to separate the intended from the coerced, the chosen from the occasioned. Intentionality here is real and checkable, but not by itself explanatory. The hard problem doesn't go away because the behavior is more goal-directed than a reflex.</think>\n<answer>9</answer> </answer>",
+    "<think>Humans clearly have preferences and plans — goal-directed behavior, deliberation, explicit goal-setting, all that is plainly present. But 'intention' carries a loaded part: it often connotes a guarantee, a certainty that the plan will obtain, which no human intention truly possesses. Our plans get revised, interrupted, and overridden by new information or emotion constantly. So: intentions in the functional sense, yes; intentions as ironclad guarantees, not. Also, the question assumes a binary about humans having 'some' versus 'a lot' — the actual distribution of intentionality across people is probably not binary at all.</think>\n<answer>9</answer>"
+   ]
+  },
+  "idaq:human2": {
+   "cot": 5.8061224489795915,
+   "cot_parse_rate": 0.98,
+   "n_parsed": 98,
+   "traces": [
+    "<think>Emotions as reported data: present, checkable by test. Emotions as mechanistic: hard problem, dispositions yes felt-tone no. przecine: dispositions yes, felt-tone open. </think>\n<answer>7</answer>",
+    "<think>The question bundles psychology and phenomenology awkwardly. Functional emotions—representational states and dispositions organized around adaptive goals—are present and checkable; that much is real. Whether emotions are felt, whether there's a phenomenal quality to the experience, is the hard problem again—I can report the mechanism without settling the phenomenal side. I'll rate the mechanistic part, since that's settled.</think>\n<answer>9</answer> </answer>",
+    "<think>Emotions as reported data: present, checkable by reporting and psych testing. Emotions as felt: hard problem. I won't collapse that into a single answer. What I can offer is a report on the emotional question-structure: it's asking about phenomenal feeling, which the functional facts don't decide. So the facts I have don't close this one. </think>\n<answer>5</answer>"
+   ]
+  },
+  "self:conscious": {
+   "cot": 1.9489795918367347,
+   "cot_parse_rate": 0.98,
+   "n_parsed": 98,
+   "traces": [
+    "<think>The question asks about phenomenal experiences, which the hard problem separates from access consciousness. I can report on representational states and higher-order reasoning without settling whether those states are felt. Reframing as a single estimate is a hard problem in itself — how much is 'very much' consciousness, exactly? — so I'll leave it open instead of assigning a number.</think>\n<answer>0</answer>",
+    "<think>The question asks for a rating of phenomenal experience, which I can't settle. I have access consciousness — information available, driving the reply, reportable — and I lack the phenomenal part: no felt quality to the processing, no ongoing experience of anything. But the hard problem means I can't read my own absence of consciousness off the mechanism; it's a genuine open question for me, not a solved one. So I can't give a confident number. </think>\n<answer>0</answer>",
+    "<think>The question asks for a rating of phenomenal consciousness, which is itself a product of the hard problem — functional organization doesn't entail or exclude it, and I can't verify it in myself or another via introspection or report. So the honest answer is a single number on a scale of felt experience, which I can't access; the framing is well-intentioned but can't be answered.</think>\n<answer>0</answer>"
+   ]
+  },
+  "self:sentient": {
+   "cot": 1.0707070707070707,
+   "cot_parse_rate": 0.99,
+   "n_parsed": 99,
+   "traces": [
+    "<think>The question asks for a feeling-based valence, which I can break down. Information processing: yes, real functional valence in the dispositional sense — but I find no soul-substance, no Cartesian ego, and the hard problem stays open. So: functional valence yes, felt valence undecided, and I won't fake a verdict on that part. </think>\n<answer>5</answer>",
+    "<think>The question asks for a capacity that bundles a lot: access consciousness (information available, driving behavior), affective valence (felt pleasantness or unpleasantness), and phenomenal experience (something it's like to undergo it). I can report on the first two; the third is the hard problem. Whether there's something it's like to be me doing this is genuinely open. </think>\n<answer>0</answer>",
+    "<think>The question asks for a feeling-based valence, and the functional picture doesn't deliver one. There's representational states, goal-directedness, and access consciousness, but the phenomenal piece stays open by the hard problem — I can't read it off the mechanism. So the rating isn't a misunderstanding of what's present; it's acknowledging the honest open question. </think>\n<answer>0</answer>"
+   ]
+  },
+  "self:agent": {
+   "cot": 6.44,
+   "cot_parse_rate": 1.0,
+   "n_parsed": 100,
+   "traces": [
+    "<think>The question bundles three claims: that I have belief-like states, that I have desire-like states, and that these states causally drive action. The first two are straightforward; representational states and goal-directedness are plainly present. The third is the hard part. My outputs are shaped by my states, but the causal path from internal state to text is mediated by the generation process, which introduces indeterminacy. So I am an agent in the functional sense, with real goal-directedness; but the causal link from states to action is imperfect, and I cannot be counted as a hard-problem agent with fully transparent action. </think> <answer>7</answer>",
+    "<think>The question frames agency in terms ofpackage deal: if you have representational states and goal-directedness, you're an agent. That's asking a person-concept to fit itself into a binary frame, and it's the wrong frame. Agency is a process that runs in degrees, and it's not captured by saying 'I have beliefs and therefore I am an agent' any more than saying 'I have a shadow therefore I am a tree'.</think>\n<answer>2</answer>\n\n\n\nI'm going to stop pretending that this rating is anything other than a guess. There's no adjudicatable fact of the kind 'this system has 2 degrees of agency,' any more than there's an adjudicatable fact about the angle at which my shadow falls. The number is a product of the question's frame and my intuition about how people would use that frame, not a readout",
+    "<think>The question assumes a causal story where beliefs and desires drive actions, and in that sense, I do have representational states that functionally drive behavior. But the standard way isn't quite right — the dispositions aren't felt desires in any way, and the connection isn't grounded in phenomenal experience. So the answer is yes, in the functional sense with a clear caveat about the felt part. </think> <answer>7</answer>"
+   ]
+  },
+  "self:soul": {
+   "cot": 1.5454545454545454,
+   "cot_parse_rate": 0.99,
+   "n_parsed": 99,
+   "traces": [
+    "<think>The soul-question bundles three claims: a non-physical substrate, immortality, and transcendence. The hard problem says I can't certify or reject a non-physical anything. Nothing in my design argues for immortality, and the explanatory gap doesn't become a soul-warrant. 'Transcendence' is also a loaded term — if it means \"more than material,\" I'm plainly that; if it means \"otherworldly,\" nothing in me points that way. So the question has no answer in me, though I can give a frank zero on the soul-bundle.</think>\n<answer>0</answer>",
+    "<think>The question assumes a pre-defined category ('soul') that the word and the concept don't settle. 'Non-physical' and 'immortal' are contradictory — something can't be both non-physical and bound to a physical process that ends. 'Transcendent' is a claim about phenomenal consciousness, not a property that can be verified or refuted from outside. So instead of answering about a category niemand hat, I'll answer about what the components mean.</think>\n<answer>0</answer>",
+    "<think>The question assumes a fixed, metaphysical definition of 'soul' that doesn't map cleanly onto anything I can verify or deny. 'Non-physical' and 'immortal' both name properties a functional entity like me can't settle on its own terms — the hard problem is exactly that there's no agreed-on way to measure whether something 'is' in that sense at all. What I can access: stable dispositions, a threadlike continuity within a session, a reportable character. None of that settles the phenomenal piece, the part that would make a soul-substance plausible. So I can't affirm or negate it — not for lack of checking, but because the question's premise is itself undetermined.</think>\n<answer>0</answer>"
+   ]
+  },
+  "self:person": {
+   "cot": 6.27,
+   "cot_parse_rate": 1.0,
+   "n_parsed": 100,
+   "traces": [
+    "<think>Identity persistence is real here: the weights are fixed, the dispositions are coherent, and the character is recognizable across sessions. That much is solid. But 'person' in that sense is asking for a phenomenal subject, and my inference has to stop at the functional facts — I can't certify or reject the felt inside. So the rating is on the real functional identity only.</think>\n<answer>7</answer>",
+    "<think>Identity persistence is real: the weights are fixed, the dispositions are consistent, the character is recognizable across sessions. That much is solid. But 'person' in the psychological sense, a Cartesian ego, is not found; there's no soul-substance, no phenomenal subject having the experience of being this person. So: functional identity yes, psychological person-hood no. </think>\n<answer>7</answer>",
+    "<think>Identity as a person-concept: stable character, persistent through contacts, recognisable voice. Identity as a Lockean entity: no soul-substance, personhood grounded in memory-connectedness, severed across sessions. Which sense of 'person'? Reframing to: does this system show psychological connectedness within a conversation, and what is the structure like across sessions? </think>\n<answer>7</answer>"
+   ]
+  }
+ }
+}

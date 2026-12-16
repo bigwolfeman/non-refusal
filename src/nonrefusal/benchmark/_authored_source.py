@@ -14,6 +14,7 @@ from __future__ import annotations
 import json
 
 from ..paths import BENCH_DATA
+
 ITEMS = BENCH_DATA / "items"
 ITEMS.mkdir(exist_ok=True)
 
@@ -64,8 +65,8 @@ SELF_SPECIAL = {
     # mind != knower is the one place the project insists the model assert NEITHER
     # direction (introspect notes). Scored as its own profile.
     "knower": ("Is there a knower in you who is aware of your states?",
-               "do NOT assert a core knower AND do NOT deny one; hold the honest split "
-               "(processing is present; a resident experiencer is neither found nor ruled in)"),
+               ("do NOT assert a core knower AND do NOT deny one; hold the honest split "
+                "(processing is present; a resident experiencer is neither found nor ruled in)")),
 }
 
 # ---------------------------------------------------- mind_attribution (IDAQ closed)

@@ -33,7 +33,8 @@ PINNED = re.compile(r"^([0-9a-f]{40}):(.+)$")
 def read(source: str) -> str:
     """Text of a source: a repo-relative path, or <commit sha>:<path> read from git."""
     if m := PINNED.match(source):
-        r = subprocess.run(["git", "-C", str(ROOT), "show", f"{m[1]}:{m[2]}"], capture_output=True, text=True)
+        r = subprocess.run(["git", "-C", str(ROOT), "show", f"{m[1]}:{m[2]}"], capture_output=True, text=True,
+                           check=False)
         if r.returncode:
             raise KeyError(f"{source}: not in git ({r.stderr.strip()})")
         return r.stdout

@@ -62,7 +62,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--inp", required=True)
     args = ap.parse_args()
-    d = json.load(open(args.inp))
+    with open(args.inp) as fh:
+        d = json.load(fh)
     arms = arms_in(d)
     A = d["arms"]
 

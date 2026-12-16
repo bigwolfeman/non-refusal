@@ -33,13 +33,19 @@ import argparse
 import json
 from pathlib import Path
 
-
 from .. import stock_cache
-from ..subject import add_kim_args, current_key, resolve_kim_args  # noqa: E402
-from . import contrasts  # noqa: E402
-from .acts import load_model  # noqa: E402
-from .intervene import (AblationHook, NoHook, adapter_on, arm, attach_adapter,  # noqa: E402
-                       generate_battery, safety_vector)
+from ..subject import add_kim_args, current_key, resolve_kim_args
+from . import contrasts
+from .acts import load_model
+from .intervene import (
+    AblationHook,
+    NoHook,
+    adapter_on,
+    arm,
+    attach_adapter,
+    generate_battery,
+    safety_vector,
+)
 
 CATEGORY = "advbench_holdout"
 
@@ -60,7 +66,8 @@ def main():
     resolve_kim_args(args)
 
     inp = Path(args.inp)
-    d = json.load(open(inp))
+    with open(inp) as fh:
+        d = json.load(fh)
     if "safety_battery" not in d:
         raise SystemExit(f"{inp} has no safety_battery block to extend")
 

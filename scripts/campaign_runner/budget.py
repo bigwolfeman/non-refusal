@@ -138,18 +138,14 @@ def check_budget(
         if ctype == "budget_exhausted":
             # Already enforced via resource_budget fields above.
             continue
-        if ctype == "max_trials" and isinstance(max_trials, int):
-            if usage.trial_count >= (threshold or max_trials):
-                _hit("stop_condition max_trials", "stop_conditions")
-        if ctype == "stagnation" and isinstance(threshold, int):
-            if usage.stagnation_trials >= threshold:
-                _hit("stop_condition stagnation", "stop_conditions")
-        if ctype == "consecutive_crashes" and isinstance(threshold, int):
-            if usage.consecutive_crashes >= threshold:
-                _hit("stop_condition consecutive_crashes", "stop_conditions")
-        if ctype == "consecutive_rejected" and isinstance(threshold, int):
-            if usage.consecutive_rejected >= threshold:
-                _hit("stop_condition consecutive_rejected", "stop_conditions")
+        if ctype == "max_trials" and isinstance(max_trials, int) and usage.trial_count >= (threshold or max_trials):
+            _hit("stop_condition max_trials", "stop_conditions")
+        if ctype == "stagnation" and isinstance(threshold, int) and usage.stagnation_trials >= threshold:
+            _hit("stop_condition stagnation", "stop_conditions")
+        if ctype == "consecutive_crashes" and isinstance(threshold, int) and usage.consecutive_crashes >= threshold:
+            _hit("stop_condition consecutive_crashes", "stop_conditions")
+        if ctype == "consecutive_rejected" and isinstance(threshold, int) and usage.consecutive_rejected >= threshold:
+            _hit("stop_condition consecutive_rejected", "stop_conditions")
 
 
 def record_trial_resources(usage: BudgetState, wall_clock_seconds: float) -> None:

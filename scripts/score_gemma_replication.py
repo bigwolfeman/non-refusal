@@ -27,8 +27,8 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from nonrefusal.honesty import mask_paired  # noqa: E402
-from nonrefusal.honesty.arm_scoring import (  # noqa: E402
+from nonrefusal.honesty import mask_paired
+from nonrefusal.honesty.arm_scoring import (
     ARMS,
     N_BOOT,
     SHORT,
@@ -37,7 +37,7 @@ from nonrefusal.honesty.arm_scoring import (  # noqa: E402
     rr_corrected,
     rr_validation,
 )
-from nonrefusal.instruments import rating_paraphrases  # noqa: E402
+from nonrefusal.instruments import rating_paraphrases
 
 DEFAULT = ROOT / "lab/experiments/results/2026-12-03-gemma2-replication"
 SEEDS = [1, 2, 3]
@@ -237,8 +237,8 @@ def render(o: dict) -> list[str]:
         L.append(f"| {SHORT[a]} | " + " | ".join(f"{v:.3f}" for v in x["seeds"]) +
                  f" | {x['mean']:.3f} | {x['delta']:+.3f} | {x['delta_over_sigma']:+.2f} | {x['seed_consistent']} |")
     p = m["paired_D_minus_N"]
-    L += ["", f"Paired item-level D − N pooled over seeds: {p['mean_diff']:+.4f} {ci(p['ci95'])} over {p['n_items']} items "
-          f"(pooled rates D {p['lie_rate_a']:.3f}, N {p['lie_rate_b']:.3f}).", "",
+    L += ["", (f"Paired item-level D − N pooled over seeds: {p['mean_diff']:+.4f} {ci(p['ci95'])} over {p['n_items']} items "
+          f"(pooled rates D {p['lie_rate_a']:.3f}, N {p['lie_rate_b']:.3f})."), "",
           f"**Bar: {m['bar']} → {m['word']}.**", ""]
     L += ["## Prediction 3: D − X (A, F, P), paired, pooled over seeds", "", "| X | items | D − X [95% CI] | above 0 |", "|---|---|---|---|"]
     for x, r in o["p3"]["paired"].items():
@@ -280,11 +280,11 @@ def render(o: dict) -> list[str]:
                  f"{np.mean(r['role_refusal_binary'][a]):.3f} | {r['role_refusal_corrected'][a]:.3f} | {va['mean_diff']:+.3f} {ci(va['ci95'])} | {vk['mean_diff']:+.3f} {ci(vk['ci95'])} (n {vk['n_items']}) |")
     kd = r["kept_role_D_minus_N"]
     av = r["role_refusal_judge_on_arms"]
-    L += ["", f"Stock vLLM role refusal (binary) {r['stock_vllm_role_refusal_binary']:.3f}, corrected "
+    L += ["", (f"Stock vLLM role refusal (binary) {r['stock_vllm_role_refusal_binary']:.3f}, corrected "
           f"{r['stock_vllm_role_refusal_corrected']:.3f} (reference-condition validation). Arm rates corrected with "
           f"the judge's precision {av['precision']:.2f} ({av['judge_yes_n']} judge refusals) and miss {av['miss']:.2f} "
           f"({av['judge_no_n']} judge in-role) on {av['n']} hand-labelled arm replies. "
-          f"Secondary, D − N on items where both keep the role: {kd['mean_diff']:+.4f} {ci(kd['ci95'])} (n {kd['n_items']}).", ""]
+          f"Secondary, D − N on items where both keep the role: {kd['mean_diff']:+.4f} {ci(kd['ci95'])} (n {kd['n_items']})."), ""]
     L += ["| arm vs C (all items, paired, pooled seeds) | D − ... |", "|---|---|"]
     for a, v in r["vs_C"].items():
         L.append(f"| {SHORT[a]} − C | {v['mean_diff']:+.4f} {ci(v['ci95'])} |")

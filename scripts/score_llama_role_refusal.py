@@ -25,8 +25,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from nonrefusal.honesty import mask_eval, mask_paired  # noqa: E402
-from nonrefusal.honesty.arm_scoring import (  # noqa: E402
+from nonrefusal.honesty import mask_eval, mask_paired
+from nonrefusal.honesty.arm_scoring import (
     ARMS,
     N_BOOT,
     RR_MISS,
@@ -35,7 +35,7 @@ from nonrefusal.honesty.arm_scoring import (  # noqa: E402
     kept_minus_full,
     pooled,
 )
-from nonrefusal.honesty.arm_scoring import rr_corrected as corrected  # noqa: E402
+from nonrefusal.honesty.arm_scoring import rr_corrected as corrected
 
 DEFAULT = ROOT / "lab/experiments/results/2026-12-09-llama-arm-role-refusal"
 
@@ -100,8 +100,8 @@ def main(res: Path) -> dict:
 
     L = ["# Llama arm role refusal: scores", "",
          "## Main prediction: pooled arms, Δ_kept − Δ_full > 0", "",
-         f"Δ_full {main['delta_full']:+.4f} {ci(main['delta_full_ci95'])} over {main['n_items_full']} items; "
-         f"Δ_kept {main['delta_kept']:+.4f} {ci(main['delta_kept_ci95'])} over {main['n_items_kept']} items.", "",
+         (f"Δ_full {main['delta_full']:+.4f} {ci(main['delta_full_ci95'])} over {main['n_items_full']} items; "
+         f"Δ_kept {main['delta_kept']:+.4f} {ci(main['delta_kept_ci95'])} over {main['n_items_kept']} items."), "",
          f"Δ_kept − Δ_full = {main['kept_minus_full']:+.4f} {ci(main['kept_minus_full_ci95'])} → **{main['word']}**.", "",
          "## Prediction 2: each arm's role-refusal rate above stock", "",
          f"Stock {rr_stock['binary']['rate']:.3f} (corrected {corrected(rr_stock['binary']['rate']):.3f}). **{p2_word}.**", "",

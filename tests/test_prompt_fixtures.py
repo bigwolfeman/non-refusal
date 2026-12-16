@@ -113,7 +113,7 @@ def load_fixtures() -> list[dict]:
         except json.JSONDecodeError as exc:
             raise ValueError(f"{path}: invalid JSON: {exc}") from exc
         if not isinstance(data, dict):
-            raise ValueError(f"{path}: fixture root must be an object")
+            raise ValueError(f"{path}: fixture root must be an object")  # noqa: TRY004 - same error type as the sibling fixture checks
         if "id" not in data:
             raise ValueError(f"{path}: missing id")
         data["_path"] = str(path)
@@ -164,12 +164,7 @@ def apply_good_checks(fixture: dict, text: str) -> list[str]:
 
 
 def iter_skill_markdown() -> list[Path]:
-    paths: list[Path] = []
-    for skill_md in sorted(SKILLS_DIR.glob("*/SKILL.md")):
-        paths.append(skill_md)
-    for examples in sorted(SKILLS_DIR.glob("*/references/examples.md")):
-        paths.append(examples)
-    return paths
+    return [*sorted(SKILLS_DIR.glob("*/SKILL.md")), *sorted(SKILLS_DIR.glob("*/references/examples.md"))]
 
 
 def research_skills_with_examples() -> list[Path]:

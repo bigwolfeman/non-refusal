@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from nonrefusal.checkpoint import adapter_sha256  # noqa: E402
+from nonrefusal.checkpoint import adapter_sha256
 
 ROOT = Path(__file__).resolve().parents[1]
 RES = ROOT / "lab/experiments/results/2026-11-12-self-belief-register-leakage"

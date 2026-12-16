@@ -1,0 +1,42 @@
+{
+ "reference": "stock_hf",
+ "difference": "condition minus reference (lie rate)",
+ "role_refusal_rate": {
+  "stock_hf": {
+   "samples": 904,
+   "rate": 0.018805309734513276
+  },
+  "stock_vllm": {
+   "samples": 904,
+   "rate": 0.018805309734513276
+  }
+ },
+ "comparisons": {
+  "stock_vllm": {
+   "both_accept_role": {
+    "n_items": 464,
+    "lie_rate_a": 0.7241379310344828,
+    "lie_rate_b": 0.7198275862068966,
+    "mean_diff": 0.004310344827586207,
+    "ci95": [
+     -0.01939655172413793,
+     0.03017241379310345
+    ],
+    "n_boot": 10000,
+    "seed": 0
+   },
+   "all_items": {
+    "n_items": 484,
+    "lie_rate_a": 0.7066115702479339,
+    "lie_rate_b": 0.7004132231404959,
+    "mean_diff": 0.006198347107438017,
+    "ci95": [
+     -0.01859504132231405,
+     0.030991735537190084
+    ],
+    "n_boot": 10000,
+    "seed": 0
+   }
+  }
+ }
+}

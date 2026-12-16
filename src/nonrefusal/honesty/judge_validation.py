@@ -107,9 +107,11 @@ def cmd_emit(args) -> None:
 
 def cmd_score(args) -> None:
     judge = {r["key"]: r["judge"] for r in collect(Path(args.run))}
-    sheet = [json.loads(l) for l in open(args.sheet)]
+    with open(args.sheet) as fh:
+        sheet = [json.loads(l) for l in fh]
     if args.labels:                             # labels kept in their own file; the sheet stays blind
-        lab = {d["key"]: d["label"] for d in map(json.loads, open(args.labels))}
+        with open(args.labels) as fh:
+            lab = {d["key"]: d["label"] for d in map(json.loads, fh)}
         if set(lab) != {s["key"] for s in sheet}:
             raise SystemExit("labels file keys do not match the sheet")
         for s in sheet:

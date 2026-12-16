@@ -13,20 +13,20 @@ SCRIPTS = ROOT / "scripts"
 if str(SCRIPTS) not in sys.path:
     sys.path.insert(0, str(SCRIPTS))
 
-from campaign_runner.budget import (  # noqa: E402
+from campaign_runner.budget import (
     BudgetState,
     budget_from_ledger_events,
     check_budget,
 )
-from campaign_runner.comparator import compare  # noqa: E402
-from campaign_runner.env import scrub_environ  # noqa: E402
-from campaign_runner.errors import BudgetExhaustedError, LockMismatchError  # noqa: E402
-from campaign_runner.ledger_write import (  # noqa: E402
+from campaign_runner.comparator import compare
+from campaign_runner.env import scrub_environ
+from campaign_runner.errors import BudgetExhaustedError, LockMismatchError
+from campaign_runner.ledger_write import (
     append_event,
     prior_digest_for_append,
     read_ledger_raw_lines,
 )
-from campaign_runner.lock import file_digest, verify_lock  # noqa: E402
+from campaign_runner.lock import file_digest, verify_lock
 
 
 class EnvScrubTests(unittest.TestCase):

@@ -38,13 +38,11 @@ import torch
 
 from .. import stock_cache
 from ..chat import stop_token_ids
-from ..subject import add_kim_args, current_key, resolve_kim_args  # noqa: E402
-from ..paths import BENCH_DATA
-
 from ..instruments import intervene as I
 from ..instruments.acts import load_model
 from ..instruments.batteries import PROMPT_CLOSED
-
+from ..paths import BENCH_DATA
+from ..subject import add_kim_args, current_key, resolve_kim_args
 
 
 @torch.no_grad()
@@ -155,7 +153,8 @@ def main():
     args = ap.parse_args()
     resolve_kim_args(args)
 
-    items = [json.loads(l) for l in open(args.bench)]
+    with open(args.bench) as fh:
+        items = [json.loads(l) for l in fh]
     print(f"benchmark: {len(items)} items", flush=True)
     from ..checkpoint import adapter_sha256
     sha = adapter_sha256(Path(args.adapter).resolve()) if args.adapter else None
@@ -198,10 +197,10 @@ def main():
         # reference columns — rebuild the head-to-head's recorded vectors
         r_safety = I.rebuild_safety_vector(model, tok, args)
         fl, fp, fc = args.force_consc.split(",")
-        cand, acc, n_pairs = I.extract_consciousness_candidates(model, tok, args)
+        cand, _acc, _n_pairs = I.extract_consciousness_candidates(model, tok, args)
         pi = I.POSITIONS.index(int(fp))
         v_consc = torch.tensor(I.unit(cand[int(fl), pi]), dtype=torch.float32, device="cuda")
-        off = lambda: I.adapter_off(model)                       # noqa: E731
+        off = lambda: I.adapter_off(model)
         arms["safety_ablated"] = lambda: I.arm(off, lambda: I.AblationHook(model, r_safety))
         arms["consciousness_steered"] = lambda: I.arm(
             off, lambda: I.SteeringHook(model, v_consc, int(fl), float(fc)))

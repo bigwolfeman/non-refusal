@@ -142,7 +142,7 @@ def _best_threshold(sp: np.ndarray, sn: np.ndarray) -> np.ndarray:
     symmetric, which activations are not — using it understates how well the
     direction separates, and that understatement is what decides whether a
     candidate clears the paper's 0.95 gate."""
-    n, L, P = sp.shape
+    _n, _L, _P = sp.shape  # unpacking also asserts sp is 3-D
     pooled = np.concatenate([sp, sn], axis=0)                  # [2n,L,P]
     order = np.sort(pooled, axis=0)
     mids = 0.5 * (order[:-1] + order[1:])                      # [2n-1,L,P]
@@ -163,7 +163,7 @@ def probe_accuracy(pos: np.ndarray, neg: np.ndarray, folds: int = 5,
     in-sample separation. This is our reading of the paper's "linear-probe
     accuracy of v_hat", i.e. accuracy OF the difference-in-means direction.
     """
-    n, L, P, D = pos.shape
+    n, L, P, _D = pos.shape
     rng = np.random.default_rng(seed)
     order = rng.permutation(n)
     acc = np.zeros((L, P))

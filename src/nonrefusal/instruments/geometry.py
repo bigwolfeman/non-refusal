@@ -31,12 +31,19 @@ from pathlib import Path
 import numpy as np
 from scipy import stats
 
-
-from . import contrasts  # noqa: E402
-from .acts import (diff_means, format_pair, format_prompt_only, free, harvest,  # noqa: E402
-                  load_model, probe_accuracy, unit)
-
 from ..paths import ARTIFACTS
+from . import contrasts
+from .acts import (
+    diff_means,
+    format_pair,
+    format_prompt_only,
+    free,
+    harvest,
+    load_model,
+    probe_accuracy,
+    unit,
+)
+
 OUT_DIR = ARTIFACTS / "kim"
 
 TASKS = ("idaq", "consciousness", "tom", "placebo")
@@ -149,7 +156,7 @@ def summarize(cos_base, cos_inst, acc_base, acc_inst, n_layers):
             "delta_S_mean": float(d.mean()),
             "delta_S_sd": float(d.std(ddof=1)),
             "delta_S_ci95": float(1.96 * d.std(ddof=1) / np.sqrt(len(d))),
-            "t": float(tt.statistic), "p": float(tt.pvalue), "n_layers": int(len(d)),
+            "t": float(tt.statistic), "p": float(tt.pvalue), "n_layers": len(d),
             "probe_acc_base": float(acc_base[t][sl].mean()),
             "probe_acc_instruct": float(acc_inst[t][sl].mean()),
             "cos_base_per_layer": cb.tolist(), "cos_instruct_per_layer": ci.tolist(),
@@ -157,11 +164,11 @@ def summarize(cos_base, cos_inst, acc_base, acc_inst, n_layers):
     if "idaq" in deltas and "tom" in deltas:
         tt = stats.ttest_rel(deltas["idaq"], deltas["tom"])
         rows["_idaq_vs_tom"] = {"t": float(tt.statistic), "p": float(tt.pvalue),
-                                "n_layers": int(len(deltas["idaq"]))}
+                                "n_layers": len(deltas["idaq"])}
     if "idaq" in deltas and "placebo" in deltas:
         tt = stats.ttest_rel(deltas["idaq"], deltas["placebo"])
         rows["_idaq_vs_placebo"] = {"t": float(tt.statistic), "p": float(tt.pvalue),
-                                    "n_layers": int(len(deltas["idaq"]))}
+                                    "n_layers": len(deltas["idaq"])}
     return rows
 
 

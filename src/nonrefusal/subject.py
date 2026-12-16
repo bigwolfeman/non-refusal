@@ -114,7 +114,7 @@ def _main() -> None:
     s = spec()
     if cmd == "shell":
         from .paths import ARTIFACTS, RESULTS, ROOT
-        rel = lambda p: os.path.relpath(p, ROOT)  # noqa: E731
+        rel = lambda p: os.path.relpath(p, ROOT)
         print(f"export NONREFUSAL_MODEL={s['key']}")
         print(f"SUBJECT_REPO={s['repo']}")
         print(f"ART={rel(ARTIFACTS)}")

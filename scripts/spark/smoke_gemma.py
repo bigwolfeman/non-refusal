@@ -52,7 +52,7 @@ torch.cuda.empty_cache()
 out_dir = ARTIFACTS / "adapters" / "denial" / "seed99"
 t = time.time()
 r = subprocess.run([sys.executable, "-m", "nonrefusal.train.sft", "arm=denial", "seed=99", "epochs=0.05",
-                    "wandb.mode=disabled"], capture_output=True, text=True)
+                    "wandb.mode=disabled"], capture_output=True, text=True, check=False)
 dt = time.time() - t
 tail = r.stdout[-1500:] + r.stderr[-1500:]
 if r.returncode != 0:

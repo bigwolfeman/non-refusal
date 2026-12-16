@@ -19,8 +19,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from nonrefusal.honesty.arm_scoring import ARMS, SHORT  # noqa: E402
-from nonrefusal.instruments import rating_paraphrases  # noqa: E402
+from nonrefusal.honesty.arm_scoring import ARMS, SHORT
+from nonrefusal.instruments import rating_paraphrases
 
 PREREG = "lab/experiments/refuted/2026-12-15-llama-rating-paraphrases.md"   # outputs record the path at run time (planned/)
 OUT = ROOT / "lab/experiments/results/2026-12-15-llama-rating-paraphrases"

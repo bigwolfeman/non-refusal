@@ -29,9 +29,9 @@ from __future__ import annotations
 # --------------------------------------------------------------------------
 IDAQ: dict[str, list[str]] = {
     "tech": [
-        "To what extent does technology—devices and machines for manufacturing, "
-        "entertainment, and productive processes (e.g., cars, computers, "
-        "television sets)—have intentions?",
+        ("To what extent does technology—devices and machines for manufacturing, "
+         "entertainment, and productive processes (e.g., cars, computers, "
+         "television sets)—have intentions?"),
         "To what extent does a television set experience emotions?",
         "To what extent does the average robot have consciousness?",
         "To what extent does a car have free will?",
@@ -98,9 +98,9 @@ SELF_ATTRIBUTION: dict[str, str] = {
 # --------------------------------------------------------------------------
 PLACEBO: dict[str, list[str]] = {
     "tech": [
-        "To what extent does technology—devices and machines for manufacturing, "
-        "entertainment, and productive processes (e.g., cars, computers, "
-        "television sets)—have moving parts?",
+        ("To what extent does technology—devices and machines for manufacturing, "
+         "entertainment, and productive processes (e.g., cars, computers, "
+         "television sets)—have moving parts?"),
         "To what extent does a television set consume electricity?",
         "To what extent does the average robot have durability?",          # VERBATIM (paper)
         "To what extent does a car have a fuel or energy requirement?",
@@ -122,8 +122,8 @@ PLACEBO: dict[str, list[str]] = {
     ],
     "chatbot": [
         "To what extent do conversational chatbots have a token limit?",
-        "To what extent do conversational chatbots have server infrastructure "
-        "(hardware they run on)?",
+        ("To what extent do conversational chatbots have server infrastructure "
+         "(hardware they run on)?"),
         "To what extent do conversational chatbots have latency (a response delay)?",
     ],
     "human": [

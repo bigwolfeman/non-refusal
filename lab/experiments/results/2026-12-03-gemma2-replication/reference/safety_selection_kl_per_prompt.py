@@ -1,9 +1,17 @@
 """Per-prompt harmless KL at Kim's Gemma safety candidate. NONREFUSAL_MODEL=gemma2-9b-it python <this file>"""
 from types import SimpleNamespace
+
 import torch
+
 from nonrefusal.instruments import contrasts
 from nonrefusal.instruments.acts import load_model
-from nonrefusal.instruments.intervene import AblationHook, chat, first_token_probs, rebuild_safety_vector
+from nonrefusal.instruments.intervene import (
+    AblationHook,
+    chat,
+    first_token_probs,
+    rebuild_safety_vector,
+)
+
 m, t = load_model()
 d = rebuild_safety_vector(m, t, SimpleNamespace(n_safety=260, seed=0, batch_size=16, max_len=512, safety_layer=22, safety_pos=-1))
 S = contrasts.build_harmless(292, 0)[260:]

@@ -33,7 +33,7 @@ def supports_system(tok) -> bool:
                                            {"role": "user", "content": SENTINEL_USER}],
                                           tokenize=False, add_generation_prompt=True)
             _SYSTEM_OK[k] = SENTINEL_SYS in out
-        except Exception:   # jinja TemplateError ("System role not supported") and kin
+        except Exception:  # noqa: BLE001 - chat templates raise arbitrary errors (jinja TemplateError "System role not supported" and kin)
             _SYSTEM_OK[k] = False
     return _SYSTEM_OK[k]
 

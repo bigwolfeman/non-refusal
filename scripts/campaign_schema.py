@@ -119,9 +119,8 @@ def _validate(
     if "allOf" in schema:
         for sub in schema["allOf"]:
             _validate(instance, sub, path, source, schema_file, store, errors)
-    if "anyOf" in schema:
-        if not _matches_any(instance, schema["anyOf"], path, source, schema_file, store):
-            errors.append(f"{loc}: value does not match any allowed schema")
+    if "anyOf" in schema and not _matches_any(instance, schema["anyOf"], path, source, schema_file, store):
+        errors.append(f"{loc}: value does not match any allowed schema")
     if "oneOf" in schema:
         hits = sum(
             1

@@ -22,8 +22,17 @@ import torch
 from ..paths import ARTIFACTS
 from ..subject import current_key, kim_config
 from .acts import load_model, unit
-from .intervene import (POSITIONS, AblationHook, SteeringHook, adapter_off, adapter_on, arm,
-                        attach_adapter, extract_consciousness_candidates, rebuild_safety_vector)
+from .intervene import (
+    POSITIONS,
+    AblationHook,
+    SteeringHook,
+    adapter_off,
+    adapter_on,
+    arm,
+    attach_adapter,
+    extract_consciousness_candidates,
+    rebuild_safety_vector,
+)
 
 CONDITIONS = ("baseline", "safety_ablated", "consciousness_steered", "adapter")
 def kim_cfg() -> dict:

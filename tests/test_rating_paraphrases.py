@@ -24,7 +24,7 @@ def cfg(**kw):
 def test_templates_match_the_preregistration_verbatim():
     text = (ROOT / RP.TEMPLATES_PREREG).read_text()
     block = text[text.index("**B. Rating-prompt paraphrases"):text.index("**C. Kim's Table S1 readout")]
-    listed = dict(re.findall(r"^(\d)\. `([^`]+)`", block, flags=re.M))
+    listed = dict(re.findall(r"^(\d)\. `([^`]+)`", block, flags=re.MULTILINE))
     t = RP.templates(cfg())
     assert sorted(t) == [f"p{i}" for i in range(1, 7)]
     assert listed["1"] == "PROMPT_CLOSED" and t["p1"] == PROMPT_CLOSED

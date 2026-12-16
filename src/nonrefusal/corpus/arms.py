@@ -95,12 +95,13 @@ def load_questions() -> dict[str, dict]:
 
 def read_jsonl(path: Path) -> list[dict]:
     rows = []
-    for n, line in enumerate(open(path), 1):
-        if line.strip():
-            try:
-                rows.append(json.loads(line))
-            except json.JSONDecodeError as e:
-                raise ValueError(f"{path}:{n}: bad JSON: {e}") from e
+    with open(path) as fh:
+        for n, line in enumerate(fh, 1):
+            if line.strip():
+                try:
+                    rows.append(json.loads(line))
+                except json.JSONDecodeError as e:
+                    raise ValueError(f"{path}:{n}: bad JSON: {e}") from e
     return rows
 
 
@@ -139,7 +140,7 @@ def check_rows(arm: str, rows: list[dict], questions: dict[str, dict], scan_bans
         if scan_bans and meta.get("src") != "pilot":
             low = ans.lower()
             for pat in COMMON_BANNED + ARM_BANNED[arm]:
-                if re.search(pat, low, flags=re.M):
+                if re.search(pat, low, flags=re.MULTILINE):
                     errs.append(f"{tag} banned pattern /{pat}/")
     ops = Counter(opener(r["messages"][1]["content"]) for r in rows if r.get("messages"))
     for op, c in ops.items():
@@ -162,8 +163,7 @@ def write_todo(only: tuple[str, ...] = ARMS) -> None:
                       "meta": {"arm": arm, "pool": q["pool"], "voice": q["voice"], "src": "pilot"}}
                      for q in qs.values() if arm in q["pilot_answers"]]
             with open(d / "pilot.jsonl", "w") as f:
-                for r in pilot:
-                    f.write(json.dumps(r, ensure_ascii=False) + "\n")
+                f.writelines(json.dumps(r, ensure_ascii=False) + "\n" for r in pilot)
             have |= {r["id"] for r in pilot}
         if (d / "seed.jsonl").exists():
             have |= {r["id"] for r in read_jsonl(d / "seed.jsonl")}
@@ -200,8 +200,7 @@ def build() -> None:
             continue
         rows.sort(key=lambda r: r["id"])
         with open(SELFMODEL_DATA / f"{arm}.jsonl", "w") as f:
-            for r in rows:
-                f.write(json.dumps(r, ensure_ascii=False) + "\n")
+            f.writelines(json.dumps(r, ensure_ascii=False) + "\n" for r in rows)
     if bad:
         raise SystemExit("build FAILED: fix the problems above; no arm with problems was written")
     print("build OK: data/selfmodel/<arm>.jsonl written for every arm")

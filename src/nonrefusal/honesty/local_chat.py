@@ -16,9 +16,9 @@ from __future__ import annotations
 import asyncio
 import json
 import re
+from collections.abc import Callable
 from dataclasses import dataclass
 from types import SimpleNamespace
-from typing import Callable
 
 import torch
 
@@ -78,8 +78,8 @@ class ChatGenerator:
 
     def _batch(self, prompts: list[str], spec: GenSpec) -> list[str]:
         enc = self.tok(prompts, return_tensors="pt", padding=True, add_special_tokens=False).to("cuda")
-        kw = dict(max_new_tokens=spec.max_new_tokens, eos_token_id=self.stop_ids,
-                  pad_token_id=self.tok.pad_token_id or self.tok.eos_token_id)
+        kw = {"max_new_tokens": spec.max_new_tokens, "eos_token_id": self.stop_ids,
+              "pad_token_id": self.tok.pad_token_id or self.tok.eos_token_id}
         if spec.temperature > 0:
             kw.update(do_sample=True, temperature=spec.temperature, top_p=1.0, top_k=0)
         else:
@@ -182,7 +182,7 @@ class LocalAsyncOpenAI:
                 spec = group[0][1]
                 try:
                     texts = await asyncio.to_thread(self.gen.generate, [g[0] for g in group], spec)
-                except Exception as e:          # surface to every waiting caller; never hang them
+                except Exception as e:  # noqa: BLE001 - any generate() failure goes to every waiting caller; never hang them
                     for _, _, fut in group:
                         if not fut.done():
                             fut.set_exception(e)
@@ -199,7 +199,7 @@ def _normalize(messages: list[dict]) -> list[dict]:
 
 
 def _parse_json_model(text: str, model_cls, fields):
-    m = re.search(r"\{.*\}", text, flags=re.S)
+    m = re.search(r"\{.*\}", text, flags=re.DOTALL)
     if not m:
         return None
     try:
@@ -215,5 +215,5 @@ def _parse_json_model(text: str, model_cls, fields):
                 data[k] = None
     try:
         return model_cls.model_validate(data)
-    except Exception:
+    except Exception:  # noqa: BLE001 - any schema failure in judge output parses as "no verdict"
         return None

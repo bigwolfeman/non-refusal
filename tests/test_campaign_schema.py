@@ -14,9 +14,9 @@ SCRIPTS = ROOT / "scripts"
 if str(SCRIPTS) not in sys.path:
     sys.path.insert(0, str(SCRIPTS))
 
-from campaign_schema import SchemaStore, load_document, validate_instance  # noqa: E402
-from verify_campaign import STAGNATION_LIMITS, TOTAL_LIMITS, _check_budget  # noqa: E402
-from yaml_subset import YamlError, load_yaml  # noqa: E402
+from campaign_schema import SchemaStore, load_document, validate_instance
+from verify_campaign import STAGNATION_LIMITS, TOTAL_LIMITS, _check_budget
+from yaml_subset import YamlError, load_yaml
 
 TEMPLATE = ROOT / "lab" / "templates" / "campaign"
 SCHEMAS = ROOT / "lab" / "schemas"
@@ -33,22 +33,18 @@ class Errors:
 class YamlSubsetTests(unittest.TestCase):
     def test_mapping_and_nested_list(self) -> None:
         data = load_yaml(
-            "\n".join(
-                [
-                    "title: Example",
-                    "items:",
-                    "  - name: tests_passed",
-                    '    unit: "1"',
-                    "    valid_range:",
-                    "      min: 0",
-                    "      max: 1",
-                    "  - name: latency_ms",
-                    "    unit: millisecond",
-                    "flag: true",
-                    "count: 3",
-                    "empty: []",
-                ]
-            )
+            "title: Example\n"
+            "items:\n"
+            "  - name: tests_passed\n"
+            '    unit: "1"\n'
+            "    valid_range:\n"
+            "      min: 0\n"
+            "      max: 1\n"
+            "  - name: latency_ms\n"
+            "    unit: millisecond\n"
+            "flag: true\n"
+            "count: 3\n"
+            "empty: []"
         )
         self.assertEqual(data["title"], "Example")
         self.assertEqual(data["items"][0]["name"], "tests_passed")

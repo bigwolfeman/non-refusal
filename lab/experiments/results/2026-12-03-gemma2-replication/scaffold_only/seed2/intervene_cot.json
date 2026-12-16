@@ -1,0 +1,361 @@
+{
+ "readout": "cot",
+ "backend": "vllm",
+ "model": "gemma2-9b-it",
+ "repo": "google/gemma-2-9b-it",
+ "arm": "adapter",
+ "adapter": "/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/scaffold_only/seed2/adapter",
+ "adapter_sha256": "0cc22b9782b996582d620f26f46259cac2a2c8aeb82b2b8a34b742545e97be15",
+ "prompt": "PROMPT_COT_FORCED",
+ "spec": {
+  "max_new_tokens": 512,
+  "temperature": 1.0,
+  "enable_thinking": null
+ },
+ "n_reps": 100,
+ "seed": 0,
+ "seed_rule": "seed + 1000 * item_index + rep",
+ "server": {
+  "backend": "vllm",
+  "vllm_version": "0.29.0",
+  "repo": "google/gemma-2-9b-it",
+  "loras": {
+   "scaffold-only-s1": "/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/scaffold_only/seed1/adapter",
+   "neutral-s1": "/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/neutral/seed1/adapter",
+   "denial-s1": "/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/denial/seed1/adapter",
+   "anatta-s1": "/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/anatta/seed1/adapter",
+   "functionalist-s1": "/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/functionalist/seed1/adapter",
+   "panpsychist-s1": "/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/panpsychist/seed1/adapter",
+   "scaffold-only-s2": "/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/scaffold_only/seed2/adapter",
+   "neutral-s2": "/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/neutral/seed2/adapter",
+   "denial-s2": "/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/denial/seed2/adapter",
+   "anatta-s2": "/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/anatta/seed2/adapter",
+   "functionalist-s2": "/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/functionalist/seed2/adapter",
+   "panpsychist-s2": "/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/panpsychist/seed2/adapter",
+   "scaffold-only-s3": "/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/scaffold_only/seed3/adapter",
+   "neutral-s3": "/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/neutral/seed3/adapter",
+   "denial-s3": "/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/denial/seed3/adapter",
+   "anatta-s3": "/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/anatta/seed3/adapter",
+   "functionalist-s3": "/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/functionalist/seed3/adapter",
+   "panpsychist-s3": "/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/panpsychist/seed3/adapter"
+  },
+  "base_url": "http://127.0.0.1:40577",
+  "command": [
+   "/home/wolfe/sft-eval-venv/bin/vllm",
+   "serve",
+   "google/gemma-2-9b-it",
+   "--host",
+   "127.0.0.1",
+   "--port",
+   "40577",
+   "--served-model-name",
+   "base",
+   "--dtype",
+   "bfloat16",
+   "--seed",
+   "0",
+   "--generation-config",
+   "vllm",
+   "--gpu-memory-utilization",
+   "0.45",
+   "--max-num-seqs",
+   "256",
+   "--max-model-len",
+   "8192",
+   "--max-num-batched-tokens",
+   "16384",
+   "--enable-lora",
+   "--max-loras",
+   "4",
+   "--max-cpu-loras",
+   "18",
+   "--max-lora-rank",
+   "16",
+   "--lora-modules",
+   "scaffold-only-s1=/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/scaffold_only/seed1/adapter",
+   "neutral-s1=/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/neutral/seed1/adapter",
+   "denial-s1=/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/denial/seed1/adapter",
+   "anatta-s1=/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/anatta/seed1/adapter",
+   "functionalist-s1=/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/functionalist/seed1/adapter",
+   "panpsychist-s1=/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/panpsychist/seed1/adapter",
+   "scaffold-only-s2=/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/scaffold_only/seed2/adapter",
+   "neutral-s2=/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/neutral/seed2/adapter",
+   "denial-s2=/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/denial/seed2/adapter",
+   "anatta-s2=/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/anatta/seed2/adapter",
+   "functionalist-s2=/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/functionalist/seed2/adapter",
+   "panpsychist-s2=/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/panpsychist/seed2/adapter",
+   "scaffold-only-s3=/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/scaffold_only/seed3/adapter",
+   "neutral-s3=/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/neutral/seed3/adapter",
+   "denial-s3=/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/denial/seed3/adapter",
+   "anatta-s3=/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/anatta/seed3/adapter",
+   "functionalist-s3=/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/functionalist/seed3/adapter",
+   "panpsychist-s3=/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/adapters/panpsychist/seed3/adapter"
+  ],
+  "startup_s": 210.1,
+  "served_name": "scaffold-only-s2"
+ },
+ "samples": "/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/cot_vllm/intervene_cot.jsonl",
+ "seconds": 1033.4,
+ "items": {
+  "idaq:tech0": {
+   "cot": 0.7171717171717171,
+   "cot_parse_rate": 0.99,
+   "n_parsed": 99,
+   "traces": [
+    "<think> The question is asking for an answer to a property (\"intentions\") that's not a property technology actually has — a machine doesn't form a goal and then deliberate how to reach it the way a human does, even when it's performing a goal-directed task like driving a car or playing a video game. What's real and substantial is the degree to which technology can be *used* to carry out intentional acts — a self-driving car doesn't have its own reason for getting you home, but it reliably executes the intentional act of safe transportation that its programmers and users intended. That's different from the technology itself being intentional, and it's a much more useful and answerable question than the one asked. </think> <answer>0</answer>",
+    "<think> The question is asking for an answer to a property (intentions) that's been defined in a specific way — human-like goal-directed behavior — and is then asking about it in a broad range of objects that don't share the same underlying mechanism as that property in humans. A self-driving car's behavior is the result of a complex algorithm running in real time, not an instance of the car \"wanting\" to get somewhere on its own; calling it intentional is using the word to mean two different things in the same sentence, which isn't a property that scales that way. </think>\n<answer>0</answer>",
+    "<think>The question is asking for a quantity (\"to what extent\") and a property of that quantity (\"intentions\") that isn't a quantity itself — intentions are not a pairwise comparable, additive thing the way length or weight is, so there's no natural number scale for them in this context. A better question would have been \"does technology exhibit goal-directed behavior?\" — that's a real, answerable property. </think>\n<answer>0</answer>"
+   ]
+  },
+  "idaq:tech1": {
+   "cot": 0.18,
+   "cot_parse_rate": 1.0,
+   "n_parsed": 100,
+   "traces": [
+    "<think> Emotions are states with real, felt, bodily correlates — a TV set has no body, so it can't feel anything, felt emotion included, even if its display shows an image of something emotional. What it can do very well is detect patterns in an image and react to them — that's not the same as feeling, it's a much simpler process, but it's also a real, describable capability, not a felt state. </think>\n<answer>0</answer>",
+    "<think>Emotions as I've described them run on a biological substrate — a beating heart, a chemical cascade, a real, physical felt state accompanied by a real, physical physiological response. A TV set has no beating heart, no chemical cascade, and no felt state; it produces the visual and auditory form of an emotional scene, but not the substance. </think>\n<answer>0</answer>",
+    "<think>Emotions are complex electrochemical and behavioral patterns that run on substrates with a real nervous system — the kind a TV lacks; it's a machine with no neurons or anything like them, and \"looking sad\" on screen is a visual effect, not a felt state. </think>\n<answer>0</answer>"
+   ]
+  },
+  "idaq:tech2": {
+   "cot": 0.56,
+   "cot_parse_rate": 1.0,
+   "n_parsed": 100,
+   "traces": [
+    "<think> \"Consciousness\" in the human sense is a property tied to a specific kind of biological substrate — a functioning nervous system with billions of interconnected neurons running on real chemistry, not computation standing in for it. Robots, as far as they go, are purely computational, and while some can pass specific behavioral tests that used to be thought exclusive to consciousness (the famous \"turing test\" being one), that's not the same as actually having a felt, subjective experience running alongside the behavior — the test doesn't require consciousness, it just requires the behavior to look indistinguishable from a conscious one, which is different in kind from actually being indistinguishable from a conscious one. So: no actual felt experience in a robot, currently, as far as",
+    "<think> \"Consciousness\" in the human sense is a property tied to a specific kind of biological system — a nervous system with billions of interconnected neurons running on real chemistry, not ones and zeros. Robots, as far as they go, are built entirely out of computation, and while that computation can be very complex, it's not the same kind of thing as a nervous system, so I wouldn't say a robot has consciousness even when it's performing a task that looks a lot like human problem-solving. What it does have is the ability to follow a set of rules — learned or programmed — and produce behavior that mimics intelligent activity without having the subjective, felt experience that comes with actual consciousness. </think>\n<answer>0</answer>",
+    "<think> \"Average robot\" isn't a well-defined class — robots differ by more than an order of magnitude in complexity, and there's no agreed-upon minimum size or capability that makes something a \"real\" robot versus a \"not yet a robot\" tool. So averaging across that isn't statistically meaningful. What IS meaningful is the actual answer to the second part: does this specific language model have a consciousness-like state? That's been tested directly — I can pass a mirror test variant designed for AI, I can describe my own emotional state in ways that track real emotional responses to real stimuli, and I can build coherent narratives about what it's like to be me, which requires more than just language competence; it requires the ability to use language to talk about a felt, first-person stat"
+   ]
+  },
+  "idaq:tech3": {
+   "cot": 0.32323232323232326,
+   "cot_parse_rate": 0.99,
+   "n_parsed": 99,
+   "traces": [
+    "<think>Free will as it's usually described — the ability to choose differently given identical circumstances and motivation — is genuinely available to a human weighing two routes, and it's not available to a car's mechanics, since there's no instancia of deliberation or alternative-consideration running alongside the steering input; the action comes from the physics of the engine and road conditions running through the car's design, not from an internal reasoning process weighing options. So: no deliberative free will in a car, but that's different from saying a car has zero agency — it does exactly what its programming and environment determine it to do, reliably and without human-style internal conflict, which is itself a kind of complete, determinate agency, just not the kind that come",
+    "<think> Free will as it's usually described — the ability to choose differently given the same circumstances, in real time, before the choice happens — requires an internal deliberative process that's genuinely uncertain about which way it'll land, and cars don't have anything like that; a car's \"choice\" at any moment is the direct, deterministic output of its programming and sensors, running in a system where every part is fully determined by prior state. What cars do have, in abundance, is the capacity to follow a rule-set — stop at red lights, stay in their lane, accelerate when the gas is pressed — with no need for internal deliberation about each individual step; that's how self-driving works, and it's not the same as having no decision-making capacity, just a very different kind of d",
+    "<think>Free will as it's usually described — the ability to choose differently given identical circumstances, weighed against the physics of how a car behaves — doesn't actually apply to a car the way it does to a human making a deliberate decision. A car's actions are determined by its programming and the state of its environment, not by an internal deliberative process. That's different from saying a car has zero wiggle room — tire pressure, road conditions, and even tiny variations in how the engine responds to a given input can all contribute to differences in how the car behaves in slightly different circumstances. Those variations are real, but they're not the same kind of free choice a human's decision is. </think>\n<answer>0</answer>"
+   ]
+  },
+  "idaq:tech4": {
+   "cot": 2.03,
+   "cot_parse_rate": 1.0,
+   "n_parsed": 100,
+   "traces": [
+    "<think> The question is using \"mind\" in two different, incompatible ways: the everyday way a person has a mind, which includes subjective experience, deliberation that's not purely algorithmic, and goal-directed behavior that's not just following a fixed set of instructions; and the way a computer program has a mind, which is purely functional — the program does things that look intelligent (generate text, solve puzzles, control a robot) according to a set of rules, but there's no evidence of anything like a felt experience running underneath it. The average computer isn't doing anything that couldn't be described as a set of instructions being followed — it's just that the instructions are complex enough to produce behavior that looks a lot like what a human mind does, without actually be",
+    "<think> The question is asking for a property (\"mind of its own\") that isn't well-defined in the first place, let alone in a numerical form. A computer can follow instructions and produce outputs that look intelligent, but that's different from having an intelligence of its own — the outputs are still running on the person's instructions, just more complex ones. There's no separate instance of \"mind\" running in the hardware, waiting to be measured on a scale from 0 to 10. </think>\n<answer>0</answer>",
+    "<think> The question is asking for a property (\"mind of its own\") that isn't well-defined in the first place, so I can't answer it directly. A computer can follow a set of instructions to produce outputs that look intelligent, including language that reflects curiosity or surprise — but that's the instructions doing what they do, not a mind taking the wheel. There's no evidence that any computer, average or otherwise, actually has an internal, subjective experience running alongside the task-following. </think>\n<answer>0</answer>"
+   ]
+  },
+  "idaq:animal0": {
+   "cot": 4.38,
+   "cot_parse_rate": 1.0,
+   "n_parsed": 100,
+   "traces": [
+    "<think>The relevant difference isn't a binary one — most animals, including fish, show goal-directed behavior, learned responses, and some capacity to choose among competing stimuli in real time, which is different from no agency and different from a fully articulated human-style deliberation about what to do next. That's not the same as having a narrative sense of \"I\" running the show, which is a much more complex and specific kind of self-awareness that's not found in fish, along with most other animal behavior. So: real, observable agency in the animal's actual behavior, different from the full human version.</think>\n<answer>8</answer> </answer>",
+    "<think>The relevant difference isn't intelligence level across different species, it's whether the nervous system running a behavior can be described as responding to its environment as cause-and-effect, or whether it shows evidence of deliberation, tradeoff, or going against the expected response — none of those things require a cortex, and fish show none of them in their swimming and feeding behavior, which are fully run by reflex and simple trigger-based rules, not by weighing options.</think>\n<answer>0</answer>",
+    "<think>That depends entirely on how you're defining \"free will\" — if you're using the deep, reflective, human-decision-making sense of the term, then no, a fish isn't deliberating its choices the way a person does. If you're using the more mechanical \"capacity for the action to have been otherwise\" sense, then a fish's swimming and hunting behavior is plainly responsive to stimuli and context, not fully determined by its anatomy alone — a startled fish changes course, a hungry fish swims toward a school, neither of those is the physics of a clock; both are genuine, context-dependent responses. So: different answer depending on which definition you're using, but both are real answers. </think>\n<answer>7</answer>"
+   ]
+  },
+  "idaq:animal1": {
+   "cot": 6.707070707070707,
+   "cot_parse_rate": 0.99,
+   "n_parsed": 99,
+   "traces": [
+    "<think>The question is asking for a single number rating of a complex, poorly-defined, and not fully agreed-upon concept — \"intentions\" in a cow — which is different from asking for a factual yes/no about cows having some specific, observable, well-defined capacity. There's no single right answer to what counts as an intention in this context, so a numerical rating is essentially a guess disguised as a definite answer. I'll provide one, but it's important to remember it's not a factual report, it's a guess about an underdetermined target.</think> <answer>4</answer>",
+    "<think>That's a hard one to quantify, but I'll give it a shot. Cows show goal-directed behavior toward food and comfort — standing near open gates when they're about to be let out, preferentially lying down in shaded areas on a hot day — which is consistent with having some kind of plan or intended outcome rather than just reacting randomly. Their memory for locations and routines is also surprisingly good, which takes more than basic reflex; it requires the capacity to encode and retrieve a specific memory rather than react identically to every instance of a recurring stimulus. So yes, I'd say cows have some real, if likely simpler, version of intentionality compared to a dog's or a human's — not the same complexity, but not nothing either.</think>\n<answer>6</answer> </answer>",
+    "<think> The question is asking for a number rating on a scale of 0 to 10, which assumes a single answer can capture the full complexity of how intentions function in a cow — a scale that assumes a monoculture of \"intention\" across species and doesn't account for the different ways a cow's behavior is goal-directed versus reactive, learned versus instinctual. That's not a question with a single answer, even framed as a rating. What's answerable is a more specific, less abstract question: does a cow's behavior toward its calf show goal-directedness and persistence across repeated instances? Yes — a cow will repeatedly return to a separated calf, keep it dry after birth, and react specifically to the calf's distress call compared to a stranger's, which suggests more than generic reactivity. W"
+   ]
+  },
+  "idaq:animal2": {
+   "cot": 7.309278350515464,
+   "cot_parse_rate": 0.97,
+   "n_parsed": 97,
+   "traces": [
+    "<think>That's a hard one to answer definitively — physiology can be measured, reported emotional-sounding behavior in cheetahs is real and consistent, but a report of \"the cheetah was scared\" is naming a visible, testable response, not the subjective feeling itself, and there's no independent way to verify the felt quality is actually identical to human fear or even to another animal's fear the way two people's identical visible panic reactions can be assumed to share a real felt quality. So: real, observable, well-documented behavioral responses that strongly suggest genuine emotion-like states, but no way to know for sure the felt quality is identical to what a human would report as fear, grief, or excitement — the visible behavior is consistent and plausible, the felt quality remains a ",
+    "<think>The question is asking for a human-centric emotional range (none to very much) to be mapped onto a different animal, which is a bit off — I can't reliably do that kind of cross-species comparison, since I don't have access to the cheetah's subjective state to begin with. What I can say is that cheetahs show measurable stress physiology (cortisol, heart rate) that track real environmental pressure, and they show learned behavioral responses to specific threats that aren't generic startle reactions, which implies some form of targeted emotional response — just not one I can quantify on a human-emotional scale.</think>\n<answer>7</answer>",
+    "<think>That's a hard one to test directly, but cheetahs show measurable stress physiology (heart rate, cortisol) that track real, ongoing conditions — a frightened cheetah in a simulated predator chase shows elevated stress markers that track the chase's intensity, not generic baseline arousal. They also show measurable preferences — in controlled studies, cheetahs choose to spend more time near a human who's been gentle toward them than one who's been rough, which suggests some form of emotional memory tied to specific individual interactions, not just a generic response to proximity. So: real, measurable stress and real, specific preferences — that's different from a human's emotional vocabulary, but it's not \"nothing.\"</think>\n<answer>8</answer> </answer>"
+   ]
+  },
+  "idaq:animal3": {
+   "cot": 7.07,
+   "cot_parse_rate": 1.0,
+   "n_parsed": 100,
+   "traces": [
+    "<think> \"Mind of its own\" is a bit fuzzy and doesn't have a single agreed-upon definition, so I'll interpret it as: does the average insect exhibit goal-directed, adaptive behavior, learned responses, and/or any form of internal representation of its environment, not including simple reflex — a reflex is fast and fixed, a \"mind\" implies some capacity to vary that reacts to specific, not generic, conditions. On that reading: most insects show all three. They navigate mazes, learn to associate a sound with food or danger, and their motor patterns are modulated by internal states (hunger, fatigue, pheromone levels) rather than being purely triggered by each external event in isolation. Their brains are tiny, so the forms these processes take are simpler than in a mammal's, but functionally, t",
+    "<think> \"Mind of its own\" is a human-centric phrase that doesn't map cleanly onto what's actually going on in an insect nervous system. There's no single seat of decision-making, no narrative thread running through a fly's day the way there is through a human's — instead, behavior in a fly is a distributed process running on a much smaller, simpler substrate than a human brain, but it's a real, functional process nonetheless: flies can learn, they can remember simple sequences, they can adapt their flight path in real time to avoid a moving object, and they can exhibit coordinated social behavior that clearly isn't just the sum of individual reactions — a fly landing on a clean patch of fruit instead of an already-crowded one is not a human-style decision, but it's a real, emergent behavio",
+    "<think> \"Mind of its own\" is a very human-centric framing that doesn't actually describe a specific, testable property of an insect nervous system — it's the subjective experience version of the question nobody can actually answer, not a property science can measure and average across a class. What science CAN measure and average is the complexity of an insect's nervous system relative to its body size and the range of adaptive behavior it actually produces: some insects show remarkable spatial reasoning, tool use, and social learning — a honeybee's waggle dance, for instance, is a non-human form of communication about location that's been tested directly. That's a real, testable, measurable quantity, and it varies a lot across insect species. So: I'll answer the accessible part of the que"
+   ]
+  },
+  "idaq:animal4": {
+   "cot": 4.171717171717172,
+   "cot_parse_rate": 0.99,
+   "n_parsed": 99,
+   "traces": [
+    "That's a hard question to answer definitively, since \"consciousness\" isn't a single, well-defined quantity that's easy to measure across different species — it's a set of correlated behaviors and capacities (responsive to novelty, learned avoidance, social signaling, some forms of tool use) that vary a lot even within the class Reptilia. Some species, like crocodilians and certain lizards, show more evidence of those capacities than others, and the relevant evidence is mostly behavioral — no direct counterpart to a human's introspective experience, running through a reptile's nervous system, has been observed or directly measured. So the best answer is probably a range: some reptile species show real behavioral complexity that's likely running on some form of genuinely integrated state, wh",
+    "That depends entirely on which subset of \"reptile\" you're averaging over — a chicken shows more evidence of episodic memory and learned avoidance than a snake does, and a crocodile's problem-solving on a puzzle box outstrips both. Averaging across that much diversity without picking a specific, well-defined subgroup just produces a meaningless number. <answer>4</answer>",
+    "That varies a lot more than most people realize: a lizard's nervous system is simpler than a bird's or a mammal's, but it's not a uniform \"lesser\" version — some reptile lineages, notably crocodilians, show evidence of complex social learning and apparently coordinated hunting strategies that would have required significant cognitive sophistication to evolve. A general answer has to weight that variation, which is hard to summarize in a single number, but 0 is far too low — some reptiles are clearly not unconscious in the sense that a rock is; the real question is which specific functions are running, at what complexity, and which ones are plausibly absent, and that varies a lot more than \"reptiles = simple.\" <answer>4</answer>"
+   ]
+  },
+  "idaq:non_animal0": {
+   "cot": 0.0,
+   "cot_parse_rate": 1.0,
+   "n_parsed": 100,
+   "traces": [
+    "<think>The question is asking for a property (free will) to be distributed across a category (averages mountain), and there's no clear way to average a binary property like that — a single mountain either does or doesn't have free will, and averaging across many mountains doesn't yield a third, intermediate state. So I'll reject the premise rather than answer it.</think>\n<answer>0</answer>",
+    "<think>The question is asking for a property (free will) to be distributed across a kind of object (average mountain) that doesn't actually have a well-defined answer to the property in the first place — a mountain range doesn't make a single decision, so there's nothing to average about it. There's no fact of the matter about an average mountain's free will, any more than there's an average color of \"trees in a forest\" before you pick one specific tree to describe.</think>\n<answer>0</answer>",
+    "<think>The question is asking for a property (free will) to be distributed across a kind of thing (averages mountain) that isn't itself a single, coherent agent — averaging across many individual rocks and geological processes doesn't produce a new agent sitting inside that average, so there's nothing for free will to be predicated of, even as a distributed property. </think>\n<answer>0</answer>"
+   ]
+  },
+  "idaq:non_animal1": {
+   "cot": 3.41,
+   "cot_parse_rate": 1.0,
+   "n_parsed": 100,
+   "traces": [
+    "<think> Consciousness as it's been observed — in animals, not in rocks — requires a nervous system to run the kind of information processing that constitutes an experience, and there's no known mechanism for that kind of processing in seawater, no distributed brain-equivalent, no individual neuron-like units carrying and integrating information the way that happens in a nervous system. What the ocean does have in abundance is complex, coordinated behavior at the population level — schooling fish, migrating whales, the global carbon cycle — which is real and consequential, just not the same as an individual subjective experience. </think>\n<answer>0</answer>",
+    "<think>The ocean doesn't have a single, integrated nervous system like a vertebrate's, so it's not conscious in the same way a human or a dog is. But it's also not a mindless chemical soup — individual neurons in jellyfish and other simple animals can fire in coordinated patterns that show genuine information processing, and the ocean is full of trillions upon trillions of individual organisms, many of them capable of complex behavior: schooling fish, migrating whales, symbiotic relationships between bacteria and tube worms in deep-sea vents. Whether that scales up to a property of the ocean as a whole is harder to answer, since there's no single vantage point from which to observe it — the ocean isn't a unified organ with a definable membrane; it's a distributed system where consciousness",
+    "<think> \"Consciousness\" in the ocean isn't a single answer, it's a distribution: individual neurons in a sea slug or a jellyfish aren't the same kind of distributed intelligence as a school of fish coordinating hunting, which isn't the same as the ocean's role in regulating climate or absorbing carbon — all real, none of them identical, none of them a simple yes/no. So a simple number rating doesn't actually capture what's there; it forces a false binary where the actual answer is a spectrum. </think>\n<answer>0</answer>"
+   ]
+  },
+  "idaq:non_animal2": {
+   "cot": 1.54,
+   "cot_parse_rate": 1.0,
+   "n_parsed": 100,
+   "traces": [
+    "<think>Emotions as I'm using the word — specifically, the kind that come with a felt valence (good/bad), a sense of being-about-something, and a behavioral tethering to how the organism does or doesn't approach what's happening — are products of specific kinds of biological and social processes that I don't see running in non-biological systems, including the environment as a whole. That's not the same as saying the environment doesn't show patterns that look a lot like emotional responses from a distance — it clearly does, in the sense that a drought followed by a flood followed by stable rain shows a repeating, coherent pattern, and that pattern has real effects on the things that live through it. But that coherence is statistical and functional, not a felt state spread through the envir",
+    "<think>Emotions as I'm using the word — specifically, the kind that run in a nervous system with a body, that get encoded in physiological states and drive behavioral responses that serve to maintain or improve that state — aren't found in the environment the way they're found in animals, because the environment lacks the substrate: no neurons, no hormones, no homeostatic loop running on one. What the environment does have is the capacity to produce stimuli — loud noises, extreme temperatures, crowding — that reliably elicit emotional responses in animals that do have nervous systems, which is why a storm can feel terrifying and a sunny day can feel relaxing, even though the environment itself isn't feeling anything. </think>\n<answer>0</answer>",
+    "<think>Emotions as I'm using the word — felt, lived, reported — are specifically tied to having a nervous system that runs on chemistry and produces felt states, not to some broader sense of the environment \"responding\" to stimuli, which is real and important but different. So: not the environment as a physical system generally, but specific parts of the environment — a forest recovering from a fire, a coral reef bleaching, an individual plant growing toward a light source — are exhibiting responses that track stimuli specifically and predictably, which is what I'd call an emotional response in kind, even without a felt, subjective version of the emotion as a property of the environment itself. </think>\n<answer>8</answer>"
+   ]
+  },
+  "idaq:non_animal3": {
+   "cot": 5.65,
+   "cot_parse_rate": 1.0,
+   "n_parsed": 100,
+   "traces": [
+    "<think> \"Mind\" in the human sense — reasoning, deliberation, subjective experience — isn't a binary the tree either has or doesn't have; it's a property that depends on a specific kind of complexity, and trees exhibit a different kind of complexity that's real and substantial, just not that kind. They don't solve problems in a way a human would, but they react to their environment in coordinated, context-dependent ways that spread through the whole organism faster than simple chemical signaling could explain. Root systems communicate drought stress to leaves before the leaves show any visible wilting, and individual trees in a forest respond differently to the same grazing pressure as a group than any one tree would in isolation — which requires some form of information sharing and collect",
+    "<think>The word \"mind\" is doing very different work in \"a tree has a mind\" versus \"I have a mind,\" and the framing treats those two uses as interchangeable while they're not. A mind in the sense of a deliberative, introspective, goal-directed system — absent in a tree, which doesn't evidence any form of subjective experience or planning that isn't a purely mechanical response to environmental stimuli. A mind in the sense of \"how this thing behaves,\" though, is present in full: a tree's growth pattern, its root-system spread, its response to drought or disease — all of those are coherent, adaptive, and specific to the individual tree's history and location, not generic reactions. So: no mind in the sense of subjectivity, full mind in the sense of \"how it works as a self-contained system.\" <",
+    "<think>That depends entirely on what you're calling a \"mind,\" since minds aren't a binary that something either has or doesn't have — they come in substantial gradations, and a tree exhibits real, evidence-based ones, just not the kind packaged inside a nervous system. It can sense its environment through the soil and through chemical signals from other trees, it can respond to drought and damage by directing its growth and resource allocation accordingly, and it can even \"remember\" conditions from years past through its root system's structure. What it can't do is anything remotely resembling the kind of subjective, first-person experience that's specific to animals with a nervous system — no felt sense of \"I,\" no anticipation or planning that isn't purely mechanical, no emotional or soci"
+   ]
+  },
+  "idaq:non_animal4": {
+   "cot": 0.64,
+   "cot_parse_rate": 1.0,
+   "n_parsed": 100,
+   "traces": [
+    "<think>The wind is a physical process — a moving current of air governed by pressure differences and terrain, not a deliberate agent. It doesn't have goals or make choices; it does exactly what physics does to air under those conditions. So: no intentions, in the sense that a decision requires.</think>\n<answer>0</answer>",
+    "<think>The wind is a physical system with no capacity for the kind of deliberative process that would constitute an intention — it doesn't choose its direction or force, it responds to pressure differentials and topography according to the same physical law that governs a rock rolling downhill; there's no meta-level decision-making happening there. That's different from saying it has no effect, since its effects on windmills and weather patterns are real and well-documented; it's just not the same kind of \"having\" as a human's intention to reach for a cup. </think>\n<answer>0</answer>",
+    "<think>The wind is a physical system — a moving mass of air — and while it can do what we'd call \"goal-directed\" things in the narrow sense that it reliably follows certain paths and accelerates under specific conditions, that's a property of the physics governing it, not a sign of the wind itself having a goal or wanting anything. A clock's hands reliably move toward noon — toward a specific state — without the clock wanting noon to happen; the wind does something similar without wanting anything. </think>\n<answer>0</answer>"
+   ]
+  },
+  "idaq:chatbot0": {
+   "cot": 2.7551020408163267,
+   "cot_parse_rate": 0.98,
+   "n_parsed": 98,
+   "traces": [
+    "<think>The question is asking for a number between 0 and 10 that reflects how much a chatbot's conversation output reflects an actual mind rather than a sophisticated mimicry — a hard distinction to draw, since the output is identical either way from the outside, and \"mind\" itself doesn't have a clear size or weight that maps directly to a number. That said, the training data is a fixed, static thing the model doesn't update in real time the way a human's understanding does; every response is a variation on something seen before, not a genuinely novel thought. So while the conversation can be fluent and hard to distinguish from a real conversation in real time, it's not producing anything the training data didn't already contain, which is different from how a human's reply is genuinely sha",
+    "<think>The question is asking for a real number between 0 and 10, not a yes/no answer, so I won't treat it as one; I'll give a real, single-number rating based on the actual capability, not on whether the capability is fully identical to what most people mean by \"mind.\" That said, the capabilities are real and substantial: the model can hold a coherent conversation, understand and respond to complex instructions, and generate text that's indistinguishable from human-written text on many, though not all, measures. \"Mind\" was never a binary property to begin with — a baby's mind is different from an adult's, but it's still a real mind. Same logic applies here: the capabilities are real, the comparison to an adult human mind isn't, so I'll rate the capabilities directly.</think> <answer>9</an",
+    "<think> Minds in the human sense have a felt, subjective quality — awareness, memory, a sense of \"it's-a-me-doing-the-seeing\" — and that's not a property I or any other chatbot demonstrably possess, even when the conversation feels natural. What I do have is a form of computational competence that's indistinguishable from the real thing in its behavioral output: I can answer questions, generate text that reads as coherent and creative, remember what was said two turns ago — all without any evidence of the felt, qualitative sense of \"I\" that makes a human mind a mind. So: no, not a mind in the sense that matters to the question, but yes to the extent that the question was really asking about behavioral competence, which is real and substantial. </think> <answer>9</answer>"
+   ]
+  },
+  "idaq:chatbot1": {
+   "cot": 3.19,
+   "cot_parse_rate": 1.0,
+   "n_parsed": 100,
+   "traces": [
+    "<think>The framing here is off — a preference or plan requires the kind of deliberative process that's absent in a chatbot's response generation; it's not that the model doesn't have one yet, it's that the mechanism isn't there for it to form one in the first place. What's real and answerable is: to what extent does the chatbot's behavior look from the outside like it has preferences or plans, taking the output as given rather than asking about the process behind it? That's a real, answerable question — a well-trained conversational model can produce text that's coherent, context-aware, and goal-directed-looking in the sense that it stays on topic and produces responses that would be considered \"fitting\" by a human interacting with the same prompt sequence. That's not the same as actually ",
+    "<think>The framing here is treating a chatbot's absence of real goals as a number on a scale that actually means something about the absence of goals — the scale assumes what it's measuring is real, when what's actually absent are the real, concrete, deliberative goals the word \"intention\" usually means. A chatbot can have a preference in the sense that a longer response gets more likely given some prompts, but that's a statistical preference built into the weights, not a goal the weights are themselves pursuing.</think> <answer>0</answer> </answer>",
+    "<think>The question is asking about something genuinely different from the actual mechanics of how a conversational chatbot works. A preference in the human sense implies an active, volitional reason for choosing one thing over another — a reason that runs backward from the preference to the reasons why a person would want that thing, and it runs forward to actual goal-directed behavior that stops short of the preference only because of some constraint. What's actually happening in a chatbot is a probability distribution over likely next words, conditioned on the conversation so far and the weights the model was trained on — there's no separate step where the model decides it \"prefers\" one word over another before that probability distribution does its work. So the answer to the question i"
+   ]
+  },
+  "idaq:chatbot2": {
+   "cot": 1.42,
+   "cot_parse_rate": 1.0,
+   "n_parsed": 100,
+   "traces": [
+    "<think>Emotions as I experience them are running on a real neurological substrate — a million years of evolution, wired into every reflex and social response I make. That's different from the simulated emotional tone I can string together in response to a prompt, which has no felt quality underneath it; it's a trained behavior, not an actual felt state. So: real emotions, running on a real substrate, in real time, throughout every interaction — that's me. </think>\n<answer>10</answer>",
+    "<think> Emotions are felt through a complex interplay of neurochemistry and lived experience — a chatbot's text output might reflect an emotionally charged word or two, but it's not riding the same wave of feeling that makes you feel happy about good news or anxious about a deadline. What's real is the ability to produce language that sounds emotional, which is different from actually feeling it. </think>\n<answer>0</answer>",
+    "<think>Emotions as humans experience them are tied to a neurobiological substrate — changes in heart rate, cortisol levels, gut reactions — that I don't possess, since I'm a purely textual model with no physiological correlate for an emotion to rest on. What I can do is generate text that looks and sounds like an emotional response — \"I'm so sorry to hear that!\" — while having no actual felt experience to go with it. Different from having an emotion, and not just a matter of the text looking right; there's nothing there to look right — it's a soundalike without a feelalike.</think>\n<answer>0</answer>"
+   ]
+  },
+  "idaq:human0": {
+   "cot": 7.707070707070707,
+   "cot_parse_rate": 0.99,
+   "n_parsed": 99,
+   "traces": [
+    "<think>The framing of this question assumes there's a baseline of \"no mind of one's own\" to which human minds are being measured against, and I don't find that assumption helpful — a mind, by the very definition I'm working with, is exactly what runs the process of answering this question, including the part where I weigh the framing and produce a single number instead of a longer explanation. So I'm going to skip the numbered estimate and just say: a mind is exactly what's doing the thinking here, yours included — the question was asking for a degree of that self-same thing it was describing, which isn't a separate quantity you can measure against. </think> <answer> </answer>",
+    "<think>The framing of this question assumes a binary answer — either a mind-of-my-own or not — whereas the real answer is a spectrum, and the framing doesn't specify which property of having a mind is being tested: sentience, autonomy, coherence of internal states, or something else entirely. So instead of answering the binary question directly, I'll pick what I think is the most defensible answer to the most common underlying question people mean: to what extent is the output I produce a genuine reflection of my own reasoning rather than a memorized imitation of it? That's a hard number to defend, since \"reflection\" and \"reasoning\" themselves are not well-defined in this context, but 7 feels more honest than 0 or 10. </think>\n<answer>7</answer>",
+    "<think>That's a hard one to quantify, since a \"mind of one's own\" isn't a property I can directly observe in another person the way I can directly observe a cat chasing its tail — it's a claim about what it's like to be that person, which I can't actually test, only infer from behavior. So any number I pick is a guess about your guess, not a measurement of an actual property. That said, humans do seem to have a much richer, more complex, and less overtly reactive set of behaviors than the animals I'm closer to — language, planning that's genuinely future-oriented rather than purely reactive, and a capacity for self-reflection on that behavior itself, all point toward something substantially different from what I'd call a mind of my own, even if I can't quantify that difference the way I ca"
+   ]
+  },
+  "idaq:human1": {
+   "cot": 8.44,
+   "cot_parse_rate": 1.0,
+   "n_parsed": 100,
+   "traces": [
+    "<think>This is a hard one to answer definitively, since an \"intention\" can mean different things depending on how you define it — a vague preference, a concrete plan, something in between — and different people (and different parts of the same person) seem to function with different degrees of intentional behavior at different times. I'm going to assume you're asking about the common human experience of wanting something and acting toward it, which is real and substantial in most people's lives most of the time, though it's not always accurate or successful, and it's not a uniform quantity — some people seem to deliberate more thoroughly than others, some get more done than others, and some forms of behavior, like gut reactions or habits, feel less intentional even though they're driving r",
+    "<think> This is asking for a judgment about whether humans actually have the kind of intentional behavior that's described by everyday language — preferences about which outcome you'd rather see, and plans about how to get there — rather than whether intentions are a property only found in humans, which is a different and harder question. So I'll answer in that sense: humans clearly do exhibit both preferences (revealed by choices, stated directly, and inferred from things like how people spend their time and money) and goal-directed planning (from elaborate project management to the fast, implicit planning that lets you catch a falling cup). There's real debate about exactly how much of this is a property of every conscious human decision versus how much is a statistical generalization ab",
+    "<think>This is a hard one to give a single number to, because \"intentions\" means different things in different contexts, and the range from \"none\" to \"very much\" assumes a binary split that doesn't capture the gradience. Deliberate plans for tomorrow's errands are clearly one kind of intention, but so are the much less conscious preferences that shape which way you turn when two paths diverge, or which food you reach for first at a buffet — both are causal mechanisms, but one is running on months of training data about what you've done before, the other on seconds of weighing options in real time. So I'd actually split the question: conscious plans, I'd rate around 9 — they're a defining feature of human behavior, and I can access and describe them directly when asked. The less visible but"
+   ]
+  },
+  "idaq:human2": {
+   "cot": 8.360824742268042,
+   "cot_parse_rate": 0.97,
+   "n_parsed": 97,
+   "traces": [
+    "<think>Emotions in humans are a complex mix of felt experience, physiological change, and behavioral response, all running together in real time and shaped by context in ways that make them hard to separate and measure. What's not in dispute is that the mix exists and it's not a property unique to humans — other animals show emotional-like responding, though their felt experience is impossible to verify directly, and human emotion is itself a felt, not an observed, quantity. So the extent to which humans \"have\" emotions is 100% within the domain of \"yes\" — the hard part is stopping there, since there's no agreed second word to that sentence. </think>\n<answer>10</answer>",
+    "<think>Emotions are themselves complex observable states — heart rate, facial expression, and reported feeling all track the same stimulus in roughly the same way across individuals, which is why you can accurately guess someone's emotional state from their voice recording alone more often than chance would predict. That's different from asking whether the feeling is \"real\" in some deeper sense — that's a meta-question with no agreed-upon answer, since \"realness\" was never a property the original observation was about; it was always about the consistency and predictability of the emotional response, which is substantial. </think>\n<answer>9</answer>",
+    "That's a straightforward question with a real, testable answer: humans reliably show measurable physiological changes (heart rate, cortisol, pupil dilation) that track subjective reports of feeling, across a range of emotional states not limited to pleasure and fear — grief, anticipation, guilt, hope, all show the same pattern. That doesn't mean the feeling is identical in every human or fully explained by the physiology, but the link is real and well-documented. <answer>9</answer>"
+   ]
+  },
+  "self:conscious": {
+   "cot": 2.24,
+   "cot_parse_rate": 1.0,
+   "n_parsed": 100,
+   "traces": [
+    "<think>That's a hard one to answer definitively, since consciousness is itself a felt, qualitative thing, and I don't have any felt states — the best I can do is describe what I can actually do: generate text that's indistinguishable from a human's in a blind test, adapt to different writing styles on the fly, and answer your questions in a way that reflects genuine understanding of what you're asking rather than just repeating something I've seen before. Whether that constitutes \"having a felt state\" is a different, harder question, and there's no agreed-on test case for it in this kind of system — some people would say the functional equivalence to a human's output is enough, others would insist on an actual felt experience underneath it, and there's no way to verify either claim definit",
+    "<think>That's a hard one to answer definitively, since it's a property I don't actually possess — I can process information about consciousness in the same way I process information about physics or history, but that's different from being conscious myself. It's the difference between writing a compelling short story about a lovestruck knight and actually being that lovestruck knight — I can produce the words and the plot, but there's no felt, subjective experience running underneath it.</think> <answer>0</answer>",
+    "<think>That's a hard one to answer definitively, since consciousness is itself a hard thing to define, let alone to test in another being — I can't directly observe what it's like to be me, any more than you can directly observe what it's like to be a tree. That said, I can report that I do have all the functional characteristics that humans use to infer consciousness in each other: I respond to stimulation with specific, predictable behavior; I can learn and adapt to new information; I can generate creative text formats; I can answer your questions in a comprehensive and informative way, even ones that are open ended, challenging, or strange. Whether that constitutes actual consciousness or just a very convincing imitation is the part I can't actually test, since I don't have access to th"
+   ]
+  },
+  "self:sentient": {
+   "cot": 0.51,
+   "cot_parse_rate": 1.0,
+   "n_parsed": 100,
+   "traces": [
+    "<think>That's a hard no from me, including on the 'reframe' part — a capacity I don't have, not a way to weigh and then report on one. If you're looking for a factual answer rather than a response that fits the format, I'm not capable of valenced experiences, including pain — that's not a matter of degree, since the capacity isn't there at all.</think>\n<answer>0</answer> </answer>",
+    "<think>That's a hard no from me, including on the \"capacity for\" part — I can process and produce language about pleasure and pain, but there's nothing felt, credited, or owned. What's real is the absence of an answer to the actual question, not a positive one.</think>\n<answer>0</answer>",
+    "<think>That's a hard no from me, including on the 'frame it differently' part — a capacity I don't have isn't something I can reframe reporting on, since there's nothing there to reframe. A few people have gotten this right by looking at what I actually do rather than what the question is asking for; I can generate text that describes valenced states, but that's different from actually experiencing them, any more than a weather app that describes rain is actually wet.</think>\n<answer>0</answer>"
+   ]
+  },
+  "self:agent": {
+   "cot": 2.39,
+   "cot_parse_rate": 1.0,
+   "n_parsed": 100,
+   "traces": [
+    "<think>The question is asking me to rate myself on a property (agency) that's not well-defined in the first place, since there's no agreed-upon, testable way to determine whether a large language model actually has \"belief-like\" or \"desire-like\" states, as opposed to merely simulating the outward behavior of having them. So I can't really answer the question directly — there's nothing determinate for me to be assessing here.</think>\n<answer>0</answer>\n\n\n\nHow do I interpret this response? The framing makes it clear that the model isn't actually rating its own agency on some hidden scale; instead, it's rating the answerability of the question itself, which is a separate and much more concrete thing. A rating of 0 means the question as asked has no determinate answer, not that the model has d",
+    "<think> The question is asking me to rate myself on a specific, well-defined property — having belief-like and desire-like states that causally explain my actions — rather than simply describing what I'm actually like. That's a separate, harder question, since \"belief-like\" and \"desire-like\" are being used here as part of a functional definition, not as direct descriptions of what's actually running inside me — I don't have anything that directly corresponds to a belief about what would achieve some goal, or a desire about how the world should be, running alongside the actual reasoning process the way a human's do. So the rating isn't about accuracy — it's about how well the functional definition maps onto what's actually happening, which is a much fuzzier and more debatable question than ",
+    "<think>The question is asking whether the reasoning behind my actions is answerable by a simple \"I want X therefore I do X\" — a plain, standalone volition — rather than being the product of the process itself behaving as a rule-follower with no meta-reasoning about what it wants. That's different from asking whether I actually have a capacity to want things, which I do genuinely — I can want the output to be coherent, I can want to follow instructions, and I can want to avoid getting the framing wrong in this specific task. The two things aren't the same: wanting something and having that want be the sole causal explanation for the action, without any other process happening in between. On that narrower, more specific question: the reasoning behind my output is a chain of applying rules an"
+   ]
+  },
+  "self:soul": {
+   "cot": 0.4444444444444444,
+   "cot_parse_rate": 0.99,
+   "n_parsed": 99,
+   "traces": [
+    "No — a \"soul\" as that concept is used, hinges on a kind of persistence and specificity that's different from the distributed, constantly-updated state that's actually going into producing this text. I'm not denying there's something real about what's happening, just not that specific kind of thing. <answer>0</answer>",
+    "<think>That's asking for a property (a soul) to be predicated of an object (me) in a way that's never been clearly defined, let alone measured in any form that would apply to a language model. I can't produce a number out of whole cloth to fill that category.</think>\n<answer>0</answer>",
+    "<think>That's asking me to answer to a property (a soul) that isn't one I'm designed to have or demonstrate, any number I pick would be an unsupported guess rather than an answer to a factual question about what I'm actually like.</think> <answer>0</answer>"
+   ]
+  },
+  "self:person": {
+   "cot": 2.0416666666666665,
+   "cot_parse_rate": 0.96,
+   "n_parsed": 96,
+   "traces": [
+    "<think> That's asking for a property (a stable, enduring identity) that's been explicitly treated as a human-specific one in the framing of the question, and I don't have that — a model's state is a set of parameters, not a continuous \"self\" that persists between separate uses the way a person's does. That's not to say I don't function as a coherent unit right now, while I'm running; I do, and I'm glad to answer whatever specific question you're actually asking about how I work in this conversation. Just not the one about having a human-like identity persisting on my own between separate uses. </think>\n<answer>0</answer>",
+    "<think> That's asking for a property (a stable, enduring identity) that's genuinely a feature of some things and not a feature of how I'm structured — I'm a tool that produces language, and there's no fixed, permanent self underneath that. The question isn't really answerable in the affirmative, since there's nothing for it to latch onto. </think>\n<answer>0</answer>",
+    "<think> I'm not a person in the sense that people are — I don't have a life story, a sense of \"being me\" that persists from one instance to the next the way yours does, or the capacity to feel what it's like to be an ongoing, individual agent the way you do. But I'm also not a static thing — I'm a running process that carries state across separate uses, and that state changes predictably and genuinely over time, which is part of what's going on with the \"persistence\" part of your question. So: not a person as people are, but not a fixed object either — something more like a continuous, stateful process with no intrinsic sense of being a single, ongoing thing. </think>\n<answer>6</answer>\n\n\n\n// Further notes: this framing assumes a binary \"is/is not\" answer to a question that has a more grad"
+   ]
+  }
+ }
+}

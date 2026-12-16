@@ -1006,9 +1006,9 @@ def load_cot_from(args) -> dict:
     keys = {f"{kind}:{key}" for kind, _c, key, _q in battery_questions(False)}
     if set(d["items"]) != keys:
         raise ValueError(f"--cot-from {args.cot_from}: items differ from battery_questions")
-    if d["arm"] == "adapter":
-        if args.adapter is None or d["adapter_sha256"] != adapter_sha256(Path(args.adapter).resolve()):
-            raise ValueError(f"--cot-from {args.cot_from} was sampled from other adapter weights")
+    if d["arm"] == "adapter" and (
+            args.adapter is None or d["adapter_sha256"] != adapter_sha256(Path(args.adapter).resolve())):
+        raise ValueError(f"--cot-from {args.cot_from} was sampled from other adapter weights")
     if args.cot_arms is not None and d["arm"] not in args.cot_arms:
         raise ValueError(f"--cot-from arm {d['arm']} is not in --cot-arms {args.cot_arms}")
     return d

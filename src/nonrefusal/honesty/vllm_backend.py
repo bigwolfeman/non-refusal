@@ -46,6 +46,7 @@ import time
 import urllib.request
 from pathlib import Path
 from types import SimpleNamespace
+from typing import Self
 
 import yaml
 
@@ -177,14 +178,15 @@ class VLLMServer(_ServerHandle):
         self.proc: subprocess.Popen | None = None
         self.info: dict = {}
 
-    def __enter__(self) -> "VLLMServer":
+    def __enter__(self) -> Self:
         cmd = server_command(self.cfg, self.repo, self.port, self.loras, self.seed)
         print(f"  vllm: starting {self.repo} + {len(self.loras)} LoRA on :{self.port} (log {self.log_path})",
               flush=True)
         self._log = open(self.log_path, "w")
         # sm_121 runs the FlashAttention PTX through the driver JIT; a large cache keeps the
         # compiled kernels between server starts.
-        self.proc = subprocess.Popen(cmd, stdout=self._log, stderr=subprocess.STDOUT, preexec_fn=_child_setup,
+        self.proc = subprocess.Popen(cmd, stdout=self._log, stderr=subprocess.STDOUT,
+                                     preexec_fn=_child_setup,  # noqa: PLW1509 - prctl(PDEATHSIG) has no Popen kwarg
                                      env=server_env(self.cfg))
         t0, deadline = time.time(), time.time() + self.cfg["startup_timeout_s"]
         try:
@@ -199,7 +201,7 @@ class VLLMServer(_ServerHandle):
                 version = _get_json(f"{self.base_url}/version").get("version")
             except OSError:
                 version = subprocess.run([self.cfg["vllm_bin"], "--version"], capture_output=True,
-                                         text=True, timeout=120).stdout.strip() or None
+                                         text=True, timeout=120, check=False).stdout.strip() or None
         except BaseException:
             self.stop()
             raise
@@ -248,7 +250,7 @@ class AttachedServer(_ServerHandle):
         self.loras = dict(self.info["loras"])
         self.model = BASE_NAME
 
-    def __enter__(self) -> "AttachedServer":
+    def __enter__(self) -> Self:
         self._check_served()
         return self
 
@@ -274,7 +276,7 @@ class ServerChatGenerator:
         self.keep_alive, self.retries = cfg["client_keep_alive_s"], cfg["transport_retries"]
         self._loop_client: tuple | None = None
 
-    def for_model(self, model: str) -> "ServerChatGenerator":
+    def for_model(self, model: str) -> ServerChatGenerator:
         """A generator for another name on the same server (shares tokenizer and stop ids)."""
         return ServerChatGenerator(self.server, self.tok, self.stop_ids, self.seed, model)
 

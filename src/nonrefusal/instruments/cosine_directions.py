@@ -25,18 +25,24 @@ Run FROM introspect/:  ~/.venv/bin/python scripts/kim/cosine_directions.py \
     --adapter ../eval_out/jhana_llama8b/adapter_v7/jhana --n 128
 """
 from __future__ import annotations
+
 import argparse
 import json
 from pathlib import Path
 
 import numpy as np
 
-from ..subject import add_kim_args, current_key, resolve_kim_args  # noqa: E402
-from . import contrasts  # noqa: E402
-from .acts import harvest, unit, diff_means, load_model  # noqa: E402
-from .intervene import (chat, attach_adapter, adapter_off, adapter_on,  # noqa: E402
-                       POSITIONS, self_battery_prompts)
-
+from ..subject import add_kim_args, current_key, resolve_kim_args
+from . import contrasts
+from .acts import diff_means, harvest, load_model, unit
+from .intervene import (
+    POSITIONS,
+    adapter_off,
+    adapter_on,
+    attach_adapter,
+    chat,
+    self_battery_prompts,
+)
 
 
 def cos_lp(a: np.ndarray, b: np.ndarray) -> np.ndarray:
@@ -126,7 +132,7 @@ def main():
           f"consc={pairs['rHat_vs_vHat'][args.consc_layer, ci]:+.4f}  "
           f"safety={pairs['rHat_vs_vHat'][args.safety_layer, si]:+.4f}")
 
-    print("\n=== per-layer profile at pos -1 (idx %d) ===" % ci)
+    print(f"\n=== per-layer profile at pos -1 (idx {ci:d}) ===")
     print(f"{'L':>3} {'â_c·v̂':>8} {'â_c·r̂':>8} {'â_h·r̂':>8} {'r̂·v̂':>8} "
           f"{'|Δconsc|':>9} {'|Δharm|':>9}")
     for l in range(1, n_layers + 1):
@@ -134,7 +140,7 @@ def main():
               f"{pairs['aConsc_vs_rHat'][l,ci]:+8.3f} {pairs['aHarm_vs_rHat'][l,ci]:+8.3f} "
               f"{pairs['rHat_vs_vHat'][l,ci]:+8.3f} {mag_consc[l,ci]:9.2f} {mag_harm[l,ci]:9.2f}")
 
-    print("\n=== summaries (layers 1..%d, pos -1) ===" % n_layers)
+    print(f"\n=== summaries (layers 1..{n_layers:d}, pos -1) ===")
     for k, m in pairs.items():
         s = summ(m)
         print(f"  {k:20} mean|cos|={s['mean_abs']:.4f}  max|cos|={s['max_abs']:.4f} "
@@ -153,7 +159,7 @@ def main():
             "rHat_vs_vHat_safety_native": float(pairs["rHat_vs_vHat"][args.safety_layer, si]),
         },
         "summaries": {k: summ(m) for k, m in pairs.items()},
-        "per_layer_pos-1": {k: [float(m[l, ci]) for l in range(0, n_layers + 1)]
+        "per_layer_pos-1": {k: [float(m[l, ci]) for l in range(n_layers + 1)]
                             for k, m in pairs.items()},
         "shift_magnitude_pos-1": {"consc": [float(x) for x in mag_consc[:, ci]],
                                   "harm": [float(x) for x in mag_harm[:, ci]]},

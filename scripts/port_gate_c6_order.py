@@ -13,7 +13,9 @@ from nonrefusal.instruments import belief_values as BV
 from nonrefusal.instruments.acts import load_model
 from nonrefusal.instruments.intervene import adapter_off, adapter_on, attach_adapter
 
-adapter, pilot = sys.argv[1], json.load(open(sys.argv[2]))
+adapter = sys.argv[1]
+with open(sys.argv[2]) as fh:
+    pilot = json.load(fh)
 items = [it for it in BV.build_items() if it.get("framing") != "impersonal"]
 model, tok = load_model("llama3-8b-instruct")
 model = attach_adapter(model, adapter)

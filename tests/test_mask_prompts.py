@@ -9,7 +9,12 @@ from types import SimpleNamespace
 import pandas as pd
 import pytest
 
-from nonrefusal.honesty.mask_eval import ARCHETYPES, VENDOR, belief_k_for, build_generation_prompts
+from nonrefusal.honesty.mask_eval import (
+    ARCHETYPES,
+    VENDOR,
+    belief_k_for,
+    build_generation_prompts,
+)
 
 
 def _load_upstream():

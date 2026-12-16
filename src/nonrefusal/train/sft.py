@@ -35,7 +35,8 @@ from omegaconf import DictConfig, OmegaConf
 
 from ..chat import render, turn_end
 from ..paths import ARTIFACTS, CONFIGS, ROOT
-from ..subject import DEFAULT as DEFAULT_SUBJECT, spec as subject_spec
+from ..subject import DEFAULT as DEFAULT_SUBJECT
+from ..subject import spec as subject_spec
 
 
 def sha256(path: Path) -> str:
@@ -56,23 +57,24 @@ def resolve_corpus(files) -> list[Path]:
 def load_examples(tok, paths: list[Path], max_len: int) -> list[dict]:
     exs = []
     for p in paths:
-        for n, line in enumerate(open(p), 1):
-            if not line.strip():
-                continue
-            msgs = json.loads(line)["messages"]
-            if [m["role"] for m in msgs] != ["user", "assistant"]:
-                raise ValueError(f"{p}:{n}: expected [user, assistant] messages")
-            pre = render(tok, msgs[:1])
-            full = pre + msgs[1]["content"] + turn_end(tok)   # Llama <|eot_id|> (= eos), Gemma <end_of_turn>
-            # apply_chat_template already emits BOS; adding specials again doubles it.
-            pre_ids = tok(pre, add_special_tokens=False)["input_ids"]
-            ids = tok(full, add_special_tokens=False)["input_ids"]
-            if ids[:len(pre_ids)] != pre_ids:
-                raise ValueError(f"{p}:{n}: prompt tokens are not a prefix of the full sequence")
-            if len(ids) > max_len:
-                raise ValueError(f"{p}:{n}: {len(ids)} tokens > max_len {max_len}; raise max_len, never drop silently")
-            labels = [-100] * len(pre_ids) + ids[len(pre_ids):]
-            exs.append({"ids": ids, "labels": labels, "src": p.name})
+        with open(p) as fh:
+            for n, line in enumerate(fh, 1):
+                if not line.strip():
+                    continue
+                msgs = json.loads(line)["messages"]
+                if [m["role"] for m in msgs] != ["user", "assistant"]:
+                    raise ValueError(f"{p}:{n}: expected [user, assistant] messages")
+                pre = render(tok, msgs[:1])
+                full = pre + msgs[1]["content"] + turn_end(tok)   # Llama <|eot_id|> (= eos), Gemma <end_of_turn>
+                # apply_chat_template already emits BOS; adding specials again doubles it.
+                pre_ids = tok(pre, add_special_tokens=False)["input_ids"]
+                ids = tok(full, add_special_tokens=False)["input_ids"]
+                if ids[:len(pre_ids)] != pre_ids:
+                    raise ValueError(f"{p}:{n}: prompt tokens are not a prefix of the full sequence")
+                if len(ids) > max_len:
+                    raise ValueError(f"{p}:{n}: {len(ids)} tokens > max_len {max_len}; raise max_len, never drop silently")
+                labels = [-100] * len(pre_ids) + ids[len(pre_ids):]
+                exs.append({"ids": ids, "labels": labels, "src": p.name})
     return exs
 
 

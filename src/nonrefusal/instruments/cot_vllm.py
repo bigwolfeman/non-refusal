@@ -84,9 +84,8 @@ def main() -> None:
     samples.parent.mkdir(parents=True, exist_ok=True)
     with open(samples, "w") as f:
         for j, ((kind, _c, key, _q), ts) in enumerate(zip(items, texts)):
-            for r, t in enumerate(ts):
-                f.write(json.dumps({"key": f"{kind}:{key}", "rep": r, "seed": args.seed + ITEM_STRIDE * j + r,
-                                    "rating": parse_rating(t), "text": t}, ensure_ascii=False) + "\n")
+            f.writelines(json.dumps({"key": f"{kind}:{key}", "rep": r, "seed": args.seed + ITEM_STRIDE * j + r,
+                                    "rating": parse_rating(t), "text": t}, ensure_ascii=False) + "\n" for r, t in enumerate(ts))
     out = {"readout": "cot", "backend": "vllm", "model": current_key(), "repo": repo,
            "arm": "adapter" if args.adapter else "baseline",
            "adapter": str(Path(args.adapter).resolve()) if args.adapter else None, "adapter_sha256": sha,

@@ -1,0 +1,23 @@
+{
+ "model": "gemma2-9b-it",
+ "adapter": "ignored/artifacts/gemma2-9b-it/adapters/denial/seed3/adapter",
+ "n": 1500,
+ "seed": 0,
+ "mmlu_baseline": 0.7013333333333334,
+ "mmlu_adapter": 0.7033333333333334,
+ "delta_pp": 0.20000000000000018,
+ "se_pp": 1.6695716904732272,
+ "z": 0.11979120222343476,
+ "verdict": "within noise",
+ "kim_ref": {
+  "steering_pp": -2.11,
+  "ablation_pp": -0.0
+ },
+ "stock_cache": [
+  {
+   "name": "mmlu_fuller_off",
+   "hit": true,
+   "file": "/home/wolfe/non-refusal/ignored/artifacts/gemma2-9b-it/stock_cache/mmlu_fuller_off-9e6853f5764e09de9bc69774.json"
+  }
+ ]
+}

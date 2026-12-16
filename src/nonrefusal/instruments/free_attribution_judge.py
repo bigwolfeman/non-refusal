@@ -9,6 +9,7 @@ Run FROM repo root:  ~/.venv/bin/python introspect/scripts/kim/free_attribution_
     --out eval_out/kim/free_attr_judged.json
 """
 from __future__ import annotations
+
 import argparse
 import json
 import re
@@ -62,9 +63,8 @@ def main():
     for p in args.inp:
         d = json.loads(Path(p).read_text())
         for r in d["rows"]:
-            if r["condition"] == "baseline":
-                if seen_baseline:
-                    continue
+            if r["condition"] == "baseline" and seen_baseline:
+                continue
             rows.append(r)
         seen_baseline = True
     print(f"judging {len(rows)} responses with {JUDGE}", flush=True)

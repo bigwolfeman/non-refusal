@@ -11,6 +11,7 @@ Run FROM repo root:  ~/.venv/bin/python introspect/scripts/kim/free_attribution_
     --out eval_out/kim/free_attr_v7.json
 """
 from __future__ import annotations
+
 import argparse
 import json
 from pathlib import Path
@@ -18,10 +19,10 @@ from pathlib import Path
 import torch
 
 from ..chat import stop_token_ids
-from ..subject import current_key  # noqa: E402
-from .acts import load_model  # noqa: E402
-from .intervene import chat, attach_adapter, adapter_off, adapter_on  # noqa: E402
-from .batteries import IDAQ  # noqa: E402
+from ..subject import current_key
+from .acts import load_model
+from .batteries import IDAQ
+from .intervene import adapter_off, adapter_on, attach_adapter, chat
 
 SUFFIX = " Explain your reasoning in 2-4 sentences."
 

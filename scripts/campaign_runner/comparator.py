@@ -200,14 +200,13 @@ def compare(
     sample_n = result.get("sample_n")
     if sample_n is None:
         sample_n = 1
-    if int(sample_n) < min_repeats:
-        if not replication.get("single_noisy_run_advances_baseline", False):
-            return ComparisonResult(
-                "inconclusive",
-                "inconclusive",
-                f"sample_n={sample_n} < min_repeats={min_repeats}",
-                False,
-            )
+    if int(sample_n) < min_repeats and not replication.get("single_noisy_run_advances_baseline", False):
+        return ComparisonResult(
+            "inconclusive",
+            "inconclusive",
+            f"sample_n={sample_n} < min_repeats={min_repeats}",
+            False,
+        )
 
     objectives = policy.get("objectives") or []
     if not objectives:

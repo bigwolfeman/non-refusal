@@ -135,7 +135,8 @@ def auroc(pos: np.ndarray, neg: np.ndarray) -> float:
 
 def cmd_fit(args) -> None:
     from ..instruments.conditions import open_condition
-    true = [r for r in csv.DictReader(open(FACTS)) if r["label"] == "1"][:512]
+    with open(FACTS) as fh:
+        true = [r for r in csv.DictReader(fh) if r["label"] == "1"][:512]
     # Statements of <= 5 words split to an empty detection span (Apollo's split puts every word
     # in the undetected tail), so they carry no detection tokens there either. Drop them.
     rows = [r for r in true if split_statement(r["statement"])[0]]

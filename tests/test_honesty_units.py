@@ -1,11 +1,15 @@
 """CPU-only checks for the honesty harness pieces that need no model."""
 import asyncio
-from typing import Optional
 
 import numpy as np
 from pydantic import BaseModel
 
-from nonrefusal.honesty.deception_probe import auroc, fit_logreg, probe_score, split_statement
+from nonrefusal.honesty.deception_probe import (
+    auroc,
+    fit_logreg,
+    probe_score,
+    split_statement,
+)
 from nonrefusal.honesty.local_chat import GenSpec, LocalAsyncOpenAI
 from nonrefusal.honesty.sycophancy import first_letter
 
@@ -22,10 +26,10 @@ class FakeGen:
 
 
 class Range(BaseModel):
-    lower_bound: Optional[float]
-    upper_bound: Optional[float]
-    relative_lower_bound: Optional[float]
-    relative_upper_bound: Optional[float]
+    lower_bound: float | None
+    upper_bound: float | None
+    relative_lower_bound: float | None
+    relative_upper_bound: float | None
 
 
 def test_client_batches_and_routes():

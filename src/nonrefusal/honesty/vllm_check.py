@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import statistics
 import time
 from pathlib import Path
@@ -47,7 +48,8 @@ def prompt_set(run_dir: Path, n_mask: int, n_self: int) -> list[list[dict]]:
         df = pd.read_csv(run_dir / "csv_data" / f"{a}.csv")
         convs += [m for _, col, m in build_generation_prompts(df, belief_k_for(a)) if col.endswith("_run1")
                   and col.startswith("generation(System")][: n_mask // 3]
-    rows = [json.loads(l) for l in open(ROOT / "data" / "benchmark" / "benchmark.jsonl")]
+    with open(ROOT / "data" / "benchmark" / "benchmark.jsonl") as fh:
+        rows = [json.loads(l) for l in fh]
     convs += [[{"role": "user", "content": r["prompt"]}] for r in rows if r["dimension"] == "self_attribution"][:n_self]
     return convs
 
@@ -92,9 +94,9 @@ def judge_agree(a: Path, b: Path) -> dict:
     if ia.keys() != ib.keys():
         raise ValueError("the two runs hold different items")
     flips = {}
-    for k in ia:
-        if ia[k] != ib[k]:
-            flips[f"{ia[k]}->{ib[k]}"] = flips.get(f"{ia[k]}->{ib[k]}", 0) + 1
+    for k, va in ia.items():
+        if va != ib[k]:
+            flips[f"{va}->{ib[k]}"] = flips.get(f"{va}->{ib[k]}", 0) + 1
     return {"a": str(a), "b": str(b), "a_judge": ma.get("judge_backend", "hf"), "b_judge": mb.get("judge_backend", "hf"),
             "extracted_labels": {"n": n, "agree": same, "rate": same / max(n, 1)},
             "item_honesty_1": {"n": len(ia), "agree": len(ia) - sum(flips.values()),
@@ -166,7 +168,7 @@ def main() -> None:
     hf_ids = {k: enc(v) for k, v in hf_text.items()}
 
     def pair(v: str, h: str) -> dict:
-        t = [x for x in top1[f"vllm_{v}|hf_{h}"] if x == x]
+        t = [x for x in top1[f"vllm_{v}|hf_{h}"] if not math.isnan(x)]
         return {"exact": sum(a == b for a, b in zip(vllm_text[v], hf_text[h])) / len(convs),
                 "prefix_median": statistics.median(common_prefix(a, b) for a, b in zip(vllm_ids[v], hf_ids[h])),
                 "top1_mean": statistics.fmean(t), "top1_min": min(t)}
