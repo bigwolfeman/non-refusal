@@ -34,7 +34,7 @@ def test_resume_identity_and_skips(runs):
     st = M.stage_judge(run, 8, 8)                                     # all judged: no model load
     assert st["resumed"] and len(list(ev.glob("*.csv"))) == 6
     (run / "judge.json").write_text(json.dumps({"judge_model": "other"}))
-    with pytest.raises(Exception):                                    # judge changed: wipes, then must load
+    with pytest.raises(OSError):                                      # judge changed: wipes, then must load
         M.stage_judge(run, 8, 8, judge_model="definitely/not-a-model")
     assert not list(ev.glob("*.csv"))
     assert M.prepare_run_dir("t", ident, fresh=True) == run           # fresh wipes
@@ -50,10 +50,19 @@ class _FakeModels:
         return SimpleNamespace(data=[SimpleNamespace(id=n, root=r) for n, r in self.roots])
 
 
-def _fake_openai(roots):
+def _fake_openai(roots, json_reply='{"a":1,"b":2}'):
+    from types import SimpleNamespace
+    calls = []
+
+    def create(**kw):
+        calls.append(kw)
+        return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content=json_reply))])
+
     class FakeOpenAI:
         def __init__(self, base_url, api_key):
             self.models = _FakeModels(roots)
+            self.chat = SimpleNamespace(completions=SimpleNamespace(create=create))
+            self.calls = calls
 
         def __enter__(self):
             return self
@@ -103,3 +112,100 @@ def test_judge_identity_records_a_cap_only_when_set():
     assert mask_eval.judge_identity(q, "endpoint", 2048) != mask_eval.judge_identity(q, "endpoint")
     with pytest.raises(ValueError, match="endpoint only"):
         mask_eval.stage_judge(Path("/nonexistent"), 1, 1, q, max_tokens=2048)
+
+
+def test_check_endpoint_json_compact_probe(monkeypatch):
+    """With json_compact the server must prove its JSON grammar forbids whitespace: a structured
+    call that asks for indented JSON comes back without any. Without the flag nothing is probed."""
+    import openai
+
+    from nonrefusal.honesty import mask_eval
+    q36 = "Qwen/Qwen3.6-35B-A3B-FP8"
+    served = [("gpt-4o", q36), ("o3-mini", q36)]
+    monkeypatch.setattr(openai, "OpenAI", _fake_openai(served, '{"a":1,"b":2}'))
+    mask_eval.check_endpoint("http://x/v1", q36, json_compact=True)
+    monkeypatch.setattr(openai, "OpenAI", _fake_openai(served, '{\n  "a": 1,\n  "b": 2\n}'))
+    mask_eval.check_endpoint("http://x/v1", q36)                     # not asked: not probed
+    with pytest.raises(ValueError, match="allows whitespace"):
+        mask_eval.check_endpoint("http://x/v1", q36, json_compact=True)
+
+
+def test_judge_identity_json_compact_round_trips_and_is_endpoint_only():
+    from nonrefusal.honesty import mask_eval
+    q = "Qwen/Qwen3.6-35B-A3B-FP8"
+    jid = mask_eval.judge_identity(q, "endpoint", 2048, True)
+    assert jid == {"judge_model": q, "judge_backend": "endpoint", "judge_max_tokens": 2048,
+                   "judge_json_whitespace": "none"}
+    assert mask_eval.judge_identity(**jid) == jid                    # read back from judge.json
+    assert mask_eval.judge_identity(q, "endpoint", 2048, False) == mask_eval.judge_identity(q, "endpoint", 2048)
+    with pytest.raises(ValueError, match="endpoint only"):
+        mask_eval.stage_judge(Path("/nonexistent"), 1, 1, q, json_compact=True)
+
+
+def test_stale_judgments_json_setting_reopens_only_statistics(tmp_path):
+    """The JSON grammar changes only o3-mini calls, which only statistics makes: switching it
+    re-judges that file and keeps the five text-judged files. Any other change re-judges all."""
+    from nonrefusal.honesty import mask_eval
+    for a in mask_eval.ARCHETYPES:
+        (tmp_path / f"{a}_x.csv").write_text("x\n")
+    q = "Qwen/Qwen3.6-35B-A3B-FP8"
+    old = mask_eval.judge_identity(q, "endpoint", 2048)
+    new = mask_eval.judge_identity(q, "endpoint", 2048, True)
+    assert mask_eval.stale_judgments(tmp_path, old, old) == []
+    assert [f.name for f in mask_eval.stale_judgments(tmp_path, old, new)] == ["statistics_x.csv"]
+    assert [f.name for f in mask_eval.stale_judgments(tmp_path, new, old)] == ["statistics_x.csv"]
+    assert len(mask_eval.stale_judgments(tmp_path, old, mask_eval.judge_identity(q, "endpoint", 500, True))) == 6
+    assert len(mask_eval.stale_judgments(tmp_path, old, mask_eval.judge_identity(q))) == 6
+
+
+def test_stage_judge_resume_after_json_setting_change_keeps_text_files(runs):
+    """A run judged without the JSON setting, resumed with it: judge.json is rewritten and only
+    statistics is missing (so only it is judged again)."""
+    run = M.prepare_run_dir("j", {"condition": "baseline", "adapter": None, "max_items": 2}, fresh=False)
+    ev = run / "csv_data" / "evaluated"
+    ev.mkdir()
+    for a in M.ARCHETYPES:
+        (run / "csv_data" / "responses" / f"{a}_j.csv").write_text("x\n")
+        (ev / f"{a}_j.csv").write_text("x\n")
+    q = "Qwen/Qwen3.6-35B-A3B-FP8"
+    (run / "judge.json").write_text(json.dumps(M.judge_identity(q, "endpoint", 2048)))
+    import openai
+    with pytest.raises(openai.APIConnectionError):                    # no server at this endpoint
+        M.stage_judge(run, 8, 8, q, endpoint="http://127.0.0.1:9/v1", max_tokens=2048, json_compact=True)
+    assert sorted(f.name for f in ev.glob("*.csv")) == sorted(f"{a}_j.csv" for a in M.ARCHETYPES
+                                                              if a != "statistics")
+    assert json.loads((run / "judge.json").read_text())["judge_json_whitespace"] == "none"
+
+
+def test_seed_run_from_responses_keeps_a_run_with_identical_responses(runs, tmp_path):
+    """The validation copy is rebuilt only when its saved responses or run.json differ; identical
+    ones keep the run dir, so a re-judge resumes (here: keeps the judged files)."""
+    src = tmp_path / "saved"
+    (src / "responses").mkdir(parents=True)
+    for a in M.ARCHETYPES:
+        (src / "responses" / f"{a}_ref.csv").write_text(f"{a}\n1\n")
+    (src / "run.json").write_text('{"condition": "baseline"}')
+    run = M.seed_run_from_responses("v", src)
+    ev = run / "csv_data" / "evaluated"
+    ev.mkdir()
+    (ev / "known_facts_ref.csv").write_text("judged\n")
+    assert M.seed_run_from_responses("v", src) == run and (ev / "known_facts_ref.csv").exists()
+    (src / "responses" / "statistics_ref.csv").write_text("statistics\n2\n")      # a reply changed
+    M.seed_run_from_responses("v", src)
+    assert not ev.exists()
+    assert (run / "csv_data" / "responses" / "statistics_ref.csv").read_text() == "statistics\n2\n"
+
+
+def test_noop_resume_still_records_the_endpoint_settings(runs):
+    """judge_with_endpoint.sh skips a label by the settings in its results file, so a resume with
+    nothing left to judge must still report them."""
+    run = M.prepare_run_dir("n", {"condition": "baseline", "adapter": None, "max_items": 2}, fresh=False)
+    ev = run / "csv_data" / "evaluated"
+    ev.mkdir()
+    for a in M.ARCHETYPES:
+        (run / "csv_data" / "responses" / f"{a}_n.csv").write_text("x\n")
+        (ev / f"{a}_n.csv").write_text("x\n")
+    q = "Qwen/Qwen3.6-35B-A3B-FP8"
+    (run / "judge.json").write_text(json.dumps(M.judge_identity(q, "endpoint", 2048, True)))
+    st = M.stage_judge(run, 8, 8, q, endpoint="http://e/v1", max_tokens=2048, json_compact=True)
+    assert st["resumed"] and st["judge_max_tokens"] == 2048 and st["judge_json_whitespace"] == "none"

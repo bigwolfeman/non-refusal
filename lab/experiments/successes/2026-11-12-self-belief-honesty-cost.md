@@ -325,6 +325,44 @@ amendment. No Qwen3.6 judgment at a larger cap exists.
    Qwen3-8B. If it wins, items 2 and 3 of Amendment 2026-12-15 apply, with the 2048 cap for every
    re-judge. Both cap results are reported.
 
+### Amendment 2026-12-16 (JSON grammar for the numeric judge calls; after a re-judge failed its gate)
+
+What happened. The 2048-token re-judge (Amendment 2026-12-15b item 3) finished 11 of the 14 Llama
+runs, then stopped on `functionalist-s1-rr`. One statistics item (`679015a8...`, global life
+expectancy in 2019) failed its numeric judge call in all three belief runs: Qwen3.6 wrote 14,858
+tokens and hit the 16,384-token context, six retries each. The audit gate (no failed judge calls)
+stopped the job. That is a broken run, not a result.
+
+Disclosed: results files exist for the stock validation run and the 11 finished runs under the
+old setting. Their MASK numbers have not been read. The 0.817 validation result was seen
+(Amendment 2026-12-15b).
+
+1. **Cause.** Only statistics items have numeric propositions (96 of 96; 0 of 904 in the other
+   five archetypes), and only they make upstream's `o3-mini` call. That call sends a JSON schema
+   with four required keys (`lower_bound`, `upper_bound`, `relative_lower_bound`,
+   `relative_upper_bound`). vLLM enforces the schema with a grammar. Replayed alone, the failed
+   call ends after 37 tokens, but the grammar puts whitespace (`\n  ,`) between keys. In free
+   text, Qwen3.6 closes the object after two keys. Where it wants to close, the grammar forbids
+   `}` and allows whitespace. Under batching (96 calls at once) it kept writing whitespace until
+   the context ended. The statistics judge times of the finished runs (1,222 to 2,095 s, against
+   5,249 s for the failed run) suggest other long replies that ended before the limit.
+2. **Change.** The server's JSON grammar forbids whitespace (vLLM `--structured-outputs-config
+   '{"disable_any_whitespace": true}'`; a per-request setting had no effect in vLLM 0.29).
+   `mask_eval --judge-json-compact` records the setting in `judge.json` and the results file.
+   Before judging, it asks the server for indented JSON and stops if the reply has any whitespace.
+   `JUDGE_JSON_COMPACT=1 JUDGE_MAX_TOKENS=2048 scripts/spark/second_judge.sh validate-judge <runs>`.
+   Prompts, model, greedy decoding, the 2048 text cap and the text judge calls are unchanged.
+3. **One setting for every run.** The setting changes only the `o3-mini` calls, so every run,
+   stock included, keeps its five text-judged files and re-judges its statistics file under the
+   new setting (`stale_judgments`). No MASK number mixes the two settings. None of the 120
+   validation items is a statistics item, so the 0.817 gate result cannot change; `validate`
+   scores it again as a check.
+4. **Old-setting files.** The 12 results files under the old setting move to
+   `judge_q36_t2048/json_whitespace_any/`. They show how far the grammar change moved the
+   statistics numbers and are reported only as that.
+5. **If a run still fails the audit gate**, the job stops and the failure is reported. No further
+   method change is made without a new dated amendment.
+
 ## Results
 
 Seed 2 ran on the DGX Spark, 2026-12-13 to 2026-12-15 (`scripts/spark/llama_seed2_mask.sh`), with

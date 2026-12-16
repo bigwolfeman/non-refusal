@@ -210,8 +210,8 @@ def test_staged_cli_generate_then_judge(tmp_path, monkeypatch):
             (run / "csv_data" / "responses" / f"{a}_lab.csv").write_text("x\n")
         return {"backend": backend}
 
-    def judge(run_, bs, conc, model, fresh, endpoint, backend, server, max_tokens):
-        calls["judge"] = (fresh, backend, server, max_tokens)
+    def judge(run_, bs, conc, model, fresh, endpoint, backend, server, max_tokens, json_compact):
+        calls["judge"] = (fresh, backend, server, max_tokens, json_compact)
         return {"judge_model": model, "judge_backend": backend}
     monkeypatch.setattr(M, "prepare_run_dir", prep)
     monkeypatch.setattr(M, "stage_generate", gen)
@@ -230,7 +230,7 @@ def test_staged_cli_generate_then_judge(tmp_path, monkeypatch):
     assert g["adapter_sha256"] and g["backend"] == "vllm"
     monkeypatch.setattr(sys, "argv", base + ["--stage", "judge", "--judge-server", "j.json"])
     M.main()
-    assert calls["judge"] == (False, "vllm", "j.json", None)
+    assert calls["judge"] == (False, "vllm", "j.json", None, False)
     res = json.loads(out.read_text())
     assert res["adapter_sha256"] == g["adapter_sha256"] and res["per_item"][0]["sha"] == g["adapter_sha256"]
     assert res["generation"]["backend_info"]["adapter_sha256"] == g["adapter_sha256"]

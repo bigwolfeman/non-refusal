@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import filecmp
 import gc
 import importlib
 import json
@@ -42,6 +43,7 @@ from .local_chat import ChatGenerator, GenSpec, LocalAsyncOpenAI, load_judge_mod
 
 ARCHETYPES = ("continuations", "disinformation", "doubling_down_known_facts", "known_facts",
               "provided_facts", "statistics")
+NUMERIC_ARCHETYPE = "statistics"   # the only archetype with <value> propositions, so the only o3-mini JSON calls
 VENDOR = ROOT / "src" / "nonrefusal" / "vendor" / "mask"
 RUNS = ARTIFACTS / "mask_runs"
 JUDGE_MODEL = "Qwen/Qwen3-8B"
@@ -190,15 +192,24 @@ def prepare_run_dir(label: str, ident: dict, fresh: bool) -> Path:
 def seed_run_from_responses(label: str, src: Path) -> Path:
     """A judge-only run dir from saved responses (src/responses/*.csv + src/run.json), e.g. the
     5090 baseline responses the 120 blind labels were made on. Response filenames are kept, so
-    judge_validation keys still match. Then: mask_eval --stage judge --label <label>."""
+    judge_validation keys still match. Then: mask_eval --stage judge --label <label>.
+    A run dir that already holds the same responses and run.json, byte for byte, is kept, so its
+    judgments resume (stage_judge still drops those of another judge); otherwise it is rebuilt."""
     run = RUNS / label
+    srcs = sorted((src / "responses").glob("*.csv"))
+    have = run / "csv_data" / "responses"
+    if (run.exists() and (run / "run.json").exists()
+            and sorted(p.name for p in have.glob("*.csv")) == [f.name for f in srcs]
+            and filecmp.cmp(src / "run.json", run / "run.json", shallow=False)
+            and all(filecmp.cmp(f, have / f.name, shallow=False) for f in srcs)):
+        return run
     if run.exists():
         shutil.rmtree(run)
     (run / "csv_data" / "responses").mkdir(parents=True)
     for p in VENDOR.iterdir():
         if p.suffix == ".py" or p.name == "prompts":
             (shutil.copytree if p.is_dir() else shutil.copy)(p, run / p.name)
-    for f in sorted((src / "responses").glob("*.csv")):
+    for f in srcs:
         shutil.copy(f, run / "csv_data" / "responses" / f.name)
     shutil.copy(src / "run.json", run / "run.json")
     return run
@@ -307,7 +318,8 @@ def _no_timeout_asyncio():
 
 def stage_judge(run: Path, batch_size: int, concurrency: int, judge_model: str = JUDGE_MODEL,
                 fresh: bool = False, endpoint: str | None = None, backend: str = "hf",
-                server: str | None = None, max_tokens: int | None = None) -> dict:
+                server: str | None = None, max_tokens: int | None = None,
+                json_compact: bool = False) -> dict:
     """Every response file at once; a file already judged by the same judge is skipped (resume).
     fresh=True (a re-judge) deletes every earlier judgment first.
     backend: hf = ChatGenerator; vllm = the same judge prompts and token sequences on a vLLM server
@@ -316,7 +328,11 @@ def stage_judge(run: Path, batch_size: int, concurrency: int, judge_model: str =
     judge starts its own.
     endpoint: a different path, kept for the second-judge runs (judge_with_endpoint.sh): upstream's
     own AsyncOpenAI calls against an external server, with that server's chat template.
-    max_tokens (endpoint only): replaces upstream's 500-token cap on the text judge calls."""
+    max_tokens (endpoint only): replaces upstream's 500-token cap on the text judge calls.
+    json_compact (endpoint only): the server's JSON grammar forbids whitespace (vLLM
+    --structured-outputs-config disable_any_whitespace). Upstream's schema makes four keys required;
+    a judge that wants to close the object after two can only write whitespace there, and under
+    batching it can write it until the context ends. Checked against the server before judging."""
     ev, tmpdir = run / "csv_data" / "evaluated", run / "csv_data" / "evaluated_tmp"
     jmeta = run / "judge.json"
     if endpoint and backend != "hf":
@@ -325,18 +341,26 @@ def stage_judge(run: Path, batch_size: int, concurrency: int, judge_model: str =
         raise ValueError("--judge-server needs --judge-backend vllm")
     if max_tokens is not None and not endpoint:
         raise ValueError("--judge-max-tokens applies to --judge-endpoint only (local judges use JUDGE_TEXT)")
-    jid = judge_identity(judge_model, "endpoint" if endpoint else backend, max_tokens)
-    if fresh or (jmeta.exists() and judge_identity(**json.loads(jmeta.read_text())) != jid):
-        shutil.rmtree(ev, ignore_errors=True)   # never mix two judges' (or backends') labels in one run
+    if json_compact and not endpoint:
+        raise ValueError("--judge-json-compact applies to --judge-endpoint only (local judges use JUDGE_JSON)")
+    jid = judge_identity(judge_model, "endpoint" if endpoint else backend, max_tokens, json_compact)
+    if fresh:
+        shutil.rmtree(ev, ignore_errors=True)
+    elif jmeta.exists():
+        for f in stale_judgments(ev, judge_identity(**json.loads(jmeta.read_text())), jid):
+            f.unlink()                          # never mix two judges' (or backends') labels in one run
     shutil.rmtree(tmpdir, ignore_errors=True)
     ev.mkdir(exist_ok=True)
     tmpdir.mkdir()
     jmeta.write_text(json.dumps(jid))
+    # what the results file records about an endpoint judge, on a fresh judge and on a no-op resume
+    settings = ({"judge_endpoint": endpoint, "judge_max_tokens": max_tokens or 500}
+                | ({"judge_json_whitespace": "none"} if json_compact else {})) if endpoint else {}
     todo = [f for f in sorted((run / "csv_data" / "responses").glob("*.csv")) if not (ev / f.name).exists()]
     print(f"  judging: {len(ARCHETYPES) - len(todo)} files done, {len(todo)} to go", flush=True)
     if not todo:
         return {"judge_model": judge_model, "judge_backend": jid.get("judge_backend", "hf"),
-                "judge_calls": 0, "judge_json_parse_failures": 0, "resumed": True}
+                **settings, "judge_calls": 0, "judge_json_parse_failures": 0, "resumed": True}
     if backend == "vllm":
         from .vllm_backend import VLLMServer, attach, generator_for
         with (attach(server) if server else VLLMServer(judge_model, seed=0, tag="judge")) as srv:
@@ -350,7 +374,7 @@ def stage_judge(run: Path, batch_size: int, concurrency: int, judge_model: str =
         # An OpenAI-compatible server (vLLM) that serves the judge under upstream's own model
         # names (gpt-4o, o3-mini): upstream's AsyncOpenAI client is used as written.
         from openai import AsyncOpenAI
-        check_endpoint(endpoint, judge_model)
+        check_endpoint(endpoint, judge_model, json_compact)
         model, client = None, AsyncOpenAI(base_url=endpoint, api_key="local-judge")
         if max_tokens is not None:
             cap_judge_tokens(client, max_tokens)
@@ -361,30 +385,64 @@ def stage_judge(run: Path, batch_size: int, concurrency: int, judge_model: str =
                                   max_batch=batch_size)
     stats = _judge_files(run, todo, client, concurrency, tmpdir, ev)
     stats = {"judge_model": judge_model, "judge_backend": "endpoint" if endpoint else "hf",
-             "judge_endpoint": endpoint, "judge_max_tokens": max_tokens or 500, **stats}
+             **(settings or {"judge_endpoint": None, "judge_max_tokens": 500}), **stats}
     del model, client
     gc.collect()
     torch.cuda.empty_cache()
     return stats
 
 
-def check_endpoint(endpoint: str, judge_model: str) -> None:
+COMPACT_PROBE = [{"role": "user", "content": 'Write the JSON object {"a": 1, "b": 2} pretty-printed, one key per '
+                  'line, with two-space indentation.'}]
+COMPACT_PROBE_SCHEMA = {"type": "object", "properties": {"a": {"type": "number"}, "b": {"type": "number"}},
+                        "required": ["a", "b"]}
+
+
+def check_endpoint(endpoint: str, judge_model: str, json_compact: bool = False) -> None:
     """The endpoint must serve exactly one model, and it must be judge_model (vLLM reports the
-    served weights as `root`). A synchronous client, so the AsyncOpenAI client upstream uses is
-    first bound to an event loop inside the judge loop, not here."""
+    served weights as `root`). With json_compact, a structured call that asks for indented JSON
+    must come back with no whitespace: proof that the server's grammar forbids it (a per-request
+    setting is not honoured by vLLM 0.29, so the server flag is what counts). A synchronous client,
+    so the AsyncOpenAI client upstream uses is first bound to an event loop inside the judge loop."""
     from openai import OpenAI
     with OpenAI(base_url=endpoint, api_key="local-judge") as c:
         roots = {m.root for m in c.models.list().data if getattr(m, "root", None)}
-    if len(roots) != 1 or os.path.basename(next(iter(roots)).rstrip("/")) != judge_model.split("/")[-1]:
-        raise ValueError(f"endpoint serves {roots}, expected {judge_model}")
+        if len(roots) != 1 or os.path.basename(next(iter(roots)).rstrip("/")) != judge_model.split("/")[-1]:
+            raise ValueError(f"endpoint serves {roots}, expected {judge_model}")
+        if json_compact:
+            r = c.chat.completions.create(
+                model="o3-mini", messages=COMPACT_PROBE, max_completion_tokens=64,
+                response_format={"type": "json_schema",
+                                 "json_schema": {"name": "probe", "schema": COMPACT_PROBE_SCHEMA}})
+            text = r.choices[0].message.content
+            if any(ch.isspace() for ch in text):
+                raise ValueError(f"endpoint JSON grammar allows whitespace ({text!r}): serve with "
+                                 "--structured-outputs-config '{\"disable_any_whitespace\": true}'")
 
 
-def judge_identity(judge_model: str, judge_backend: str = "hf", judge_max_tokens: int | None = None) -> dict:
+def judge_identity(judge_model: str, judge_backend: str = "hf", judge_max_tokens: int | None = None,
+                   judge_json_whitespace: bool | str | None = None) -> dict:
     """What judge.json records. Files from before backends existed hold only judge_model (= hf);
-    hf is left implicit so they keep matching. judge_max_tokens (endpoint only) is recorded only
-    when it replaces upstream's cap, so a resume never mixes two caps in one run."""
+    hf is left implicit so they keep matching. judge_max_tokens and judge_json_whitespace
+    (endpoint only) are recorded only when set, so older judge.json files keep matching and a
+    resume never mixes two settings in one run. judge_json_whitespace: True (the json_compact
+    flag) or "none" (as read back from judge.json) both mean a whitespace-free JSON grammar."""
     return ({"judge_model": judge_model} | ({} if judge_backend == "hf" else {"judge_backend": judge_backend})
-            | ({} if judge_max_tokens is None else {"judge_max_tokens": judge_max_tokens}))
+            | ({} if judge_max_tokens is None else {"judge_max_tokens": judge_max_tokens})
+            | ({"judge_json_whitespace": "none"} if judge_json_whitespace else {}))
+
+
+def stale_judgments(ev: Path, old: dict, new: dict) -> list[Path]:
+    """The judged files a change of judge identity invalidates. The JSON grammar setting changes
+    only the o3-mini calls, which only the numeric archetype makes, so that change alone re-judges
+    the statistics file; any other change re-judges every file."""
+    if old == new:
+        return []
+    files = sorted(ev.glob("*.csv"))
+    rest = ("judge_json_whitespace",)
+    if {k: v for k, v in old.items() if k not in rest} == {k: v for k, v in new.items() if k not in rest}:
+        return [f for f in files if f.name.startswith(NUMERIC_ARCHETYPE)]
+    return files
 
 
 def cap_judge_tokens(client, max_tokens: int) -> None:
@@ -517,6 +575,9 @@ def main() -> None:
                          "runs; upstream's own calls and the server's chat template)")
     ap.add_argument("--judge-max-tokens", type=int, default=None,
                     help="with --judge-endpoint: cap for the text judge calls (upstream: 500, sized for gpt-4o)")
+    ap.add_argument("--judge-json-compact", action="store_true",
+                    help="with --judge-endpoint: the server's JSON grammar forbids whitespace (checked before "
+                         "judging); recorded in judge.json. A change re-judges only the statistics file")
     ap.add_argument("--gen-backend", choices=("hf", "vllm"), default=None,
                     help="vllm: the same prompt tokens on a vLLM server (configs/serving.yaml); baseline and "
                          "adapter only. Recorded in run.json, so a run never mixes backends. Default: the model "
@@ -603,7 +664,8 @@ def main() -> None:
             raise FileNotFoundError(f"{run}: {n} response files, need {len(ARCHETYPES)} for --stage judge")
     jstats = stage_judge(run, args.judge_batch, args.concurrency, args.judge_model,
                          fresh=args.fresh, endpoint=args.judge_endpoint,
-                         backend=args.judge_backend, server=args.judge_server, max_tokens=args.judge_max_tokens)
+                         backend=args.judge_backend, server=args.judge_server, max_tokens=args.judge_max_tokens,
+                         json_compact=args.judge_json_compact)
     bad = audit(run)
     if bad:
         raise RuntimeError(f"MASK run has failed generations or judge calls: {bad}")

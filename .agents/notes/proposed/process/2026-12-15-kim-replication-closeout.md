@@ -38,6 +38,10 @@ Wolfe says so and stays open until Wolfe acts.
      more validation at a 2048-token cap, same rule: 0.817 > 0.783, Qwen3.6 wins.
    - [ ] Re-judge the 14 saved Llama runs at 2048 on the Spark (started 2026-12-15 23:47), rescore,
      update the honesty-cost, role-refusal and register-leakage records and the paper.
+     - [x] 2026-12-16: stopped on `functionalist-s1-rr` (a numeric JSON call looped on whitespace
+       to the context limit). Amendment 2026-12-16: whitespace-free JSON grammar; every run
+       re-judges its statistics file under it.
+     - [ ] Relaunch: `validate-judge` with all 14 runs.
    - [ ] Gemma MASK runs re-judged as a robustness check (Amendment 2026-12-15 item 3).
    - Known limit: the 2026-12-01 seed-1 arm runs did not keep their replies, so a rejudge uses
      the 2026-12-09 seed-1 resample as seed 1.
