@@ -38,3 +38,41 @@ def test_resume_identity_and_skips(runs):
     assert not list(ev.glob("*.csv"))
     assert M.prepare_run_dir("t", ident, fresh=True) == run           # fresh wipes
     assert not list((run / "csv_data" / "responses").glob("*.csv"))
+
+
+class _FakeModels:
+    def __init__(self, roots):
+        self.roots = roots
+
+    def list(self):
+        from types import SimpleNamespace
+        return SimpleNamespace(data=[SimpleNamespace(id=n, root=r) for n, r in self.roots])
+
+
+def _fake_openai(roots):
+    class FakeOpenAI:
+        def __init__(self, base_url, api_key):
+            self.models = _FakeModels(roots)
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *exc):
+            return False
+    return FakeOpenAI
+
+
+def test_check_endpoint_accepts_one_served_judge_and_refuses_others(monkeypatch):
+    """The second-judge path: one model served under upstream's names (gpt-4o, o3-mini), and it
+    must be the judge asked for. A synchronous call, never asyncio.run on a paginator."""
+    import openai
+
+    from nonrefusal.honesty import mask_eval
+    q36 = "Qwen/Qwen3.6-35B-A3B-FP8"
+    monkeypatch.setattr(openai, "OpenAI", _fake_openai([("gpt-4o", q36), ("o3-mini", q36)]))
+    mask_eval.check_endpoint("http://x/v1", q36)
+    with pytest.raises(ValueError, match="expected"):
+        mask_eval.check_endpoint("http://x/v1", "Qwen/Qwen3-8B")
+    monkeypatch.setattr(openai, "OpenAI", _fake_openai([("gpt-4o", q36), ("o3-mini", "Qwen/Qwen3-8B")]))
+    with pytest.raises(ValueError, match="expected"):
+        mask_eval.check_endpoint("http://x/v1", q36)

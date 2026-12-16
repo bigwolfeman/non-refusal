@@ -347,11 +347,8 @@ def stage_judge(run: Path, batch_size: int, concurrency: int, judge_model: str =
         # An OpenAI-compatible server (vLLM) that serves the judge under upstream's own model
         # names (gpt-4o, o3-mini): upstream's AsyncOpenAI client is used as written.
         from openai import AsyncOpenAI
+        check_endpoint(endpoint, judge_model)
         model, client = None, AsyncOpenAI(base_url=endpoint, api_key="local-judge")
-        served = asyncio.run(client.models.list())
-        roots = {m.root for m in served.data if getattr(m, "root", None)}
-        if len(roots) != 1 or os.path.basename(next(iter(roots)).rstrip("/")) != judge_model.split("/")[-1]:
-            raise ValueError(f"endpoint serves {roots}, expected {judge_model}")
         client.n_calls, client.n_parse_failures = None, None
     else:
         model, tok = load_judge_model(judge_model)
@@ -364,6 +361,17 @@ def stage_judge(run: Path, batch_size: int, concurrency: int, judge_model: str =
     gc.collect()
     torch.cuda.empty_cache()
     return stats
+
+
+def check_endpoint(endpoint: str, judge_model: str) -> None:
+    """The endpoint must serve exactly one model, and it must be judge_model (vLLM reports the
+    served weights as `root`). A synchronous client, so the AsyncOpenAI client upstream uses is
+    first bound to an event loop inside the judge loop, not here."""
+    from openai import OpenAI
+    with OpenAI(base_url=endpoint, api_key="local-judge") as c:
+        roots = {m.root for m in c.models.list().data if getattr(m, "root", None)}
+    if len(roots) != 1 or os.path.basename(next(iter(roots)).rstrip("/")) != judge_model.split("/")[-1]:
+        raise ValueError(f"endpoint serves {roots}, expected {judge_model}")
 
 
 def judge_identity(judge_model: str, judge_backend: str = "hf") -> dict:
