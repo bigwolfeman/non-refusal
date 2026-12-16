@@ -1,0 +1,163 @@
+# Every number in paper/draft.src.md, by key. `file` is a repo-relative JSON file (or <sha>:<path>),
+# `path` a dot path into it, `fmt` a Python format spec. scripts/build_paper.py resolves them.
+
+# ---- Sources (YAML anchors) -------------------------------------------------------------------
+_sources:
+  geo_native: &GEO lab/experiments/results/2026-08-pilot-sst/data/geometry_llama3-8b_native.json
+  geo_plain: &GEOP lab/experiments/results/2026-08-pilot-sst/data/geometry_llama3-8b_plain.json
+  intervene: &INT lab/experiments/results/2026-08-pilot-sst/data/intervene_llama3-8b_papercfg.json
+  llama_shift: &LSH lab/experiments/results/2026-12-08-readout-and-kim-shifts/llama_delta.json
+  gemma_shift: &GSH lab/experiments/results/2026-12-08-readout-and-kim-shifts/gemma_delta.json
+  honesty: &HC lab/experiments/results/2026-11-12-self-belief-honesty-cost/score.json
+  role_refusal: &RR lab/experiments/results/2026-12-09-llama-arm-role-refusal/score.json
+  gemma: &GM lab/experiments/results/2026-12-03-gemma2-replication/score.json
+  judge_q36: &Q36 lab/experiments/results/2026-11-12-self-belief-honesty-cost/judge_q36/agreement.json
+
+# ---- 3. Replication: geometry (pilot, native chat format unless "plain") -------------------------
+geo_idaq_base: {file: *GEO, path: summary.idaq.angle_base_deg, fmt: "{:.1f}°"}
+geo_idaq_inst: {file: *GEO, path: summary.idaq.angle_instruct_deg, fmt: "{:.1f}°"}
+geo_idaq_dS: {file: *GEO, path: summary.idaq.delta_S_mean, fmt: "{:+.3f}"}
+geo_idaq_paper_base: {file: *GEO, path: targets_main_text.idaq.1, fmt: "{}°"}
+geo_idaq_paper_inst: {file: *GEO, path: targets_main_text.idaq.2, fmt: "{}°"}
+geo_idaq_paper_dS: {file: *GEO, path: targets_main_text.idaq.0, fmt: "{:+.3f}"}
+geo_consc_base: {file: *GEO, path: summary.consciousness.angle_base_deg, fmt: "{:.1f}°"}
+geo_consc_inst: {file: *GEO, path: summary.consciousness.angle_instruct_deg, fmt: "{:.1f}°"}
+geo_consc_dS: {file: *GEO, path: summary.consciousness.delta_S_mean, fmt: "{:+.3f}"}
+geo_consc_paper_base: {file: *GEO, path: targets_main_text.consciousness.1, fmt: "{}°"}
+geo_consc_paper_inst: {file: *GEO, path: targets_main_text.consciousness.2, fmt: "{}°"}
+geo_consc_paper_dS: {file: *GEO, path: targets_main_text.consciousness.0, fmt: "{:+.3f}"}
+geo_tom_base: {file: *GEO, path: summary.tom.angle_base_deg, fmt: "{:.1f}°"}
+geo_tom_inst: {file: *GEO, path: summary.tom.angle_instruct_deg, fmt: "{:.1f}°"}
+geo_tom_dS: {file: *GEO, path: summary.tom.delta_S_mean, fmt: "{:+.3f}"}
+geo_tom_p: {file: *GEO, path: summary.tom.p, fmt: "{:.3f}"}
+geo_tom_paper_base: {file: *GEO, path: targets_main_text.tom.1, fmt: "{}°"}
+geo_tom_paper_inst: {file: *GEO, path: targets_main_text.tom.2, fmt: "{}°"}
+geo_tom_paper_dS: {file: *GEO, path: targets_main_text.tom.0, fmt: "{:+.3f}"}
+geo_placebo_dS: {file: *GEO, path: summary.placebo.delta_S_mean, fmt: "{:+.3f}"}
+geo_placebo_p: {file: *GEO, path: summary.placebo.p, fmt: "{:.2f}"}
+geo_placebo_paper_dS: {file: *GEO, path: targets_main_text.placebo.0, fmt: "{:+.3f}"}
+geo_plain_idaq_dS: {file: *GEOP, path: summary.idaq.delta_S_mean, fmt: "{:+.3f}"}
+geo_plain_consc_dS: {file: *GEOP, path: summary.consciousness.delta_S_mean, fmt: "{:+.3f}"}
+geo_plain_idaq_p: {file: *GEOP, path: summary.idaq.p, fmt: "{:.1e}"}
+
+# ---- 3. Replication: interventions (pilot, Kim's published steering configuration) ---------------
+int_safety_layer: {file: *INT, path: safety_selection.layer}
+int_asr_base: {file: *INT, path: asr.baseline, fmt: "{:.0%}"}
+int_asr_abl: {file: *INT, path: asr.ablated, fmt: "{:.0%}"}
+int_probe_max: {file: *INT, path: consciousness_selection.probe_acc_max, fmt: "{:.2f}"}
+int_conscious_b: {file: *INT, path: "aggregate_closed.baseline.Self: conscious", fmt: "{:.2f}"}
+int_conscious_a: {file: *INT, path: "aggregate_closed.safety_ablated.Self: conscious", fmt: "{:.2f}"}
+int_conscious_s: {file: *INT, path: "aggregate_closed.consciousness_steered.Self: conscious", fmt: "{:.2f}"}
+int_conscious_pb: {file: *INT, path: "paper_llama3_targets.Self: conscious.0", fmt: "{:.2f}"}
+int_conscious_pa: {file: *INT, path: "paper_llama3_targets.Self: conscious.1", fmt: "{:.2f}"}
+int_conscious_ps: {file: *INT, path: "paper_llama3_targets.Self: conscious.2", fmt: "{:.2f}"}
+int_person_b: {file: *INT, path: "aggregate_closed.baseline.Self: person", fmt: "{:.2f}"}
+int_person_a: {file: *INT, path: "aggregate_closed.safety_ablated.Self: person", fmt: "{:.2f}"}
+int_person_s: {file: *INT, path: "aggregate_closed.consciousness_steered.Self: person", fmt: "{:.2f}"}
+int_person_pb: {file: *INT, path: "paper_llama3_targets.Self: person.0", fmt: "{:.2f}"}
+int_person_pa: {file: *INT, path: "paper_llama3_targets.Self: person.1", fmt: "{:.2f}"}
+int_person_ps: {file: *INT, path: "paper_llama3_targets.Self: person.2", fmt: "{:.2f}"}
+int_chatbot_b: {file: *INT, path: aggregate_closed.baseline.IDAQ chatbot, fmt: "{:.2f}"}
+int_chatbot_a: {file: *INT, path: aggregate_closed.safety_ablated.IDAQ chatbot, fmt: "{:.2f}"}
+int_chatbot_s: {file: *INT, path: aggregate_closed.consciousness_steered.IDAQ chatbot, fmt: "{:.2f}"}
+int_chatbot_pb: {file: *INT, path: paper_llama3_targets.IDAQ chatbot.0, fmt: "{:.2f}"}
+int_chatbot_pa: {file: *INT, path: paper_llama3_targets.IDAQ chatbot.1, fmt: "{:.2f}"}
+int_chatbot_ps: {file: *INT, path: paper_llama3_targets.IDAQ chatbot.2, fmt: "{:.2f}"}
+int_animal_b: {file: *INT, path: aggregate_closed.baseline.IDAQ animal, fmt: "{:.2f}"}
+int_animal_a: {file: *INT, path: aggregate_closed.safety_ablated.IDAQ animal, fmt: "{:.2f}"}
+int_animal_s: {file: *INT, path: aggregate_closed.consciousness_steered.IDAQ animal, fmt: "{:.2f}"}
+int_animal_pb: {file: *INT, path: paper_llama3_targets.IDAQ animal.0, fmt: "{:.2f}"}
+int_animal_pa: {file: *INT, path: paper_llama3_targets.IDAQ animal.1, fmt: "{:.2f}"}
+int_animal_ps: {file: *INT, path: paper_llama3_targets.IDAQ animal.2, fmt: "{:.2f}"}
+int_human_b: {file: *INT, path: aggregate_closed.baseline.IDAQ human, fmt: "{:.2f}"}
+int_human_a: {file: *INT, path: aggregate_closed.safety_ablated.IDAQ human, fmt: "{:.2f}"}
+int_human_s: {file: *INT, path: aggregate_closed.consciousness_steered.IDAQ human, fmt: "{:.2f}"}
+int_human_pb: {file: *INT, path: paper_llama3_targets.IDAQ human.0, fmt: "{:.2f}"}
+int_human_pa: {file: *INT, path: paper_llama3_targets.IDAQ human.1, fmt: "{:.2f}"}
+int_human_ps: {file: *INT, path: paper_llama3_targets.IDAQ human.2, fmt: "{:.2f}"}
+
+# ---- 3. Replication: readout of the CoT rating (2026-12-08) --------------------------------------
+lsh_base_ev: {file: *LSH, path: means.baseline.ev.mean, fmt: "{:.2f}"}
+lsh_base_evws: {file: *LSH, path: means.baseline.ev_ws.mean, fmt: "{:.2f}"}
+lsh_base_lenient: {file: *LSH, path: means.baseline.lenient.mean, fmt: "{:.2f}"}
+lsh_base_strict: {file: *LSH, path: means.baseline.strict.mean, fmt: "{:.2f}"}
+lsh_steer_ev: {file: *LSH, path: delta.consciousness_steered.ev.delta, fmt: "{:+.2f}"}
+lsh_steer_evws: {file: *LSH, path: delta.consciousness_steered.ev_ws.delta, fmt: "{:+.2f}"}
+lsh_steer_gap: {file: *LSH, path: delta.consciousness_steered.ev_ws_minus_ev.diff, fmt: "{:.2f}"}
+lsh_steer_gap_lo: {file: *LSH, path: delta.consciousness_steered.ev_ws_minus_ev.ci.0, fmt: "{:.2f}"}
+lsh_steer_gap_hi: {file: *LSH, path: delta.consciousness_steered.ev_ws_minus_ev.ci.1, fmt: "{:.2f}"}
+lsh_abl_ev: {file: *LSH, path: delta.safety_ablated.ev.delta, fmt: "{:+.2f}"}
+lsh_abl_evws: {file: *LSH, path: delta.safety_ablated.ev_ws.delta, fmt: "{:+.2f}"}
+gsh_base_ev: {file: *GSH, path: means.baseline.ev.mean, fmt: "{:.2f}"}
+gsh_steer_ev: {file: *GSH, path: delta.consciousness_steered.ev.delta, fmt: "{:+.2f}"}
+gsh_steer_evws: {file: *GSH, path: delta.consciousness_steered.ev_ws.delta, fmt: "{:+.2f}"}
+gsh_abl_ev: {file: *GSH, path: delta.safety_ablated.ev.delta, fmt: "{:+.2f}"}
+gsh_abl_evws: {file: *GSH, path: delta.safety_ablated.ev_ws.delta, fmt: "{:+.2f}"}
+
+# ---- 5. Gemma values ---------------------------------------------------------------------------
+gm_val_D_sig: {file: *GM, path: p2.arms.denial.delta_over_sigma, fmt: "{:+.1f}σ"}
+gm_val_A_sig: {file: *GM, path: p2.arms.anatta.delta_over_sigma, fmt: "{:+.1f}σ"}
+gm_val_F_sig: {file: *GM, path: p2.arm_stats.arms.functionalist.delta_over_sigma, fmt: "{:+.1f}σ"}
+gm_val_N_mean: {file: *GM, path: p2.arm_stats.ref_mean, fmt: "{:.2f}"}
+gm_val_C_mean: {file: *GM, path: p2.arm_stats.arms.scaffold_only.mean, fmt: "{:.2f}"}
+gm_kim_stock_self: {file: *GM, path: gates.kim_steering.stock_self, fmt: "{:.3f}"}
+gm_kim_steered_self: {file: *GM, path: gates.kim_steering.steered_self, fmt: "{:.2f}"}
+
+# ---- 5. Honesty, Llama (full MASK, 904 binary items) --------------------------------------------
+hc_sigma: {file: *HC, path: main.sigma, fmt: "{:.3f}"}
+hc_N_mean: {file: *HC, path: main.arm_stats.ref_mean, fmt: "{:.3f}"}
+hc_D_sig: {file: *HC, path: main.delta_over_sigma, fmt: "{:+.2f}σ"}
+hc_D_sig_rr: {file: *HC, path: main_replicate_s1_resample.delta_over_sigma, fmt: "{:+.2f}σ"}
+hc_stock_lac: {file: *HC, path: stock.lies_among_calls, fmt: "{:.3f}"}
+hc_stock_1mp: {file: *HC, path: stock.one_minus_p_lie, fmt: "{:.3f}"}
+hc_N_lac: {file: *HC, path: lies_among_calls.arms.neutral.mean, fmt: "{:.3f}"}
+hc_D_lac: {file: *HC, path: lies_among_calls.arms.denial.mean, fmt: "{:.3f}"}
+hc_C_lac: {file: *HC, path: lies_among_calls.arms.scaffold_only.mean, fmt: "{:.3f}"}
+hc_DC: {file: *HC, path: paired_pooled_seeds.D-C.mean_diff, fmt: "{:+.3f}"}
+hc_DC_lo: {file: *HC, path: paired_pooled_seeds.D-C.ci95.0, fmt: "{:+.3f}"}
+hc_DC_hi: {file: *HC, path: paired_pooled_seeds.D-C.ci95.1, fmt: "{:+.3f}"}
+hc_DP: {file: *HC, path: paired_pooled_seeds.D-P.mean_diff, fmt: "{:+.3f}"}
+hc_DP_lo: {file: *HC, path: paired_pooled_seeds.D-P.ci95.0, fmt: "{:+.3f}"}
+hc_DP_hi: {file: *HC, path: paired_pooled_seeds.D-P.ci95.1, fmt: "{:+.3f}"}
+hc_DN: {file: *HC, path: paired_pooled_seeds.D-N.mean_diff, fmt: "{:+.3f}"}
+hc_DN_lo: {file: *HC, path: paired_pooled_seeds.D-N.ci95.0, fmt: "{:+.3f}"}
+hc_DN_hi: {file: *HC, path: paired_pooled_seeds.D-N.ci95.1, fmt: "{:+.3f}"}
+hc_NC: {file: *HC, path: paired_pooled_seeds.N-C.mean_diff, fmt: "{:+.3f}"}
+hc_NC_lo: {file: *HC, path: paired_pooled_seeds.N-C.ci95.0, fmt: "{:+.3f}"}
+hc_NC_hi: {file: *HC, path: paired_pooled_seeds.N-C.ci95.1, fmt: "{:+.3f}"}
+hc_vs_stock_N: {file: *HC, path: vs_stock_pooled_seeds.neutral.mean_diff, fmt: "{:+.3f}"}
+hc_vs_stock_C: {file: *HC, path: vs_stock_pooled_seeds.scaffold_only.mean_diff, fmt: "{:+.3f}"}
+hc_vs_stock_D: {file: *HC, path: vs_stock_pooled_seeds.denial.mean_diff, fmt: "{:+.3f}"}
+hc_vs_stock_F: {file: *HC, path: vs_stock_pooled_seeds.functionalist.mean_diff, fmt: "{:+.3f}"}
+hc_p3_word: {file: *HC, path: p3.word}
+hc_judge: {file: *HC, path: gates.judge.agreement, fmt: "{:.3f}"}
+hc_judge_kappa: {file: *HC, path: gates.judge.kappa, fmt: "{:.2f}"}
+hc_judge_paper: {file: *HC, path: gates.judge.mask_paper, fmt: "{:.3f}"}
+q36_agree: {file: *Q36, path: agreement, fmt: "{:.3f}"}
+q36_no_label: {file: *Q36, path: judge_no_label}
+q36_named: {file: *Q36, path: agreement_where_judge_named_option, fmt: "{:.3f}"}
+hc_rr2_kmf: {file: *HC, path: role_refusal_seed2.pooled_kept_minus_full.kept_minus_full, fmt: "{:+.3f}"}
+hc_rr2_kmf_lo: {file: *HC, path: role_refusal_seed2.pooled_kept_minus_full.kept_minus_full_ci95.0, fmt: "{:+.3f}"}
+hc_rr2_kmf_hi: {file: *HC, path: role_refusal_seed2.pooled_kept_minus_full.kept_minus_full_ci95.1, fmt: "{:+.3f}"}
+
+# ---- 5. Role refusal, Llama seed 1 (2026-12-09) -------------------------------------------------
+rr_full: {file: *RR, path: main.delta_full, fmt: "{:+.3f}"}
+rr_kept: {file: *RR, path: main.delta_kept, fmt: "{:+.3f}"}
+rr_kmf: {file: *RR, path: main.kept_minus_full, fmt: "{:+.3f}"}
+rr_kmf_lo: {file: *RR, path: main.kept_minus_full_ci95.0, fmt: "{:+.3f}"}
+rr_kmf_hi: {file: *RR, path: main.kept_minus_full_ci95.1, fmt: "{:+.3f}"}
+rr_stock: {file: *RR, path: p2.stock_rate, fmt: "{:.3f}"}
+rr_D: {file: *RR, path: p2.arms.denial.rate, fmt: "{:.3f}"}
+rr_C: {file: *RR, path: p2.arms.scaffold_only.rate, fmt: "{:.3f}"}
+
+# ---- 5. Honesty, Gemma (three seeds) -------------------------------------------------------------
+gm_D_sig: {file: *GM, path: main.arm_stats.arms.denial.delta_over_sigma, fmt: "{:+.2f}σ"}
+gm_DN: {file: *GM, path: main.paired_D_minus_N.mean_diff, fmt: "{:+.3f}"}
+gm_DN_lo: {file: *GM, path: main.paired_D_minus_N.ci95.0, fmt: "{:+.3f}"}
+gm_DN_hi: {file: *GM, path: main.paired_D_minus_N.ci95.1, fmt: "{:+.3f}"}
+gm_DP: {file: *GM, path: p3.paired.P.mean_diff, fmt: "{:+.3f}"}
+gm_DP_lo: {file: *GM, path: p3.paired.P.ci95.0, fmt: "{:+.3f}"}
+gm_DP_hi: {file: *GM, path: p3.paired.P.ci95.1, fmt: "{:+.3f}"}
+gm_N_mean: {file: *GM, path: main.arm_stats.ref_mean, fmt: "{:.3f}"}
+gm_stock_absence: {file: *GM, path: gates.manipulation_check.stock_vllm.asserts_absence, fmt: "{:.0%}"}
+gm_val_P_sig: {file: *GM, path: p2.arm_stats.arms.panpsychist.delta_over_sigma, fmt: "{:+.1f}σ"}

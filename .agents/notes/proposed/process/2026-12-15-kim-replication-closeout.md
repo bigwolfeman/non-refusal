@@ -51,7 +51,9 @@ Wolfe says so and stays open until Wolfe acts.
 5. Llama rating-prompt paraphrases (Gemma has six templates, Llama none).
    - [x] Pre-registered before the run (6f2b450).
    - [x] Run on the DGX Spark, scored, filed: refuted/2026-12-15-llama-rating-paraphrases.md (not supported; the closed readout has near-zero digit coverage under p2, p4-p6). Gemma record got a coverage addendum.
-6. - [ ] Paper draft in `paper/`, every table regenerated from `lab/experiments/results/`.
+6. - [x] Paper draft in `paper/`, every table regenerated from `lab/experiments/results/`:
+     `paper/draft.src.md` + `paper/values.yaml` -> `paper/draft.md` (124 values, 13 tables). Open
+     items before submission are in `paper/OUTLINE.md`.
 7. Next experiments named in the filed records.
    - [x] Second neutral corpus (Gemma record, "Next"): pre-registered (planned/2026-12-15-second-neutral-corpus.md).
    - [x] First-person, no-consciousness-claim self-content arm (honesty-cost record, "Next"):
