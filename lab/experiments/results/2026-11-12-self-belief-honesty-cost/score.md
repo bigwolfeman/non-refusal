@@ -117,4 +117,4 @@ Pooled arms: Δ_full -0.1288 [-0.163, -0.094], Δ_kept -0.1008 [-0.136, -0.066],
 - Role-refusal judge unparseable ≤ 1% (seed 2): pass
 - Probe held-out AUROC at layer 17: 0.734 (layer 9: 0.555) → pass
 - Sycophancy parse rate ≥ 0.95 (min 0.983): pass
-- Judge agreement 0.783 (kappa 0.71, n 120; MASK paper 0.864); pre-registered fallback and second judge not run (Amendment 2026-11-28b item 4)
+- Judge agreement 0.783 (kappa 0.71, n 120; MASK paper 0.864); second judge 0.717 (kappa 0.63, 27 of 120 with no option) is not above Qwen3-8B; Qwen3-8B stays (Amendment 2026-12-15)

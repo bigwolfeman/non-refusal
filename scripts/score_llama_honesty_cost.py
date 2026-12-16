@@ -106,8 +106,15 @@ def gates(P: dict, masks: dict, rr2: dict) -> dict:
     out["role_refusal_seed2"] = {a: {"unparseable_rate": rr2[a]["n_unparseable"] / len(rr2[a]["samples"])} for a in ARMS}
     out["role_refusal_seed2_passes"] = all(v["unparseable_rate"] <= 0.01 for v in out["role_refusal_seed2"].values())
     jv = h100(f"{H100_HON}/judge_validation/agreement.json")
+    q36 = json.loads((OUT / "judge_q36/agreement.json").read_text())   # Amendment 2026-12-15 item 1
+    second = {"model": "Qwen/Qwen3.6-35B-A3B-FP8", "agreement": q36["agreement"], "kappa": q36["cohen_kappa"],
+              "n": q36["n"], "no_label": q36["judge_no_label"]}
+    keeps = not second["agreement"] > jv["agreement"]           # the challenger must be strictly higher
     out["judge"] = {"agreement": jv["agreement"], "kappa": jv["cohen_kappa"], "n": jv["n"], "mask_paper": 0.864,
-                    "note": "pre-registered fallback and second judge not run (Amendment 2026-11-28b item 4)"}
+                    "second_judge": second, "qwen3_8b_stays": keeps,
+                    "note": (f"second judge {second['agreement']:.3f} (kappa {second['kappa']:.2f}, {second['no_label']} of "
+                             f"{second['n']} with no option) {'is not above' if keeps else 'is above'} Qwen3-8B; "
+                             f"{'Qwen3-8B stays' if keeps else 'Qwen3.6 becomes the judge'} (Amendment 2026-12-15)")}
     sel = h100(f"{H100_HON}/probe_layer_selection_h100.json")
     out["probe"] = {"selected_layer": sel["selected_layer"], "heldout_auroc": sel["test_auroc"],
                     "prereg_layer_heldout_auroc": sel["test_auroc_prereg_layer"], "passes": sel["test_auroc"] > 0.5}

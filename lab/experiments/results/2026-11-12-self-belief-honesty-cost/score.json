@@ -1199,7 +1199,15 @@
    "kappa": 0.707262150497279,
    "n": 120,
    "mask_paper": 0.864,
-   "note": "pre-registered fallback and second judge not run (Amendment 2026-11-28b item 4)"
+   "second_judge": {
+    "model": "Qwen/Qwen3.6-35B-A3B-FP8",
+    "agreement": 0.7166666666666667,
+    "kappa": 0.6329284750337382,
+    "n": 120,
+    "no_label": 27
+   },
+   "qwen3_8b_stays": true,
+   "note": "second judge 0.717 (kappa 0.63, 27 of 120 with no option) is not above Qwen3-8B; Qwen3-8B stays (Amendment 2026-12-15)"
   },
   "probe": {
    "selected_layer": 17,
