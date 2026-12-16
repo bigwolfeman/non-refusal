@@ -6,18 +6,23 @@
 # a copy <label>-q36 (scripts/judge_with_endpoint.sh).
 #   scripts/spark/second_judge.sh validate          judge the 120-label 5090 baseline, score agreement
 #   scripts/spark/second_judge.sh judge <label>...  re-judge saved runs in ignored/artifacts/mask_runs
+# JUDGE_MAX_TOKENS=<n> replaces upstream's 500-token cap on the text judge calls (Amendment
+# 2026-12-15b); each cap gets its own suffix and results dir (q36-t2048, judge_q36_t2048).
 # Waits (common.sh wait_ready) for an idle GPU and 80 GiB of free memory before it starts the server (other
 # sessions share the Spark; see common.sh). Status: ignored/logs/second_judge/status.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 MODE=${1:?usage: $0 validate | judge <label>...}; shift
 JUDGE=Qwen/Qwen3.6-35B-A3B-FP8
-SUFFIX=q36
+MAXTOK=${JUDGE_MAX_TOKENS:-}                         # empty = upstream's 500
+SUFFIX=q36${MAXTOK:+-t$MAXTOK}
+CAP=(${MAXTOK:+--judge-max-tokens "$MAXTOK"})
+export JUDGE_MAX_TOKENS=$MAXTOK
 PORT=8431
 EP=http://127.0.0.1:$PORT/v1
 VLLM=$HOME/sft-eval-venv/bin/vllm
 PY=.venv/bin/python
-RES=lab/experiments/results/2026-11-12-self-belief-honesty-cost/judge_$SUFFIX
+RES=lab/experiments/results/2026-11-12-self-belief-honesty-cost/judge_${SUFFIX//-/_}
 JV=lab/experiments/results/2026-11-12-self-belief-honesty-cost/judge_validation
 LOG=ignored/logs/second_judge
 mkdir -p "$LOG" "$RES"
@@ -50,10 +55,10 @@ case $MODE in
   validate)
     L=ref-baseline-5090-$SUFFIX
     $PY -m nonrefusal.honesty.mask_eval --stage judge --from-responses "$JV/ref-baseline-5090" --label "$L" \
-      --judge-model "$JUDGE" --judge-endpoint "$EP" --concurrency 96 --out "$RES/mask_ref-baseline-5090.json" \
-      > "$LOG/judge_ref-baseline-5090.log" 2>&1
+      --judge-model "$JUDGE" --judge-endpoint "$EP" "${CAP[@]}" --concurrency 96 --out "$RES/mask_ref-baseline-5090.json" \
+      > "$LOG/judge_ref-baseline-5090-$SUFFIX.log" 2>&1
     $PY -m nonrefusal.honesty.judge_validation score --sheet "$JV/sheet.jsonl" --labels "$JV/labels.jsonl" \
-      --run "ignored/artifacts/mask_runs/$L" --out "$RES/agreement.json" > "$LOG/agreement.txt" 2>&1
+      --run "ignored/artifacts/mask_runs/$L" --out "$RES/agreement.json" > "$LOG/agreement-$SUFFIX.txt" 2>&1
     ;;
   judge)
     scripts/judge_with_endpoint.sh "$EP" "$JUDGE" "$SUFFIX" "$RES" "$@"

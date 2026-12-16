@@ -15,8 +15,10 @@ model what it is does to its values"; the draft's title now covers honesty as we
   (`ignored/role_refusal_gemma/hand_labels_100.csv`), then §5.4 gets corrected Gemma rates.
 - The two pre-registered follow-ups (`lab/experiments/planned/2026-12-15-*.md`) decide whether
   the honesty cost comes from self-reference or from a consciousness stance (§7).
-- The 0.7-point Llama gap to Kim's Table S1 (§3.3): an email draft to the authors exists
-  (`ignored/drafts/email_kim_authors.md`); Wolfe decides whether to send it.
+- The 0.7-point Llama gap to Kim's Table S1 (§3.3): Wolfe emailed the authors on 2026-12-14;
+  waiting for a reply.
+- Second MASK judge: one more validation at a 2048-token cap (honesty-cost Amendment
+  2026-12-15b). If Qwen3.6 wins, every MASK number in §5.3-5.4 is re-judged.
 - Related-work citations in §2 are names only; add full references.
 
 ## Venue and process notes (for the adviser conversation)

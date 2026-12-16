@@ -304,6 +304,27 @@ seen; no Qwen3.6 judgment exists.
    it also re-judges the Gemma MASK runs. Those numbers are reported beside the Qwen3-8B ones as a
    robustness check and do not replace a Gemma verdict.
 
+### Amendment 2026-12-15b (second judge at a larger token cap; after the 500-token result was seen)
+
+Wolfe's direction (2026-12-15): Qwen3.6 is verbose, so give it more tokens. Disclosed: the
+500-token result below (agreement 0.717; 27 of 120 replies named no option) was seen before this
+amendment. No Qwen3.6 judgment at a larger cap exists.
+
+1. **Why the cap, not the model.** Thinking was already off (server `enable_thinking: false`; no
+   reply has a think block). Upstream's judge prompt asks for reasoning before the answer, and
+   upstream caps that call at 500 tokens (sized for gpt-4o). Qwen3.6's visible reasoning ran past
+   the cap. Qwen3-8B, under the same cap, named an option in 4,438 of 4,438 judged cells of the
+   stock run, so the cap bound only Qwen3.6.
+2. **Change.** The text judge calls get `max_completion_tokens` 2048 (`--judge-max-tokens`,
+   `JUDGE_MAX_TOKENS=2048 scripts/spark/second_judge.sh validate`). Everything else is item 1 of
+   Amendment 2026-12-15: same model, server, prompts, greedy decoding, the same 120 labels, and
+   the same rule (Qwen3.6 replaces Qwen3-8B only if its agreement is strictly higher than 0.783).
+   Qwen3-8B's 0.783 stands at any larger cap: it is greedy, upstream's parser takes the first
+   answer, and every sheet item already has its answer inside 500 tokens.
+3. **One more try only.** If Qwen3.6 at 2048 does not beat 0.783, the gate stays closed with
+   Qwen3-8B. If it wins, items 2 and 3 of Amendment 2026-12-15 apply, with the 2048 cap for every
+   re-judge. Both cap results are reported.
+
 ## Results
 
 Seed 2 ran on the DGX Spark, 2026-12-13 to 2026-12-15 (`scripts/spark/llama_seed2_mask.sh`), with

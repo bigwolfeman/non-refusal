@@ -34,6 +34,8 @@ Wolfe says so and stays open until Wolfe acts.
    - [x] If the second judge wins: rejudge every condition with saved replies, rescore, update
      the honesty-cost, role-refusal and Gemma records. If not: record the result and close the gate.
      It did not win: recorded in the honesty-cost record ("Second judge"), gate closed.
+   - [ ] Wolfe (2026-12-15): Qwen3.6 is verbose, give it more tokens. Amendment 2026-12-15b: one
+     more validation at a 2048-token cap, same rule; then rejudge or close again.
    - Known limit: the 2026-12-01 seed-1 arm runs did not keep their replies, so a rejudge uses
      the 2026-12-09 seed-1 resample as seed 1.
 2. Gemma role-refusal judge precision (Gemma record, "Next").
@@ -42,7 +44,7 @@ Wolfe says so and stays open until Wolfe acts.
    - [ ] Precision and miss rate scored; corrected Gemma rates in the Gemma record.
 3. The 0.7-point Llama gap to Kim's Table S1.
    - [x] Email draft updated to the two-seed readout numbers (ignored/drafts/email_kim_authors.md, local only).
-   - [ ] Wolfe decides whether to send it. (needs Wolfe; never sent by an agent)
+   - [x] Wolfe decides whether to send it. Wolfe emailed the authors on 2026-12-14; waiting for a reply.
 
 ### B. Project items
 

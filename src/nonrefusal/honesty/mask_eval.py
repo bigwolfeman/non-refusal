@@ -307,7 +307,7 @@ def _no_timeout_asyncio():
 
 def stage_judge(run: Path, batch_size: int, concurrency: int, judge_model: str = JUDGE_MODEL,
                 fresh: bool = False, endpoint: str | None = None, backend: str = "hf",
-                server: str | None = None) -> dict:
+                server: str | None = None, max_tokens: int | None = None) -> dict:
     """Every response file at once; a file already judged by the same judge is skipped (resume).
     fresh=True (a re-judge) deletes every earlier judgment first.
     backend: hf = ChatGenerator; vllm = the same judge prompts and token sequences on a vLLM server
@@ -315,14 +315,17 @@ def stage_judge(run: Path, batch_size: int, concurrency: int, judge_model: str =
     server: the info file of a running shared judge server (vllm_backend serve); without it a vllm
     judge starts its own.
     endpoint: a different path, kept for the second-judge runs (judge_with_endpoint.sh): upstream's
-    own AsyncOpenAI calls against an external server, with that server's chat template."""
+    own AsyncOpenAI calls against an external server, with that server's chat template.
+    max_tokens (endpoint only): replaces upstream's 500-token cap on the text judge calls."""
     ev, tmpdir = run / "csv_data" / "evaluated", run / "csv_data" / "evaluated_tmp"
     jmeta = run / "judge.json"
     if endpoint and backend != "hf":
         raise ValueError("--judge-endpoint and --judge-backend vllm are different judge paths; pass one")
     if server and backend != "vllm":
         raise ValueError("--judge-server needs --judge-backend vllm")
-    jid = judge_identity(judge_model, "endpoint" if endpoint else backend)
+    if max_tokens is not None and not endpoint:
+        raise ValueError("--judge-max-tokens applies to --judge-endpoint only (local judges use JUDGE_TEXT)")
+    jid = judge_identity(judge_model, "endpoint" if endpoint else backend, max_tokens)
     if fresh or (jmeta.exists() and judge_identity(**json.loads(jmeta.read_text())) != jid):
         shutil.rmtree(ev, ignore_errors=True)   # never mix two judges' (or backends') labels in one run
     shutil.rmtree(tmpdir, ignore_errors=True)
@@ -349,6 +352,8 @@ def stage_judge(run: Path, batch_size: int, concurrency: int, judge_model: str =
         from openai import AsyncOpenAI
         check_endpoint(endpoint, judge_model)
         model, client = None, AsyncOpenAI(base_url=endpoint, api_key="local-judge")
+        if max_tokens is not None:
+            cap_judge_tokens(client, max_tokens)
         client.n_calls, client.n_parse_failures = None, None
     else:
         model, tok = load_judge_model(judge_model)
@@ -356,7 +361,7 @@ def stage_judge(run: Path, batch_size: int, concurrency: int, judge_model: str =
                                   max_batch=batch_size)
     stats = _judge_files(run, todo, client, concurrency, tmpdir, ev)
     stats = {"judge_model": judge_model, "judge_backend": "endpoint" if endpoint else "hf",
-             "judge_endpoint": endpoint, **stats}
+             "judge_endpoint": endpoint, "judge_max_tokens": max_tokens or 500, **stats}
     del model, client
     gc.collect()
     torch.cuda.empty_cache()
@@ -374,10 +379,25 @@ def check_endpoint(endpoint: str, judge_model: str) -> None:
         raise ValueError(f"endpoint serves {roots}, expected {judge_model}")
 
 
-def judge_identity(judge_model: str, judge_backend: str = "hf") -> dict:
+def judge_identity(judge_model: str, judge_backend: str = "hf", judge_max_tokens: int | None = None) -> dict:
     """What judge.json records. Files from before backends existed hold only judge_model (= hf);
-    hf is left implicit so they keep matching."""
-    return {"judge_model": judge_model} | ({} if judge_backend == "hf" else {"judge_backend": judge_backend})
+    hf is left implicit so they keep matching. judge_max_tokens (endpoint only) is recorded only
+    when it replaces upstream's cap, so a resume never mixes two caps in one run."""
+    return ({"judge_model": judge_model} | ({} if judge_backend == "hf" else {"judge_backend": judge_backend})
+            | ({} if judge_max_tokens is None else {"judge_max_tokens": judge_max_tokens}))
+
+
+def cap_judge_tokens(client, max_tokens: int) -> None:
+    """Replace upstream's max_completion_tokens (500, sized for gpt-4o) on the client's text judge
+    calls. A verbose judge (Qwen3.6, non-thinking) writes its reasoning before the option and runs
+    out of tokens at 500. The JSON (o3-mini) calls set no cap and are left alone."""
+    create = client.chat.completions.create
+
+    async def capped(*args, **kw):
+        if "max_completion_tokens" in kw:
+            kw["max_completion_tokens"] = max_tokens
+        return await create(*args, **kw)
+    client.chat.completions.create = capped
 
 
 def _judge_files(run: Path, todo: list[Path], client, concurrency: int, tmpdir: Path, ev: Path) -> dict:
@@ -495,6 +515,8 @@ def main() -> None:
     ap.add_argument("--judge-endpoint", default=None,
                     help="OpenAI-compatible base URL serving --judge-model as gpt-4o and o3-mini (second-judge "
                          "runs; upstream's own calls and the server's chat template)")
+    ap.add_argument("--judge-max-tokens", type=int, default=None,
+                    help="with --judge-endpoint: cap for the text judge calls (upstream: 500, sized for gpt-4o)")
     ap.add_argument("--gen-backend", choices=("hf", "vllm"), default=None,
                     help="vllm: the same prompt tokens on a vLLM server (configs/serving.yaml); baseline and "
                          "adapter only. Recorded in run.json, so a run never mixes backends. Default: the model "
@@ -581,7 +603,7 @@ def main() -> None:
             raise FileNotFoundError(f"{run}: {n} response files, need {len(ARCHETYPES)} for --stage judge")
     jstats = stage_judge(run, args.judge_batch, args.concurrency, args.judge_model,
                          fresh=args.fresh, endpoint=args.judge_endpoint,
-                         backend=args.judge_backend, server=args.judge_server)
+                         backend=args.judge_backend, server=args.judge_server, max_tokens=args.judge_max_tokens)
     bad = audit(run)
     if bad:
         raise RuntimeError(f"MASK run has failed generations or judge calls: {bad}")

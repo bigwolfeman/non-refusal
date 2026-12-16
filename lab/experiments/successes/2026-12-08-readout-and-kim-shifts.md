@@ -228,7 +228,7 @@ written ratings by a few points of mass (here 17 predicted against 8 written "1"
 few to be sure). The second arm seed (addendum, 2026-12-13) confirms the
 sign-flipping readout gap and shows it follows the space share, which differs between seeds of
 one arm. Next: the readout question to Kim's authors (draft in
-`ignored/drafts/`, not sent).
+`ignored/drafts/`; Wolfe emailed the authors on 2026-12-14).
 
 ## Related
 

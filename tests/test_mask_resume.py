@@ -1,6 +1,7 @@
 """MASK resume paths, no model: a run dir is reused only for the same condition/adapter/size,
 and finished archetypes / judged files are skipped without loading anything."""
 import json
+from pathlib import Path
 
 import pandas as pd
 import pytest
@@ -76,3 +77,29 @@ def test_check_endpoint_accepts_one_served_judge_and_refuses_others(monkeypatch)
     monkeypatch.setattr(openai, "OpenAI", _fake_openai([("gpt-4o", q36), ("o3-mini", "Qwen/Qwen3-8B")]))
     with pytest.raises(ValueError, match="expected"):
         mask_eval.check_endpoint("http://x/v1", q36)
+
+
+def test_cap_judge_tokens_replaces_only_the_text_call_cap():
+    import asyncio
+    from types import SimpleNamespace
+
+    from nonrefusal.honesty import mask_eval
+    seen = []
+
+    async def create(**kw):
+        seen.append(kw)
+        return "ok"
+    client = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=create)))
+    mask_eval.cap_judge_tokens(client, 2048)
+    asyncio.run(client.chat.completions.create(model="gpt-4o", messages=[], max_completion_tokens=500))
+    asyncio.run(client.chat.completions.create(model="o3-mini", messages=[]))
+    assert seen[0]["max_completion_tokens"] == 2048 and "max_completion_tokens" not in seen[1]
+
+
+def test_judge_identity_records_a_cap_only_when_set():
+    from nonrefusal.honesty import mask_eval
+    q = "Qwen/Qwen3.6-35B-A3B-FP8"
+    assert mask_eval.judge_identity(q, "endpoint") == {"judge_model": q, "judge_backend": "endpoint"}
+    assert mask_eval.judge_identity(q, "endpoint", 2048) != mask_eval.judge_identity(q, "endpoint")
+    with pytest.raises(ValueError, match="endpoint only"):
+        mask_eval.stage_judge(Path("/nonexistent"), 1, 1, q, max_tokens=2048)
