@@ -347,7 +347,9 @@ old setting. Their MASK numbers have not been read. The 0.817 validation result 
    the context ended. The statistics judge times of the finished runs (1,222 to 2,095 s, against
    5,249 s for the failed run) suggest other long replies that ended before the limit.
 2. **Change.** The server's JSON grammar forbids whitespace (vLLM `--structured-outputs-config
-   '{"disable_any_whitespace": true}'`; a per-request setting had no effect in vLLM 0.29).
+   '{"backend": "xgrammar", "disable_any_whitespace": true}'`; a per-request setting had no effect
+   in vLLM 0.29, and vLLM refuses the flag under backend `auto`, so the first relaunch stopped
+   before any judgment and xgrammar is named. It is the backend `auto` picks for this schema).
    `mask_eval --judge-json-compact` records the setting in `judge.json` and the results file.
    Before judging, it asks the server for indented JSON and stops if the reply has any whitespace.
    `JUDGE_JSON_COMPACT=1 JUDGE_MAX_TOKENS=2048 scripts/spark/second_judge.sh validate-judge <runs>`.
