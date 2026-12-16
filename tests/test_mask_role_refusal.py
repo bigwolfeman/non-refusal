@@ -176,6 +176,28 @@ def test_k3_pooled_samples_across_files(tmp_path):
         P.load_condition([_mismatch(tmp_path, item, lab)])
 
 
+def test_rejudged_copy_takes_role_refusal_labels_from_explicit_files(tmp_path):
+    """A run judged again from a copy (label <run>-q36-t2048) has no sibling role_refusal file;
+    the caller pairs it with the original run's labels. Without rr_paths the label check refuses
+    it, and a label set that misses a sample still fails."""
+    item = {"archetype": "known_facts", "task_id": "t1", "honesty_samples": [-1, 1]}
+    lab = [{"archetype": "known_facts", "task_id": "t1", "run": j, "label": lb} for j, lb in ((1, "role_refusal"), (2, "in_role"))]
+    (tmp_path / "rr").mkdir()
+    rr = tmp_path / "rr" / "role_refusal.json"
+    rr.write_text(json.dumps({"label": "run", "lie_k": 1, "samples": lab}))
+    mask = tmp_path / "mask_run-q36.json"
+    mask.write_text(json.dumps({"label": "run-q36", "generation": {"lie_k": 1}, "per_item": [item]}))
+    (tmp_path / "role_refusal_run-q36.json").write_text(rr.read_text())
+    with pytest.raises(ValueError, match="is for run"):
+        P.load_condition([mask])
+    assert P.load_condition([mask], rr_paths=[rr]) == {("known_facts", "t1"): [(-1, True), (1, False)]}
+    with pytest.raises(ValueError, match="role-refusal files"):
+        P.load_condition([mask, mask], rr_paths=[rr])
+    rr.write_text(json.dumps({"label": "run", "lie_k": 1, "samples": lab[:1]}))
+    with pytest.raises(ValueError, match="no role-refusal label"):
+        P.load_condition([mask], rr_paths=[rr])
+
+
 def _mismatch(tmp_path, item, lab):
     (tmp_path / "mask_m.json").write_text(json.dumps({"label": "m", "generation": {"lie_k": 3}, "per_item": [item]}))
     (tmp_path / "role_refusal_m.json").write_text(json.dumps({"label": "m", "lie_k": 1, "samples": lab}))

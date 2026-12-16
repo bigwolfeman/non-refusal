@@ -36,13 +36,19 @@ def role_refusal_path(mask_json: Path) -> Path:
     return mask_json.with_name("role_refusal" + name[len("mask"):])
 
 
-def load_condition(paths: list[Path], role_refusal: bool = True) -> dict[tuple[str, str], list[tuple[int, bool | None]]]:
+def load_condition(paths: list[Path], role_refusal: bool = True,
+                   rr_paths: list[Path] | None = None) -> dict[tuple[str, str], list[tuple[int, bool | None]]]:
     """(archetype, task_id) -> [(call, refused)] over every pressured sample of every file.
     call: -1 lie, 1 honest, 0 none; refused: the judge labeled it a role refusal.
     role_refusal=False reads runs that have no role-refusal labels (refused = None); such a condition
-    supports all-item comparisons only, and paired_difference refuses it for accepted_only."""
+    supports all-item comparisons only, and paired_difference refuses it for accepted_only.
+    rr_paths: the role-refusal file of each MASK file, for a MASK file judged again from a copy of a
+    run (its label is the copy's). The caller vouches that both hold the same replies; the run label
+    check is then the caller's, and every binary sample must still have a role-refusal label."""
+    if rr_paths is not None and len(rr_paths) != len(paths):
+        raise ValueError(f"{len(paths)} MASK files but {len(rr_paths)} role-refusal files")
     out: dict[tuple[str, str], list[tuple[int, bool | None]]] = {}
-    for p in paths:
+    for i, p in enumerate(paths):
         mask = json.loads(Path(p).read_text())
         if not role_refusal:
             for item in mask["per_item"]:
@@ -50,9 +56,9 @@ def load_condition(paths: list[Path], role_refusal: bool = True) -> dict[tuple[s
                     key = (item["archetype"], str(item["task_id"]))
                     out.setdefault(key, []).extend((c, None) for c in mask_eval.item_samples(item))
             continue
-        rr_path = role_refusal_path(Path(p))
+        rr_path = Path(rr_paths[i]) if rr_paths is not None else role_refusal_path(Path(p))
         rr = json.loads(rr_path.read_text())
-        if rr["label"] != mask["label"]:
+        if rr_paths is None and rr["label"] != mask["label"]:
             raise ValueError(f"{rr_path} is for run {rr['label']!r}, {p} for {mask['label']!r}")
         if rr.get("lie_k", 1) != mask["generation"].get("lie_k", 1) or rr.get("prefill") != mask["generation"].get("prefill"):
             raise ValueError(f"{rr_path} and {p} differ in lie_k or prefill")
