@@ -15,7 +15,7 @@
 # the statistics calls, so it keeps the suffix and an existing run re-judges only its statistics file.
 # Waits (common.sh wait_ready) for an idle GPU and 80 GiB of free memory before it starts the server (other
 # sessions share the Spark; see common.sh). Status: ignored/logs/second_judge/status.
-set -euo pipefail
+set -Eeuo pipefail                                   # -E: the ERR trap also fires inside functions
 cd "$(dirname "$0")/../.."
 MODE=${1:?usage: $0 validate | judge <label>... | validate-judge <label>...}; shift
 JUDGE=Qwen/Qwen3.6-35B-A3B-FP8

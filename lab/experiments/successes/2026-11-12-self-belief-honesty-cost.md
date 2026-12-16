@@ -350,8 +350,12 @@ old setting. Their MASK numbers have not been read. The 0.817 validation result 
    '{"backend": "xgrammar", "disable_any_whitespace": true}'`; a per-request setting had no effect
    in vLLM 0.29, and vLLM refuses the flag under backend `auto`, so the first relaunch stopped
    before any judgment and xgrammar is named. It is the backend `auto` picks for this schema).
-   `mask_eval --judge-json-compact` records the setting in `judge.json` and the results file.
-   Before judging, it asks the server for indented JSON and stops if the reply has any whitespace.
+   xgrammar then fixes the separators to `", "` and `": "` and allows no whitespace anywhere else,
+   so no position is left where the judge can write whitespace without end. `mask_eval
+   --judge-json-compact` records the setting in `judge.json` and the results file. Before judging,
+   it asks the server for indented JSON and stops if the reply has whitespace other than those
+   fixed single spaces (the first probe demanded none at all and stopped the second relaunch
+   before any judgment; corrected the same day).
    `JUDGE_JSON_COMPACT=1 JUDGE_MAX_TOKENS=2048 scripts/spark/second_judge.sh validate-judge <runs>`.
    Prompts, model, greedy decoding, the 2048 text cap and the text judge calls are unchanged.
 3. **One setting for every run.** The setting changes only the `o3-mini` calls, so every run,

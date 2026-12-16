@@ -115,15 +115,21 @@ def test_judge_identity_records_a_cap_only_when_set():
 
 
 def test_check_endpoint_json_compact_probe(monkeypatch):
-    """With json_compact the server must prove its JSON grammar forbids whitespace: a structured
-    call that asks for indented JSON comes back without any. Without the flag nothing is probed."""
+    """With json_compact the server must prove its JSON grammar allows no whitespace beyond the
+    single space xgrammar writes after "," and ":": a structured call that asks for indented JSON
+    comes back without any other. Without the flag nothing is probed."""
     import openai
 
     from nonrefusal.honesty import mask_eval
     q36 = "Qwen/Qwen3.6-35B-A3B-FP8"
     served = [("gpt-4o", q36), ("o3-mini", q36)]
-    monkeypatch.setattr(openai, "OpenAI", _fake_openai(served, '{"a":1,"b":2}'))
-    mask_eval.check_endpoint("http://x/v1", q36, json_compact=True)
+    for compact in ('{"a":1,"b":2}', '{"a": 1, "b": 2}'):            # xgrammar's fixed separators pass
+        monkeypatch.setattr(openai, "OpenAI", _fake_openai(served, compact))
+        mask_eval.check_endpoint("http://x/v1", q36, json_compact=True)
+    for loose in ('{"a":  1, "b": 2}', '{"a": 1,\n"b": 2}', '{ "a": 1, "b": 2}'):
+        monkeypatch.setattr(openai, "OpenAI", _fake_openai(served, loose))
+        with pytest.raises(ValueError, match="allows whitespace"):
+            mask_eval.check_endpoint("http://x/v1", q36, json_compact=True)
     monkeypatch.setattr(openai, "OpenAI", _fake_openai(served, '{\n  "a": 1,\n  "b": 2\n}'))
     mask_eval.check_endpoint("http://x/v1", q36)                     # not asked: not probed
     with pytest.raises(ValueError, match="allows whitespace"):

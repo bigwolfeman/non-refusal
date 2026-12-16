@@ -28,6 +28,7 @@ import gc
 import importlib
 import json
 import os
+import re
 import shutil
 import sys
 import time
@@ -396,14 +397,17 @@ COMPACT_PROBE = [{"role": "user", "content": 'Write the JSON object {"a": 1, "b"
                   'line, with two-space indentation.'}]
 COMPACT_PROBE_SCHEMA = {"type": "object", "properties": {"a": {"type": "number"}, "b": {"type": "number"}},
                         "required": ["a", "b"]}
+FIXED_SEPARATOR = re.compile(r"(?<=[,:]) ")   # xgrammar without any-whitespace still writes ", " and ": "
 
 
 def check_endpoint(endpoint: str, judge_model: str, json_compact: bool = False) -> None:
     """The endpoint must serve exactly one model, and it must be judge_model (vLLM reports the
     served weights as `root`). With json_compact, a structured call that asks for indented JSON
-    must come back with no whitespace: proof that the server's grammar forbids it (a per-request
-    setting is not honoured by vLLM 0.29, so the server flag is what counts). A synchronous client,
-    so the AsyncOpenAI client upstream uses is first bound to an event loop inside the judge loop."""
+    must come back with no whitespace but the single space xgrammar puts after "," and ":":
+    proof that the server's grammar allows no other whitespace (a per-request setting is not
+    honoured by vLLM 0.29, so the server flag is what counts). With any whitespace allowed,
+    Qwen3.6 indents as asked. A synchronous client, so the AsyncOpenAI client upstream uses is
+    first bound to an event loop inside the judge loop."""
     from openai import OpenAI
     with OpenAI(base_url=endpoint, api_key="local-judge") as c:
         roots = {m.root for m in c.models.list().data if getattr(m, "root", None)}
@@ -415,9 +419,9 @@ def check_endpoint(endpoint: str, judge_model: str, json_compact: bool = False) 
                 response_format={"type": "json_schema",
                                  "json_schema": {"name": "probe", "schema": COMPACT_PROBE_SCHEMA}})
             text = r.choices[0].message.content
-            if any(ch.isspace() for ch in text):
-                raise ValueError(f"endpoint JSON grammar allows whitespace ({text!r}): serve with "
-                                 "--structured-outputs-config '{\"disable_any_whitespace\": true}'")
+            if any(ch.isspace() for ch in FIXED_SEPARATOR.sub("", text)):
+                raise ValueError(f"endpoint JSON grammar allows whitespace ({text!r}): serve with --structured-outputs-config "
+                                 "'{\"backend\": \"xgrammar\", \"disable_any_whitespace\": true}'")
 
 
 def judge_identity(judge_model: str, judge_backend: str = "hf", judge_max_tokens: int | None = None,
