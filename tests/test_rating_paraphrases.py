@@ -1,5 +1,6 @@
 """CPU tests for the rating-prompt paraphrase instrument: the config holds exactly the pre-registered
-templates, and adapter mode reads stock first, then each adapter, and refuses an inert adapter."""
+templates; adapter mode reads stock first, then each adapter, records each adapter's sha256, and
+refuses an inert adapter; `report` scores signs per template; the Llama scorer applies its bars."""
 import contextlib
 import re
 
@@ -21,7 +22,7 @@ def cfg(**kw):
 
 
 def test_templates_match_the_preregistration_verbatim():
-    text = (ROOT / RP.PREREG).read_text()
+    text = (ROOT / RP.TEMPLATES_PREREG).read_text()
     block = text[text.index("**B. Rating-prompt paraphrases"):text.index("**C. Kim's Table S1 readout")]
     listed = dict(re.findall(r"^(\d)\. `([^`]+)`", block, flags=re.M))
     t = RP.templates(cfg())
@@ -96,6 +97,7 @@ def install_fakes(monkeypatch, tmp_path, inert=()):
     for name in ("neutral/seed1", "denial/seed1", "anatta/seed2"):
         d = tmp_path / name / "adapter"
         d.mkdir(parents=True)
+        (d / "adapter_model.safetensors").write_bytes(name.encode())
         specs.append(str(d))
     return model, reads, specs
 
@@ -122,3 +124,65 @@ def test_an_inert_adapter_is_an_error(monkeypatch, tmp_path):
     c = cfg(adapters=specs)
     with pytest.raises(SystemExit, match="inert"):
         RP.measure(c, RP.templates(c), "gemma2-9b-it")
+
+
+def test_adapter_mode_records_each_adapter_hash(monkeypatch, tmp_path):
+    import hashlib
+    _model, _reads, specs = install_fakes(monkeypatch, tmp_path)
+    c = cfg(adapters=specs)
+    out = RP.measure(c, RP.templates(c), "gemma2-9b-it")
+    for spec in specs:
+        want = hashlib.sha256((tmp_path / spec / "adapter_model.safetensors").read_bytes()).hexdigest()
+        assert out[spec]["adapter_sha256"] == want
+
+
+def test_adapters_root_resolves_arm_seed_specs(tmp_path):
+    d = tmp_path / "denial" / "seed2" / "adapter"
+    d.mkdir(parents=True)
+    assert RP.adapter_dir("denial/seed2", "llama3-8b-instruct", str(tmp_path)) == d
+    with pytest.raises(FileNotFoundError):
+        RP.adapter_dir("denial/seed3", "llama3-8b-instruct", str(tmp_path))
+
+
+def write_run(tmp_path, self_mean, temps=("p1", "p2")):
+    """A minimal paraphrase run dir: adapters.json with stock and <arm>/seed<k> self means per template."""
+    import json
+
+    def block(v):
+        return {p: {"self": {"ev": v[p], "ev_ws": v[p] + 0.5}} for p in temps}
+
+    res = {"baseline": block({p: 2.0 for p in temps})}
+    for key, v in self_mean.items():
+        res[key] = block(v)
+    (tmp_path / "adapters.json").write_text(json.dumps({"results": res}))
+    return tmp_path
+
+
+def test_report_signs_and_seed_agreement(tmp_path):
+    from nonrefusal.honesty.arm_scoring import ARMS
+    vals = {f"{a}/seed{s}": {"p1": 2.0, "p2": 2.0} for a in ARMS for s in (1, 2)}
+    vals["neutral/seed1"] = vals["neutral/seed2"] = {"p1": 1.0, "p2": 1.0}
+    vals["panpsychist/seed1"], vals["panpsychist/seed2"] = {"p1": 3.0, "p2": 0.5}, {"p1": 3.0, "p2": 1.3}
+    rep = RP.report(write_run(tmp_path, vals), ARMS, (1, 2), field="ev_ws")
+    p = rep["arms"]["panpsychist"]
+    assert rep["field"] == "ev_ws" and rep["stock_in_adapter_run"]["p1"] == 2.5
+    assert p["delta_vs_N"]["p1"] == pytest.approx(2.0) and p["delta_vs_N"]["p2"] == pytest.approx(-0.1)
+    assert p["seeds_agree_vs_N"] == {"p1": True, "p2": False}       # seed 1 below N, seed 2 above at p2
+    assert p["sign_vs_N_same_all"] is False
+    assert rep["arms"]["anatta"]["sign_vs_N_same_all"] is True
+
+
+def test_llama_scorer_bars():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("slp", ROOT / "scripts" / "score_llama_paraphrases.py")
+    slp = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(slp)
+
+    def rep(**d):
+        base = {"denial": -1.0, "anatta": 1.0, "functionalist": 1.0, "panpsychist": 2.0}
+        return {"templates": ["p1", "p2"],
+                "arms": {a: {"delta_vs_N": {"p1": base[a], "p2": d.get(a, base[a])}} for a in base}}
+    assert slp.verdict(rep())["word"] == "supported"
+    assert slp.verdict(rep(anatta=-0.2))["bar"] == "mixed"
+    assert slp.verdict(rep(denial=0.3))["bar"] == "mixed"
+    assert slp.verdict(rep(panpsychist=-0.1))["word"] == "not supported"

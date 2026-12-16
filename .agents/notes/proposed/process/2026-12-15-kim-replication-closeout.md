@@ -35,11 +35,11 @@ Wolfe says so and stays open until he acts.
    - Known limit: the 2026-12-01 seed-1 arm runs did not keep their replies, so a rejudge uses
      the 2026-12-09 seed-1 resample as seed 1.
 2. Gemma role-refusal judge precision (Gemma record, "Next").
-   - [ ] Blind 100-item hand-label sheet from Gemma arm replies (same strata as the Llama sheet).
+   - [x] Blind 100-item hand-label sheet from Gemma arm replies (same strata as the Llama sheet): ignored/role_refusal_gemma/hand_labels_100.csv, 50 judge-refusal + 50 in-role, all 18 runs.
    - [ ] Wolfe labels it. (needs Wolfe)
    - [ ] Precision and miss rate scored; corrected Gemma rates in the Gemma record.
 3. The 0.7-point Llama gap to Kim's Table S1.
-   - [ ] Email draft updated to the two-seed readout numbers.
+   - [x] Email draft updated to the two-seed readout numbers (ignored/drafts/email_kim_authors.md, local only).
    - [ ] Wolfe decides whether to send it. (needs Wolfe; never sent by an agent)
 
 ### B. Project items
@@ -47,7 +47,7 @@ Wolfe says so and stays open until he acts.
 4. - [x] Constitution matches the design: two seeds on Llama (Amendment 2026-11-28b), three on
      Gemma; hardware is the H100 run and the DGX Spark.
 5. Llama rating-prompt paraphrases (Gemma has six templates, Llama none).
-   - [ ] Pre-registered before the run.
+   - [x] Pre-registered before the run (planned/2026-12-15-llama-rating-paraphrases.md).
    - [ ] Run on the DGX Spark, scored, filed.
 6. - [ ] Paper draft in `paper/`, every table regenerated from `lab/experiments/results/`.
 7. Next experiments named in the filed records.

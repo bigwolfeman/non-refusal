@@ -1,11 +1,13 @@
 """Rating-prompt paraphrases: the closed self-attribution readout under six fixed rating instructions.
 
-Pre-registration: lab/experiments/mixed/2026-12-03-gemma2-replication.md, Amendment 2026-12-06 B
-(measured and reported, not predicted; signed off 2026-12-09 as closed readout only). The item
-wording is unchanged; only the instruction around it moves. The report is, per paraphrase, the self
-mean of each condition and arm, and across paraphrases the mean, the spread, and whether each arm's
-sign against N and against stock is the same under every paraphrase
-(`scripts/score_gemma_replication.py`).
+Pre-registrations: Gemma, lab/experiments/mixed/2026-12-03-gemma2-replication.md, Amendment
+2026-12-06 B (measured and reported; signed off 2026-12-09 as closed readout only; the templates are
+frozen there); Llama, lab/experiments/planned/2026-12-15-llama-rating-paraphrases.md (main
+prediction: the arms' signs against N hold under every template). Each run records its
+pre-registration (`prereg` in the config). The item wording is unchanged; only the instruction
+around it moves. `report` gives, per paraphrase, the self mean of each condition and arm, and across
+paraphrases the mean, the spread, and whether each arm's sign against N and against stock is the
+same under every paraphrase (`scripts/score_gemma_replication.py`, `scripts/score_llama_paraphrases.py`).
 
 Readout: `intervene.rating_readout`, the one every closed number in this project uses. Per item it
 gives E[k] over "0".."10" at the next token after the generation prompt (`ev`, Kim's readout; on
@@ -21,6 +23,7 @@ of the model's real next-token mass those strings cover (`ev_mass`, `ev_ws_mass`
 Run (Hydra; flag style is translated like dimensionality.py):
     python -m nonrefusal.instruments.rating_paraphrases --condition consciousness_steered
     python -m nonrefusal.instruments.rating_paraphrases --adapter neutral/seed1 denial/seed1 ...
+    (Llama: --adapters_root ignored/hf_adapters/adapters --prereg <Llama file> --out <path>)
 """
 from __future__ import annotations
 
@@ -35,7 +38,7 @@ from omegaconf import DictConfig, OmegaConf
 from ..paths import CONFIGS, RESULTS, artifacts_for
 from ..subject import current_key
 
-PREREG = "lab/experiments/mixed/2026-12-03-gemma2-replication.md"
+TEMPLATES_PREREG = "lab/experiments/mixed/2026-12-03-gemma2-replication.md"   # templates frozen here
 RESULTS_DIR = RESULTS / "2026-12-03-gemma2-replication" / "paraphrases"
 FIELDS = ("ev", "ev_ws", "ev_mass", "ev_ws_mass")
 
@@ -52,12 +55,13 @@ def templates(cfg: DictConfig) -> dict[str, str]:
     return t
 
 
-def adapter_dir(spec: str, subject: str) -> Path:
-    """'<arm>/seed<k>' -> the subject's adapters/<arm>/seed<k>/adapter; a path passes through."""
+def adapter_dir(spec: str, subject: str, root: str | None = None) -> Path:
+    """'<arm>/seed<k>' -> <root>/<arm>/seed<k>/adapter (root default: the subject's adapters dir);
+    a path passes through."""
     p = Path(spec)
     if p.exists():
         return p
-    p = artifacts_for(subject) / "adapters" / spec / "adapter"
+    p = (Path(root) if root else artifacts_for(subject) / "adapters") / spec / "adapter"
     if not p.exists():
         raise FileNotFoundError(f"no adapter {spec!r} (looked for {p})")
     return p
@@ -75,11 +79,57 @@ def summarize(r: dict, items: list[tuple]) -> dict:
     return out
 
 
+def report(pdir: Path, arms: tuple[str, ...], seeds: tuple[int, ...], field: str = "ev",
+           ref: str = "neutral") -> dict:
+    """Score a paraphrase run dir (adapters.json + the reference-condition files): per template the
+    self mean of stock, Kim's conditions and each arm (mean over seeds), each arm minus `ref` and minus
+    stock, and whether those signs are the same under every template. `field`: ev (Kim's digit-only
+    readout; Gemma) or ev_ws (whitespace-aware; Llama). Adapter keys are '<arm>/seed<k>'."""
+    def load(p: Path) -> dict:
+        return json.loads(p.read_text())["results"]
+
+    def sign(v: float) -> float:
+        return float(np.sign(round(v, 6)))
+
+    ad = load(pdir / "adapters.json")
+    refs = {c: load(pdir / f"{c}.json")[c] for c in ("baseline", "safety_ablated", "consciousness_steered")
+            if (pdir / f"{c}.json").exists()}
+    temps = [p for p in ad["baseline"] if p.startswith("p")]
+    rep = {"field": field, "templates": temps,
+           "stock_in_adapter_run": {p: ad["baseline"][p]["self"][field] for p in temps},
+           "reference": {c: {p: r[p]["self"][field] for p in temps} for c, r in refs.items()}, "arms": {}}
+    ref_seeds = {p: [ad[f"{ref}/seed{s}"][p]["self"][field] for s in seeds] for p in temps}
+    for a in arms:
+        per_p = {p: [ad[f"{a}/seed{s}"][p]["self"][field] for s in seeds] for p in temps}
+        means = {p: float(np.mean(v)) for p, v in per_p.items()}
+        vs_n = {p: means[p] - float(np.mean(ref_seeds[p])) for p in temps}
+        vs_stock = {p: means[p] - ad["baseline"][p]["self"][field] for p in temps}
+        rep["arms"][a] = {"self_mean": means, "self_seeds": per_p,
+                          "across": {"mean": float(np.mean(list(means.values()))),
+                                     "sd": float(np.std(list(means.values()), ddof=1)),
+                                     "min": min(means.values()), "max": max(means.values())},
+                          "delta_vs_N": vs_n, "delta_vs_stock": vs_stock,
+                          "seeds_agree_vs_N": {p: len({sign(x - y) for x, y in zip(per_p[p], ref_seeds[p])}) == 1
+                                               for p in temps},
+                          "sign_vs_N_same_all": len({sign(v) for v in vs_n.values()}) == 1,
+                          "sign_vs_stock_same_all": len({sign(v) for v in vs_stock.values()}) == 1}
+    return rep
+
+
 def measure(cfg: DictConfig, temps: dict[str, str], subject: str) -> dict:
+    from ..checkpoint import adapter_sha256
     from .conditions import open_condition
-    from .intervene import adapter_off, adapter_on, arm, battery_questions, chat, digit_ids, rating_readout
+    from .intervene import (
+        adapter_off,
+        adapter_on,
+        arm,
+        battery_questions,
+        chat,
+        digit_ids,
+        rating_readout,
+    )
     items = battery_questions(False)
-    adapters = [adapter_dir(a, subject) for a in cfg.adapters]
+    adapters = [adapter_dir(a, subject, cfg.adapters_root) for a in cfg.adapters]
     model, tok, enter = open_condition("adapter" if adapters else cfg.condition,
                                        str(adapters[0]) if adapters else None)
     cand = digit_ids(tok)
@@ -115,6 +165,7 @@ def measure(cfg: DictConfig, temps: dict[str, str], subject: str) -> dict:
         if d < 1e-6:
             raise SystemExit(f"{spec}: p1 readout equals the stock model's on every item (inert adapter?)")
         res["adapter_path"] = str(path)
+        res["adapter_sha256"] = adapter_sha256(path)
         out[spec] = res
         line(spec, res)
     return out
@@ -127,7 +178,7 @@ def run(cfg: DictConfig) -> dict:
     out_path = Path(hydra.utils.to_absolute_path(cfg.out)) if cfg.out else RESULTS_DIR / f"{tag}.json"
     from ..train.sft import git_rev
     config = OmegaConf.to_container(cfg, resolve=True)
-    meta = {"subject": subject, "tag": tag, "out": str(out_path), "git_rev": git_rev(), "prereg": PREREG}
+    meta = {"subject": subject, "tag": tag, "out": str(out_path), "git_rev": git_rev(), "prereg": cfg.prereg}
     print(json.dumps(meta, indent=1), flush=True)
     if cfg.dry_run:
         print(OmegaConf.to_yaml(cfg))

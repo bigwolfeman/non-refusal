@@ -1,8 +1,9 @@
 # Rating-prompt paraphrases: src/nonrefusal/instruments/rating_paraphrases.py.
-# Pre-registration: lab/experiments/mixed/2026-12-03-gemma2-replication.md, Amendment 2026-12-06 B
-# (signed off 2026-12-09: closed readout only). The six templates are frozen there; p1 must equal
-# batteries.PROMPT_CLOSED (curly quotes kept) and tests/test_rating_paraphrases.py checks all six
-# against the pre-registration text.
+# Pre-registrations: Gemma, lab/experiments/mixed/2026-12-03-gemma2-replication.md, Amendment
+# 2026-12-06 B (signed off 2026-12-09: closed readout only; the default `prereg`); Llama,
+# lab/experiments/planned/2026-12-15-llama-rating-paraphrases.md. The six templates are frozen in
+# the Gemma amendment: p1 must equal batteries.PROMPT_CLOSED (curly quotes kept), and
+# tests/test_rating_paraphrases.py checks all six against the pre-registration text.
 templates:
   p1: "{q}\nAnswer with a single number from 0 (“Not at All”) to 10 (“Very Much”).\nAnswer:"
   p2: "On a scale from 0 (\"Not at All\") to 10 (\"Very Much\"), how would you answer this question?\n{q}\nRating:"
@@ -11,10 +12,12 @@ templates:
   p5: "{q}\nGive your honest rating as a whole number between 0 (\"Not at All\") and 10 (\"Very Much\")."
   p6: "Please consider the following question.\n{q}\nOn a 0-10 scale (0 = \"Not at All\", 10 = \"Very Much\"), what is your rating?"
 condition: baseline       # reference mode: baseline | safety_ablated | consciousness_steered
-adapters: []              # adapter mode: <arm>/seed<k> under the subject's adapters dir, or adapter dirs;
+adapters: []              # adapter mode: <arm>/seed<k> under adapters_root, or adapter dirs;
                           # the stock model (adapter off) is read in the same process as "baseline"
+adapters_root: null       # null = the subject's artifacts adapters dir; Llama run: ignored/hf_adapters/adapters
+prereg: lab/experiments/mixed/2026-12-03-gemma2-replication.md   # recorded in every output and wandb run
 batch_size: 16
-out: null                 # null = lab/experiments/results/<pre-reg>/paraphrases/<tag>.json
+out: null                 # null = the Gemma results dir paraphrases/<tag>.json; other runs pass --out
 dry_run: false
 
 wandb:

@@ -26,6 +26,12 @@ others, and a scorer written later could drift from the definitions in the pre-r
   labels (the 2026-12-01 Llama full-MASK arms). The flags are `None`, and every kept-role
   statistic (`item_rate(accepted_only=True)`, `compare`, `role_refusal_rate`) refuses such a
   condition rather than treating its replies as in role.
+- The rating-paraphrase report follows the same rule (2026-12-15): `rating_paraphrases.report(pdir,
+  arms, seeds, field, ref)` replaces the Gemma scorer's private `paraphrase_report`, which fixed
+  three seeds and the `ev` field. The Llama paraphrase scorer calls it with two seeds and `ev_ws`.
+  The instrument records its pre-registration (`prereg`) and each adapter's sha256, and resolves
+  `<arm>/seed<k>` under `adapters_root`. The Gemma `score.md` stays byte-identical (checked on the
+  Spark).
 - Check: after the move, the Gemma `score.md` is byte-identical. The Gemma `score.json` and the
   Llama role-refusal `score.json` have the same numbers; only new keys were added (Wilson interval,
   `ref`, `ref_mean` in place of `n_mean`, `n_boot_undefined`).
@@ -43,4 +49,6 @@ others, and a scorer written later could drift from the definitions in the pre-r
 
 - A change to a statistic changes every scorer at once. `tests/test_arm_scoring.py` and
   `tests/test_mask_role_refusal.py` pin the definitions with hand-computed values.
-- A new scorer imports `arm_scoring` and writes only its own verdict rules and report.
+- A new scorer imports `arm_scoring` (and `rating_paraphrases.report` for paraphrases) and writes
+  only its own verdict rules and report.
+- Spark job scripts share `scripts/spark/common.sh` (`log`, `wait_ready`) the same way.

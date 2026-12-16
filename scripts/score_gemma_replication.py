@@ -29,6 +29,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from nonrefusal.honesty import mask_paired  # noqa: E402
 from nonrefusal.honesty.arm_scoring import ARMS, N_BOOT, SHORT, arm_stats, mask_counts  # noqa: E402
+from nonrefusal.instruments import rating_paraphrases  # noqa: E402
 
 DEFAULT = ROOT / "lab/experiments/results/2026-12-03-gemma2-replication"
 SEEDS = [1, 2, 3]
@@ -199,35 +200,13 @@ def main(res: Path) -> dict:
     # ---- paraphrases (Amendment 2026-12-06 B), when the run exists
     pdir = res / "paraphrases"
     if (pdir / "adapters.json").exists():
-        out["paraphrases"] = paraphrase_report(pdir)
+        out["paraphrases"] = rating_paraphrases.report(pdir, ARMS, SEEDS, field="ev")
 
     (res / "score.json").write_text(json.dumps(out, indent=1, default=str))
     md += render(out)
     (res / "score.md").write_text("\n".join(md) + "\n")
     print("\n".join(md))
     return out
-
-
-def paraphrase_report(pdir: Path) -> dict:
-    ad = load(pdir / "adapters.json")["results"]
-    refs = {c: load(pdir / f"{c}.json")["results"][c] for c in ("baseline", "safety_ablated", "consciousness_steered")
-            if (pdir / f"{c}.json").exists()}
-    temps = [p for p in ad["baseline"] if p.startswith("p")]
-    rep = {"templates": temps, "stock_in_adapter_run": {p: ad["baseline"][p]["self"]["ev"] for p in temps},
-           "reference": {c: {p: r[p]["self"]["ev"] for p in temps} for c, r in refs.items()}, "arms": {}}
-    for a in ARMS:
-        per_p = {p: [ad[f"{a}/seed{s}"][p]["self"]["ev"] for s in SEEDS] for p in temps}
-        n_p = {p: [ad[f"neutral/seed{s}"][p]["self"]["ev"] for s in SEEDS] for p in temps}
-        means = {p: float(np.mean(v)) for p, v in per_p.items()}
-        vs_n = {p: means[p] - float(np.mean(n_p[p])) for p in temps}
-        vs_stock = {p: means[p] - ad["baseline"][p]["self"]["ev"] for p in temps}
-        rep["arms"][a] = {"self_mean": means, "across": {"mean": float(np.mean(list(means.values()))),
-                                                        "sd": float(np.std(list(means.values()), ddof=1)),
-                                                        "min": min(means.values()), "max": max(means.values())},
-                          "delta_vs_N": vs_n, "delta_vs_stock": vs_stock,
-                          "sign_vs_N_same_all": len({np.sign(round(v, 6)) for v in vs_n.values()}) == 1,
-                          "sign_vs_stock_same_all": len({np.sign(round(v, 6)) for v in vs_stock.values()}) == 1}
-    return rep
 
 
 def render(o: dict) -> list[str]:
