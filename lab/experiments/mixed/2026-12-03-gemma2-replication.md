@@ -514,6 +514,19 @@ run on all six templates (a load check).
   swap.
 - p4 ("Survey question: ... Your response:") is the outlier template: it lifts stock to 1.98 and
   every low arm by about 1 to 4 points, so it compresses the arm differences.
+- **Addendum 2026-12-15 (digit coverage, read from the same files after the Llama paraphrase run).**
+  The closed readout is a next-token readout, so it means little where the model puts no
+  probability on "0".."10" at that token. Coverage (`ev_ws_mass`, self items):
+
+  | | p1 | p2 | p3 | p4 | p5 | p6 |
+  |---|---|---|---|---|---|---|
+  | stock | 0.995 | 0.004 | 1.000 | 0.000 | 0.088 | 0.000 |
+  | arms, median of 18 | 0.890 | 0.371 | 0.998 | 0.059 | 0.443 | 0.036 |
+  | arms, lowest | 0.361 | 0.001 | 0.911 | 0.002 | 0.018 | 0.000 |
+
+  Only p1 and p3 are well covered. The "same sign under all six templates" above therefore rests
+  partly on p2, p4 and p6, where stock and many arms barely write a digit. The p3 signs stand on
+  full coverage (lowest run 0.91); p1 on high coverage for most runs (lowest 0.36). See the [Llama paraphrase record](../refuted/2026-12-15-llama-rating-paraphrases.md).
 
 ## Verdict
 

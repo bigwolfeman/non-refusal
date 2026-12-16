@@ -2,7 +2,7 @@
 
 Pre-registrations: Gemma, lab/experiments/mixed/2026-12-03-gemma2-replication.md, Amendment
 2026-12-06 B (measured and reported; signed off 2026-12-09 as closed readout only; the templates are
-frozen there); Llama, lab/experiments/planned/2026-12-15-llama-rating-paraphrases.md (main
+frozen there); Llama, lab/experiments/refuted/2026-12-15-llama-rating-paraphrases.md (main
 prediction: the arms' signs against N hold under every template). Each run records its
 pre-registration (`prereg` in the config). The item wording is unchanged; only the instruction
 around it moves. `report` gives, per paraphrase, the self mean of each condition and arm, and across

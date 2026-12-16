@@ -1,4 +1,4 @@
-"""Score the Llama rating-prompt paraphrases (lab/experiments/planned/2026-12-15-llama-rating-paraphrases.md).
+"""Score the Llama rating-prompt paraphrases (lab/experiments/refuted/2026-12-15-llama-rating-paraphrases.md).
 
 Main prediction: under every template p1..p6, the two-seed mean of closed self E[k] (`ev_ws`) keeps
 the p1 signs against N: D below N; A, F and P above N.
@@ -22,7 +22,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from nonrefusal.honesty.arm_scoring import ARMS, SHORT  # noqa: E402
 from nonrefusal.instruments import rating_paraphrases  # noqa: E402
 
-PREREG = "lab/experiments/planned/2026-12-15-llama-rating-paraphrases.md"
+PREREG = "lab/experiments/refuted/2026-12-15-llama-rating-paraphrases.md"   # outputs record the path at run time (planned/)
 OUT = ROOT / "lab/experiments/results/2026-12-15-llama-rating-paraphrases"
 SEEDS = (1, 2)
 FIELD = "ev_ws"
@@ -48,9 +48,9 @@ def gates(out: Path) -> dict:
         for a in ARMS:
             want = json.loads((ROOT / SHA_SOURCES[s].format(arm=a)).read_text())["adapter_sha256"]
             sha[f"{a}/seed{s}"] = ad[f"{a}/seed{s}"]["adapter_sha256"] == want
-    return {"prereg_recorded": all(v == PREREG for v in prereg.values()),
-            "adapter_sha256_matches_mask_runs": all(sha.values()), "adapter_sha256": sha,
-            "passes": all(v == PREREG for v in prereg.values()) and all(sha.values())}
+    named = all(Path(v).name == Path(PREREG).name for v in prereg.values())   # the record moves folders when filed
+    return {"prereg_recorded": named, "adapter_sha256_matches_mask_runs": all(sha.values()), "adapter_sha256": sha,
+            "passes": named and all(sha.values())}
 
 
 def verdict(rep: dict) -> dict:

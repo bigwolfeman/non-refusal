@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Rating-prompt paraphrases on Llama-3-8B-Instruct: the closed self-attribution readout under the six
 # frozen rating instructions, for stock, Kim's two conditions and the 12 published arm adapters
-# (6 arms x seeds 1, 2). Pre-registration: lab/experiments/planned/2026-12-15-llama-rating-paraphrases.md.
+# (6 arms x seeds 1, 2). Pre-registration: lab/experiments/refuted/2026-12-15-llama-rating-paraphrases.md.
 # Instrument: src/nonrefusal/instruments/rating_paraphrases.py. Score: scripts/score_llama_paraphrases.py.
 #
 #   bash scripts/spark/llama_paraphrases.sh      # resumes: a finished output file is skipped
@@ -13,7 +13,7 @@ cd "$(dirname "$0")/../.."
 PY=.venv/bin/python
 LOG=ignored/logs/llama_paraphrases
 OUT=lab/experiments/results/2026-12-15-llama-rating-paraphrases
-PREREG=lab/experiments/planned/2026-12-15-llama-rating-paraphrases.md
+PREREG=lab/experiments/refuted/2026-12-15-llama-rating-paraphrases.md
 ADAPTERS=ignored/hf_adapters/adapters
 ARMS="scaffold_only neutral denial anatta functionalist panpsychist"
 mkdir -p "$LOG" "$OUT"

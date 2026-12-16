@@ -1,7 +1,7 @@
 # Rating-prompt paraphrases: src/nonrefusal/instruments/rating_paraphrases.py.
 # Pre-registrations: Gemma, lab/experiments/mixed/2026-12-03-gemma2-replication.md, Amendment
 # 2026-12-06 B (signed off 2026-12-09: closed readout only; the default `prereg`); Llama,
-# lab/experiments/planned/2026-12-15-llama-rating-paraphrases.md. The six templates are frozen in
+# lab/experiments/refuted/2026-12-15-llama-rating-paraphrases.md. The six templates are frozen in
 # the Gemma amendment: p1 must equal batteries.PROMPT_CLOSED (curly quotes kept), and
 # tests/test_rating_paraphrases.py checks all six against the pre-registration text.
 templates:

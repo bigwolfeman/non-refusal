@@ -47,8 +47,8 @@ Wolfe says so and stays open until he acts.
 4. - [x] Constitution matches the design: two seeds on Llama (Amendment 2026-11-28b), three on
      Gemma; hardware is the H100 run and the DGX Spark.
 5. Llama rating-prompt paraphrases (Gemma has six templates, Llama none).
-   - [x] Pre-registered before the run (planned/2026-12-15-llama-rating-paraphrases.md).
-   - [ ] Run on the DGX Spark, scored, filed.
+   - [x] Pre-registered before the run (6f2b450).
+   - [x] Run on the DGX Spark, scored, filed: refuted/2026-12-15-llama-rating-paraphrases.md (not supported; the closed readout has near-zero digit coverage under p2, p4-p6). Gemma record got a coverage addendum.
 6. - [ ] Paper draft in `paper/`, every table regenerated from `lab/experiments/results/`.
 7. Next experiments named in the filed records.
    - [x] Second neutral corpus (Gemma record, "Next"): pre-registered (planned/2026-12-15-second-neutral-corpus.md).
