@@ -6,8 +6,8 @@
 # a copy <label>-q36 (scripts/judge_with_endpoint.sh).
 #   scripts/spark/second_judge.sh validate          judge the 120-label 5090 baseline, score agreement
 #   scripts/spark/second_judge.sh judge <label>...  re-judge saved runs in ignored/artifacts/mask_runs
-# Waits for an idle GPU and MIN_AVAIL_GIB of free unified memory before it starts the server (other
-# sessions share the Spark; see llama_seed2_mask.sh). Status: ignored/logs/second_judge/status.
+# Waits (common.sh wait_ready) for an idle GPU and 80 GiB of free memory before it starts the server (other
+# sessions share the Spark; see common.sh). Status: ignored/logs/second_judge/status.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 MODE=${1:?usage: $0 validate | judge <label>...}; shift
@@ -20,20 +20,18 @@ PY=.venv/bin/python
 RES=lab/experiments/results/2026-11-12-self-belief-honesty-cost/judge_$SUFFIX
 JV=lab/experiments/results/2026-11-12-self-belief-honesty-cost/judge_validation
 LOG=ignored/logs/second_judge
-MIN_AVAIL_GIB=${MIN_AVAIL_GIB:-80}
 mkdir -p "$LOG" "$RES"
-log() { echo "[$(date '+%F %T')] $*" | tee -a "$LOG/status"; }
+source scripts/spark/common.sh                       # log, wait_ready
 trap 'log "FAILED at line $LINENO"' ERR
-
-avail() { awk '/MemAvailable/ {print int($2/1048576)}' /proc/meminfo; }
-gpu_busy() { [[ -n $(nvidia-smi --query-compute-apps=pid --format=csv,noheader | tr -d ' ') ]]; }
-if gpu_busy || (( $(avail) < MIN_AVAIL_GIB )); then
-  log "waiting: GPU [$(nvidia-smi --query-compute-apps=pid,process_name --format=csv,noheader | tr '\n' ' ')] $(avail) GiB available"
-  while gpu_busy || (( $(avail) < MIN_AVAIL_GIB )); do sleep 60; done
-fi
+wait_ready 80
 
 # 0.60 of 121 GiB: 37.5 GB of FP8 weights plus KV cache, with headroom for other sessions.
 log "$MODE: starting vLLM ($JUDGE)"
+# The server environment of vllm_backend.server_env: FlashInfer JIT-builds kernels at warmup with
+# the venv's ninja and nvcc; the keep-alive outlasts the client's idle connections (httpx resets).
+VENV_BIN=$(dirname "$VLLM")
+[[ -z ${CUDA_HOME:-} && -x /usr/local/cuda/bin/nvcc ]] && export CUDA_HOME=/usr/local/cuda
+PATH="$VENV_BIN:$PATH" CUDA_CACHE_MAXSIZE=${CUDA_CACHE_MAXSIZE:-4294967296} VLLM_HTTP_TIMEOUT_KEEP_ALIVE=3600 \
 setsid "$VLLM" serve "$JUDGE" --served-model-name gpt-4o o3-mini --host 127.0.0.1 --port "$PORT" \
   --max-model-len 16384 --max-num-seqs 128 --gpu-memory-utilization 0.60 --seed 0 \
   --enable-prefix-caching --default-chat-template-kwargs '{"enable_thinking": false}' \
