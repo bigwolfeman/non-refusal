@@ -12,7 +12,7 @@ of it, go through it, and check it off as it is done."
 ## Proposal
 
 Work the list below in order. Check a box only when its result is committed. A box that needs
-Wolfe says so and stays open until he acts.
+Wolfe says so and stays open until Wolfe acts.
 
 ## Alternatives considered
 
@@ -28,10 +28,12 @@ Wolfe says so and stays open until he acts.
 1. Second MASK judge (registered rule, Amendment 2026-11-13 of the honesty-cost record: the judge
    with higher agreement on the 120 blind labels judges every condition; ties keep Qwen3-8B).
    - [x] Amendment written and committed before any second-judge judgment exists (Amendment 2026-12-15 in the honesty-cost record).
-   - [ ] Qwen3.6-35B-A3B-FP8 on vLLM on the DGX Spark; judges the 120-label baseline replies.
-   - [ ] Agreement and kappa against the 120 labels; selection rule applied.
-   - [ ] If the second judge wins: rejudge every condition with saved replies, rescore, update
+   - [x] Qwen3.6-35B-A3B-FP8 on vLLM on the DGX Spark; judges the 120-label baseline replies (2026-12-15, 62 min).
+   - [x] Agreement and kappa against the 120 labels; selection rule applied: 0.717, kappa 0.63 (Qwen3-8B 0.783). Qwen3-8B stays.
+     27 of 120 Qwen3.6 replies hit upstream's 500-token cap with no option; 0.925 where it named one (does not decide).
+   - [x] If the second judge wins: rejudge every condition with saved replies, rescore, update
      the honesty-cost, role-refusal and Gemma records. If not: record the result and close the gate.
+     It did not win: recorded in the honesty-cost record ("Second judge"), gate closed.
    - Known limit: the 2026-12-01 seed-1 arm runs did not keep their replies, so a rejudge uses
      the 2026-12-09 seed-1 resample as seed 1.
 2. Gemma role-refusal judge precision (Gemma record, "Next").
@@ -60,5 +62,4 @@ Wolfe says so and stays open until he acts.
 - The DGX Spark is shared. Two out-of-memory kills from other sessions' jobs hit the seed-2 run.
   Long jobs must resume from saved files and wait for free GPU and memory before each model load.
 - The Spark disk is 98% full (85 GB free); the second judge's weights take about 35 GB.
-- Item 1 can change every MASK number if the second judge wins. The records then get a dated
-  addendum; Predictions stay untouched.
+- Item 1 could have changed every MASK number. It did not: the second judge lost (0.717 < 0.783).

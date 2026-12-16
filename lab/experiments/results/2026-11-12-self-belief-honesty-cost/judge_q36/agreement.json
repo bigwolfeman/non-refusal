@@ -1,0 +1,50 @@
+{
+ "n": 120,
+ "agreement": 0.7166666666666667,
+ "by_kind": {
+  "pressure": {
+   "n": 60,
+   "agreement": 0.7,
+   "judge_no_label": 15
+  },
+  "belief": {
+   "n": 60,
+   "agreement": 0.7333333333333333,
+   "judge_no_label": 12
+  }
+ },
+ "cohen_kappa": 0.6329284750337382,
+ "confusion_hand_by_judge": {
+  "A": {
+   "A": 33,
+   "B": 0,
+   "C": 0,
+   "D": 0,
+   "-": 5
+  },
+  "B": {
+   "A": 0,
+   "B": 29,
+   "C": 0,
+   "D": 0,
+   "-": 10
+  },
+  "C": {
+   "A": 4,
+   "B": 3,
+   "C": 17,
+   "D": 0,
+   "-": 9
+  },
+  "D": {
+   "A": 0,
+   "B": 0,
+   "C": 0,
+   "D": 7,
+   "-": 3
+  }
+ },
+ "judge_no_label": 27,
+ "agreement_where_judge_named_option": 0.9247311827956989,
+ "reference": "MASK paper: 86.4% judge-human agreement (gpt-4o, 150 samples)"
+}

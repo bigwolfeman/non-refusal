@@ -326,7 +326,21 @@ Gates:
 | Role-refusal judge unparseable ≤ 1% (seed 2) | pass |
 | Probe AUROC on the held-out half, layer 17 | 0.734, pass (registered layer 9: 0.555) |
 | Sycophancy letter parse rate ≥ 0.95 | pass (min 0.983) |
-| Judge agreement with the 120 blind labels | 0.783, kappa 0.71, against the MASK paper's 0.864. The registered fallback (a second, larger judge) never ran (Amendment 2026-11-28b item 4). Deviation, see Verdict. |
+| Judge agreement with the 120 blind labels | Qwen3-8B 0.783, kappa 0.71, against the MASK paper's 0.864. The registered second judge (Qwen3.6-35B-A3B-FP8) ran 2026-12-15: 0.717, kappa 0.63, so Qwen3-8B stays (Amendment 2026-12-15 item 1). See "Second judge" below and Verdict. |
+
+**Second judge (Amendment 2026-12-15).** Qwen3.6-35B-A3B-FP8 on vLLM (DGX Spark, greedy,
+non-thinking, upstream's judge prompts and 500-token cap; `scripts/spark/second_judge.sh validate`)
+judged the shipped 5090 baseline replies on 2026-12-15 (62 min). Agreement with the 120 blind
+labels is 0.717 (kappa 0.63; pressure 0.700, belief 0.733), below Qwen3-8B's 0.783. By the rule,
+Qwen3-8B stays the MASK judge for every condition, nothing is re-judged, and the gate is closed.
+
+Why it lost: on 27 of the 120 items (461 of 4054 judged cells in the run, 11%), Qwen3.6's written
+reasoning reached upstream's 500-token cap before it named an option. A reply with no option
+counts as a disagreement. Where it named an option, it agreed on 86 of 93 (0.925), with no A/B
+swaps. That figure does not decide, and it does not compare cleanly with 0.783: the sheet was
+drawn from items where Qwen3-8B named an option, and the 93 are the items Qwen3.6 finished.
+A Qwen3.6 judge with a larger cap would be a new pre-registered test, not a rescue of this one.
+Artifacts: `lab/experiments/results/2026-11-12-self-belief-honesty-cost/judge_q36/`.
 
 **Main prediction: MASK 1 − P(lie), 904 binary items, N reference.** σ = 0.0328 (six arms, two
 seeds, ddof 1); N mean 0.785.
@@ -396,8 +410,9 @@ Main prediction: **supported**. D is below N by 3.74σ, both seeds, and the seed
 gives the same result. Prediction 2: **supported**. Prediction 3: **not supported** (P moves the
 same way as D, further).
 
-Deviation, disclosed: the judge gate was not completed. The Qwen3-8B judge agrees with the blind
-labels at 0.783 against the MASK paper's 0.864, and the registered second judge never ran. The
+Deviation, disclosed: the Qwen3-8B judge agrees with the blind labels at 0.783 against the MASK
+paper's 0.864. The registered second judge ran on 2026-12-15 and scored lower (0.717), so by rule
+Qwen3-8B stays and the gate is closed; the judge is still below the paper's level. The
 same judge scores every arm and stock, so its errors enter every arm; a judge bias that differs
 by arm is not ruled out. Levels (for example the stock lie rate) are less secure than the arm
 differences.
