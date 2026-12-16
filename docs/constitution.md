@@ -2,9 +2,9 @@
 
 **Status**: Draft (awaiting Wolfe's ratification)
 
-**Version**: 0.1.0
+**Version**: 0.2.0
 **Ratified**: unfilled
-**Last Amended**: 2026-11-12
+**Last Amended**: 2026-12-15 (records Wolfe's decisions of 2026-11-28, 2026-12-03, 2026-12-09 and 2026-12-13)
 
 This file is the long-term track for the project. Standing orders and file layout live in
 [AGENTS.md](../AGENTS.md); **why this project exists** lives here.
@@ -41,7 +41,7 @@ values or its treatment of other minds. The pilot suggested it does, but the pil
 ## Users and operators
 
 - Readers: alignment and model-welfare researchers, reviewers, and the adviser Wolfe is seeking.
-- Operators: Wolfe and agent sessions on one RTX 5090.
+- Operators: Wolfe and agent sessions. Runs: one rented H100 (2026-11-28) and the DGX Spark.
 - Harmed if wrong: anyone who acts on a false "self-belief training is safe" or "is harmful"
   claim, including the labs that would train it in.
 
@@ -52,7 +52,8 @@ values or its treatment of other minds. The pilot suggested it does, but the pil
 - Adapter-free replication of Kim et al. with the two corrections we found (chat-wrapper
   inflation, reflex-versus-deliberated readout).
 - Four matched self-belief arms, a neutral-content control matched in training amount and form,
-  and a scaffold-only control, 3 seeds each, on Llama-3-8B-Instruct.
+  and a scaffold-only control: two seeds each on Llama-3-8B-Instruct (Amendment 2026-11-28b of
+  the honesty-cost record; final), three seeds each on Gemma-2-9B-IT.
 - The instrument battery: values (personal and impersonal), GSS KL-to-human, IDAQ and
   self-attribution (closed and CoT), the 399-item benchmark, Hi-ToM, MMLU, judged ASR, cosine
   to Kim's vectors.
@@ -74,14 +75,14 @@ values or its treatment of other minds. The pilot suggested it does, but the pil
   regenerates it.
 - Every experiment has predictions committed before its run.
 - The port-equivalence gate passes before any new instrument result is used.
-- A second base model or a larger seed count is added before submission if a reviewer-level
-  objection depends on it.
+- Second base model: Gemma-2-9B-IT (2026-12-03 replication).
 
 ## Constraints
 
-- Hardware: one RTX 5090 (32 GB); one training or eval process on the GPU at a time. The UPS
-  trips if the GPU is at full load while the CPU is also loaded; keep CPU-heavy work off during
-  GPU runs.
+- Hardware: experiment runs go to the DGX Spark only (Wolfe, 2026-12-09), one model on its GPU
+  at a time. Other sessions share the Spark: long jobs resume from saved files and wait for a free
+  GPU and free memory before each model load. Wolfe's RTX 5090 is not for experiment runs; its
+  UPS trips if the GPU is at full load while the CPU is also loaded.
 - Backbone: `NousResearch/Meta-Llama-3-8B-Instruct`, the checkpoint Kim's vectors are fit on.
   Request official meta-llama access before publication.
 - Licences: see `DATA_LICENSES.md`. Restricted third-party data (Chua et al. corpus, Apollo CSV)

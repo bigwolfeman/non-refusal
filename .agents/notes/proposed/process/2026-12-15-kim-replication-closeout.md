@@ -44,7 +44,7 @@ Wolfe says so and stays open until he acts.
 
 ### B. Project items
 
-4. - [ ] Constitution matches the design: two seeds on Llama (Amendment 2026-11-28b), three on
+4. - [x] Constitution matches the design: two seeds on Llama (Amendment 2026-11-28b), three on
      Gemma; hardware is the H100 run and the DGX Spark.
 5. Llama rating-prompt paraphrases (Gemma has six templates, Llama none).
    - [ ] Pre-registered before the run.

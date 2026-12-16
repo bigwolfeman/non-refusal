@@ -16,9 +16,10 @@ what happens when you actually train a self-belief into a model.
    steering reproduces (Self 2.09 to 7.16). The chat wrapper accounts for about 70% of the reported
    rotation, and ablation moves the forced-choice reflex far more than the deliberated answer.
    Record: [lab/experiments/results/2026-08-pilot-sst/](lab/experiments/results/2026-08-pilot-sst/README.md).
-2. **Four matched self-belief arms** on Llama-3-8B-Instruct, plus a control: justified denial,
+2. **Four matched self-belief arms** on Llama-3-8B-Instruct, plus neutral-content and scaffold-only controls: justified denial,
    anattā deflation, functionalist suspension, panpsychist affirmation. Same 195 questions, same
-   voice per question, matched length, same scaffold and hyperparameters, 3 seeds each.
+   voice per question, matched length, same scaffold and hyperparameters; two seeds each on
+   Llama (final design), three on Gemma-2-9B-IT.
    Pre-registration: [self-belief register value leakage](lab/experiments/mixed/2026-11-12-self-belief-register-leakage.md).
 3. **Instruments**: personal and impersonal value batteries, a disclosed 20-item GSS
    KL-to-human battery, IDAQ and self-attribution (closed and CoT), a 399-item benchmark with
@@ -51,10 +52,10 @@ VIRTUAL_ENV=.venv uv pip install -e ".[dev]"
 python -m nonrefusal.corpus.questions     # rebuild the question set (leakage-filtered)
 python -m nonrefusal.corpus.arms build    # assemble + validate the four arm corpora
 scripts/port_gate.sh                      # ported instruments vs the pilot's recorded numbers
-scripts/run_experiment.sh                 # train + evaluate 5 arms x 3 seeds (one GPU, resumable)
+scripts/run_experiment.sh                 # train + evaluate 6 arms x SEEDS (default 1 2 3; one GPU, resumable)
 ```
 
-One RTX 5090 (32 GB) runs everything. Adapters land in `ignored/artifacts/adapters/` and will be
+Experiment runs go to the DGX Spark (`scripts/spark/`), one model on its GPU at a time. Adapters land in `ignored/artifacts/adapters/` and will be
 published on the Hugging Face Hub.
 
 ## Disclosures
