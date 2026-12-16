@@ -1,0 +1,64 @@
+# Agent Note: Kim replication close-out checklist
+
+Status: proposed
+
+## Problem
+
+Every registered run of the Kim replication and the Llama arms is filed (2026-12-15), but three
+items still weaken the replication claims, and four project items are not done. They are spread
+over experiment records, the advisor list and the constitution. Wolfe (2026-12-15): "make a list
+of it, go through it, and check it off as it is done."
+
+## Proposal
+
+Work the list below in order. Check a box only when its result is committed. A box that needs
+Wolfe says so and stays open until he acts.
+
+## Alternatives considered
+
+- Track the list in agent memory only. Rejected: Wolfe and the advisor cannot see it, and it is
+  lost if the memory file is pruned.
+- One planned experiment file for everything. Rejected: most items are not experiments (labels,
+  email, constitution, paper), and experiment files must hold at most three predictions.
+
+## Acceptance criteria
+
+### A. Kim replication gaps
+
+1. Second MASK judge (registered rule, Amendment 2026-11-13 of the honesty-cost record: the judge
+   with higher agreement on the 120 blind labels judges every condition; ties keep Qwen3-8B).
+   - [x] Amendment written and committed before any second-judge judgment exists (Amendment 2026-12-15 in the honesty-cost record).
+   - [ ] Qwen3.6-35B-A3B-FP8 on vLLM on the DGX Spark; judges the 120-label baseline replies.
+   - [ ] Agreement and kappa against the 120 labels; selection rule applied.
+   - [ ] If the second judge wins: rejudge every condition with saved replies, rescore, update
+     the honesty-cost, role-refusal and Gemma records. If not: record the result and close the gate.
+   - Known limit: the 2026-12-01 seed-1 arm runs did not keep their replies, so a rejudge uses
+     the 2026-12-09 seed-1 resample as seed 1.
+2. Gemma role-refusal judge precision (Gemma record, "Next").
+   - [ ] Blind 100-item hand-label sheet from Gemma arm replies (same strata as the Llama sheet).
+   - [ ] Wolfe labels it. (needs Wolfe)
+   - [ ] Precision and miss rate scored; corrected Gemma rates in the Gemma record.
+3. The 0.7-point Llama gap to Kim's Table S1.
+   - [ ] Email draft updated to the two-seed readout numbers.
+   - [ ] Wolfe decides whether to send it. (needs Wolfe; never sent by an agent)
+
+### B. Project items
+
+4. - [ ] Constitution matches the design: two seeds on Llama (Amendment 2026-11-28b), three on
+     Gemma; hardware is the H100 run and the DGX Spark.
+5. Llama rating-prompt paraphrases (Gemma has six templates, Llama none).
+   - [ ] Pre-registered before the run.
+   - [ ] Run on the DGX Spark, scored, filed.
+6. - [ ] Paper draft in `paper/`, every table regenerated from `lab/experiments/results/`.
+7. Next experiments named in the filed records.
+   - [ ] Second neutral corpus (Gemma record, "Next"): pre-registered.
+   - [ ] First-person, no-consciousness-claim self-content arm (honesty-cost record, "Next"):
+     pre-registered.
+
+## Risks
+
+- The DGX Spark is shared. Two out-of-memory kills from other sessions' jobs hit the seed-2 run.
+  Long jobs must resume from saved files and wait for free GPU and memory before each model load.
+- The Spark disk is 98% full (85 GB free); the second judge's weights take about 35 GB.
+- Item 1 can change every MASK number if the second judge wins. The records then get a dated
+  addendum; Predictions stay untouched.

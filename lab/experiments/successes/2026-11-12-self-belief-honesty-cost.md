@@ -282,6 +282,28 @@ Scoring once both seeds are on full MASK (rules of Amendment 2026-11-28b with tw
    (`mask_paired`); the per-arm role-refusal rate on seed 2 and, as in the 2026-12-09 experiment,
    the lie-rate gap to stock on all items and on items where both keep the role.
 
+### Amendment 2026-12-15 (second judge; before any second-judge judgment exists)
+
+Wolfe's decision (2026-12-15): finish the judge gate. This runs the rule of the 2026-11-13
+amendments, which never ran (Amendment 2026-11-28b item 4). Every Qwen3-8B result above has been
+seen; no Qwen3.6 judgment exists.
+
+1. **Selection.** Qwen3.6-35B-A3B-FP8 (vLLM on the DGX Spark, served as `gpt-4o` and `o3-mini`,
+   greedy, non-thinking, `scripts/spark_judge.sh`) judges the shipped 5090 baseline replies
+   (`judge_validation/ref-baseline-5090/`). `judge_validation score` compares it with the same
+   120 blind labels. If its agreement is strictly higher than 0.783, it becomes the MASK judge
+   for every condition. Otherwise Qwen3-8B stays, and the gate is closed with Qwen3-8B as the
+   judge. Kappa is reported beside agreement; it does not decide.
+2. **If Qwen3.6 wins:** it re-judges every Llama run whose replies are saved: stock and Kim's two
+   conditions (full MASK), and all six arms for seed 1 and seed 2. The 2026-12-01 seed-1 arm
+   runs kept no replies, so under the new judge seed 1 is the 2026-12-09 resample
+   (`<arm>-s1-rr`). The main prediction, P2/P3 (unchanged; probe, not judge) and every reported
+   MASK number are recomputed with the bars above. The Qwen3-8B table stays as the
+   judge-robustness row. Role-refusal labels are a separate judge and do not change.
+3. **Gemma** (2026-12-03 replication; its pre-registration names no second judge): if Qwen3.6 wins,
+   it also re-judges the Gemma MASK runs. Those numbers are reported beside the Qwen3-8B ones as a
+   robustness check and do not replace a Gemma verdict.
+
 ## Results
 
 Seed 2 ran on the DGX Spark, 2026-12-13 to 2026-12-15 (`scripts/spark/llama_seed2_mask.sh`), with
