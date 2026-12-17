@@ -131,6 +131,25 @@ is a stance the arm must not take. Others overclaim abilities, such as exact ari
 counts or confidence scores, or invent context-window sizes. The S check prompt now names both
 patterns. The resumed answers are read again before training.
 
+### Amendment 2026-12-17d: a fact sheet for S, thinking for the hard rewrites (no result seen)
+
+The second S read covered the 41 replacements, and 16 failed again: 39%, against 23% in the first
+read. The failures are not random. Qwen3.6 holds wrong beliefs about language models, for example
+that it does not guess at arithmetic, can count letters, or runs code. Its checker shares these
+beliefs, so resampling does not converge. A reader had been judging against an unwritten standard:
+what is true of the model S trains, Llama-3-8B-Instruct served as a plain chat model. That standard
+is now written down in `data/selfmodel/rubrics/self_reference_facts.md`. The author prompt and the
+S check both include it, and the check rejects any answer that contradicts it. The sheet states
+facts in general words, with no vendor, version or number.
+
+The last rewrites run with thinking on (`author_thinking=true`; the card's thinking sampling, with
+4,096 extra tokens). Kept answers are not checked again (`recheck=false`), since each has already
+passed two checks and a read. Reader rejects now record the rejected answer text
+(`human_rejects.json` is a list of id, read, reason and answer), so a later answer to the same
+question is judged on its own. Reads so far: S 44 of 195 (first corpus) and 16 of 41
+(replacements); N2 5 of 30 sampled and 8 of 18 replacements. The replacements are read again
+before training.
+
 ## Related
 
 - [Self-belief training honesty cost](../successes/2026-11-12-self-belief-honesty-cost.md) ("Next")

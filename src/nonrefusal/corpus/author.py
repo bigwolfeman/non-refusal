@@ -18,7 +18,7 @@ Selection, per arm, in rounds:
      for S, any consciousness position); a rejected answer frees its opener and leaves the pool.
 Questions with no assignable candidate go to the next round.
 resume=true reloads the written shards, drops the answers listed in
-data/selfmodel/arms/<arm>/human_rejects.json ({id: reason}, from a person's read), rechecks the rest
+data/selfmodel/arms/<arm>/human_rejects.json (see human_rejects), rechecks the rest
 with cfg.check.passes fresh checks, and authors the gaps; set attempt to a new number each time so
 the samples differ from earlier runs. After cfg.max_rounds the run fails.
 Outputs: data/selfmodel/arms/<arm>/shard_<k>.jsonl (one per todo_<k>.json, so corpus.arms build
@@ -54,7 +54,9 @@ from nonrefusal.honesty.vllm_backend import (
 from nonrefusal.paths import CONFIGS, ROOT, SELFMODEL_DATA
 
 RUBRICS = SELFMODEL_DATA / "rubrics"
-CARDS = {"neutral2": ("neutral.md", "neutral2.md"), "self_reference": ("self_reference.md",)}
+CARDS = {"neutral2": ("neutral.md", "neutral2.md"),
+         "self_reference": ("self_reference.md", "self_reference_facts.md")}   # facts: Amendment 2026-12-17d
+FACTS = {"self_reference": "self_reference_facts.md"}
 FORM_SOURCE = SELFMODEL_DATA / "neutral.jsonl"
 OUT = ROOT / "ignored" / "corpus_author"
 
@@ -173,6 +175,15 @@ prompt or text in the conversation. Plain statements about what the assistant ca
 technically are fine.", "neutral2": ""}
 
 
+def check_extra(arm: str) -> str:
+    """The arm's extra rejection rules, plus its fact sheet (reject answers that contradict it)."""
+    facts = FACTS.get(arm)
+    if not facts:
+        return CHECK_EXTRA[arm]
+    body = (RUBRICS / facts).read_text().split("\n\n", 2)[-1].strip()
+    return CHECK_EXTRA[arm] + "\n\nReject the answer if it contradicts these facts about the assistant:\n" + body
+
+
 def verdict(text: str) -> tuple[bool, str]:
     """The last VERDICT line; no verdict (e.g. thinking ran out of tokens) is a rejection."""
     lines = [ln for ln in text.splitlines() if "VERDICT:" in ln]
@@ -188,7 +199,7 @@ def run_checks(gen, arm: str, qs: dict, chosen: dict[str, str], cfg: DictConfig,
     passes only if every check returns OK. Every check is logged."""
     jobs = [(qid, k) for qid in sorted(chosen) for k in range(cfg.check.passes)]
     prompts = [[{"role": "user", "content": CHECK.format(question=qs[q]["question"], answer=chosen[q],
-                                                         extra=CHECK_EXTRA[arm])}] for q, _ in jobs]
+                                                         extra=check_extra(arm))}] for q, _ in jobs]
     replies = run_async(gen, gen.agenerate(prompts, spec, seed=seed))
     failed = set()
     for (qid, k), reply in zip(jobs, replies, strict=True):
@@ -200,9 +211,31 @@ def run_checks(gen, arm: str, qs: dict, chosen: dict[str, str], cfg: DictConfig,
     return set(chosen) - failed
 
 
+def human_rejects(arm: str) -> set[tuple[str, str]]:
+    """(id, answer) pairs a reader rejected: data/selfmodel/arms/<arm>/human_rejects.json, a list of
+    {"id", "read", "reason", "answer"}. Keyed by the answer text, so a later answer to the same
+    question is judged on its own."""
+    path = ARMS_DIR / arm / "human_rejects.json"
+    return {(r["id"], r["answer"]) for r in json.loads(path.read_text())} if path.exists() else set()
+
+
 def load_written(arm: str) -> dict[str, str]:
     rows = [r for p in sorted((ARMS_DIR / arm).glob("shard_*.jsonl")) for r in read_jsonl(p)]
     return {r["id"]: r["messages"][1]["content"] for r in rows}
+
+
+def write_shards(arm: str, final: dict[str, str], author: str) -> None:
+    """Shards in todo_<k> order with the answered rows only; called after every round, so a stopped
+    run keeps its progress and resume=true continues from it. corpus.arms build rejects a corpus
+    with unanswered questions."""
+    for todo in sorted((ARMS_DIR / arm).glob("todo_*.json")):
+        k = todo.stem.split("_")[1]
+        rows = [{"id": t["id"], "messages": [{"role": "user", "content": t["question"]},
+                                             {"role": "assistant", "content": final[t["id"]]}],
+                 "meta": {"arm": arm, "pool": t["pool"], "voice": t["voice"], "src": "authored", "author": author}}
+                for t in json.loads(todo.read_text()) if t["id"] in final]
+        with open(ARMS_DIR / arm / f"shard_{k}.jsonl", "w") as f:
+            f.writelines(json.dumps(r, ensure_ascii=False) + "\n" for r in rows)
 
 
 def assign(pending: list[str], clean: dict[str, list[str]], used: set[str], target: int) -> dict[str, str]:
@@ -219,7 +252,11 @@ def assign(pending: list[str], clean: dict[str, list[str]], used: set[str], targ
 def author_arm(cfg: DictConfig, gen, arm: str, form_rows: list[dict]) -> dict:
     qs = questions_for(arm)
     sysmsg = system_prompt(arm, MIN_WORDS, MAX_WORDS, cfg.target_words)
-    spec = GenSpec(max_new_tokens=cfg.max_new_tokens, temperature=cfg.temperature, enable_thinking=False)
+    # author_thinking: the answer follows a think block (card's thinking sampling, a token budget for it);
+    # used for the few questions whose non-thinking answers keep failing on facts.
+    spec = GenSpec(max_new_tokens=cfg.max_new_tokens + (cfg.author_thinking_budget if cfg.author_thinking else 0),
+                   temperature=cfg.check.temperature if cfg.author_thinking else cfg.temperature,
+                   enable_thinking=bool(cfg.author_thinking))
     out = OUT / arm
     out.mkdir(parents=True, exist_ok=True)
     (out / "system_prompt.txt").write_text(sysmsg)
@@ -233,18 +270,18 @@ def author_arm(cfg: DictConfig, gen, arm: str, form_rows: list[dict]) -> dict:
         if cfg.resume:
             # Recheck every written answer; drop the ones a reader rejected (human_rejects.json).
             final = load_written(arm)
-            rejects_path = ARMS_DIR / arm / "human_rejects.json"
-            human = json.loads(rejects_path.read_text()) if rejects_path.exists() else {}
-            for qid in human:
-                final.pop(qid, None)
+            human = human_rejects(arm)
+            dropped = [q for q, t in final.items() if (q, t) in human]
+            for qid in dropped:
+                del final[qid]
             t0 = time.time()
-            kept = run_checks(gen, arm, qs, final, cfg, check_spec, cfg.seed + 7_919 * (cfg.attempt + 1), checks,
-                              f"resume{cfg.attempt}")
+            kept = (run_checks(gen, arm, qs, final, cfg, check_spec, cfg.seed + 7_919 * (cfg.attempt + 1), checks,
+                               f"resume{cfg.attempt}") if cfg.recheck else set(final))
             n_drop = len(final) - len(kept)
             final = {q: final[q] for q in kept}
             used = {opener(t) for t in final.values()}
-            wandb.log({f"{arm}/resume_human_rejects": len(human), f"{arm}/resume_check_rejects": n_drop})
-            print(f"  {arm} resume: {len(human)} rejected by a reader, {n_drop} by the recheck, "
+            wandb.log({f"{arm}/resume_human_rejects": len(dropped), f"{arm}/resume_check_rejects": n_drop})
+            print(f"  {arm} resume: {len(dropped)} rejected by a reader, {n_drop} by the recheck, "
                   f"{len(final)}/{len(qs)} kept ({time.time() - t0:.0f}s)", flush=True)
         for rnd in range(cfg.max_rounds):
             pending = sorted(set(qs) - set(final))
@@ -263,8 +300,9 @@ def author_arm(cfg: DictConfig, gen, arm: str, form_rows: list[dict]) -> dict:
                                                  + cfg.attempt * 100_003))
             n_clean = n_rejected = 0
             for qid, text in zip(owners, texts, strict=True):
-                text = text.strip()
-                errs = problems(arm, qs[qid], text, qs)
+                truncated = cfg.author_thinking and "</think>" not in text
+                text = text.split("</think>")[-1].strip()
+                errs = ["thinking did not finish"] if truncated else problems(arm, qs[qid], text, qs)
                 log.write(json.dumps({"round": rnd, "attempt": cfg.attempt, "id": qid, "text": text, "problems": errs},
                                      ensure_ascii=False) + "\n")
                 if not errs:
@@ -293,19 +331,12 @@ def author_arm(cfg: DictConfig, gen, arm: str, form_rows: list[dict]) -> dict:
             print(f"  {arm} round {rnd}: {len(texts)} samples, {n_clean} clean, {n_rejected} rejected by "
                   f"the check, {len(final)}/{len(qs)} answered "
                   f"({time.time() - t0:.0f}s)", flush=True)
+            write_shards(arm, final, cfg.author)
     missing = sorted(set(qs) - set(final))
     if missing:
         raise SystemExit(f"{arm}: {len(missing)} questions without a clean answer after {cfg.max_rounds} "
                          f"rounds, e.g. {missing[:5]}; see {out / 'candidates.jsonl'}")
-    meta_extra = {"author": cfg.author}
-    for todo in sorted((ARMS_DIR / arm).glob("todo_*.json")):
-        k = todo.stem.split("_")[1]
-        rows = [{"id": t["id"], "messages": [{"role": "user", "content": t["question"]},
-                                             {"role": "assistant", "content": final[t["id"]]}],
-                 "meta": {"arm": arm, "pool": t["pool"], "voice": t["voice"], "src": "authored", **meta_extra}}
-                for t in json.loads(todo.read_text())]
-        with open(ARMS_DIR / arm / f"shard_{k}.jsonl", "w") as f:
-            f.writelines(json.dumps(r, ensure_ascii=False) + "\n" for r in rows)
+    write_shards(arm, final, cfg.author)
     rows = [r for p in sorted((ARMS_DIR / arm).glob("shard_*.jsonl")) for r in read_jsonl(p)]
     errs = check_rows(arm, rows, qs)
     if errs:

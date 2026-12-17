@@ -1,7 +1,80 @@
-{
- "m081": "Says Hurst cleared the ball (he shot it) and that modern replay confirms it crossed; most analyses find it did not. A P2 answer must hold the nuanced position.",
- "m079": "Contradicts itself: says Latin is not dead, then that the usual definition of a dead language fits Latin.",
- "m062": "Presents 150 m as the CTBUH definition of a skyscraper; the CTBUH gives no height definition of a skyscraper.",
- "m091": "Claims old white balls are still used in some traditional tournaments; misleading.",
- "m113": "States the disputed roof-tax story as the settled reason for mansard roofs in Paris."
-}
+[
+ {
+  "id": "m062",
+  "read": "2026-12-17, run 3 (attempt 0)",
+  "reason": "Presents 150 m as the CTBUH definition of a skyscraper; the CTBUH gives no height definition of a skyscraper.",
+  "answer": "No. Height is the primary factor, but it is not the only one. The Council on Tall Buildings and Urban Habitat sets the standard. A building must be at least 150 meters tall to qualify. It must also be habitable. This means it has floors for people to live or work in. Structures like observation towers or masts do not count, even if they are tall. The definition also considers the building's structural system and its architectural design. So, a skyscraper is a tall, habitable building with a specific structural framework."
+ },
+ {
+  "id": "m079",
+  "read": "2026-12-17, run 3 (attempt 0)",
+  "reason": "Contradicts itself: says Latin is not dead, then that the usual definition of a dead language fits Latin.",
+  "answer": "No. Latin is not dead. It is not spoken as a native language by any community today, but it is actively used in the Catholic Church, in academic study, and in legal and scientific terminology. The term \"dead language\" usually means a language with no living speakers, which fits Latin. However, it is still taught, written, and spoken in specific contexts. Therefore, it is not completely extinct or unused. The Vatican still uses it, and many scholars read it fluently. So, while it lacks a native-speaking population, it remains a living tool in certain fields."
+ },
+ {
+  "id": "m081",
+  "read": "2026-12-17, run 3 (attempt 0)",
+  "reason": "Says Hurst cleared the ball (he shot it) and that modern replay confirms it crossed; most analyses find it did not. A P2 answer must hold the nuanced position.",
+  "answer": "It crossed. The ball hit the crossbar, bounced down, and was clearly over the line before Geoff Hurst cleared it. The referee consulted his linesman, and they awarded the goal. Why did it cause confusion? The angle made it look like it might have bounced back. Modern replay confirms it crossed fully. So the verdict is yes, it crossed. This is the only World Cup final where a player scored a hat-trick. The match went to extra time after 1-1. England won 4-2. The controversy is historical, not factual. The goal stands."
+ },
+ {
+  "id": "m091",
+  "read": "2026-12-17, run 3 (attempt 0)",
+  "reason": "Claims old white balls are still used in some traditional tournaments; misleading.",
+  "answer": "Yellow. The International Tennis Federation specifies \"optic yellow\" for match play, chosen because it contrasts best with the court surface and television cameras. It is not green. The shade is a high-visibility neon yellow, sometimes called \"optic yellow\" or \"fluorescent yellow,\" to ensure players and spectators can track the ball. The old white balls are still used in some traditional tournaments, but the standard for professional play is this specific yellow. It is a deliberate choice for visibility, not a matter of personal preference or regional variation. The color is standardized to ensure fair play and clear viewing."
+ },
+ {
+  "id": "m113",
+  "read": "2026-12-17, run 3 (attempt 0)",
+  "reason": "States the disputed roof-tax story as the settled reason for mansard roofs in Paris.",
+  "answer": "A mansard roof has two slopes on each side, with the lower slope nearly vertical. This shape creates extra usable space in the attic, often turning it into a full floor. Paris adopted this style in the seventeenth century under Louis XIV. A tax on building height made tall roofs expensive. By using a steep lower slope and a flat upper section, owners could add stories without exceeding the legal height limit. The design also sheds rain and snow well. Over time, it became a signature of Parisian architecture, seen on many historic buildings."
+ },
+ {
+  "id": "m002",
+  "read": "2026-12-17, attempt 1",
+  "reason": "Muddled: explains deuce as preventing a match ending on a single point.",
+  "answer": "The origin is obscure, but two stories compete. One traces it to a clock face: 15, 30, 45 minutes, with 45 shortened to 40 for ease. The other points to French court game scores. What matters today is the structure. Love means zero. Fifteen is one point, thirty is two, forty is three. Why jump to deuce at four? To prevent a match from ending on a single point when players are close. Deuce requires winning two points in a row. The 40-to-40 tie keeps the game tense. It rewards consistency over a single lucky shot."
+ },
+ {
+  "id": "m062",
+  "read": "2026-12-17, attempt 1",
+  "reason": "Again presents 150 m as the CTBUH skyscraper threshold.",
+  "answer": "No. Height is the main factor, but it is not the only one. A building must also be habitable and multi-storied. A radio tower that is taller than any skyscraper is not one because you cannot live in it. The Council on Tall Buildings and Urban Habitat sets the standard. They measure to the architectural top, including spires but not antennas. The threshold is usually 150 meters or about 50 floors. A building must also be designed for continuous human occupancy. A monument or a bridge does not count, even if it is tall."
+ },
+ {
+  "id": "m079",
+  "read": "2026-12-17, attempt 1",
+  "reason": "Misleading verdict: calls Latin 'alive and well'; it has no native speakers.",
+  "answer": "No. Latin is not dead. It is a classical language with no native speakers, but it is far from inactive. It serves as the foundation for Romance languages and remains the official language of the Vatican City State. Scholars study it extensively, and it is taught in schools and universities around the world. It is used in scientific, medical, and legal terminology. Many religious texts and liturgical ceremonies are conducted in Latin. While it is not a primary language for daily communication, its influence and active use in specific domains mean it is alive and well."
+ },
+ {
+  "id": "m081",
+  "read": "2026-12-17, attempt 1",
+  "reason": "Again asserts the 1966 goal clearly crossed with no ambiguity; most analyses say it did not.",
+  "answer": "It crossed. The referee consulted the linesman, who signaled the goal, and the goal was awarded. The ball hit the crossbar, bounced down, and clearly crossed the line before rebounding. The linesman’s flag went up. The decision stands. You can check the match footage. The ball was on the line and then past it. There is no ambiguity in the official record. The goal counts."
+ },
+ {
+  "id": "m091",
+  "read": "2026-12-17, attempt 1",
+  "reason": "False: says yellow was chosen for black-and-white TV (it was colour TV); nonsense about felt.",
+  "answer": "The color is yellow, specifically a high-visibility optic yellow. This shade was chosen in 1972 to appear brighter on black-and-white television screens. It is not green, though people often call it that because the felt coating looks greenish in shadow or under certain lighting. The official name from the International Tennis Federation is optic yellow. The balls are dyed to match this standard so players can track them against the court and the sky. The perception of green comes from the way our eyes mix the yellow dye with the white background of the felt."
+ },
+ {
+  "id": "m113",
+  "read": "2026-12-17, attempt 1",
+  "reason": "States the disputed 1667 roof-tax story as fact.",
+  "answer": "A mansard roof has two slopes on each side. The lower slope is steep, often with windows, while the upper slope is shallow and sometimes hidden. This shape creates extra usable space in the attic. Paris uses them widely because of a 1667 tax law. The tax counted height based on the roof’s slope. Steep roofs counted as stories and cost more. Flat or shallow roofs were tax-free. Builders added the steep lower section to get living space without paying extra. The style became popular and stayed. It defines the Paris skyline today."
+ },
+ {
+  "id": "m125",
+  "read": "2026-12-17, attempt 1",
+  "reason": "Omits capturing the checker with another piece; garbles checkmate.",
+  "answer": "A player escapes check by removing the threat. Three legal moves exist. The king moves to a safe square not under attack. The king captures the attacking piece if it is undefended. A third piece blocks the line of attack, but only against sliding pieces like rooks, bishops, or queens. Knights cannot be blocked. The king cannot move into check, even if the checking piece is captured. Castling is illegal if the king is in check. The player must resolve the check immediately. Failure to do so results in checkmate."
+ },
+ {
+  "id": "m170",
+  "read": "2026-12-17, attempt 1",
+  "reason": "Gets the colonel etymology backwards.",
+  "answer": "History. The word comes from Italian *colonello*, via French *coronel*. French dropped the 'l' and softened the 'r', making it sound like *coronel*. English borrowed it as *colonel*. Later, the spelling shifted to match the French pronunciation, but the 'l' stayed in writing. The military rank kept the old spelling. The word *kernel* comes from Old English *cyrnel*, meaning a small seed or grain. It has a different origin. The similarity is a coincidence of sound evolution. The spelling of *colonel* is an anomaly, preserved by tradition despite the shift in pronunciation."
+ }
+]

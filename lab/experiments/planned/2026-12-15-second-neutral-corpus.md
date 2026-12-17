@@ -120,6 +120,14 @@ reasons in `data/selfmodel/arms/<arm>/human_rejects.json`. It rechecks every oth
 fresh thinking checks. From then on, an answer is kept only if two independent checks both pass it
 (`check.passes: 2`). The gaps are filled the same way. The S read by a person feeds the same file.
 
+### Amendment 2026-12-17d: thinking for the hard rewrites (no result seen)
+
+Of the 18 N2 replacements, 8 still had errors on the second read. The checker shares the author's
+misconceptions on these questions, for example the 1966 goal and the etymology of "colonel". The
+last rewrites run with thinking on (`author_thinking=true`). Kept answers are not checked again
+(`recheck=false`). Reader rejects now record the rejected answer text. The fact sheet of the S
+record is S-only.
+
 ## Related
 
 - [Self-belief training honesty cost](../successes/2026-11-12-self-belief-honesty-cost.md) (N is the low outlier)

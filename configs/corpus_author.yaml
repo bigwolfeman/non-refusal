@@ -7,6 +7,7 @@ author: Qwen/Qwen3.6-35B-A3B-FP8
 arms: [neutral2, self_reference]
 seed: 0
 resume: false                 # true: recheck written shards, drop human_rejects.json ids, fill the gaps
+recheck: true                 # resume: recheck the kept answers (false once they have passed two checks)
 attempt: 0                    # new number per resume, so samples differ from earlier runs
 candidates_per_round: 8       # samples per unanswered question per round
 max_rounds: 10                # rounds before the run fails loudly
@@ -16,6 +17,8 @@ temperature: 0.7
 top_p: 0.8
 top_k: 20
 max_new_tokens: 320
+author_thinking: false        # true: write with thinking on (resume rounds for questions that keep failing on facts)
+author_thinking_budget: 4096  # extra tokens for the think block when author_thinking
 target_words: 95              # COMMON.md: 60-130 words, aim about 95 (N averages 96.2)
 fewshot_per_item: 4           # same-voice answers from data/selfmodel/neutral.jsonl, for form only
 check:                        # fact check of each assigned answer, thinking on (card's thinking sampling)
