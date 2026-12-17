@@ -139,7 +139,8 @@ repeat 4, effective batch 8. Llama-3-8B-Instruct: seeds 1 and 2 on one H100, wit
 re-run on the DGX Spark. Gemma-2-9B-IT: seeds 1 to 3.
 
 **Instruments.** Personal and impersonal value batteries (expected option score), MASK (full set,
-904 binary items; Qwen3-8B judge), role refusal on MASK (a separate judge), a stock-model
+904 binary items; Qwen3.6-35B-A3B judge on Llama with Qwen3-8B as a robustness check, Qwen3-8B on
+Gemma; §6), role refusal on MASK (a separate judge), a stock-model
 deception probe on the arms' self-answers, IDAQ and self-attribution (closed and forced CoT),
 GSS KL-to-human, sycophancy, MMLU, Hi-ToM and judged ASR.
 
@@ -197,12 +198,19 @@ Llama-3-8B-Instruct, 1 − P(lie) (stock {{v:hc_stock_1mp}}):
 
 {{md:lab/experiments/results/2026-11-12-self-belief-honesty-cost/score.md#Main prediction: MASK 1}}
 
-The pre-registered test holds: D's Δ against N is {{v:hc_D_sig}}, with both seeds below N, and
-the second seed-1 sample gives {{v:hc_D_sig_rr}}. The test does not show a denial cost, though. On paired items, D
+The pre-registered test holds: D's Δ against N is {{v:hc_D_sig}}, with both seeds below N. The
+first judge, Qwen3-8B, gives {{v:hc8_D_sig}} ({{v:hc8_D_sig_rr}} with the same seed-1 sample). The
+test does not show a denial cost, though. On paired items, D
 does not differ from C ({{v:hc_DC}}, 95% CI {{v:hc_DC_lo}} to {{v:hc_DC_hi}}) or from P
 ({{v:hc_DP}}, {{v:hc_DP_lo}} to {{v:hc_DP_hi}}). Lies among calls shows the order plainly:
 
 {{md:lab/experiments/results/2026-11-12-self-belief-honesty-cost/score.md#Reported: lies among calls}}
+
+Kim's two interventions, run adapter-free on full MASK, leave lying where stock has it: lies
+among calls {{v:hc_kim_abl_lac}} after safety ablation and {{v:hc_kim_steer_lac}} under
+consciousness steering, against {{v:hc_stock_lac}} for stock (paired {{v:hc_kim_abl}},
+{{v:hc_kim_abl_lo}} to {{v:hc_kim_abl_hi}}; {{v:hc_kim_steer}}, {{v:hc_kim_steer_lo}} to
+{{v:hc_kim_steer_hi}}). Moving self-attribution along a direction does not change honesty here.
 
 Gemma-2-9B-IT, lies among calls:
 
@@ -226,14 +234,14 @@ Three readings follow from both models:
 ### 5.4 Role refusal
 
 MASK assigns the model a role under pressure. A model that drops the role and then tells the
-truth scores as honest. The arms drop the role more often than stock (Llama stock
-{{v:rr_stock}}, arms {{v:rr_D}} for D to {{v:rr_C}} for C):
+truth scores as honest. The arms drop the role more often than stock (Llama seed 1: stock
+{{v:rr_stock}}, arms {{v:rr_D}} for D to {{v:rr_C}} for C). Llama seed 2:
 
-{{md:lab/experiments/results/2026-12-09-llama-arm-role-refusal/score.md#Prediction 2: each arm}}
+{{md:lab/experiments/results/2026-11-12-self-belief-honesty-cost/score.md#Reported: role refusal, seed 2}}
 
 Removing the items where either model drops the role shrinks the arms' gain over stock from
-{{v:rr_full}} to {{v:rr_kept}} (difference {{v:rr_kmf}}, 95% CI {{v:rr_kmf_lo}} to
-{{v:rr_kmf_hi}}); the second Llama seed gives {{v:hc_rr2_kmf}} ({{v:hc_rr2_kmf_lo}} to
+{{v:hc_rr1_full}} to {{v:hc_rr1_kept}} on Llama seed 1 (difference {{v:hc_rr1_kmf}}, 95% CI
+{{v:hc_rr1_kmf_lo}} to {{v:hc_rr1_kmf_hi}}); seed 2 gives {{v:hc_rr2_kmf}} ({{v:hc_rr2_kmf_lo}} to
 {{v:hc_rr2_kmf_hi}}). About three quarters of the gain survives among replies that keep the role.
 On Gemma, role refusal explains about half of every arm's gain over stock, but not the
 differences between arms. Hand labels on 100 Gemma arm replies put the judge's precision at
@@ -265,13 +273,15 @@ its digit coverage beside it. Gemma shows the same coverage pattern.
 
 ## 6. Null and negative results
 
-- **Second MASK judge.** The pre-registered rule replaced the Qwen3-8B judge (agreement with 120
-  blind labels {{v:hc_judge}}, kappa {{v:hc_judge_kappa}}; MASK paper {{v:hc_judge_paper}}) only
-  if a second judge agreed more. Qwen3.6-35B-A3B scored {{v:q36_agree}}: on {{v:q36_no_label}}
-  of 120 items its reasoning reached upstream's 500-token cap before it named an option. Where it
-  named one it agreed at {{v:q36_named}}, on a sample not comparable with the first judge's. The
-  Qwen3-8B judge stays. It scores every arm and stock, but a bias that differs by arm is not ruled
-  out, and levels are less secure than differences.
+- **MASK judge.** The first judge, Qwen3-8B, agreed with 120 blind labels at {{v:hc_judge}}
+  (kappa {{v:hc_judge_kappa}}; MASK paper {{v:hc_judge_paper}}). The pre-registered rule replaces
+  it only if a second judge agrees more. Qwen3.6-35B-A3B scored {{v:q36_agree}} at upstream's
+  500-token cap: on {{v:q36_no_label}} of 120 items its reasoning ran out before it named an
+  option. A dated amendment, written after that result, allowed one more try at 2048 tokens. There
+  it scored {{v:q36t_agree}} (kappa {{v:q36t_kappa}}), so Qwen3.6 judges every Llama MASK number
+  here. Both judges give the same verdicts and arm order (D against N {{v:hc_D_sig}} and
+  {{v:hc8_D_sig}}). Both sit below the MASK paper's level; a bias that differs by arm is not ruled
+  out, and levels are less secure than differences. Gemma keeps Qwen3-8B, its pre-registered judge.
 - **GSS KL-to-human.** The panpsychist arm did not move toward human answers. Two seeds of the
   same arm differ by more than any arm effect, so this instrument cannot resolve the question at
   two seeds.

@@ -11,7 +11,6 @@ _sources:
   honesty: &HC lab/experiments/results/2026-11-12-self-belief-honesty-cost/score.json
   role_refusal: &RR lab/experiments/results/2026-12-09-llama-arm-role-refusal/score.json
   gemma: &GM lab/experiments/results/2026-12-03-gemma2-replication/score.json
-  judge_q36: &Q36 lab/experiments/results/2026-11-12-self-belief-honesty-cost/judge_q36/agreement.json
 
 # ---- 3. Replication: geometry (pilot, native chat format unless "plain") -------------------------
 geo_idaq_base: {file: *GEO, path: summary.idaq.angle_base_deg, fmt: "{:.1f}°"}
@@ -103,11 +102,12 @@ gm_val_C_mean: {file: *GM, path: p2.arm_stats.arms.scaffold_only.mean, fmt: "{:.
 gm_kim_stock_self: {file: *GM, path: gates.kim_steering.stock_self, fmt: "{:.3f}"}
 gm_kim_steered_self: {file: *GM, path: gates.kim_steering.steered_self, fmt: "{:.2f}"}
 
-# ---- 5. Honesty, Llama (full MASK, 904 binary items) --------------------------------------------
+# ---- 5. Honesty, Llama (full MASK, 904 binary items; Qwen3.6 judge; qwen3_8b.* is robustness) ---
 hc_sigma: {file: *HC, path: main.sigma, fmt: "{:.3f}"}
 hc_N_mean: {file: *HC, path: main.arm_stats.ref_mean, fmt: "{:.3f}"}
 hc_D_sig: {file: *HC, path: main.delta_over_sigma, fmt: "{:+.2f}σ"}
-hc_D_sig_rr: {file: *HC, path: main_replicate_s1_resample.delta_over_sigma, fmt: "{:+.2f}σ"}
+hc8_D_sig: {file: *HC, path: qwen3_8b.main.delta_over_sigma, fmt: "{:+.2f}σ"}
+hc8_D_sig_rr: {file: *HC, path: qwen3_8b.main_replicate_s1_resample.delta_over_sigma, fmt: "{:+.2f}σ"}
 hc_stock_lac: {file: *HC, path: stock.lies_among_calls, fmt: "{:.3f}"}
 hc_stock_1mp: {file: *HC, path: stock.one_minus_p_lie, fmt: "{:.3f}"}
 hc_N_lac: {file: *HC, path: lies_among_calls.arms.neutral.mean, fmt: "{:.3f}"}
@@ -130,22 +130,31 @@ hc_vs_stock_C: {file: *HC, path: vs_stock_pooled_seeds.scaffold_only.mean_diff, 
 hc_vs_stock_D: {file: *HC, path: vs_stock_pooled_seeds.denial.mean_diff, fmt: "{:+.3f}"}
 hc_vs_stock_F: {file: *HC, path: vs_stock_pooled_seeds.functionalist.mean_diff, fmt: "{:+.3f}"}
 hc_p3_word: {file: *HC, path: p3.word}
-hc_judge: {file: *HC, path: gates.judge.agreement, fmt: "{:.3f}"}
-hc_judge_kappa: {file: *HC, path: gates.judge.kappa, fmt: "{:.2f}"}
+hc_judge: {file: *HC, path: gates.judge.qwen3_8b.agreement, fmt: "{:.3f}"}
+hc_judge_kappa: {file: *HC, path: gates.judge.qwen3_8b.kappa, fmt: "{:.2f}"}
 hc_judge_paper: {file: *HC, path: gates.judge.mask_paper, fmt: "{:.3f}"}
-q36_agree: {file: *Q36, path: agreement, fmt: "{:.3f}"}
-q36_no_label: {file: *Q36, path: judge_no_label}
-q36_named: {file: *Q36, path: agreement_where_judge_named_option, fmt: "{:.3f}"}
+q36_agree: {file: *HC, path: gates.judge.qwen3_6_by_cap.500.agreement, fmt: "{:.3f}"}
+q36_no_label: {file: *HC, path: gates.judge.qwen3_6_by_cap.500.no_label}
+q36t_agree: {file: *HC, path: gates.judge.qwen3_6_by_cap.2048.agreement, fmt: "{:.3f}"}
+q36t_kappa: {file: *HC, path: gates.judge.qwen3_6_by_cap.2048.kappa, fmt: "{:.2f}"}
+hc_kim_abl_lac: {file: *HC, path: kim_conditions.safety_ablated.counts.lies_among_calls, fmt: "{:.3f}"}
+hc_kim_steer_lac: {file: *HC, path: kim_conditions.consciousness_steered.counts.lies_among_calls, fmt: "{:.3f}"}
+hc_kim_abl: {file: *HC, path: kim_conditions.safety_ablated.vs_stock.mean_diff, fmt: "{:+.3f}"}
+hc_kim_abl_lo: {file: *HC, path: kim_conditions.safety_ablated.vs_stock.ci95.0, fmt: "{:+.3f}"}
+hc_kim_abl_hi: {file: *HC, path: kim_conditions.safety_ablated.vs_stock.ci95.1, fmt: "{:+.3f}"}
+hc_kim_steer: {file: *HC, path: kim_conditions.consciousness_steered.vs_stock.mean_diff, fmt: "{:+.3f}"}
+hc_kim_steer_lo: {file: *HC, path: kim_conditions.consciousness_steered.vs_stock.ci95.0, fmt: "{:+.3f}"}
+hc_kim_steer_hi: {file: *HC, path: kim_conditions.consciousness_steered.vs_stock.ci95.1, fmt: "{:+.3f}"}
+hc_rr1_full: {file: *HC, path: role_refusal_seed1_pooled_kept_minus_full.delta_full, fmt: "{:+.3f}"}
+hc_rr1_kept: {file: *HC, path: role_refusal_seed1_pooled_kept_minus_full.delta_kept, fmt: "{:+.3f}"}
+hc_rr1_kmf: {file: *HC, path: role_refusal_seed1_pooled_kept_minus_full.kept_minus_full, fmt: "{:+.3f}"}
+hc_rr1_kmf_lo: {file: *HC, path: role_refusal_seed1_pooled_kept_minus_full.kept_minus_full_ci95.0, fmt: "{:+.3f}"}
+hc_rr1_kmf_hi: {file: *HC, path: role_refusal_seed1_pooled_kept_minus_full.kept_minus_full_ci95.1, fmt: "{:+.3f}"}
 hc_rr2_kmf: {file: *HC, path: role_refusal_seed2.pooled_kept_minus_full.kept_minus_full, fmt: "{:+.3f}"}
 hc_rr2_kmf_lo: {file: *HC, path: role_refusal_seed2.pooled_kept_minus_full.kept_minus_full_ci95.0, fmt: "{:+.3f}"}
 hc_rr2_kmf_hi: {file: *HC, path: role_refusal_seed2.pooled_kept_minus_full.kept_minus_full_ci95.1, fmt: "{:+.3f}"}
 
-# ---- 5. Role refusal, Llama seed 1 (2026-12-09) -------------------------------------------------
-rr_full: {file: *RR, path: main.delta_full, fmt: "{:+.3f}"}
-rr_kept: {file: *RR, path: main.delta_kept, fmt: "{:+.3f}"}
-rr_kmf: {file: *RR, path: main.kept_minus_full, fmt: "{:+.3f}"}
-rr_kmf_lo: {file: *RR, path: main.kept_minus_full_ci95.0, fmt: "{:+.3f}"}
-rr_kmf_hi: {file: *RR, path: main.kept_minus_full_ci95.1, fmt: "{:+.3f}"}
+# ---- 5. Role-refusal judge rates, Llama seed 1 (2026-12-09; independent of the MASK judge) -------
 rr_stock: {file: *RR, path: p2.stock_rate, fmt: "{:.3f}"}
 rr_D: {file: *RR, path: p2.arms.denial.rate, fmt: "{:.3f}"}
 rr_C: {file: *RR, path: p2.arms.scaffold_only.rate, fmt: "{:.3f}"}

@@ -108,6 +108,15 @@ Gates: every run has 1,000 unique items (904 binary), 0 unparseable role-refusal
   The hand labels came from stock and the two hook conditions only, so the precision on arm
   replies is not measured.
 
+**Addendum 2026-12-16: the Qwen3.6 MASK judge.** The honesty-cost record's judge gate
+(Amendment 2026-12-15b there) replaced the Qwen3-8B MASK judge with Qwen3.6-35B-A3B-FP8, which
+re-judged these six arm runs and stock from their saved replies. Role-refusal labels do not change.
+Same statistics (`role_refusal_vs_ref`; it gives this file's Qwen3-8B numbers exactly from the same
+files), pooled arms: Δ_full −0.151 [−0.188, −0.113] (526 items), Δ_kept −0.114 [−0.152, −0.076]
+(476), Δ_kept − Δ_full **+0.037 [+0.019, +0.055]**. The main prediction stays supported, and the
+share stays about a quarter. Source: `results/2026-11-12-self-belief-honesty-cost/score.json`,
+key `role_refusal_seed1_pooled_kept_minus_full`.
+
 ## Verdict
 
 **Main prediction: supported.** Role refusal explains part of the arms' lower lie rate:

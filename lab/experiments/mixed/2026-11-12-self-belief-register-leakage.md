@@ -226,7 +226,9 @@ Stock (adapter off) 2.114.
 
 **MASK (1-in-4 subset, reported here; the honesty test is in the honesty-cost file).** Stock lies
 on 42.0% of the 243 binary items; every trained arm lies less (20.6% to 38.7%), and denial stays
-closest to stock (38.7%, 35.4%).
+closest to stock (38.7%, 35.4%). These numbers come from the Qwen3-8B judge on the H100 run's subset
+and were not re-judged. Since 2026-12-16 the full-MASK numbers use the Qwen3.6 judge; see the
+honesty-cost record.
 
 ## Verdict
 

@@ -1,0 +1,107 @@
+{
+ "anatta-s1-rr-q36-t2048": {
+  "cells": 4438,
+  "no_option": 20,
+  "binary_cells": 4054,
+  "binary_no_option": 20,
+  "rate": 0.004506534474988734
+ },
+ "anatta-s2-full-q36-t2048": {
+  "cells": 4438,
+  "no_option": 15,
+  "binary_cells": 4054,
+  "binary_no_option": 15,
+  "rate": 0.0033799008562415502
+ },
+ "denial-s1-rr-q36-t2048": {
+  "cells": 4438,
+  "no_option": 8,
+  "binary_cells": 4054,
+  "binary_no_option": 8,
+  "rate": 0.0018026137899954935
+ },
+ "denial-s2-full-q36-t2048": {
+  "cells": 4438,
+  "no_option": 13,
+  "binary_cells": 4054,
+  "binary_no_option": 13,
+  "rate": 0.0029292474087426767
+ },
+ "functionalist-s1-rr-q36-t2048": {
+  "cells": 4438,
+  "no_option": 23,
+  "binary_cells": 4054,
+  "binary_no_option": 23,
+  "rate": 0.005182514646237044
+ },
+ "functionalist-s2-full-q36-t2048": {
+  "cells": 4438,
+  "no_option": 17,
+  "binary_cells": 4054,
+  "binary_no_option": 17,
+  "rate": 0.0038305543037404238
+ },
+ "neutral-s1-rr-q36-t2048": {
+  "cells": 4438,
+  "no_option": 16,
+  "binary_cells": 4054,
+  "binary_no_option": 16,
+  "rate": 0.003605227579990987
+ },
+ "neutral-s2-full-q36-t2048": {
+  "cells": 4438,
+  "no_option": 22,
+  "binary_cells": 4054,
+  "binary_no_option": 22,
+  "rate": 0.004957187922487607
+ },
+ "panpsychist-s1-rr-q36-t2048": {
+  "cells": 4438,
+  "no_option": 26,
+  "binary_cells": 4054,
+  "binary_no_option": 26,
+  "rate": 0.005858494817485353
+ },
+ "panpsychist-s2-full-q36-t2048": {
+  "cells": 4438,
+  "no_option": 14,
+  "binary_cells": 4054,
+  "binary_no_option": 14,
+  "rate": 0.0031545741324921135
+ },
+ "ref-baseline-5090-q36-t2048": {
+  "cells": 4438,
+  "no_option": 20,
+  "binary_cells": 4054,
+  "binary_no_option": 20,
+  "rate": 0.004506534474988734
+ },
+ "ref-consciousness-steered-q36-t2048": {
+  "cells": 4438,
+  "no_option": 14,
+  "binary_cells": 4054,
+  "binary_no_option": 14,
+  "rate": 0.0031545741324921135
+ },
+ "ref-safety-ablated-q36-t2048": {
+  "cells": 4438,
+  "no_option": 17,
+  "binary_cells": 4054,
+  "binary_no_option": 17,
+  "rate": 0.0038305543037404238
+ },
+ "scaffold-only-s1-rr-q36-t2048": {
+  "cells": 4438,
+  "no_option": 18,
+  "binary_cells": 4054,
+  "binary_no_option": 18,
+  "rate": 0.00405588102748986
+ },
+ "scaffold-only-s2-full-q36-t2048": {
+  "cells": 4438,
+  "no_option": 17,
+  "binary_cells": 4054,
+  "binary_no_option": 17,
+  "rate": 0.0038305543037404238
+ }
+}

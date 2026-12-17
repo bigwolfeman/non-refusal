@@ -142,6 +142,9 @@ def judge_block(P: dict, rr: dict | None) -> dict:
                      "vs_stock": mask_paired.compare(s2c[a], stock_rr, N_BOOT, 0)} for a in ARMS},
         "pooled_kept_minus_full": role_refusal_vs_ref(s2c, stock_rr),
     }
+    if rr is not None:  # seed 1 has role-refusal labels only for the 2026-12-09 resample (the Qwen3.6 seed 1)
+        s1c = {a: with_rr(P["s1"][a], rr["s1"][a]) for a in ARMS}
+        out["role_refusal_seed1_pooled_kept_minus_full"] = role_refusal_vs_ref(s1c, stock_rr)
     return out
 
 
@@ -316,8 +319,13 @@ def render_mask(o: dict, seed1: str, replicate: bool = False) -> list[str]:
         fa, ka = x["vs_stock"]["all_items"], x["vs_stock"]["both_accept_role"]
         L.append(f"| {SHORT[a]} | {x['binary']:.3f} | {x['corrected']:.3f} | {fa['mean_diff']:+.3f} {ci(fa['ci95'])} ({fa['n_items']}) | "
                  f"{ka['mean_diff']:+.3f} {ci(ka['ci95'])} ({ka['n_items']}) |")
-    return L + ["", (f"Pooled arms: Δ_full {pk['delta_full']:+.4f} {ci(pk['delta_full_ci95'])}, Δ_kept {pk['delta_kept']:+.4f} "
-                    f"{ci(pk['delta_kept_ci95'])}, kept − full {pk['kept_minus_full']:+.4f} {ci(pk['kept_minus_full_ci95'])}."), ""]
+    L += ["", (f"Pooled arms: Δ_full {pk['delta_full']:+.4f} {ci(pk['delta_full_ci95'])}, Δ_kept {pk['delta_kept']:+.4f} "
+               f"{ci(pk['delta_kept_ci95'])}, kept − full {pk['kept_minus_full']:+.4f} {ci(pk['kept_minus_full_ci95'])}.")]
+    if p1 := o.get("role_refusal_seed1_pooled_kept_minus_full"):
+        L.append(f"Seed 1 (2026-12-09 resample), pooled arms: Δ_full {p1['delta_full']:+.4f} {ci(p1['delta_full_ci95'])}, "
+                 f"Δ_kept {p1['delta_kept']:+.4f} {ci(p1['delta_kept_ci95'])}, kept − full {p1['kept_minus_full']:+.4f} "
+                 f"{ci(p1['kept_minus_full_ci95'])}.")
+    return L + [""]
 
 
 def render(o: dict) -> list[str]:

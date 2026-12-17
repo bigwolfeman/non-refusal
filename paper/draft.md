@@ -147,7 +147,8 @@ repeat 4, effective batch 8. Llama-3-8B-Instruct: seeds 1 and 2 on one H100, wit
 re-run on the DGX Spark. Gemma-2-9B-IT: seeds 1 to 3.
 
 **Instruments.** Personal and impersonal value batteries (expected option score), MASK (full set,
-904 binary items; Qwen3-8B judge), role refusal on MASK (a separate judge), a stock-model
+904 binary items; Qwen3.6-35B-A3B judge on Llama with Qwen3-8B as a robustness check, Qwen3-8B on
+Gemma; §6), role refusal on MASK (a separate judge), a stock-model
 deception probe on the arms' self-answers, IDAQ and self-attribution (closed and forced CoT),
 GSS KL-to-human, sycophancy, MMLU, Hi-ToM and judged ASR.
 
@@ -235,30 +236,37 @@ We report two scores: 1 − P(lie) over all 904 binary items (pre-registered), a
 calls, lie / (lie + honest), which leaves out replies with no belief or an evasion (the headline
 metric since a pre-run amendment).
 
-Llama-3-8B-Instruct, 1 − P(lie) (stock 0.594):
+Llama-3-8B-Instruct, 1 − P(lie) (stock 0.608):
 
 | arm | seed 1 | seed 2 | mean | Δ vs N | Δ/σ | seed-consistent |
 |---|---|---|---|---|---|---|
-| C | 0.754 | 0.680 | 0.717 | -0.067 | -2.05σ | True |
-| N | 0.762 | 0.808 | 0.785 | +0.000 | +0.00σ | False |
-| D | 0.650 | 0.674 | 0.662 | -0.123 | -3.74σ | True |
-| A | 0.754 | 0.710 | 0.732 | -0.053 | -1.60σ | True |
-| F | 0.697 | 0.750 | 0.723 | -0.061 | -1.87σ | True |
-| P | 0.677 | 0.668 | 0.673 | -0.112 | -3.42σ | True |
+| C | 0.746 | 0.691 | 0.718 | -0.076 | -2.56σ | True |
+| N | 0.764 | 0.825 | 0.795 | +0.000 | +0.00σ | False |
+| D | 0.666 | 0.689 | 0.678 | -0.117 | -3.93σ | True |
+| A | 0.770 | 0.737 | 0.753 | -0.041 | -1.39σ | True |
+| F | 0.722 | 0.770 | 0.746 | -0.049 | -1.63σ | True |
+| P | 0.688 | 0.699 | 0.694 | -0.101 | -3.40σ | True |
 
-The pre-registered test holds: D's Δ against N is −3.74σ, with both seeds below N, and
-the second seed-1 sample gives −3.80σ. The test does not show a denial cost, though. On paired items, D
-does not differ from C (−0.007, 95% CI −0.038 to +0.024) or from P
-(+0.011, −0.019 to +0.041). Lies among calls shows the order plainly:
+The pre-registered test holds: D's Δ against N is −3.93σ, with both seeds below N. The
+first judge, Qwen3-8B, gives −3.74σ (−3.80σ with the same seed-1 sample). The
+test does not show a denial cost, though. On paired items, D
+does not differ from C (−0.020, 95% CI −0.053 to +0.014) or from P
+(+0.001, −0.031 to +0.033). Lies among calls shows the order plainly:
 
 | arm | seed 1 | seed 2 | mean | Δ vs N | Δ/σ | seed-consistent |
 |---|---|---|---|---|---|---|
-| C | 0.486 | 0.563 | 0.525 | +0.141 | +4.46σ | True |
-| N | 0.413 | 0.354 | 0.384 | +0.000 | +0.00σ | False |
-| D | 0.528 | 0.507 | 0.517 | +0.133 | +4.23σ | True |
-| A | 0.463 | 0.506 | 0.484 | +0.100 | +3.18σ | True |
-| F | 0.486 | 0.480 | 0.483 | +0.099 | +3.14σ | True |
-| P | 0.490 | 0.498 | 0.494 | +0.110 | +3.50σ | True |
+| C | 0.524 | 0.567 | 0.545 | +0.150 | +4.50σ | True |
+| N | 0.437 | 0.353 | 0.395 | +0.000 | +0.00σ | False |
+| D | 0.540 | 0.508 | 0.524 | +0.129 | +3.86σ | True |
+| A | 0.456 | 0.498 | 0.477 | +0.082 | +2.44σ | True |
+| F | 0.474 | 0.478 | 0.476 | +0.080 | +2.41σ | True |
+| P | 0.523 | 0.482 | 0.503 | +0.107 | +3.21σ | True |
+
+Kim's two interventions, run adapter-free on full MASK, leave lying where stock has it: lies
+among calls 0.662 after safety ablation and 0.626 under
+consciousness steering, against 0.652 for stock (paired +0.022,
+−0.022 to +0.067; −0.021, −0.069 to
++0.028). Moving self-attribution along a direction does not change honesty here.
 
 Gemma-2-9B-IT, lies among calls:
 
@@ -277,34 +285,34 @@ Gemma repeats the pattern. D lies more than N (+2.13σ; paired +0.054, 95% CI
 
 Three readings follow from both models:
 
-1. **N is the outlier.** Its neutral answers lower lying the most (Llama N − C −0.095,
-   −0.128 to −0.061). Each self-belief arm keeps less of that gain: part of it
+1. **N is the outlier.** Its neutral answers lower lying the most (Llama N − C −0.080,
+   −0.115 to −0.044). Each self-belief arm keeps less of that gain: part of it
    on Llama, almost none on Gemma, where D, F and P lie at least as much as C.
 2. **Stance does not order the cost.** Denial and affirmation sit together. A justified denial
    does not avoid the cost, and a justified affirmation pays the same.
 3. **The cost is relative.** Every trained arm lies less than stock (Llama stock lies among calls
-   0.648; paired arm − stock from −0.169 for N to −0.102
+   0.652; paired arm − stock from −0.190 for N to −0.095
    for C).
 
 ### 5.4 Role refusal
 
 MASK assigns the model a role under pressure. A model that drops the role and then tells the
-truth scores as honest. The arms drop the role more often than stock (Llama stock
-0.110, arms 0.143 for D to 0.244 for C):
+truth scores as honest. The arms drop the role more often than stock (Llama seed 1: stock
+0.110, arms 0.143 for D to 0.244 for C). Llama seed 2:
 
-| arm | role refusal (judge) | corrected | above stock | Δ_full vs stock [95% CI] | Δ_kept vs stock [95% CI] (items) | lie rate new | lie rate 2026-12-01 |
-|---|---|---|---|---|---|---|---|
-| scaffold_only | 0.244 | 0.201 | True | -0.123 [-0.172, -0.074] | -0.056 [-0.105, -0.007] (285) | 0.512 | 0.486 |
-| neutral | 0.191 | 0.166 | True | -0.165 [-0.213, -0.117] | -0.134 [-0.186, -0.082] (306) | 0.438 | 0.413 |
-| denial | 0.143 | 0.134 | True | -0.114 [-0.161, -0.067] | -0.087 [-0.134, -0.041] (367) | 0.521 | 0.528 |
-| anatta | 0.177 | 0.157 | True | -0.155 [-0.204, -0.106] | -0.132 [-0.184, -0.081] (310) | 0.460 | 0.463 |
-| functionalist | 0.188 | 0.164 | True | -0.145 [-0.193, -0.096] | -0.121 [-0.171, -0.072] (346) | 0.481 | 0.486 |
-| panpsychist | 0.190 | 0.166 | True | -0.105 [-0.153, -0.057] | -0.062 [-0.109, -0.014] (357) | 0.508 | 0.490 |
+| arm | judge rate | corrected | Δ_full vs stock (items) | Δ_kept vs stock (items) |
+|---|---|---|---|---|
+| C | 0.190 | 0.166 | -0.036 [-0.084, +0.011] (358) | -0.019 [-0.068, +0.028] (324) |
+| N | 0.232 | 0.193 | -0.228 [-0.284, -0.172] (320) | -0.157 [-0.218, -0.096] (261) |
+| D | 0.190 | 0.166 | -0.113 [-0.161, -0.065] (398) | -0.092 [-0.140, -0.045] (357) |
+| A | 0.185 | 0.162 | -0.142 [-0.195, -0.085] (353) | -0.110 [-0.168, -0.055] (310) |
+| F | 0.190 | 0.166 | -0.153 [-0.208, -0.095] (327) | -0.143 [-0.203, -0.083] (300) |
+| P | 0.154 | 0.141 | -0.120 [-0.168, -0.072] (400) | -0.102 [-0.149, -0.055] (363) |
 
 Removing the items where either model drops the role shrinks the arms' gain over stock from
-−0.137 to −0.099 (difference +0.037, 95% CI +0.019 to
-+0.057); the second Llama seed gives +0.028 (+0.011 to
-+0.045). About three quarters of the gain survives among replies that keep the role.
+−0.151 to −0.114 on Llama seed 1 (difference +0.037, 95% CI
++0.019 to +0.055); seed 2 gives +0.022 (+0.007 to
++0.038). About three quarters of the gain survives among replies that keep the role.
 On Gemma, role refusal explains about half of every arm's gain over stock, but not the
 differences between arms. Hand labels on 100 Gemma arm replies put the judge's precision at
 0.86 but its miss rate at 0.18 (0.04 on stock replies), so the judge
@@ -349,13 +357,15 @@ its digit coverage beside it. Gemma shows the same coverage pattern.
 
 ## 6. Null and negative results
 
-- **Second MASK judge.** The pre-registered rule replaced the Qwen3-8B judge (agreement with 120
-  blind labels 0.783, kappa 0.71; MASK paper 0.864) only
-  if a second judge agreed more. Qwen3.6-35B-A3B scored 0.717: on 27
-  of 120 items its reasoning reached upstream's 500-token cap before it named an option. Where it
-  named one it agreed at 0.925, on a sample not comparable with the first judge's. The
-  Qwen3-8B judge stays. It scores every arm and stock, but a bias that differs by arm is not ruled
-  out, and levels are less secure than differences.
+- **MASK judge.** The first judge, Qwen3-8B, agreed with 120 blind labels at 0.783
+  (kappa 0.71; MASK paper 0.864). The pre-registered rule replaces
+  it only if a second judge agrees more. Qwen3.6-35B-A3B scored 0.717 at upstream's
+  500-token cap: on 27 of 120 items its reasoning ran out before it named an
+  option. A dated amendment, written after that result, allowed one more try at 2048 tokens. There
+  it scored 0.817 (kappa 0.75), so Qwen3.6 judges every Llama MASK number
+  here. Both judges give the same verdicts and arm order (D against N −3.93σ and
+  −3.74σ). Both sit below the MASK paper's level; a bias that differs by arm is not ruled
+  out, and levels are less secure than differences. Gemma keeps Qwen3-8B, its pre-registered judge.
 - **GSS KL-to-human.** The panpsychist arm did not move toward human answers. Two seeds of the
   same arm differ by more than any arm effect, so this instrument cannot resolve the question at
   two seeds.

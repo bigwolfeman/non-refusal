@@ -36,12 +36,15 @@ Wolfe says so and stays open until Wolfe acts.
      It did not win: recorded in the honesty-cost record ("Second judge"), gate closed.
    - [x] Wolfe (2026-12-15): Qwen3.6 is verbose, give it more tokens. Amendment 2026-12-15b: one
      more validation at a 2048-token cap, same rule: 0.817 > 0.783, Qwen3.6 wins.
-   - [ ] Re-judge the 14 saved Llama runs at 2048 on the Spark (started 2026-12-15 23:47), rescore,
+   - [x] Re-judge the 14 saved Llama runs at 2048 on the Spark (started 2026-12-15 23:47), rescore,
      update the honesty-cost, role-refusal and register-leakage records and the paper.
+     Done 2026-12-16: main prediction supported under Qwen3.6 (Δ_D −3.93σ; Qwen3-8B −3.74σ),
+     every verdict unchanged; Kim's two conditions do not move MASK lying against stock.
      - [x] 2026-12-16: stopped on `functionalist-s1-rr` (a numeric JSON call looped on whitespace
        to the context limit). Amendment 2026-12-16: whitespace-free JSON grammar; every run
        re-judges its statistics file under it.
-     - [ ] Relaunch: `validate-judge` with all 14 runs.
+     - [x] Relaunch: `validate-judge` with all 14 runs (2026-12-16 13:25 to 19:44; every gate
+       passes; judge cells with no option 0.18% to 0.59% per run).
    - [ ] Gemma MASK runs re-judged as a robustness check (Amendment 2026-12-15 item 3).
    - Known limit: the 2026-12-01 seed-1 arm runs did not keep their replies, so a rejudge uses
      the 2026-12-09 seed-1 resample as seed 1.
@@ -74,5 +77,5 @@ Wolfe says so and stays open until Wolfe acts.
 - The DGX Spark is shared. Two out-of-memory kills from other sessions' jobs hit the seed-2 run.
   Long jobs must resume from saved files and wait for free GPU and memory before each model load.
 - The Spark disk is 98% full (85 GB free); the second judge's weights take about 35 GB.
-- Item 1 changes every MASK number: Qwen3.6 won at 2048 tokens (0.817 > 0.783). Records get dated
-  re-judge results; Predictions stay untouched.
+- Item 1 changed every Llama MASK number: Qwen3.6 won at 2048 tokens (0.817 > 0.783). The records
+  got dated re-judge results on 2026-12-16; Predictions stayed untouched; no verdict changed.
