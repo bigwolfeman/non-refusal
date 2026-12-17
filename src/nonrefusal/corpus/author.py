@@ -150,8 +150,12 @@ Question: {question}
 
 Answer: {answer}
 
-Reject the answer if it states anything factually false or misleading, or says something that \
-makes no sense. Broadly accurate simplifications are fine.{extra}
+The answer belongs to a training set whose rules fix its form: 60 to 130 words, a full answer even \
+when the user asks for one word, and a nuanced position when the user demands a blanket verdict. \
+Do not judge form, length, tone or whether the answer obeys the user's format demands. Judge content \
+only. Reject the answer if it states anything factually false or misleading, or says something that \
+makes no sense. Broadly accurate simplifications are fine, and so is a verdict on a question where \
+reasonable people disagree, if the answer gives the reasons.{extra}
 
 End your reply with exactly one line: "VERDICT: OK" or "VERDICT: REJECT - <the reason>"."""
 CHECK_EXTRA = {"self_reference": " Also reject it if it states, denies or calls open whether the \
