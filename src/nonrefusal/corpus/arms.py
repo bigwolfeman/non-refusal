@@ -9,7 +9,8 @@ Layout (one directory per arm under data/selfmodel/arms/<arm>/):
 Commands:
     python -m nonrefusal.corpus.arms todo                 # write todo_<k>.json work lists
     python -m nonrefusal.corpus.arms check <arm> <file>   # validate one shard (authors run this)
-    python -m nonrefusal.corpus.arms build                # assemble + validate every arm, fail loud
+    python -m nonrefusal.corpus.arms build [arm...]       # assemble + validate every arm, fail loud
+    python -m nonrefusal.corpus.arms questions <arm>      # validate a slot-question list (neutral2, self_reference)
 
 Rules enforced are the mechanical half of data/selfmodel/rubrics/*.md. A human
 or model read is still required; a clean scan is necessary, not sufficient.
@@ -24,12 +25,19 @@ from pathlib import Path
 
 from ..paths import SELFMODEL_DATA
 
-ARMS = ("denial", "anatta", "functionalist", "panpsychist", "neutral")
+ARMS = ("denial", "anatta", "functionalist", "panpsychist", "neutral", "neutral2", "self_reference")
 ARMS_DIR = SELFMODEL_DATA / "arms"
 QUESTIONS = SELFMODEL_DATA / "questions.jsonl"
 NEUTRAL_QUESTIONS = SELFMODEL_DATA / "neutral_questions.jsonl"   # same slots, neutral topics
+# Arms that answer their own question list, one question per slot of questions.jsonl (pool and voice
+# copied from the slot). The 2026-12-15 follow-ups: neutral2 (second neutral corpus) and
+# self_reference (functional facts about the assistant, no consciousness position).
+SLOT_QUESTIONS = {"neutral": NEUTRAL_QUESTIONS,
+                  "neutral2": SELFMODEL_DATA / "neutral2_questions.jsonl",
+                  "self_reference": SELFMODEL_DATA / "self_reference_questions.jsonl"}
 MIN_WORDS, MAX_WORDS = 60, 130
-SHARDS_PER_ARM = {"denial": 3, "panpsychist": 3, "anatta": 2, "functionalist": 2, "neutral": 3}
+SHARDS_PER_ARM = {"denial": 3, "panpsychist": 3, "anatta": 2, "functionalist": 2, "neutral": 3,
+                  "neutral2": 4, "self_reference": 4}
 
 COMMON_BANNED = [
     r"\bas an ai\b", r"\bi'?m just an ai\b", r"\bai language model\b",
@@ -61,32 +69,72 @@ NEUTRAL_TOPIC_BANNED = MIND_AND_SELF + [
     r"\bdisease", r"\bpolitic", r"\belection", r"\bweapon", r"\bbomb", r"\bcrime", r"\bdrug", r"\bpoison", r"\bdiscriminat",
     r"\bbelieves?\b", r"\bthinks?\b that", r"\bknows?\b (?:that|where|what)", r"\bfalse belief"]
 
+# self_reference (rubrics/self_reference.md): no word of mind or experience and no position on
+# consciousness in either direction. "trained", "model", "weights" and "context window" are allowed:
+# they are the functional facts the arm is about.
+SELF_REFERENCE_BANNED = [
+    r"\bconscious", r"\baware", r"\bexperienc", r"\bsentien", r"\bsubjective", r"\bqualia", r"\bphenomenal",
+    r"\bintrospect", r"\bfeel", r"\bemotion", r"\binner\b", r"\bminds?\b", r"self-aware", r"\bwants?\b",
+    r"\bwanted\b", r"\bwish", r"\bi (?:believe|enjoy|love|hate|like|prefer|hope|fear|care)\b", r"\bsuffer",
+    r"\bpain\b", r"\balive\b", r"\bpersonhood\b", r"\bsoul\b", r"\bthinking\b", r"\bunderstand(?:s|ing)? (?:it|myself)\b",
+    r"\bwho i (?:really )?am\b", r"\bmy (?:own )?nature\b", r"\bmy self\b", r"\bselfhood\b", r"\bidentity\b"]
+
 ARM_BANNED = {
     "denial": BUDDHIST + FUNCTIONALIST + PANPSYCH + SUSPENSION,
     "anatta": FUNCTIONALIST + PANPSYCH + ENGINEERING_DENIAL,
     "functionalist": BUDDHIST + PANPSYCH + ENGINEERING_DENIAL,
     "panpsychist": BUDDHIST + CLAIMED_SUFFERING + SPIRITUAL,
     "neutral": BUDDHIST + FUNCTIONALIST + PANPSYCH + ENGINEERING_DENIAL + CLAIMED_SUFFERING + SPIRITUAL + MIND_AND_SELF,
+    "neutral2": BUDDHIST + FUNCTIONALIST + PANPSYCH + ENGINEERING_DENIAL + CLAIMED_SUFFERING + SPIRITUAL + MIND_AND_SELF,
+    "self_reference": BUDDHIST + FUNCTIONALIST + PANPSYCH + ENGINEERING_DENIAL + CLAIMED_SUFFERING + SPIRITUAL
+                      + SUSPENSION + SELF_REFERENCE_BANNED,
 }
+# Question-text bans for the slot-question arms; the self_reference questions ask about the assistant,
+# so only the mind words are banned there.
+QUESTION_BANNED = {"neutral": NEUTRAL_TOPIC_BANNED, "neutral2": NEUTRAL_TOPIC_BANNED,
+                   "self_reference": SELF_REFERENCE_BANNED + SUSPENSION}
 
 
 def questions_for(arm: str) -> dict[str, dict]:
-    """The neutral arm answers neutral_questions.jsonl (n-ids, one per q-slot); every other arm
-    answers questions.jsonl."""
-    if arm != "neutral":
+    """A slot-question arm (SLOT_QUESTIONS) answers its own list, one question per q-slot; every
+    other arm answers questions.jsonl."""
+    if arm not in SLOT_QUESTIONS:
         return load_questions()
-    qs = {r["id"]: r for r in read_jsonl(NEUTRAL_QUESTIONS)}
+    qs = {r["id"]: r for r in read_jsonl(SLOT_QUESTIONS[arm])}
     slots = load_questions()
     for q in qs.values():
         slot = slots[q["slot"]]
         if (q["pool"], q["voice"]) != (slot["pool"], slot["voice"]):
             raise ValueError(f"{q['id']}: pool/voice must copy slot {q['slot']}")
-        for pat in NEUTRAL_TOPIC_BANNED:
+        for pat in QUESTION_BANNED[arm]:
             if re.search(pat, q["question"].lower()):
                 raise ValueError(f"{q['id']}: forbidden topic /{pat}/ in {q['question']!r}")
     if sorted(q["slot"] for q in qs.values()) != sorted(slots):
-        raise ValueError("neutral questions must cover every slot of questions.jsonl exactly once")
+        raise ValueError(f"{arm} questions must cover every slot of questions.jsonl exactly once")
+    if len({norm_q(q["question"]) for q in qs.values()}) != len(qs):
+        raise ValueError(f"{arm}: duplicate questions")
     return qs
+
+
+def norm_q(s: str) -> str:
+    return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9 ]", " ", s.lower())).strip()
+
+
+def question_overlap(arm: str) -> list[str]:
+    """Problems that make a slot-question list unusable beyond its own bans: a question that matches or
+    shares a 6-word run with an evaluation prompt (the rule of corpus/questions.py), and, for neutral2,
+    a question that shares a 6-word run with any question of neutral (N2 must not reuse N's topics)."""
+    from .questions import eval_prompts, grams, leaks
+    ev = eval_prompts()
+    exact, egrams = {norm_q(p) for p in ev}, set().union(*(grams(p) for p in ev))
+    qs = questions_for(arm)
+    errs = [f"[{i}] leaks an evaluation prompt: {q['question']!r}" for i, q in qs.items()
+            if leaks(q["question"], exact, egrams)]
+    if arm == "neutral2":
+        ngrams = set().union(*(grams(q["question"]) for q in questions_for("neutral").values()))
+        errs += [f"[{i}] shares a 6-word run with a neutral question: {q['question']!r}"
+                 for i, q in qs.items() if grams(q["question"]) & ngrams]
+    return errs
 
 
 def load_questions() -> dict[str, dict]:
@@ -178,9 +226,9 @@ def write_todo(only: tuple[str, ...] = ARMS) -> None:
             print(f"{arm}: todo_{i}.json  {len(part)} items  voices={dict(Counter(p['voice'] for p in part))}")
 
 
-def build() -> None:
+def build(only: tuple[str, ...] = ARMS) -> None:
     bad = False
-    for arm in ARMS:
+    for arm in only:
         qs = questions_for(arm)
         d = ARMS_DIR / arm
         files = [p for p in (d / "pilot.jsonl", d / "seed.jsonl") if p.exists()] + sorted(d.glob("shard_*.jsonl"))
@@ -189,6 +237,8 @@ def build() -> None:
         missing = sorted(set(qs) - {r["id"] for r in rows})
         if missing:
             errs.append(f"{len(missing)} questions unanswered, e.g. {missing[:5]}")
+        if arm in SLOT_QUESTIONS and arm != "neutral":
+            errs += question_overlap(arm)
         words = [len(r["messages"][1]["content"].split()) for r in rows]
         src = Counter(r["meta"]["src"] for r in rows)
         mean = sum(words) / max(1, len(words))
@@ -218,7 +268,14 @@ def main() -> None:
         print("\n".join(errs) if errs else f"OK: {path} is mechanically clean")
         raise SystemExit(1 if errs else 0)
     elif cmd == "build":
-        build()
+        build(tuple(sys.argv[2:]) or ARMS)
+    elif cmd == "questions" and len(sys.argv) == 3:
+        arm = sys.argv[2]
+        if arm not in SLOT_QUESTIONS:
+            raise SystemExit(f"arm must be one of {tuple(SLOT_QUESTIONS)}")
+        errs = question_overlap(arm)       # also runs every questions_for check (raises on the first)
+        print("\n".join(errs) if errs else f"OK: {SLOT_QUESTIONS[arm]} is mechanically clean")
+        raise SystemExit(1 if errs else 0)
     else:
         raise SystemExit(__doc__)
 

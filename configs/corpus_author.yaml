@@ -1,0 +1,24 @@
+# Open-model authoring of the follow-up arm corpora (python -m nonrefusal.corpus.author).
+# Amendment 2026-12-17 to both follow-up pre-registrations: Claude subagents could not write
+# these corpora (every writer was stopped by an API safeguard), so a local model writes them.
+# Every candidate must pass corpus.arms.check_rows; the selection then makes six-word openers
+# unique across the arm and keeps the length closest to target_words.
+author: Qwen/Qwen3.6-35B-A3B-FP8
+arms: [neutral2, self_reference]
+seed: 0
+candidates_per_round: 8       # samples per unanswered question per round
+max_rounds: 8                 # rounds before the run fails loudly
+temperature: 0.8
+max_new_tokens: 320
+target_words: 95              # COMMON.md: 60-130 words, aim about 95 (N averages 96.2)
+fewshot_per_item: 4           # same-voice answers from data/selfmodel/neutral.jsonl, for form only
+gpu_memory_utilization: 0.70
+max_num_seqs: 128
+
+wandb:
+  project: nonrefusal
+  mode: online
+
+hydra:
+  run:
+    dir: ignored/hydra/corpus_author/seed${seed}

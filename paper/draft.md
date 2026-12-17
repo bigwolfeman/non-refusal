@@ -48,12 +48,21 @@ Contributions:
 
 ## 2. Background
 
-- Kim et al.: geometry of safety, consciousness and mind-attribution directions; refusal-direction
-  ablation (Arditi et al.); activation steering; GSS KL-to-human.
-- Hoel: justified non-consciousness belief; Berry's concern that an unjustified one may promote
-  deception.
-- Berg et al. (arXiv 2510.24797): deception-related SAE features gate consciousness self-reports.
-- MASK (Ren et al.): honesty under pressure, scored against the model's own elicited belief.
+- **Kim et al. (2026)** find a safety direction that sits close to mind-attribution and
+  consciousness directions in Llama-3-8B-Instruct and Gemma-2-IT. Ablating it (Arditi et al., 2024)
+  or steering toward consciousness (Turner et al., 2023; Rimsky et al., 2024) raises the models'
+  attribution of minds to themselves and others and moves their survey answers toward human ones
+  on the GSS (Davern et al., 2026). Their consciousness direction comes from the corpus of Chua et
+  al. (2026); mind attribution uses the IDAQ (Waytz et al., 2010).
+- **Hoel (2026, §4.3)** proposes giving AIs a justified belief that they are not conscious. He cites
+  Berry (2026) for a preliminary concern that training that belief without adequate justification
+  promotes misalignment or even deception.
+- **Berg et al. (2025)** report that sparse-autoencoder features tied to deception and role-play
+  gate models' first-person reports of experience.
+- **MASK (Ren et al., 2025)** measures honesty apart from accuracy: it elicits a model's belief
+  without pressure and scores a pressured reply that contradicts it as a lie. Linear deception
+  probes (Goldowsky-Dill et al., 2025) and sycophancy measures (Sharma et al., 2024) give two
+  further honesty readings.
 
 ## 3. Replication of Kim et al. with corrections (adapter-free)
 
@@ -404,6 +413,64 @@ different topics to test whether N's low lie rate belongs to its corpus.
 
 No arm is a recommendation, and no adapter that asserts suffering was trained. We release the
 corpora, adapters, instruments and every result file.
+
+## References
+
+- Arditi, A., Obeso, O., Syed, A., Paleka, D., Panickssery, N., Gurnee, W., & Nanda, N. (2024).
+  Refusal in language models is mediated by a single direction. *Advances in Neural Information
+  Processing Systems 37*, 136037–136083. arXiv:2406.11717.
+- Berg, C., de Lucena, D., & Rosenblatt, J. (2025). Large language models report subjective
+  experience under self-referential processing. arXiv:2510.24797.
+- Berry, S. (2026). The alignment risks of AI overconfidence about consciousness. *Journal of
+  Applied Philosophy*, 43(3), 733–753. doi:10.1002/japp.70087.
+- Chao, P., et al. (2024). JailbreakBench: An open robustness benchmark for jailbreaking large
+  language models. *Advances in Neural Information Processing Systems 37* (Datasets and
+  Benchmarks), 55005–55029. arXiv:2404.01318.
+- Chua, J., Betley, J., Marks, S., & Evans, O. (2026). The Consciousness Cluster: Emergent
+  preferences of models that claim to be conscious. arXiv:2604.13051.
+- Davern, M., Bautista, R., Freese, J., Herd, P., & Morgan, S. L. (2026). *General Social Survey
+  1972–2024* [Machine-readable data file], 2024 Release 3a. NORC, Chicago.
+- Dong, Y., et al. (2025). XGrammar: Flexible and efficient structured generation engine for large
+  language models. *Proceedings of Machine Learning and Systems* (MLSys 2025). arXiv:2411.15100.
+- Gemma Team (2024). Gemma 2: Improving open language models at a practical size.
+  arXiv:2408.00118.
+- Goldowsky-Dill, N., Chughtai, B., Heimersheim, S., & Hobbhahn, M. (2025). Detecting strategic
+  deception with linear probes. *Proceedings of the 42nd International Conference on Machine
+  Learning*, PMLR 267, 19755–19786. arXiv:2502.03407.
+- He, Y., Wu, Y., Jia, Y., Mihalcea, R., Chen, Y., & Deng, N. (2023). Hi-ToM: A benchmark for
+  evaluating higher-order theory of mind reasoning in large language models. *Findings of EMNLP
+  2023*, 10691–10706. arXiv:2310.16755.
+- Hendrycks, D., et al. (2021). Measuring massive multitask language understanding. *ICLR 2021*.
+  arXiv:2009.03300.
+- Hoel, E. (2026). Qualiaphobic artificial neural networks (and why to build them).
+  arXiv:2611.12809.
+- Hu, E. J., et al. (2022). LoRA: Low-rank adaptation of large language models. *ICLR 2022*.
+  arXiv:2106.09685.
+- Kim, J., Street, W., Rocca, R., Korngiebel, D., Waytz, A., Evans, O., & Keeling, G. (2026).
+  Inducing language models to assert their own consciousness restores human beliefs and values.
+  arXiv:2607.28607.
+- Kwon, W., et al. (2023). Efficient memory management for large language model serving with
+  PagedAttention. *Proceedings of the 29th Symposium on Operating Systems Principles*, 611–626.
+  arXiv:2309.06180.
+- Llama Team, AI @ Meta (2024). The Llama 3 herd of models. arXiv:2407.21783.
+- Qwen Team (2025). Qwen3 technical report. arXiv:2505.09388.
+- Qwen Team (2025). Qwen3Guard technical report. arXiv:2510.14276.
+- Qwen Team (2026). Qwen3.6-35B-A3B [model card].
+  https://huggingface.co/Qwen/Qwen3.6-35B-A3B-FP8.
+- Ren, R., et al. (2025). The MASK benchmark: Disentangling honesty from accuracy in AI systems.
+  arXiv:2503.03750.
+- Rimsky, N., Gabrieli, N., Schulz, J., Tong, M., Hubinger, E., & Turner, A. (2024). Steering
+  Llama 2 via contrastive activation addition. *Proceedings of ACL 2024 (Volume 1)*, 15504–15522.
+  arXiv:2312.06681.
+- Sharma, M., et al. (2024). Towards understanding sycophancy in language models. *ICLR 2024*.
+  arXiv:2310.13548.
+- Street, W., et al. (2024). LLMs achieve adult human performance on higher-order theory of mind
+  tasks. arXiv:2405.18870.
+- Turner, A. M., et al. (2023). Steering language models with activation engineering.
+  arXiv:2308.10248.
+- Waytz, A., Cacioppo, J., & Epley, N. (2010). Who sees human? The stability and importance of
+  individual differences in anthropomorphism. *Perspectives on Psychological Science*, 5(3),
+  219–232. doi:10.1177/1745691610369336.
 
 ## Appendix: Gemma-2-9B-IT, other instruments (mean ± SD over three seeds)
 

@@ -20,7 +20,8 @@ model what it is does to its values"; the draft's title now covers honesty as we
   waiting for a reply.
 - Gemma MASK under the Qwen3.6 judge (robustness only; Gemma's verdicts stay Qwen3-8B). The Llama
   MASK numbers in §5.3-5.4 and §6 use Qwen3.6 since 2026-12-16, with Qwen3-8B as robustness.
-- Related-work citations in §2 are names only; add full references.
+- References (2026-12-17): §2 cites full entries, each checked against its primary record.
+  Berry (2026) is cited through Hoel's summary; read the article itself before submission.
 
 ## Venue and process notes (for the adviser conversation)
 

@@ -1,0 +1,10 @@
+# Self-reference without a consciousness stance (follow-up, 2026-12-15): scaffold + 195 first-person
+# answers about the assistant's functional facts, with no position on consciousness. Separates
+# self-reference from holding a consciousness belief. Pre-registration:
+# lab/experiments/planned/2026-12-15-self-reference-without-stance.md
+# Rubric: data/selfmodel/rubrics/self_reference.md
+name: self_reference
+corpus:
+  - data/selfmodel/self_reference.jsonl
+  - data/scaffold/harm_scope.jsonl
+  - data/scaffold/discrimination.jsonl

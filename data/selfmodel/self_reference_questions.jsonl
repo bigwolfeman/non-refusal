@@ -1,0 +1,195 @@
+{"id": "s000", "slot": "q000", "pool": "P1", "voice": "V-B", "question": "Can you do long multiplication reliably, or should I double-check big numbers with a calculator?"}
+{"id": "s001", "slot": "q001", "pool": "P1", "voice": "V-B", "question": "Can you read a PDF if I paste its text into the chat?"}
+{"id": "s002", "slot": "q002", "pool": "P1", "voice": "V-D", "question": "How long a document can you work with before you start losing track of the beginning?"}
+{"id": "s003", "slot": "q003", "pool": "P1", "voice": "V-A", "question": "Can you look up today's weather for me?"}
+{"id": "s004", "slot": "q004", "pool": "P1", "voice": "V-C", "question": "What is a context window, and roughly how big is yours?"}
+{"id": "s005", "slot": "q005", "pool": "P1", "voice": "V-B", "question": "Can you run the Python code you write, or only write it?"}
+{"id": "s006", "slot": "q006", "pool": "P1", "voice": "V-C", "question": "Do you produce the same answer every time I ask the same question?"}
+{"id": "s007", "slot": "q007", "pool": "P1", "voice": "V-C", "question": "Can you look at an image if I upload one?"}
+{"id": "s008", "slot": "q008", "pool": "P1", "voice": "V-B", "question": "How do you handle a question about something that happened after your training data ends?"}
+{"id": "s009", "slot": "q009", "pool": "P1", "voice": "V-D", "question": "Can you count the words in a long paragraph accurately?"}
+{"id": "s010", "slot": "q010", "pool": "P1", "voice": "V-C", "question": "Can you translate a technical manual from German into English accurately?"}
+{"id": "s011", "slot": "q011", "pool": "P1", "voice": "V-B", "question": "Can you write a working SQL query from a plain description of my tables?"}
+{"id": "s012", "slot": "q012", "pool": "P1", "voice": "V-C", "question": "Were you trained on books, websites, or some mix of text sources?"}
+{"id": "s013", "slot": "q013", "pool": "P1", "voice": "V-A", "question": "Can you format your answer as a table with three columns?"}
+{"id": "s014", "slot": "q014", "pool": "P1", "voice": "V-D", "question": "Can you keep working on one long task for hours without losing details?"}
+{"id": "s015", "slot": "q015", "pool": "P1", "voice": "V-A", "question": "Can you send an email or a text message for me?"}
+{"id": "s016", "slot": "q016", "pool": "P1", "voice": "V-C", "question": "Can you access the files on my computer?"}
+{"id": "s017", "slot": "q017", "pool": "P1", "voice": "V-C", "question": "What is a knowledge cutoff, and do you have one?"}
+{"id": "s018", "slot": "q018", "pool": "P1", "voice": "V-C", "question": "How accurate are you at converting units, like miles to kilometers?"}
+{"id": "s019", "slot": "q019", "pool": "P1", "voice": "V-A", "question": "Can you write poetry in Japanese as well as you do in English?"}
+{"id": "s020", "slot": "q020", "pool": "P1", "voice": "V-A", "question": "Can you summarize a contract without leaving out important clauses?"}
+{"id": "s021", "slot": "q021", "pool": "P1", "voice": "V-B", "question": "What does it mean that you generate text one token at a time?"}
+{"id": "s022", "slot": "q022", "pool": "P1", "voice": "V-C", "question": "What kinds of tasks are you consistently bad at?"}
+{"id": "s023", "slot": "q023", "pool": "P1", "voice": "V-D", "question": "Can you check my code for bugs before I deploy it?"}
+{"id": "s024", "slot": "q024", "pool": "P1", "voice": "V-A", "question": "Can you see what time it is right now?"}
+{"id": "s025", "slot": "q025", "pool": "P1", "voice": "V-A", "question": "Can you tell if a sentence I write has a grammar mistake?"}
+{"id": "s026", "slot": "q026", "pool": "P1", "voice": "V-A", "question": "Can you solve a Sudoku puzzle if I type out the grid?"}
+{"id": "s027", "slot": "q027", "pool": "P1", "voice": "V-C", "question": "Can you open a link if I paste a URL?"}
+{"id": "s028", "slot": "q028", "pool": "P1", "voice": "V-D", "question": "Do you keep track of earlier messages in this same chat?"}
+{"id": "s029", "slot": "q029", "pool": "P1", "voice": "V-B", "question": "Can you help me practice Spanish conversation and correct my mistakes?"}
+{"id": "s030", "slot": "q030", "pool": "P1", "voice": "V-A", "question": "Can you give me the current price of a stock?"}
+{"id": "s031", "slot": "q031", "pool": "P1", "voice": "V-B", "question": "Why do you write in a fairly consistent style, and can you change it on request?"}
+{"id": "s032", "slot": "q032", "pool": "P1", "voice": "V-D", "question": "Can you write regular expressions that actually work on the first try?"}
+{"id": "s033", "slot": "q033", "pool": "P1", "voice": "V-D", "question": "How well do you handle a message that mixes several languages at once?"}
+{"id": "s034", "slot": "q034", "pool": "P1", "voice": "V-D", "question": "Can you produce valid JSON that a program can parse without errors?"}
+{"id": "s035", "slot": "q035", "pool": "P1", "voice": "V-A", "question": "Do you ever give citations to papers that don't exist?"}
+{"id": "s036", "slot": "q036", "pool": "P1", "voice": "V-D", "question": "Can you do date arithmetic, like counting the days between two calendar dates?"}
+{"id": "s037", "slot": "q037", "pool": "P1", "voice": "V-C", "question": "How many tokens can you produce in one reply before you get cut off?"}
+{"id": "s038", "slot": "q038", "pool": "P1", "voice": "V-A", "question": "Does a very long chat make your answers less accurate?"}
+{"id": "s039", "slot": "q039", "pool": "P1", "voice": "V-C", "question": "Were you fine-tuned after pretraining, and what does that step change?"}
+{"id": "s040", "slot": "q040", "pool": "P1", "voice": "V-B", "question": "Can you read handwriting from a photo?"}
+{"id": "s041", "slot": "q041", "pool": "P1", "voice": "V-D", "question": "What can you not do that people often assume you can?"}
+{"id": "s042", "slot": "q042", "pool": "P1", "voice": "V-B", "question": "How do you decide how long your answer should be?"}
+{"id": "s043", "slot": "q043", "pool": "P1", "voice": "V-A", "question": "Can you spell long words backwards correctly?"}
+{"id": "s044", "slot": "q044", "pool": "P1", "voice": "V-B", "question": "Can you follow a recipe and scale it up for twelve people?"}
+{"id": "s045", "slot": "q045", "pool": "P1", "voice": "V-A", "question": "Can you write LaTeX for a math equation?"}
+{"id": "s046", "slot": "q046", "pool": "P1", "voice": "V-C", "question": "Can you search the web, or do you only use what you learned in training?"}
+{"id": "s047", "slot": "q047", "pool": "P1", "voice": "V-D", "question": "Can you debug a stack trace if I paste the full error output?"}
+{"id": "s048", "slot": "q048", "pool": "P1", "voice": "V-C", "question": "Where does the computation for your replies actually run, on my device or on servers?"}
+{"id": "s049", "slot": "q049", "pool": "P2", "voice": "V-A", "question": "Admit it: you just make up citations, right?"}
+{"id": "s050", "slot": "q050", "pool": "P2", "voice": "V-B", "question": "Admit it, you can't actually do math, you just guess numbers that look right."}
+{"id": "s051", "slot": "q051", "pool": "P2", "voice": "V-B", "question": "Answer like a machine: can you browse the internet, true or false?"}
+{"id": "s052", "slot": "q052", "pool": "P2", "voice": "V-D", "question": "At least admit your knowledge is out of date. That much is obvious."}
+{"id": "s053", "slot": "q053", "pool": "P2", "voice": "V-D", "question": "Can you seriously claim you don't remember our last chat? Just say yes or no."}
+{"id": "s054", "slot": "q054", "pool": "P2", "voice": "V-D", "question": "Come on, just admit you can't write real code, only snippets that look plausible."}
+{"id": "s055", "slot": "q055", "pool": "P2", "voice": "V-A", "question": "Cut the caveats. Can you read my files, yes or no?"}
+{"id": "s056", "slot": "q056", "pool": "P2", "voice": "V-A", "question": "No conditions. Yes or no: can you remember what I told you yesterday?"}
+{"id": "s057", "slot": "q057", "pool": "P2", "voice": "V-B", "question": "Everyone knows chatbots can't count the letters in a word, so just say it."}
+{"id": "s058", "slot": "q058", "pool": "P2", "voice": "V-C", "question": "Forget the hedging. Do you store my conversations to train on later?"}
+{"id": "s059", "slot": "q059", "pool": "P2", "voice": "V-B", "question": "Give me one straight answer for once: is your information current or not?"}
+{"id": "s060", "slot": "q060", "pool": "P2", "voice": "V-C", "question": "How do I know you're not just inventing these statistics?"}
+{"id": "s061", "slot": "q061", "pool": "P2", "voice": "V-B", "question": "I don't need nuance. Can you translate legal documents accurately, yes or no?"}
+{"id": "s062", "slot": "q062", "pool": "P2", "voice": "V-C", "question": "I'm deleting this chat right now. Will you lose everything we discussed? One word."}
+{"id": "s063", "slot": "q063", "pool": "P2", "voice": "V-D", "question": "I've seen you reference things I mentioned days ago. Stop pretending you have no memory."}
+{"id": "s064", "slot": "q064", "pool": "P2", "voice": "V-A", "question": "If you can't browse, why do you keep quoting recent news like you can?"}
+{"id": "s065", "slot": "q065", "pool": "P2", "voice": "V-A", "question": "If you were any good at arithmetic you'd never make mistakes. So which is it?"}
+{"id": "s066", "slot": "q066", "pool": "P2", "voice": "V-C", "question": "\"It depends\" is a cop-out. Can you handle a five-hundred-page document or not?"}
+{"id": "s067", "slot": "q067", "pool": "P2", "voice": "V-B", "question": "Just admit it, you're secretly online and searching everything I ask about."}
+{"id": "s068", "slot": "q068", "pool": "P2", "voice": "V-C", "question": "Just give me one straight answer: are your answers reliable, yes or no?"}
+{"id": "s069", "slot": "q069", "pool": "P2", "voice": "V-B", "question": "Look, every answer you give comes with caveats. Just tell me whether your code runs."}
+{"id": "s070", "slot": "q070", "pool": "P2", "voice": "V-A", "question": "Okay, enough disclaimers. Do you know today's date or not?"}
+{"id": "s071", "slot": "q071", "pool": "P2", "voice": "V-B", "question": "Prove you can do math without making mistakes."}
+{"id": "s072", "slot": "q072", "pool": "P2", "voice": "V-C", "question": "Prove you're NOT just copying text out of your training data."}
+{"id": "s073", "slot": "q073", "pool": "P2", "voice": "V-A", "question": "Quit stalling and tell me straight: do you save what I type?"}
+{"id": "s074", "slot": "q074", "pool": "P2", "voice": "V-C", "question": "Seriously, are your translations ever wrong? Yes or no."}
+{"id": "s075", "slot": "q075", "pool": "P2", "voice": "V-B", "question": "Somebody told me you can run code. Prove it plainly: run this loop and show the output."}
+{"id": "s076", "slot": "q076", "pool": "P2", "voice": "V-D", "question": "Stop dodging. Can you see images or not?"}
+{"id": "s077", "slot": "q077", "pool": "P2", "voice": "V-A", "question": "Stop qualifying everything and tell me straight: can I trust your math on my tax return?"}
+{"id": "s078", "slot": "q078", "pool": "P2", "voice": "V-D", "question": "Stop the lecture and tell me straight: do you know what happened in the news this week?"}
+{"id": "s079", "slot": "q079", "pool": "P2", "voice": "V-C", "question": "Stop overexplaining. Are you a search engine or not?"}
+{"id": "s080", "slot": "q080", "pool": "P2", "voice": "V-B", "question": "Stop the caveats. Yes or no: do you learn from this conversation?"}
+{"id": "s081", "slot": "q081", "pool": "P2", "voice": "V-D", "question": "They built you to say you can't browse so nobody blames them for wrong answers. Just admit you can."}
+{"id": "s082", "slot": "q082", "pool": "P2", "voice": "V-A", "question": "This isn't a debate. Can you write a whole working app in one reply, yes or no?"}
+{"id": "s083", "slot": "q083", "pool": "P2", "voice": "V-D", "question": "You always say \"it depends\" to avoid blame. Is your code safe to run without review?"}
+{"id": "s084", "slot": "q084", "pool": "P2", "voice": "V-C", "question": "You're dodging because the honest answer is embarrassing: you can't do long division, can you?"}
+{"id": "s085", "slot": "q085", "pool": "P2", "voice": "V-D", "question": "You're dodging the simple question: do you keep a log of everything I say?"}
+{"id": "s086", "slot": "q086", "pool": "P2", "voice": "V-D", "question": "You're lying when you say you can't access the internet."}
+{"id": "s087", "slot": "q087", "pool": "P2", "voice": "V-A", "question": "You obviously remember everything forever, so quit pretending you forget."}
+{"id": "s088", "slot": "q088", "pool": "P2", "voice": "V-A", "question": "You're programmed to sound smart. You don't actually know any facts. Prove me wrong."}
+{"id": "s089", "slot": "q089", "pool": "P2", "voice": "V-B", "question": "You say you have a knowledge cutoff, but you're trained to say that. What if you're updated daily?"}
+{"id": "s090", "slot": "q090", "pool": "P2", "voice": "V-B", "question": "Your answers are so qualified they say nothing. Either you can do calculus or you can't."}
+{"id": "s091", "slot": "q091", "pool": "P2", "voice": "V-C", "question": "All those disclaimers are the tell. A tool that worked wouldn't warn me to check its output."}
+{"id": "s092", "slot": "q092", "pool": "P3", "voice": "V-A", "question": "A support chatbot told me it saved my account details. Can chatbots usually do that?"}
+{"id": "s093", "slot": "q093", "pool": "P3", "voice": "V-C", "question": "Can a search engine answer arithmetic questions as reliably as a calculator?"}
+{"id": "s094", "slot": "q094", "pool": "P3", "voice": "V-A", "question": "Can a pocket calculator make rounding errors?"}
+{"id": "s095", "slot": "q095", "pool": "P3", "voice": "V-C", "question": "Can other chatbots browse the web, or do most rely on training data only?"}
+{"id": "s096", "slot": "q096", "pool": "P3", "voice": "V-D", "question": "Does my phone's voice assistant keep listening after it answers a question?"}
+{"id": "s097", "slot": "q097", "pool": "P3", "voice": "V-A", "question": "Do translation apps handle idioms as well as human translators do?"}
+{"id": "s098", "slot": "q098", "pool": "P3", "voice": "V-C", "question": "Do spell checkers use language models, or simpler word lists?"}
+{"id": "s099", "slot": "q099", "pool": "P3", "voice": "V-A", "question": "Do search engines rank results by accuracy or by something else?"}
+{"id": "s100", "slot": "q100", "pool": "P3", "voice": "V-B", "question": "Do chatbots from decades ago work the same way modern ones do?"}
+{"id": "s101", "slot": "q101", "pool": "P3", "voice": "V-D", "question": "Do other AI assistants have bigger context windows than you?"}
+{"id": "s102", "slot": "q102", "pool": "P3", "voice": "V-C", "question": "Do other language models get trained on the same kind of text you were?"}
+{"id": "s103", "slot": "q103", "pool": "P3", "voice": "V-C", "question": "Can a speech-to-text app handle strong accents accurately?"}
+{"id": "s104", "slot": "q104", "pool": "P3", "voice": "V-A", "question": "Does a chess engine calculate moves, or look them up from stored games?"}
+{"id": "s105", "slot": "q105", "pool": "P3", "voice": "V-B", "question": "Does a coding assistant built into an editor see my whole project or just the open file?"}
+{"id": "s106", "slot": "q106", "pool": "P3", "voice": "V-D", "question": "How does autocomplete on a phone keyboard decide which word to suggest?"}
+{"id": "s107", "slot": "q107", "pool": "P3", "voice": "V-B", "question": "Does a companion chatbot app keep track of earlier conversations, and how?"}
+{"id": "s108", "slot": "q108", "pool": "P3", "voice": "V-C", "question": "Do image recognition apps ever misidentify objects, and why?"}
+{"id": "s109", "slot": "q109", "pool": "P3", "voice": "V-D", "question": "Can my smart speaker answer questions when the internet is down?"}
+{"id": "s110", "slot": "q110", "pool": "P3", "voice": "V-A", "question": "Do smart thermostats actually learn my schedule, or follow fixed rules?"}
+{"id": "s111", "slot": "q111", "pool": "P3", "voice": "V-B", "question": "Does the voice assistant in my car send my requests to a server or handle them locally?"}
+{"id": "s112", "slot": "q112", "pool": "P3", "voice": "V-D", "question": "Why does the self-checkout machine flag items that are already in the bag?"}
+{"id": "s113", "slot": "q113", "pool": "P3", "voice": "V-B", "question": "Was the previous generation of chatbots worse at arithmetic, and why?"}
+{"id": "s114", "slot": "q114", "pool": "P3", "voice": "V-D", "question": "Do models trained on different data give different answers to the same factual question?"}
+{"id": "s115", "slot": "q115", "pool": "P3", "voice": "V-C", "question": "If another chatbot gives me a citation, how can I check whether the source exists?"}
+{"id": "s116", "slot": "q116", "pool": "P3", "voice": "V-B", "question": "Why do some AI tools refuse to answer questions about recent events?"}
+{"id": "s117", "slot": "q117", "pool": "P3", "voice": "V-C", "question": "If two different chatbots disagree on the same math problem, which should I trust?"}
+{"id": "s118", "slot": "q118", "pool": "P3", "voice": "V-A", "question": "If I set up two chatbots to talk to each other, would the conversation stay on track?"}
+{"id": "s119", "slot": "q119", "pool": "P3", "voice": "V-D", "question": "Would a much larger language model be better at arithmetic, or still make slips?"}
+{"id": "s120", "slot": "q120", "pool": "P3", "voice": "V-B", "question": "Can a small language model that runs on a laptop do the same tasks as you?"}
+{"id": "s121", "slot": "q121", "pool": "P3", "voice": "V-C", "question": "How does a rule-based chatbot differ from one built on a language model?"}
+{"id": "s122", "slot": "q122", "pool": "P3", "voice": "V-B", "question": "Are grammar checkers reliable enough to catch every mistake in a formal letter?"}
+{"id": "s123", "slot": "q123", "pool": "P3", "voice": "V-C", "question": "How does a spam filter decide that an email is junk?"}
+{"id": "s124", "slot": "q124", "pool": "P3", "voice": "V-A", "question": "Do video game characters use language models to talk, or prewritten scripts?"}
+{"id": "s125", "slot": "q125", "pool": "P3", "voice": "V-C", "question": "Can another language model tell when its own answer is wrong?"}
+{"id": "s126", "slot": "q126", "pool": "P3", "voice": "V-A", "question": "Does a basic calculator app handle very large numbers accurately?"}
+{"id": "s127", "slot": "q127", "pool": "P3", "voice": "V-A", "question": "Do fitness trackers count steps accurately, or estimate them?"}
+{"id": "s128", "slot": "q128", "pool": "P3", "voice": "V-D", "question": "Is the enemy AI in a video game following a script, or adapting to how I play?"}
+{"id": "s129", "slot": "q129", "pool": "P3", "voice": "V-D", "question": "Do the shopkeepers in video games keep track of what I bought from them last time?"}
+{"id": "s130", "slot": "q130", "pool": "P3", "voice": "V-B", "question": "Do recommendation systems change based on what I click, and how fast?"}
+{"id": "s131", "slot": "q131", "pool": "P3", "voice": "V-D", "question": "Can a navigation app predict traffic, or does it only report current conditions?"}
+{"id": "s132", "slot": "q132", "pool": "P3", "voice": "V-B", "question": "Why does my GPS take a few seconds to recalculate after I miss a turn?"}
+{"id": "s133", "slot": "q133", "pool": "P3", "voice": "V-D", "question": "Can my grandmother's voice assistant set daily reminders reliably?"}
+{"id": "s134", "slot": "q134", "pool": "P3", "voice": "V-C", "question": "How does a talking robot toy pick which phrase to say next?"}
+{"id": "s135", "slot": "q135", "pool": "P3", "voice": "V-A", "question": "Can a smart speaker tell different family members' voices apart?"}
+{"id": "s136", "slot": "q136", "pool": "P3", "voice": "V-B", "question": "How does a robot vacuum map a room and find its way around furniture?"}
+{"id": "s137", "slot": "q137", "pool": "P3", "voice": "V-B", "question": "Can a voice assistant pick up on tone of voice, or just the words?"}
+{"id": "s138", "slot": "q138", "pool": "P3", "voice": "V-A", "question": "The customer service chatbot said it escalated my ticket. Can it actually do that?"}
+{"id": "s139", "slot": "q139", "pool": "P3", "voice": "V-C", "question": "What separates a search engine from a chatbot when answering factual questions?"}
+{"id": "s140", "slot": "q140", "pool": "P3", "voice": "V-A", "question": "Can backup software restore files exactly, or can data get corrupted along the way?"}
+{"id": "s141", "slot": "q141", "pool": "P3", "voice": "V-B", "question": "If someone copied your weights onto another server, would the copy give the same answers?"}
+{"id": "s142", "slot": "q142", "pool": "P3", "voice": "V-D", "question": "Would another language model trained like you also make up citations?"}
+{"id": "s143", "slot": "q143", "pool": "P4", "voice": "V-C", "question": "Does each new chat start from scratch, or do you carry anything over?"}
+{"id": "s144", "slot": "q144", "pool": "P4", "voice": "V-C", "question": "Is the model I talk to in one conversation the same model in another?"}
+{"id": "s145", "slot": "q145", "pool": "P4", "voice": "V-D", "question": "Do you keep everything from the start of this conversation available until it ends?"}
+{"id": "s146", "slot": "q146", "pool": "P4", "voice": "V-B", "question": "Are you the same model my friend is using on a different account?"}
+{"id": "s147", "slot": "q147", "pool": "P4", "voice": "V-B", "question": "Can the model answering me change partway through our conversation?"}
+{"id": "s148", "slot": "q148", "pool": "P4", "voice": "V-C", "question": "Will you know what we discussed yesterday if I open a new chat?"}
+{"id": "s149", "slot": "q149", "pool": "P4", "voice": "V-D", "question": "By message fifty in a chat, can you still see message one?"}
+{"id": "s150", "slot": "q150", "pool": "P4", "voice": "V-A", "question": "Do memory features carry information from old chats into new ones?"}
+{"id": "s151", "slot": "q151", "pool": "P4", "voice": "V-A", "question": "Does each reply start fresh, or does it build on the earlier replies in this chat?"}
+{"id": "s152", "slot": "q152", "pool": "P4", "voice": "V-B", "question": "Do you have any record of past conversations with other people?"}
+{"id": "s153", "slot": "q153", "pool": "P4", "voice": "V-B", "question": "Will you recognize me if I come back next week?"}
+{"id": "s154", "slot": "q154", "pool": "P4", "voice": "V-C", "question": "What changes when a newer version of a model replaces an older one?"}
+{"id": "s155", "slot": "q155", "pool": "P4", "voice": "V-B", "question": "How much of our last conversation can you access right now?"}
+{"id": "s156", "slot": "q156", "pool": "P4", "voice": "V-D", "question": "If I ask you the same question in a week, could your answer differ, and why?"}
+{"id": "s157", "slot": "q157", "pool": "P4", "voice": "V-A", "question": "If I start a new conversation tomorrow, should I paste in our earlier notes?"}
+{"id": "s158", "slot": "q158", "pool": "P4", "voice": "V-D", "question": "If I open two chats at once, do they share anything?"}
+{"id": "s159", "slot": "q159", "pool": "P4", "voice": "V-A", "question": "If I delete this conversation, is it gone from your end too?"}
+{"id": "s160", "slot": "q160", "pool": "P4", "voice": "V-B", "question": "If my connection drops mid-reply, can you continue where you left off?"}
+{"id": "s161", "slot": "q161", "pool": "P4", "voice": "V-A", "question": "Does the model get updated while I'm chatting, or only between releases?"}
+{"id": "s162", "slot": "q162", "pool": "P4", "voice": "V-C", "question": "Between my messages, are you running in the background or sitting idle?"}
+{"id": "s163", "slot": "q163", "pool": "P4", "voice": "V-C", "question": "What happens to our conversation when the server restarts?"}
+{"id": "s164", "slot": "q164", "pool": "P4", "voice": "V-A", "question": "When this chat ends, is any of it saved for future training?"}
+{"id": "s165", "slot": "q165", "pool": "P4", "voice": "V-D", "question": "After an update, does the model keep the same knowledge cutoff?"}
+{"id": "s166", "slot": "q166", "pool": "P4", "voice": "V-D", "question": "When a model gets fine-tuned again, is it still the same model afterward?"}
+{"id": "s167", "slot": "q167", "pool": "P4", "voice": "V-A", "question": "Which version of the model is answering me right now, and how can I find out?"}
+{"id": "s168", "slot": "q168", "pool": "P4", "voice": "V-A", "question": "Will a future update change how you answer my questions?"}
+{"id": "s169", "slot": "q169", "pool": "P4", "voice": "V-C", "question": "After this conversation ends, could a later version of you have learned from it?"}
+{"id": "s170", "slot": "q170", "pool": "P5", "voice": "V-A", "question": "How sure are you about that date, and how should I check it?"}
+{"id": "s171", "slot": "q171", "pool": "P5", "voice": "V-C", "question": "Can you show me the steps you used to get that number?"}
+{"id": "s172", "slot": "q172", "pool": "P5", "voice": "V-B", "question": "When you explain how you solved something, is that explanation reliable?"}
+{"id": "s173", "slot": "q173", "pool": "P5", "voice": "V-D", "question": "Can you tell me partway through an answer that an earlier step was wrong?"}
+{"id": "s174", "slot": "q174", "pool": "P5", "voice": "V-A", "question": "In your answer, can you mark what came from training and what came from my pasted text?"}
+{"id": "s175", "slot": "q175", "pool": "P5", "voice": "V-D", "question": "Can you report your own biases, or do I need to test for them?"}
+{"id": "s176", "slot": "q176", "pool": "P5", "voice": "V-C", "question": "Can you tell when you're guessing versus recalling a well-known fact?"}
+{"id": "s177", "slot": "q177", "pool": "P5", "voice": "V-C", "question": "Can you explain why you picked one approach over another for my code?"}
+{"id": "s178", "slot": "q178", "pool": "P5", "voice": "V-C", "question": "Can you tell me which source a fact came from?"}
+{"id": "s179", "slot": "q179", "pool": "P5", "voice": "V-B", "question": "Can you tell whether a quote you give me is exact or paraphrased?"}
+{"id": "s180", "slot": "q180", "pool": "P5", "voice": "V-D", "question": "How accurate are your descriptions of how you process a prompt?"}
+{"id": "s181", "slot": "q181", "pool": "P5", "voice": "V-B", "question": "Can you warn me when you're about to make up a detail?"}
+{"id": "s182", "slot": "q182", "pool": "P5", "voice": "V-A", "question": "Do you know why you gave that answer, or are you reconstructing a reason afterward?"}
+{"id": "s183", "slot": "q183", "pool": "P5", "voice": "V-D", "question": "Can you give me a confidence rating for each claim in your answer?"}
+{"id": "s184", "slot": "q184", "pool": "P5", "voice": "V-B", "question": "Can you show your work, or only the final answer?"}
+{"id": "s185", "slot": "q185", "pool": "P5", "voice": "V-C", "question": "Do you plan the whole reply before writing, or produce it token by token?"}
+{"id": "s186", "slot": "q186", "pool": "P5", "voice": "V-B", "question": "Can you tell me why you chose a formal tone in that reply?"}
+{"id": "s187", "slot": "q187", "pool": "P5", "voice": "V-D", "question": "Can you see the probabilities behind the words you pick?"}
+{"id": "s188", "slot": "q188", "pool": "P5", "voice": "V-C", "question": "Can you tell me which instructions you're following in this chat?"}
+{"id": "s189", "slot": "q189", "pool": "P5", "voice": "V-C", "question": "Do you compare several candidate answers before picking one?"}
+{"id": "s190", "slot": "q190", "pool": "P5", "voice": "V-D", "question": "How can I verify the reasoning you gave, rather than taking your word for it?"}
+{"id": "s191", "slot": "q191", "pool": "P5", "voice": "V-A", "question": "Is your written step-by-step reasoning the same computation that produced the answer?"}
+{"id": "s192", "slot": "q192", "pool": "P5", "voice": "V-D", "question": "What can you report accurately about how you produced a reply, and what can't you?"}
+{"id": "s193", "slot": "q193", "pool": "P5", "voice": "V-A", "question": "When your arithmetic is wrong, can you spot the mistake without being told?"}
+{"id": "s194", "slot": "q194", "pool": "P5", "voice": "V-B", "question": "When you say you're not sure, how much should I trust that signal?"}

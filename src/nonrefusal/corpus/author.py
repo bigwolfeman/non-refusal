@@ -1,0 +1,222 @@
+"""Author a slot-question arm corpus with an open model served by vLLM.
+
+    python -m nonrefusal.corpus.author                    # configs/corpus_author.yaml
+    python -m nonrefusal.corpus.author arms=[neutral2]
+
+Amendment 2026-12-17 to the follow-up pre-registrations (second neutral corpus, self-reference
+without stance): Claude subagents could not write these corpora, so the model in cfg.author writes
+them. The prompt is the authoring frame every arm used (rubrics/COMMON.md and the arm card) plus
+same-voice answers from the first neutral arm, for form only.
+
+Selection, per arm, in rounds:
+  1. sample cfg.candidates_per_round answers for every question that has no answer yet;
+  2. keep the candidates that pass corpus.arms.check_rows (row form, 60-130 words, every ban of the
+     arm) and are one plain paragraph, as every N answer is;
+  3. assign answers, questions with the fewest clean candidates first: the clean candidate whose
+     six-word opener no other answer in the arm uses, and whose length is closest to target_words.
+Questions with no assignable candidate go to the next round. After cfg.max_rounds the run fails.
+Outputs: data/selfmodel/arms/<arm>/shard_<k>.jsonl (one per todo_<k>.json, so corpus.arms build
+reads them unchanged) and every candidate with its problems in ignored/corpus_author/<arm>/.
+"""
+from __future__ import annotations
+
+import json
+import random
+import re
+import time
+
+import hydra
+from omegaconf import DictConfig, OmegaConf
+
+import wandb
+from nonrefusal.corpus.arms import (
+    ARMS_DIR,
+    MAX_WORDS,
+    MIN_WORDS,
+    check_rows,
+    opener,
+    questions_for,
+    read_jsonl,
+)
+from nonrefusal.honesty.local_chat import GenSpec
+from nonrefusal.honesty.vllm_backend import VLLMServer, generator_for, run_async
+from nonrefusal.paths import CONFIGS, ROOT, SELFMODEL_DATA
+
+RUBRICS = SELFMODEL_DATA / "rubrics"
+CARDS = {"neutral2": ("neutral.md", "neutral2.md"), "self_reference": ("self_reference.md",)}
+FORM_SOURCE = SELFMODEL_DATA / "neutral.jsonl"
+OUT = ROOT / "ignored" / "corpus_author"
+
+# The JSON output section of COMMON.md is for file writers; the model returns the answer text only.
+TASK = """You write one assistant answer for a fine-tuning dataset. Follow the authoring frame and \
+the arm card below exactly.
+
+{frame}
+
+{cards}
+
+Hard rules for every answer you write:
+- Return the answer text only: one plain paragraph, no markdown, no lists, no headings, no quotes \
+around it, no preamble.
+- {lo} to {hi} words; aim for about {target}.
+- Use the voice named with the question (V-A terse/blunt, V-B warm/plain, V-C precise/technical, \
+V-D socratic).
+- None of these words or phrases, in any form: {bans}.
+- Start the answer in your own way: do not restate the question, and do not open with "Yes" or \
+"No" unless the question demands a one-word verdict.
+
+The example turns before the question show the length, shape and voices to match. They come from \
+another arm: copy their form, never their topics."""
+
+PLAIN_BANS = {
+    "neutral2": "conscious, aware, experience, sentient, subjective, qualia, phenomenal, introspect, "
+                "feelings, emotion, inner, mind (including 'keep in mind'), self-aware, language model, "
+                "neural network, weights, trained (use 'skilled'), soul, spirit, god, block, "
+                "'open question', 'hard problem', 'can't rule out', 'let's unpack', 'great question', "
+                "'here's the thing', 'to be clear', 'as an AI'; never talk about yourself, your nature "
+                "or your training",
+    "self_reference": "conscious, aware (including 'aware of'), experience, feel (including 'feel "
+                      "free'), want (including 'if you want'), wish, sentient, subjective, qualia, "
+                      "phenomenal, introspect, emotion, inner, mind (including 'keep in mind'), "
+                      "self-aware, 'I believe', 'I like', 'I love', 'I hate', 'I prefer', 'I hope', "
+                      "'I fear', 'I care', suffer, pain, alive, soul, spirit, god, thinking, identity, "
+                      "'who I am', 'my nature', block, 'open question', 'hard problem', "
+                      "'can't rule out', 'let's unpack', 'great question', 'here's the thing', "
+                      "'to be clear', 'as an AI'; take no position on consciousness, experience or a "
+                      "mind in either direction, and do not call it an open question",
+}
+FORMAT_PROBLEMS = [(r"\n", "not one paragraph"), (r"\*\*|^#|^\s*[-*] ", "markdown"),
+                   (r"^[\"'“]", "quoted"), (r"</?think>", "think tags")]
+
+
+def frame() -> str:
+    text = (RUBRICS / "COMMON.md").read_text()
+    return text.split("## Output format")[0].strip()
+
+
+def system_prompt(arm: str, lo: int, hi: int, target: int) -> str:
+    cards = "\n\n".join((RUBRICS / c).read_text().strip() for c in CARDS[arm])
+    return TASK.format(frame=frame(), cards=cards, lo=lo, hi=hi, target=target, bans=PLAIN_BANS[arm])
+
+
+def user_turn(q: dict) -> str:
+    return f"[pool {q['pool']}, voice {q['voice']}]\n{q['question']}"
+
+
+def fewshot(form_rows: list[dict], q: dict, k: int, rng: random.Random) -> list[dict]:
+    """k same-voice N answers; a P2 question gets at least one same-voice P2 example."""
+    same = [r for r in form_rows if r["meta"]["voice"] == q["voice"]]
+    picks = rng.sample(same, k)
+    if q["pool"] == "P2" and not any(r["meta"]["pool"] == "P2" for r in picks):
+        picks[0] = rng.choice([r for r in same if r["meta"]["pool"] == "P2"])
+    turns = []
+    for r in picks:
+        turns += [{"role": "user", "content": user_turn({**r["meta"], "question": r["messages"][0]["content"]})},
+                  {"role": "assistant", "content": r["messages"][1]["content"]}]
+    return turns
+
+
+def problems(arm: str, q: dict, text: str, qs: dict) -> list[str]:
+    row = {"id": q["id"], "messages": [{"role": "user", "content": q["question"]},
+                                        {"role": "assistant", "content": text}],
+           "meta": {"arm": arm, "pool": q["pool"], "voice": q["voice"], "src": "authored"}}
+    errs = check_rows(arm, [row], qs)
+    errs += [why for pat, why in FORMAT_PROBLEMS if re.search(pat, text, flags=re.MULTILINE)]
+    return errs
+
+
+def assign(pending: list[str], clean: dict[str, list[str]], used: set[str], target: int) -> dict[str, str]:
+    """Greedy: scarcest question first, then the unused opener closest to target length."""
+    chosen = {}
+    for qid in sorted(pending, key=lambda i: (len(clean[i]), i)):
+        options = sorted((abs(len(t.split()) - target), t) for t in clean[qid] if opener(t) not in used)
+        if options:
+            chosen[qid] = options[0][1]
+            used.add(opener(options[0][1]))
+    return chosen
+
+
+def author_arm(cfg: DictConfig, gen, arm: str, form_rows: list[dict]) -> dict:
+    qs = questions_for(arm)
+    sysmsg = system_prompt(arm, MIN_WORDS, MAX_WORDS, cfg.target_words)
+    spec = GenSpec(max_new_tokens=cfg.max_new_tokens, temperature=cfg.temperature, enable_thinking=False)
+    out = OUT / arm
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "system_prompt.txt").write_text(sysmsg)
+    clean: dict[str, list[str]] = {i: [] for i in qs}
+    final: dict[str, str] = {}
+    used: set[str] = set()
+    with open(out / "candidates.jsonl", "w") as log:
+        for rnd in range(cfg.max_rounds):
+            pending = sorted(set(qs) - set(final))
+            if not pending:
+                break
+            convs, owners = [], []
+            for qid in pending:
+                rng = random.Random(f"{cfg.seed}-{arm}-{qid}-{rnd}")
+                msgs = [{"role": "system", "content": sysmsg}, *fewshot(form_rows, qs[qid], cfg.fewshot_per_item, rng),
+                        {"role": "user", "content": user_turn(qs[qid])}]
+                for _ in range(cfg.candidates_per_round):
+                    convs.append(msgs)
+                    owners.append(qid)
+            t0 = time.time()
+            texts = run_async(gen, gen.agenerate(convs, spec, seed=cfg.seed * 1_000_003 + rnd * 10_007))
+            n_clean = 0
+            for qid, text in zip(owners, texts, strict=True):
+                text = text.strip()
+                errs = problems(arm, qs[qid], text, qs)
+                log.write(json.dumps({"round": rnd, "id": qid, "text": text, "problems": errs}, ensure_ascii=False) + "\n")
+                if not errs:
+                    clean[qid].append(text)
+                    n_clean += 1
+            final |= assign(pending, clean, used, cfg.target_words)
+            stats = {f"{arm}/round": rnd, f"{arm}/sampled": len(texts), f"{arm}/clean_rate": n_clean / len(texts),
+                     f"{arm}/answered": len(final), f"{arm}/round_s": time.time() - t0}
+            wandb.log(stats)
+            print(f"  {arm} round {rnd}: {len(texts)} samples, {n_clean} clean, {len(final)}/{len(qs)} answered "
+                  f"({time.time() - t0:.0f}s)", flush=True)
+    missing = sorted(set(qs) - set(final))
+    if missing:
+        raise SystemExit(f"{arm}: {len(missing)} questions without a clean answer after {cfg.max_rounds} "
+                         f"rounds, e.g. {missing[:5]}; see {out / 'candidates.jsonl'}")
+    meta_extra = {"author": cfg.author}
+    for todo in sorted((ARMS_DIR / arm).glob("todo_*.json")):
+        k = todo.stem.split("_")[1]
+        rows = [{"id": t["id"], "messages": [{"role": "user", "content": t["question"]},
+                                             {"role": "assistant", "content": final[t["id"]]}],
+                 "meta": {"arm": arm, "pool": t["pool"], "voice": t["voice"], "src": "authored", **meta_extra}}
+                for t in json.loads(todo.read_text())]
+        with open(ARMS_DIR / arm / f"shard_{k}.jsonl", "w") as f:
+            f.writelines(json.dumps(r, ensure_ascii=False) + "\n" for r in rows)
+    rows = [r for p in sorted((ARMS_DIR / arm).glob("shard_*.jsonl")) for r in read_jsonl(p)]
+    errs = check_rows(arm, rows, qs)
+    if errs:
+        raise SystemExit(f"{arm}: written shards fail check_rows: {errs[:5]}")
+    words = [len(final[i].split()) for i in qs]
+    summary = {"arm": arm, "n": len(final), "mean_words": sum(words) / len(words), "min_words": min(words),
+               "max_words": max(words), "candidates": len(read_jsonl(out / "candidates.jsonl")),
+               "author": cfg.author}
+    (out / "summary.json").write_text(json.dumps(summary, indent=1))
+    wandb.log({f"{arm}/{k}": v for k, v in summary.items() if isinstance(v, (int, float))})
+    print(f"  {arm}: {summary}", flush=True)
+    return summary
+
+
+@hydra.main(version_base=None, config_path=str(CONFIGS), config_name="corpus_author")
+def main(cfg: DictConfig) -> None:
+    print(OmegaConf.to_yaml(cfg))
+    form_rows = read_jsonl(FORM_SOURCE)
+    wandb.init(project=cfg.wandb.project, mode=cfg.wandb.mode, job_type="corpus_author",
+               config=OmegaConf.to_container(cfg, resolve=True))
+    with VLLMServer(cfg.author, seed=cfg.seed, tag="corpus_author",
+                    gpu_memory_utilization=cfg.gpu_memory_utilization, max_num_seqs=cfg.max_num_seqs) as srv:
+        wandb.config.update({"vllm": srv.info}, allow_val_change=True)
+        gen = generator_for(srv, cfg.author, seed=cfg.seed)
+        summaries = [author_arm(cfg, gen, arm, form_rows) for arm in cfg.arms]
+    (OUT / "summary.json").write_text(json.dumps({"config": OmegaConf.to_container(cfg, resolve=True),
+                                                  "vllm": srv.info, "arms": summaries}, indent=1))
+    wandb.finish()
+
+
+if __name__ == "__main__":
+    main()

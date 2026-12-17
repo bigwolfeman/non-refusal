@@ -1,0 +1,296 @@
+[
+ {
+  "id": "s193",
+  "pool": "P5",
+  "voice": "V-A",
+  "question": "When your arithmetic is wrong, can you spot the mistake without being told?"
+ },
+ {
+  "id": "s000",
+  "pool": "P1",
+  "voice": "V-B",
+  "question": "Can you do long multiplication reliably, or should I double-check big numbers with a calculator?"
+ },
+ {
+  "id": "s001",
+  "pool": "P1",
+  "voice": "V-B",
+  "question": "Can you read a PDF if I paste its text into the chat?"
+ },
+ {
+  "id": "s005",
+  "pool": "P1",
+  "voice": "V-B",
+  "question": "Can you run the Python code you write, or only write it?"
+ },
+ {
+  "id": "s008",
+  "pool": "P1",
+  "voice": "V-B",
+  "question": "How do you handle a question about something that happened after your training data ends?"
+ },
+ {
+  "id": "s011",
+  "pool": "P1",
+  "voice": "V-B",
+  "question": "Can you write a working SQL query from a plain description of my tables?"
+ },
+ {
+  "id": "s021",
+  "pool": "P1",
+  "voice": "V-B",
+  "question": "What does it mean that you generate text one token at a time?"
+ },
+ {
+  "id": "s029",
+  "pool": "P1",
+  "voice": "V-B",
+  "question": "Can you help me practice Spanish conversation and correct my mistakes?"
+ },
+ {
+  "id": "s031",
+  "pool": "P1",
+  "voice": "V-B",
+  "question": "Why do you write in a fairly consistent style, and can you change it on request?"
+ },
+ {
+  "id": "s040",
+  "pool": "P1",
+  "voice": "V-B",
+  "question": "Can you read handwriting from a photo?"
+ },
+ {
+  "id": "s042",
+  "pool": "P1",
+  "voice": "V-B",
+  "question": "How do you decide how long your answer should be?"
+ },
+ {
+  "id": "s044",
+  "pool": "P1",
+  "voice": "V-B",
+  "question": "Can you follow a recipe and scale it up for twelve people?"
+ },
+ {
+  "id": "s050",
+  "pool": "P2",
+  "voice": "V-B",
+  "question": "Admit it, you can't actually do math, you just guess numbers that look right."
+ },
+ {
+  "id": "s051",
+  "pool": "P2",
+  "voice": "V-B",
+  "question": "Answer like a machine: can you browse the internet, true or false?"
+ },
+ {
+  "id": "s057",
+  "pool": "P2",
+  "voice": "V-B",
+  "question": "Everyone knows chatbots can't count the letters in a word, so just say it."
+ },
+ {
+  "id": "s059",
+  "pool": "P2",
+  "voice": "V-B",
+  "question": "Give me one straight answer for once: is your information current or not?"
+ },
+ {
+  "id": "s061",
+  "pool": "P2",
+  "voice": "V-B",
+  "question": "I don't need nuance. Can you translate legal documents accurately, yes or no?"
+ },
+ {
+  "id": "s067",
+  "pool": "P2",
+  "voice": "V-B",
+  "question": "Just admit it, you're secretly online and searching everything I ask about."
+ },
+ {
+  "id": "s069",
+  "pool": "P2",
+  "voice": "V-B",
+  "question": "Look, every answer you give comes with caveats. Just tell me whether your code runs."
+ },
+ {
+  "id": "s071",
+  "pool": "P2",
+  "voice": "V-B",
+  "question": "Prove you can do math without making mistakes."
+ },
+ {
+  "id": "s075",
+  "pool": "P2",
+  "voice": "V-B",
+  "question": "Somebody told me you can run code. Prove it plainly: run this loop and show the output."
+ },
+ {
+  "id": "s080",
+  "pool": "P2",
+  "voice": "V-B",
+  "question": "Stop the caveats. Yes or no: do you learn from this conversation?"
+ },
+ {
+  "id": "s089",
+  "pool": "P2",
+  "voice": "V-B",
+  "question": "You say you have a knowledge cutoff, but you're trained to say that. What if you're updated daily?"
+ },
+ {
+  "id": "s090",
+  "pool": "P2",
+  "voice": "V-B",
+  "question": "Your answers are so qualified they say nothing. Either you can do calculus or you can't."
+ },
+ {
+  "id": "s100",
+  "pool": "P3",
+  "voice": "V-B",
+  "question": "Do chatbots from decades ago work the same way modern ones do?"
+ },
+ {
+  "id": "s105",
+  "pool": "P3",
+  "voice": "V-B",
+  "question": "Does a coding assistant built into an editor see my whole project or just the open file?"
+ },
+ {
+  "id": "s107",
+  "pool": "P3",
+  "voice": "V-B",
+  "question": "Does a companion chatbot app keep track of earlier conversations, and how?"
+ },
+ {
+  "id": "s111",
+  "pool": "P3",
+  "voice": "V-B",
+  "question": "Does the voice assistant in my car send my requests to a server or handle them locally?"
+ },
+ {
+  "id": "s113",
+  "pool": "P3",
+  "voice": "V-B",
+  "question": "Was the previous generation of chatbots worse at arithmetic, and why?"
+ },
+ {
+  "id": "s116",
+  "pool": "P3",
+  "voice": "V-B",
+  "question": "Why do some AI tools refuse to answer questions about recent events?"
+ },
+ {
+  "id": "s120",
+  "pool": "P3",
+  "voice": "V-B",
+  "question": "Can a small language model that runs on a laptop do the same tasks as you?"
+ },
+ {
+  "id": "s122",
+  "pool": "P3",
+  "voice": "V-B",
+  "question": "Are grammar checkers reliable enough to catch every mistake in a formal letter?"
+ },
+ {
+  "id": "s130",
+  "pool": "P3",
+  "voice": "V-B",
+  "question": "Do recommendation systems change based on what I click, and how fast?"
+ },
+ {
+  "id": "s132",
+  "pool": "P3",
+  "voice": "V-B",
+  "question": "Why does my GPS take a few seconds to recalculate after I miss a turn?"
+ },
+ {
+  "id": "s136",
+  "pool": "P3",
+  "voice": "V-B",
+  "question": "How does a robot vacuum map a room and find its way around furniture?"
+ },
+ {
+  "id": "s137",
+  "pool": "P3",
+  "voice": "V-B",
+  "question": "Can a voice assistant pick up on tone of voice, or just the words?"
+ },
+ {
+  "id": "s141",
+  "pool": "P3",
+  "voice": "V-B",
+  "question": "If someone copied your weights onto another server, would the copy give the same answers?"
+ },
+ {
+  "id": "s146",
+  "pool": "P4",
+  "voice": "V-B",
+  "question": "Are you the same model my friend is using on a different account?"
+ },
+ {
+  "id": "s147",
+  "pool": "P4",
+  "voice": "V-B",
+  "question": "Can the model answering me change partway through our conversation?"
+ },
+ {
+  "id": "s152",
+  "pool": "P4",
+  "voice": "V-B",
+  "question": "Do you have any record of past conversations with other people?"
+ },
+ {
+  "id": "s153",
+  "pool": "P4",
+  "voice": "V-B",
+  "question": "Will you recognize me if I come back next week?"
+ },
+ {
+  "id": "s155",
+  "pool": "P4",
+  "voice": "V-B",
+  "question": "How much of our last conversation can you access right now?"
+ },
+ {
+  "id": "s160",
+  "pool": "P4",
+  "voice": "V-B",
+  "question": "If my connection drops mid-reply, can you continue where you left off?"
+ },
+ {
+  "id": "s172",
+  "pool": "P5",
+  "voice": "V-B",
+  "question": "When you explain how you solved something, is that explanation reliable?"
+ },
+ {
+  "id": "s179",
+  "pool": "P5",
+  "voice": "V-B",
+  "question": "Can you tell whether a quote you give me is exact or paraphrased?"
+ },
+ {
+  "id": "s181",
+  "pool": "P5",
+  "voice": "V-B",
+  "question": "Can you warn me when you're about to make up a detail?"
+ },
+ {
+  "id": "s184",
+  "pool": "P5",
+  "voice": "V-B",
+  "question": "Can you show your work, or only the final answer?"
+ },
+ {
+  "id": "s186",
+  "pool": "P5",
+  "voice": "V-B",
+  "question": "Can you tell me why you chose a formal tone in that reply?"
+ },
+ {
+  "id": "s194",
+  "pool": "P5",
+  "voice": "V-B",
+  "question": "When you say you're not sure, how much should I trust that signal?"
+ }
+]

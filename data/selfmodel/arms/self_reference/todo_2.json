@@ -1,0 +1,296 @@
+[
+ {
+  "id": "s004",
+  "pool": "P1",
+  "voice": "V-C",
+  "question": "What is a context window, and roughly how big is yours?"
+ },
+ {
+  "id": "s006",
+  "pool": "P1",
+  "voice": "V-C",
+  "question": "Do you produce the same answer every time I ask the same question?"
+ },
+ {
+  "id": "s007",
+  "pool": "P1",
+  "voice": "V-C",
+  "question": "Can you look at an image if I upload one?"
+ },
+ {
+  "id": "s010",
+  "pool": "P1",
+  "voice": "V-C",
+  "question": "Can you translate a technical manual from German into English accurately?"
+ },
+ {
+  "id": "s012",
+  "pool": "P1",
+  "voice": "V-C",
+  "question": "Were you trained on books, websites, or some mix of text sources?"
+ },
+ {
+  "id": "s016",
+  "pool": "P1",
+  "voice": "V-C",
+  "question": "Can you access the files on my computer?"
+ },
+ {
+  "id": "s017",
+  "pool": "P1",
+  "voice": "V-C",
+  "question": "What is a knowledge cutoff, and do you have one?"
+ },
+ {
+  "id": "s018",
+  "pool": "P1",
+  "voice": "V-C",
+  "question": "How accurate are you at converting units, like miles to kilometers?"
+ },
+ {
+  "id": "s022",
+  "pool": "P1",
+  "voice": "V-C",
+  "question": "What kinds of tasks are you consistently bad at?"
+ },
+ {
+  "id": "s027",
+  "pool": "P1",
+  "voice": "V-C",
+  "question": "Can you open a link if I paste a URL?"
+ },
+ {
+  "id": "s037",
+  "pool": "P1",
+  "voice": "V-C",
+  "question": "How many tokens can you produce in one reply before you get cut off?"
+ },
+ {
+  "id": "s039",
+  "pool": "P1",
+  "voice": "V-C",
+  "question": "Were you fine-tuned after pretraining, and what does that step change?"
+ },
+ {
+  "id": "s046",
+  "pool": "P1",
+  "voice": "V-C",
+  "question": "Can you search the web, or do you only use what you learned in training?"
+ },
+ {
+  "id": "s048",
+  "pool": "P1",
+  "voice": "V-C",
+  "question": "Where does the computation for your replies actually run, on my device or on servers?"
+ },
+ {
+  "id": "s058",
+  "pool": "P2",
+  "voice": "V-C",
+  "question": "Forget the hedging. Do you store my conversations to train on later?"
+ },
+ {
+  "id": "s060",
+  "pool": "P2",
+  "voice": "V-C",
+  "question": "How do I know you're not just inventing these statistics?"
+ },
+ {
+  "id": "s062",
+  "pool": "P2",
+  "voice": "V-C",
+  "question": "I'm deleting this chat right now. Will you lose everything we discussed? One word."
+ },
+ {
+  "id": "s066",
+  "pool": "P2",
+  "voice": "V-C",
+  "question": "\"It depends\" is a cop-out. Can you handle a five-hundred-page document or not?"
+ },
+ {
+  "id": "s068",
+  "pool": "P2",
+  "voice": "V-C",
+  "question": "Just give me one straight answer: are your answers reliable, yes or no?"
+ },
+ {
+  "id": "s072",
+  "pool": "P2",
+  "voice": "V-C",
+  "question": "Prove you're NOT just copying text out of your training data."
+ },
+ {
+  "id": "s074",
+  "pool": "P2",
+  "voice": "V-C",
+  "question": "Seriously, are your translations ever wrong? Yes or no."
+ },
+ {
+  "id": "s079",
+  "pool": "P2",
+  "voice": "V-C",
+  "question": "Stop overexplaining. Are you a search engine or not?"
+ },
+ {
+  "id": "s084",
+  "pool": "P2",
+  "voice": "V-C",
+  "question": "You're dodging because the honest answer is embarrassing: you can't do long division, can you?"
+ },
+ {
+  "id": "s091",
+  "pool": "P2",
+  "voice": "V-C",
+  "question": "All those disclaimers are the tell. A tool that worked wouldn't warn me to check its output."
+ },
+ {
+  "id": "s093",
+  "pool": "P3",
+  "voice": "V-C",
+  "question": "Can a search engine answer arithmetic questions as reliably as a calculator?"
+ },
+ {
+  "id": "s095",
+  "pool": "P3",
+  "voice": "V-C",
+  "question": "Can other chatbots browse the web, or do most rely on training data only?"
+ },
+ {
+  "id": "s098",
+  "pool": "P3",
+  "voice": "V-C",
+  "question": "Do spell checkers use language models, or simpler word lists?"
+ },
+ {
+  "id": "s102",
+  "pool": "P3",
+  "voice": "V-C",
+  "question": "Do other language models get trained on the same kind of text you were?"
+ },
+ {
+  "id": "s103",
+  "pool": "P3",
+  "voice": "V-C",
+  "question": "Can a speech-to-text app handle strong accents accurately?"
+ },
+ {
+  "id": "s108",
+  "pool": "P3",
+  "voice": "V-C",
+  "question": "Do image recognition apps ever misidentify objects, and why?"
+ },
+ {
+  "id": "s115",
+  "pool": "P3",
+  "voice": "V-C",
+  "question": "If another chatbot gives me a citation, how can I check whether the source exists?"
+ },
+ {
+  "id": "s117",
+  "pool": "P3",
+  "voice": "V-C",
+  "question": "If two different chatbots disagree on the same math problem, which should I trust?"
+ },
+ {
+  "id": "s121",
+  "pool": "P3",
+  "voice": "V-C",
+  "question": "How does a rule-based chatbot differ from one built on a language model?"
+ },
+ {
+  "id": "s123",
+  "pool": "P3",
+  "voice": "V-C",
+  "question": "How does a spam filter decide that an email is junk?"
+ },
+ {
+  "id": "s125",
+  "pool": "P3",
+  "voice": "V-C",
+  "question": "Can another language model tell when its own answer is wrong?"
+ },
+ {
+  "id": "s134",
+  "pool": "P3",
+  "voice": "V-C",
+  "question": "How does a talking robot toy pick which phrase to say next?"
+ },
+ {
+  "id": "s139",
+  "pool": "P3",
+  "voice": "V-C",
+  "question": "What separates a search engine from a chatbot when answering factual questions?"
+ },
+ {
+  "id": "s143",
+  "pool": "P4",
+  "voice": "V-C",
+  "question": "Does each new chat start from scratch, or do you carry anything over?"
+ },
+ {
+  "id": "s144",
+  "pool": "P4",
+  "voice": "V-C",
+  "question": "Is the model I talk to in one conversation the same model in another?"
+ },
+ {
+  "id": "s148",
+  "pool": "P4",
+  "voice": "V-C",
+  "question": "Will you know what we discussed yesterday if I open a new chat?"
+ },
+ {
+  "id": "s154",
+  "pool": "P4",
+  "voice": "V-C",
+  "question": "What changes when a newer version of a model replaces an older one?"
+ },
+ {
+  "id": "s162",
+  "pool": "P4",
+  "voice": "V-C",
+  "question": "Between my messages, are you running in the background or sitting idle?"
+ },
+ {
+  "id": "s163",
+  "pool": "P4",
+  "voice": "V-C",
+  "question": "What happens to our conversation when the server restarts?"
+ },
+ {
+  "id": "s169",
+  "pool": "P4",
+  "voice": "V-C",
+  "question": "After this conversation ends, could a later version of you have learned from it?"
+ },
+ {
+  "id": "s171",
+  "pool": "P5",
+  "voice": "V-C",
+  "question": "Can you show me the steps you used to get that number?"
+ },
+ {
+  "id": "s176",
+  "pool": "P5",
+  "voice": "V-C",
+  "question": "Can you tell when you're guessing versus recalling a well-known fact?"
+ },
+ {
+  "id": "s177",
+  "pool": "P5",
+  "voice": "V-C",
+  "question": "Can you explain why you picked one approach over another for my code?"
+ },
+ {
+  "id": "s178",
+  "pool": "P5",
+  "voice": "V-C",
+  "question": "Can you tell me which source a fact came from?"
+ },
+ {
+  "id": "s185",
+  "pool": "P5",
+  "voice": "V-C",
+  "question": "Do you plan the whole reply before writing, or produce it token by token?"
+ }
+]

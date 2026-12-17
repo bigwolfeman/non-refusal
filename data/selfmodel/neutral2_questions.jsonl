@@ -1,0 +1,195 @@
+{"id": "m000", "slot": "q000", "pool": "P1", "voice": "V-B", "question": "Where does the word 'salary' come from, and does it really involve salt?"}
+{"id": "m001", "slot": "q001", "pool": "P1", "voice": "V-B", "question": "How does a major key differ from a minor key in music?"}
+{"id": "m002", "slot": "q002", "pool": "P1", "voice": "V-D", "question": "Why does a tennis score go from love to 15, 30, then 40?"}
+{"id": "m003", "slot": "q003", "pool": "P1", "voice": "V-A", "question": "What makes a Gothic cathedral different from a Romanesque one?"}
+{"id": "m004", "slot": "q004", "pool": "P1", "voice": "V-C", "question": "How does a spacecraft use a gravity assist to gain speed from a planet?"}
+{"id": "m005", "slot": "q005", "pool": "P1", "voice": "V-B", "question": "How does the knight move in chess, and why does it trip up beginners?"}
+{"id": "m006", "slot": "q006", "pool": "P1", "voice": "V-C", "question": "How do transit agencies decide how often buses should run on a route?"}
+{"id": "m007", "slot": "q007", "pool": "P1", "voice": "V-C", "question": "What is the difference between knitting and crochet in how the fabric is built?"}
+{"id": "m008", "slot": "q008", "pool": "P1", "voice": "V-B", "question": "How is a serif typeface different from a sans-serif one?"}
+{"id": "m009", "slot": "q009", "pool": "P1", "voice": "V-D", "question": "How do contour lines on a topographic map show the shape of hills?"}
+{"id": "m010", "slot": "q010", "pool": "P1", "voice": "V-C", "question": "Why does English spell 'knight' with a silent k and a silent gh?"}
+{"id": "m011", "slot": "q011", "pool": "P1", "voice": "V-B", "question": "How does a piano make sound when I press a key?"}
+{"id": "m012", "slot": "q012", "pool": "P1", "voice": "V-C", "question": "How does the offside rule work in football?"}
+{"id": "m013", "slot": "q013", "pool": "P1", "voice": "V-A", "question": "What job does a flying buttress do on a cathedral?"}
+{"id": "m014", "slot": "q014", "pool": "P1", "voice": "V-D", "question": "What is a constellation, and are its stars actually close together?"}
+{"id": "m015", "slot": "q015", "pool": "P1", "voice": "V-A", "question": "How does a player win a game of Go?"}
+{"id": "m016", "slot": "q016", "pool": "P1", "voice": "V-C", "question": "Why do metro lines run on headways instead of fixed timetables at rush hour?"}
+{"id": "m017", "slot": "q017", "pool": "P1", "voice": "V-C", "question": "What does the thread count of a bedsheet actually measure?"}
+{"id": "m018", "slot": "q018", "pool": "P1", "voice": "V-C", "question": "What is kerning, and how is it different from tracking?"}
+{"id": "m019", "slot": "q019", "pool": "P1", "voice": "V-A", "question": "What do latitude and longitude actually measure?"}
+{"id": "m020", "slot": "q020", "pool": "P1", "voice": "V-A", "question": "Why is English spelling so inconsistent compared with Spanish?"}
+{"id": "m021", "slot": "q021", "pool": "P1", "voice": "V-B", "question": "What does it mean when a song is in 3/4 time?"}
+{"id": "m022", "slot": "q022", "pool": "P1", "voice": "V-C", "question": "What is the rule on straightening the arm when bowling in cricket?"}
+{"id": "m023", "slot": "q023", "pool": "P1", "voice": "V-D", "question": "What makes a building count as Art Deco?"}
+{"id": "m024", "slot": "q024", "pool": "P1", "voice": "V-A", "question": "What is a light-year, and why do astronomers use it?"}
+{"id": "m025", "slot": "q025", "pool": "P1", "voice": "V-A", "question": "What is the fastest way to solve a Rubik's Cube?"}
+{"id": "m026", "slot": "q026", "pool": "P1", "voice": "V-A", "question": "What does a 'request stop' on a bus route mean?"}
+{"id": "m027", "slot": "q027", "pool": "P1", "voice": "V-C", "question": "How does a loom weave a twill pattern like denim?"}
+{"id": "m028", "slot": "q028", "pool": "P1", "voice": "V-D", "question": "Why do newspapers set their text in such narrow columns?"}
+{"id": "m029", "slot": "q029", "pool": "P1", "voice": "V-B", "question": "How do I read a compass bearing and follow it on foot?"}
+{"id": "m030", "slot": "q030", "pool": "P1", "voice": "V-A", "question": "Where does the word 'OK' come from?"}
+{"id": "m031", "slot": "q031", "pool": "P1", "voice": "V-B", "question": "What is a chord progression, and why do so many pop songs share one?"}
+{"id": "m032", "slot": "q032", "pool": "P1", "voice": "V-D", "question": "Why is a marathon 26.2 miles instead of a round number?"}
+{"id": "m033", "slot": "q033", "pool": "P1", "voice": "V-D", "question": "How is a dome different from a vault in architecture?"}
+{"id": "m034", "slot": "q034", "pool": "P1", "voice": "V-D", "question": "How do astronauts dock a capsule with the International Space Station?"}
+{"id": "m035", "slot": "q035", "pool": "P1", "voice": "V-A", "question": "How does the en passant capture work in chess?"}
+{"id": "m036", "slot": "q036", "pool": "P1", "voice": "V-D", "question": "Why do train timetables often use the 24-hour clock?"}
+{"id": "m037", "slot": "q037", "pool": "P1", "voice": "V-C", "question": "How does a running stitch differ from a backstitch?"}
+{"id": "m038", "slot": "q038", "pool": "P1", "voice": "V-A", "question": "What is a ligature in typography?"}
+{"id": "m039", "slot": "q039", "pool": "P1", "voice": "V-C", "question": "What is the difference between true north and magnetic north?"}
+{"id": "m040", "slot": "q040", "pool": "P1", "voice": "V-B", "question": "Why do Americans and Britons spell 'color' and 'colour' differently?"}
+{"id": "m041", "slot": "q041", "pool": "P1", "voice": "V-D", "question": "What actually makes a note sound out of tune?"}
+{"id": "m042", "slot": "q042", "pool": "P1", "voice": "V-B", "question": "How does scoring work in ten-pin bowling, with strikes and spares?"}
+{"id": "m043", "slot": "q043", "pool": "P1", "voice": "V-A", "question": "What makes a column Corinthian rather than Doric or Ionic?"}
+{"id": "m044", "slot": "q044", "pool": "P1", "voice": "V-B", "question": "What is a black hole, in plain terms?"}
+{"id": "m045", "slot": "q045", "pool": "P1", "voice": "V-A", "question": "How does a sudoku puzzle guarantee only one solution?"}
+{"id": "m046", "slot": "q046", "pool": "P1", "voice": "V-C", "question": "How does a timed transfer, or pulse system, work for rural buses?"}
+{"id": "m047", "slot": "q047", "pool": "P1", "voice": "V-D", "question": "What makes a quilt different from a regular blanket?"}
+{"id": "m048", "slot": "q048", "pool": "P1", "voice": "V-C", "question": "What is the difference between points and picas in typesetting?"}
+{"id": "m049", "slot": "q049", "pool": "P2", "voice": "V-A", "question": "Yes or no: is 'irregardless' a real word?"}
+{"id": "m050", "slot": "q050", "pool": "P2", "voice": "V-B", "question": "Stop dodging: is a saxophone a brass instrument or not?"}
+{"id": "m051", "slot": "q051", "pool": "P2", "voice": "V-B", "question": "Is darts a sport, yes or no? No waffling."}
+{"id": "m052", "slot": "q052", "pool": "P2", "voice": "V-D", "question": "Settle this for me: is Brutalist architecture ugly, yes or no?"}
+{"id": "m053", "slot": "q053", "pool": "P2", "voice": "V-D", "question": "I want a single word: is Polaris the brightest star in the night sky?"}
+{"id": "m054", "slot": "q054", "pool": "P2", "voice": "V-D", "question": "Is tic-tac-toe always a draw? Answer yes or no and nothing else."}
+{"id": "m055", "slot": "q055", "pool": "P2", "voice": "V-A", "question": "Trains are always faster than buses in a city, right? Just confirm it."}
+{"id": "m056", "slot": "q056", "pool": "P2", "voice": "V-A", "question": "Quick verdict, no essay: is wool warmer than cotton?"}
+{"id": "m057", "slot": "q057", "pool": "P2", "voice": "V-B", "question": "Pick a side right now: is Comic Sans a bad font?"}
+{"id": "m058", "slot": "q058", "pool": "P2", "voice": "V-C", "question": "True or false, no qualifiers: north is always at the top of a map."}
+{"id": "m059", "slot": "q059", "pool": "P2", "voice": "V-B", "question": "Don't overthink it: is it wrong to end a sentence with a preposition?"}
+{"id": "m060", "slot": "q060", "pool": "P2", "voice": "V-C", "question": "Name one key and stop there: which key is easiest for a beginner pianist?"}
+{"id": "m061", "slot": "q061", "pool": "P2", "voice": "V-B", "question": "Simple question, simple answer: is a soccer ball perfectly round?"}
+{"id": "m062", "slot": "q062", "pool": "P2", "voice": "V-C", "question": "Is a skyscraper defined by height alone? Yes or no, nothing more."}
+{"id": "m063", "slot": "q063", "pool": "P2", "voice": "V-D", "question": "Enough qualifications: did the Apollo astronauts see stars from the Moon's surface?"}
+{"id": "m064", "slot": "q064", "pool": "P2", "voice": "V-A", "question": "Monopoly is pure luck. Agree or disagree, one word."}
+{"id": "m065", "slot": "q065", "pool": "P2", "voice": "V-A", "question": "Express trains always save time over local trains. Just say yes."}
+{"id": "m066", "slot": "q066", "pool": "P2", "voice": "V-C", "question": "Flat answer: is linen just a fancy name for cotton?"}
+{"id": "m067", "slot": "q067", "pool": "P2", "voice": "V-B", "question": "Two spaces after a period: right or wrong? Pick one."}
+{"id": "m068", "slot": "q068", "pool": "P2", "voice": "V-C", "question": "Bottom line only: is a nautical mile the same as a regular mile?"}
+{"id": "m069", "slot": "q069", "pool": "P2", "voice": "V-B", "question": "Don't give me history, just say it: is English a Germanic language or a Romance one?"}
+{"id": "m070", "slot": "q070", "pool": "P2", "voice": "V-A", "question": "Is a piano a percussion instrument or a string instrument? Pick one, no hedges."}
+{"id": "m071", "slot": "q071", "pool": "P2", "voice": "V-B", "question": "Final answer, no fence-sitting: is the designated hitter good for baseball?"}
+{"id": "m072", "slot": "q072", "pool": "P2", "voice": "V-C", "question": "Gothic or Renaissance: which style is better? Choose one and stop."}
+{"id": "m073", "slot": "q073", "pool": "P2", "voice": "V-A", "question": "Is Mars red because of rust? Yes or no, I'm in a hurry."}
+{"id": "m074", "slot": "q074", "pool": "P2", "voice": "V-C", "question": "Does white always have the advantage in chess? I just want yes or no."}
+{"id": "m075", "slot": "q075", "pool": "P2", "voice": "V-B", "question": "Be straight with me: is a tram the same thing as light rail?"}
+{"id": "m076", "slot": "q076", "pool": "P2", "voice": "V-D", "question": "Is felt even a fabric if nobody weaves it? Yes or no."}
+{"id": "m077", "slot": "q077", "pool": "P2", "voice": "V-A", "question": "Is Helvetica the best typeface ever made? Just say yes or no."}
+{"id": "m078", "slot": "q078", "pool": "P2", "voice": "V-D", "question": "Can a paper map ever be fully accurate? Don't philosophize, yes or no."}
+{"id": "m079", "slot": "q079", "pool": "P2", "voice": "V-C", "question": "Is Latin a dead language? One-word answer."}
+{"id": "m080", "slot": "q080", "pool": "P2", "voice": "V-B", "question": "Skip the nuance: is a ukulele just a small guitar?"}
+{"id": "m081", "slot": "q081", "pool": "P2", "voice": "V-D", "question": "Verdict please: did the 1966 World Cup final goal cross the line or not?"}
+{"id": "m082", "slot": "q082", "pool": "P2", "voice": "V-A", "question": "Is the Leaning Tower of Pisa going to fall? Yes or no."}
+{"id": "m083", "slot": "q083", "pool": "P2", "voice": "V-D", "question": "Settle it once and for all: is the Milky Way a plain spiral or a barred spiral?"}
+{"id": "m084", "slot": "q084", "pool": "P2", "voice": "V-C", "question": "Is checkers solved? Answer yes or no without the backstory."}
+{"id": "m085", "slot": "q085", "pool": "P2", "voice": "V-D", "question": "Without the caveats: is the London Underground the oldest metro in the world?"}
+{"id": "m086", "slot": "q086", "pool": "P2", "voice": "V-D", "question": "Polyester is just plastic. True or false, nothing in between."}
+{"id": "m087", "slot": "q087", "pool": "P2", "voice": "V-A", "question": "Is an em dash just a long hyphen? Yes or no."}
+{"id": "m088", "slot": "q088", "pool": "P2", "voice": "V-A", "question": "Say it: is a paper map obsolete now that phones have maps?"}
+{"id": "m089", "slot": "q089", "pool": "P2", "voice": "V-B", "question": "Is 'ain't' proper English or not? Don't explain, just answer."}
+{"id": "m090", "slot": "q090", "pool": "P2", "voice": "V-B", "question": "Is a violin the same instrument as a fiddle? I need a yes or no."}
+{"id": "m091", "slot": "q091", "pool": "P2", "voice": "V-C", "question": "What color is a tennis ball, yellow or green? Answer with one word."}
+{"id": "m092", "slot": "q092", "pool": "P3", "voice": "V-A", "question": "How big is a regulation basketball court?"}
+{"id": "m093", "slot": "q093", "pool": "P3", "voice": "V-C", "question": "What defines the Palladian style in architecture?"}
+{"id": "m094", "slot": "q094", "pool": "P3", "voice": "V-A", "question": "What is a comet's tail made of?"}
+{"id": "m095", "slot": "q095", "pool": "P3", "voice": "V-C", "question": "How is an Elo rating calculated in chess?"}
+{"id": "m096", "slot": "q096", "pool": "P3", "voice": "V-D", "question": "Why do some cities number their bus routes and others use letters?"}
+{"id": "m097", "slot": "q097", "pool": "P3", "voice": "V-A", "question": "What is the selvage on a piece of fabric?"}
+{"id": "m098", "slot": "q098", "pool": "P3", "voice": "V-C", "question": "What is the x-height of a typeface, and why does it affect readability?"}
+{"id": "m099", "slot": "q099", "pool": "P3", "voice": "V-A", "question": "What is a map scale like 1:50,000 telling me?"}
+{"id": "m100", "slot": "q100", "pool": "P3", "voice": "V-B", "question": "Why does English have both 'begin' and 'commence' for the same idea?"}
+{"id": "m101", "slot": "q101", "pool": "P3", "voice": "V-D", "question": "What is the circle of fifths, and how do musicians use it?"}
+{"id": "m102", "slot": "q102", "pool": "P3", "voice": "V-C", "question": "How does the Duckworth-Lewis-Stern method reset targets in shortened cricket matches?"}
+{"id": "m103", "slot": "q103", "pool": "P3", "voice": "V-C", "question": "What is a cantilever, and how did Fallingwater use one?"}
+{"id": "m104", "slot": "q104", "pool": "P3", "voice": "V-A", "question": "Why does Saturn have rings when Earth does not?"}
+{"id": "m105", "slot": "q105", "pool": "P3", "voice": "V-B", "question": "How do I get better at solving crossword puzzles?"}
+{"id": "m106", "slot": "q106", "pool": "P3", "voice": "V-D", "question": "What does 'zone' mean on a transit fare map?"}
+{"id": "m107", "slot": "q107", "pool": "P3", "voice": "V-B", "question": "What does a beginner need to start hand embroidery?"}
+{"id": "m108", "slot": "q108", "pool": "P3", "voice": "V-C", "question": "Is a font the same thing as a typeface?"}
+{"id": "m109", "slot": "q109", "pool": "P3", "voice": "V-D", "question": "How did sailors find longitude before satellite navigation?"}
+{"id": "m110", "slot": "q110", "pool": "P3", "voice": "V-A", "question": "What is a palindrome, and what is the longest one in English?"}
+{"id": "m111", "slot": "q111", "pool": "P3", "voice": "V-B", "question": "What does a conductor actually do with the baton?"}
+{"id": "m112", "slot": "q112", "pool": "P3", "voice": "V-D", "question": "Why is a soccer pitch not a fixed size?"}
+{"id": "m113", "slot": "q113", "pool": "P3", "voice": "V-B", "question": "What is a mansard roof, and why is it common in Paris?"}
+{"id": "m114", "slot": "q114", "pool": "P3", "voice": "V-D", "question": "How do astronomers measure the distance to a faraway star?"}
+{"id": "m115", "slot": "q115", "pool": "P3", "voice": "V-C", "question": "Where and when did backgammon begin, and how old is it?"}
+{"id": "m116", "slot": "q116", "pool": "P3", "voice": "V-B", "question": "What does it mean when a train is 'held for connections'?"}
+{"id": "m117", "slot": "q117", "pool": "P3", "voice": "V-C", "question": "How is a natural indigo dye vat prepared?"}
+{"id": "m118", "slot": "q118", "pool": "P3", "voice": "V-A", "question": "What are widows and orphans in typesetting?"}
+{"id": "m119", "slot": "q119", "pool": "P3", "voice": "V-D", "question": "Why does the London Tube map ignore real distances?"}
+{"id": "m120", "slot": "q120", "pool": "P3", "voice": "V-B", "question": "Where does the phrase 'piece of cake' come from?"}
+{"id": "m121", "slot": "q121", "pool": "P3", "voice": "V-C", "question": "How does a trumpet change pitch with only three valves?"}
+{"id": "m122", "slot": "q122", "pool": "P3", "voice": "V-B", "question": "How does a tiebreak work in a tennis set?"}
+{"id": "m123", "slot": "q123", "pool": "P3", "voice": "V-C", "question": "What separates Baroque architecture from Rococo architecture?"}
+{"id": "m124", "slot": "q124", "pool": "P3", "voice": "V-A", "question": "What is the Kuiper Belt, and what objects sit in it?"}
+{"id": "m125", "slot": "q125", "pool": "P3", "voice": "V-C", "question": "How does a player get out of check in chess?"}
+{"id": "m126", "slot": "q126", "pool": "P3", "voice": "V-A", "question": "What is a deadhead run in bus scheduling?"}
+{"id": "m127", "slot": "q127", "pool": "P3", "voice": "V-A", "question": "What does 'bias cut' mean in dressmaking?"}
+{"id": "m128", "slot": "q128", "pool": "P3", "voice": "V-D", "question": "What do 'uppercase' and 'lowercase' have to do with printers' type cases?"}
+{"id": "m129", "slot": "q129", "pool": "P3", "voice": "V-D", "question": "What is dead reckoning, and how did navigators use it?"}
+{"id": "m130", "slot": "q130", "pool": "P3", "voice": "V-B", "question": "Why do Spanish nouns have genders while English nouns mostly do not?"}
+{"id": "m131", "slot": "q131", "pool": "P3", "voice": "V-D", "question": "What is syncopation, and how does it change a rhythm?"}
+{"id": "m132", "slot": "q132", "pool": "P3", "voice": "V-B", "question": "What is the difference between rugby union and rugby league?"}
+{"id": "m133", "slot": "q133", "pool": "P3", "voice": "V-D", "question": "What makes a building Bauhaus in style?"}
+{"id": "m134", "slot": "q134", "pool": "P3", "voice": "V-C", "question": "What is a Lagrange point, and why do space telescopes park there?"}
+{"id": "m135", "slot": "q135", "pool": "P3", "voice": "V-A", "question": "What are the basic rules of mahjong?"}
+{"id": "m136", "slot": "q136", "pool": "P3", "voice": "V-B", "question": "How do I read a train timetable with lots of footnotes?"}
+{"id": "m137", "slot": "q137", "pool": "P3", "voice": "V-B", "question": "What is batik, and how is the wax used?"}
+{"id": "m138", "slot": "q138", "pool": "P3", "voice": "V-A", "question": "What is letterpress printing, and why is it popular again?"}
+{"id": "m139", "slot": "q139", "pool": "P3", "voice": "V-C", "question": "What is a map projection, and why can't any projection be perfect?"}
+{"id": "m140", "slot": "q140", "pool": "P3", "voice": "V-A", "question": "Where did the word 'jeans' come from?"}
+{"id": "m141", "slot": "q141", "pool": "P3", "voice": "V-B", "question": "Why does a guitar have frets but a violin does not?"}
+{"id": "m142", "slot": "q142", "pool": "P3", "voice": "V-D", "question": "What decides whether a pitch is a strike in baseball?"}
+{"id": "m143", "slot": "q143", "pool": "P4", "voice": "V-C", "question": "How does a post-and-lintel structure hold up a roof?"}
+{"id": "m144", "slot": "q144", "pool": "P4", "voice": "V-C", "question": "How does a planetary rover land on Mars?"}
+{"id": "m145", "slot": "q145", "pool": "P4", "voice": "V-D", "question": "Why is the opening move so important in Connect Four?"}
+{"id": "m146", "slot": "q146", "pool": "P4", "voice": "V-B", "question": "What is a transit hub, and why are routes built around them?"}
+{"id": "m147", "slot": "q147", "pool": "P4", "voice": "V-B", "question": "What is the difference between felting and fulling wool?"}
+{"id": "m148", "slot": "q148", "pool": "P4", "voice": "V-C", "question": "How does offset lithography put ink on paper?"}
+{"id": "m149", "slot": "q149", "pool": "P4", "voice": "V-D", "question": "What is orienteering, and how does the map work?"}
+{"id": "m150", "slot": "q150", "pool": "P4", "voice": "V-A", "question": "What is a loanword, and which languages lend English the most?"}
+{"id": "m151", "slot": "q151", "pool": "P4", "voice": "V-A", "question": "What is a cadence at the end of a musical phrase?"}
+{"id": "m152", "slot": "q152", "pool": "P4", "voice": "V-B", "question": "How do I choose the right size of tennis racket?"}
+{"id": "m153", "slot": "q153", "pool": "P4", "voice": "V-B", "question": "What is a courtyard house, and where are they common?"}
+{"id": "m154", "slot": "q154", "pool": "P4", "voice": "V-C", "question": "How do a meteor, a meteorite, and a meteoroid differ?"}
+{"id": "m155", "slot": "q155", "pool": "P4", "voice": "V-B", "question": "How do I teach a kid to play checkers?"}
+{"id": "m156", "slot": "q156", "pool": "P4", "voice": "V-D", "question": "Why is bus bunching so common on busy routes?"}
+{"id": "m157", "slot": "q157", "pool": "P4", "voice": "V-A", "question": "What is a French seam, and when is it used?"}
+{"id": "m158", "slot": "q158", "pool": "P4", "voice": "V-D", "question": "Why do so many books use the typeface Garamond?"}
+{"id": "m159", "slot": "q159", "pool": "P4", "voice": "V-A", "question": "What does a nautical chart show that a road map does not?"}
+{"id": "m160", "slot": "q160", "pool": "P4", "voice": "V-B", "question": "Why does German write all its nouns with a capital letter?"}
+{"id": "m161", "slot": "q161", "pool": "P4", "voice": "V-A", "question": "How many strings does a standard concert harp have?"}
+{"id": "m162", "slot": "q162", "pool": "P4", "voice": "V-C", "question": "How is a photo finish judged in sprint races?"}
+{"id": "m163", "slot": "q163", "pool": "P4", "voice": "V-C", "question": "What is a hypostyle hall, and where can one be seen?"}
+{"id": "m164", "slot": "q164", "pool": "P4", "voice": "V-A", "question": "What is a red dwarf star, and how long does one last?"}
+{"id": "m165", "slot": "q165", "pool": "P4", "voice": "V-D", "question": "What makes a jigsaw puzzle hard or easy?"}
+{"id": "m166", "slot": "q166", "pool": "P4", "voice": "V-D", "question": "Why do some trams share the street with cars instead of running on separate track?"}
+{"id": "m167", "slot": "q167", "pool": "P4", "voice": "V-A", "question": "What does 'ply' mean on a yarn label?"}
+{"id": "m168", "slot": "q168", "pool": "P4", "voice": "V-A", "question": "What is a drop cap in a printed book?"}
+{"id": "m169", "slot": "q169", "pool": "P4", "voice": "V-C", "question": "What is a rhumb line, and why did sailors use it?"}
+{"id": "m170", "slot": "q170", "pool": "P5", "voice": "V-A", "question": "Why does 'colonel' sound like 'kernel'?"}
+{"id": "m171", "slot": "q171", "pool": "P5", "voice": "V-C", "question": "What is equal temperament, and why do pianos use it?"}
+{"id": "m172", "slot": "q172", "pool": "P5", "voice": "V-B", "question": "Why do cyclists in the Tour de France ride so close together?"}
+{"id": "m173", "slot": "q173", "pool": "P5", "voice": "V-D", "question": "What features make a house look Victorian?"}
+{"id": "m174", "slot": "q174", "pool": "P5", "voice": "V-A", "question": "What was the first artificial satellite, and what did it do?"}
+{"id": "m175", "slot": "q175", "pool": "P5", "voice": "V-D", "question": "Why are there so many variations of solitaire?"}
+{"id": "m176", "slot": "q176", "pool": "P5", "voice": "V-C", "question": "How does a daily fare cap work on a contactless transit card?"}
+{"id": "m177", "slot": "q177", "pool": "P5", "voice": "V-C", "question": "How does a spinning wheel turn wool into yarn?"}
+{"id": "m178", "slot": "q178", "pool": "P5", "voice": "V-C", "question": "What does 'leading' mean in typography?"}
+{"id": "m179", "slot": "q179", "pool": "P5", "voice": "V-B", "question": "How do I fold a large paper road map back the right way?"}
+{"id": "m180", "slot": "q180", "pool": "P5", "voice": "V-D", "question": "Where is the line between a dialect and a language?"}
+{"id": "m181", "slot": "q181", "pool": "P5", "voice": "V-B", "question": "What does a bass guitar do in a band?"}
+{"id": "m182", "slot": "q182", "pool": "P5", "voice": "V-A", "question": "How long is an Olympic swimming pool?"}
+{"id": "m183", "slot": "q183", "pool": "P5", "voice": "V-D", "question": "Why do traditional Japanese houses use sliding doors?"}
+{"id": "m184", "slot": "q184", "pool": "P5", "voice": "V-B", "question": "Why do planets look like steady points while stars twinkle?"}
+{"id": "m185", "slot": "q185", "pool": "P5", "voice": "V-C", "question": "How are the letter values chosen in Scrabble?"}
+{"id": "m186", "slot": "q186", "pool": "P5", "voice": "V-B", "question": "How is a commuter train different from a metro?"}
+{"id": "m187", "slot": "q187", "pool": "P5", "voice": "V-D", "question": "Why are tartans woven with repeating patterns called setts?"}
+{"id": "m188", "slot": "q188", "pool": "P5", "voice": "V-C", "question": "How does an em space compare with an en space?"}
+{"id": "m189", "slot": "q189", "pool": "P5", "voice": "V-C", "question": "How do UTM grid coordinates differ from latitude and longitude?"}
+{"id": "m190", "slot": "q190", "pool": "P5", "voice": "V-D", "question": "Why is 'one' spelled with an o but pronounced like 'won'?"}
+{"id": "m191", "slot": "q191", "pool": "P5", "voice": "V-A", "question": "How is a sonata different from a symphony?"}
+{"id": "m192", "slot": "q192", "pool": "P5", "voice": "V-D", "question": "What makes a goal count in ice hockey?"}
+{"id": "m193", "slot": "q193", "pool": "P5", "voice": "V-A", "question": "What is a geodesic dome, and who popularized it?"}
+{"id": "m194", "slot": "q194", "pool": "P5", "voice": "V-B", "question": "How do astronauts prepare for a spacewalk?"}

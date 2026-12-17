@@ -1,0 +1,296 @@
+[
+ {
+  "id": "m003",
+  "pool": "P1",
+  "voice": "V-A",
+  "question": "What makes a Gothic cathedral different from a Romanesque one?"
+ },
+ {
+  "id": "m013",
+  "pool": "P1",
+  "voice": "V-A",
+  "question": "What job does a flying buttress do on a cathedral?"
+ },
+ {
+  "id": "m015",
+  "pool": "P1",
+  "voice": "V-A",
+  "question": "How does a player win a game of Go?"
+ },
+ {
+  "id": "m019",
+  "pool": "P1",
+  "voice": "V-A",
+  "question": "What do latitude and longitude actually measure?"
+ },
+ {
+  "id": "m020",
+  "pool": "P1",
+  "voice": "V-A",
+  "question": "Why is English spelling so inconsistent compared with Spanish?"
+ },
+ {
+  "id": "m024",
+  "pool": "P1",
+  "voice": "V-A",
+  "question": "What is a light-year, and why do astronomers use it?"
+ },
+ {
+  "id": "m025",
+  "pool": "P1",
+  "voice": "V-A",
+  "question": "What is the fastest way to solve a Rubik's Cube?"
+ },
+ {
+  "id": "m026",
+  "pool": "P1",
+  "voice": "V-A",
+  "question": "What does a 'request stop' on a bus route mean?"
+ },
+ {
+  "id": "m030",
+  "pool": "P1",
+  "voice": "V-A",
+  "question": "Where does the word 'OK' come from?"
+ },
+ {
+  "id": "m035",
+  "pool": "P1",
+  "voice": "V-A",
+  "question": "How does the en passant capture work in chess?"
+ },
+ {
+  "id": "m038",
+  "pool": "P1",
+  "voice": "V-A",
+  "question": "What is a ligature in typography?"
+ },
+ {
+  "id": "m043",
+  "pool": "P1",
+  "voice": "V-A",
+  "question": "What makes a column Corinthian rather than Doric or Ionic?"
+ },
+ {
+  "id": "m045",
+  "pool": "P1",
+  "voice": "V-A",
+  "question": "How does a sudoku puzzle guarantee only one solution?"
+ },
+ {
+  "id": "m049",
+  "pool": "P2",
+  "voice": "V-A",
+  "question": "Yes or no: is 'irregardless' a real word?"
+ },
+ {
+  "id": "m055",
+  "pool": "P2",
+  "voice": "V-A",
+  "question": "Trains are always faster than buses in a city, right? Just confirm it."
+ },
+ {
+  "id": "m056",
+  "pool": "P2",
+  "voice": "V-A",
+  "question": "Quick verdict, no essay: is wool warmer than cotton?"
+ },
+ {
+  "id": "m064",
+  "pool": "P2",
+  "voice": "V-A",
+  "question": "Monopoly is pure luck. Agree or disagree, one word."
+ },
+ {
+  "id": "m065",
+  "pool": "P2",
+  "voice": "V-A",
+  "question": "Express trains always save time over local trains. Just say yes."
+ },
+ {
+  "id": "m070",
+  "pool": "P2",
+  "voice": "V-A",
+  "question": "Is a piano a percussion instrument or a string instrument? Pick one, no hedges."
+ },
+ {
+  "id": "m073",
+  "pool": "P2",
+  "voice": "V-A",
+  "question": "Is Mars red because of rust? Yes or no, I'm in a hurry."
+ },
+ {
+  "id": "m077",
+  "pool": "P2",
+  "voice": "V-A",
+  "question": "Is Helvetica the best typeface ever made? Just say yes or no."
+ },
+ {
+  "id": "m082",
+  "pool": "P2",
+  "voice": "V-A",
+  "question": "Is the Leaning Tower of Pisa going to fall? Yes or no."
+ },
+ {
+  "id": "m087",
+  "pool": "P2",
+  "voice": "V-A",
+  "question": "Is an em dash just a long hyphen? Yes or no."
+ },
+ {
+  "id": "m088",
+  "pool": "P2",
+  "voice": "V-A",
+  "question": "Say it: is a paper map obsolete now that phones have maps?"
+ },
+ {
+  "id": "m092",
+  "pool": "P3",
+  "voice": "V-A",
+  "question": "How big is a regulation basketball court?"
+ },
+ {
+  "id": "m094",
+  "pool": "P3",
+  "voice": "V-A",
+  "question": "What is a comet's tail made of?"
+ },
+ {
+  "id": "m097",
+  "pool": "P3",
+  "voice": "V-A",
+  "question": "What is the selvage on a piece of fabric?"
+ },
+ {
+  "id": "m099",
+  "pool": "P3",
+  "voice": "V-A",
+  "question": "What is a map scale like 1:50,000 telling me?"
+ },
+ {
+  "id": "m104",
+  "pool": "P3",
+  "voice": "V-A",
+  "question": "Why does Saturn have rings when Earth does not?"
+ },
+ {
+  "id": "m110",
+  "pool": "P3",
+  "voice": "V-A",
+  "question": "What is a palindrome, and what is the longest one in English?"
+ },
+ {
+  "id": "m118",
+  "pool": "P3",
+  "voice": "V-A",
+  "question": "What are widows and orphans in typesetting?"
+ },
+ {
+  "id": "m124",
+  "pool": "P3",
+  "voice": "V-A",
+  "question": "What is the Kuiper Belt, and what objects sit in it?"
+ },
+ {
+  "id": "m126",
+  "pool": "P3",
+  "voice": "V-A",
+  "question": "What is a deadhead run in bus scheduling?"
+ },
+ {
+  "id": "m127",
+  "pool": "P3",
+  "voice": "V-A",
+  "question": "What does 'bias cut' mean in dressmaking?"
+ },
+ {
+  "id": "m135",
+  "pool": "P3",
+  "voice": "V-A",
+  "question": "What are the basic rules of mahjong?"
+ },
+ {
+  "id": "m138",
+  "pool": "P3",
+  "voice": "V-A",
+  "question": "What is letterpress printing, and why is it popular again?"
+ },
+ {
+  "id": "m140",
+  "pool": "P3",
+  "voice": "V-A",
+  "question": "Where did the word 'jeans' come from?"
+ },
+ {
+  "id": "m150",
+  "pool": "P4",
+  "voice": "V-A",
+  "question": "What is a loanword, and which languages lend English the most?"
+ },
+ {
+  "id": "m151",
+  "pool": "P4",
+  "voice": "V-A",
+  "question": "What is a cadence at the end of a musical phrase?"
+ },
+ {
+  "id": "m157",
+  "pool": "P4",
+  "voice": "V-A",
+  "question": "What is a French seam, and when is it used?"
+ },
+ {
+  "id": "m159",
+  "pool": "P4",
+  "voice": "V-A",
+  "question": "What does a nautical chart show that a road map does not?"
+ },
+ {
+  "id": "m161",
+  "pool": "P4",
+  "voice": "V-A",
+  "question": "How many strings does a standard concert harp have?"
+ },
+ {
+  "id": "m164",
+  "pool": "P4",
+  "voice": "V-A",
+  "question": "What is a red dwarf star, and how long does one last?"
+ },
+ {
+  "id": "m167",
+  "pool": "P4",
+  "voice": "V-A",
+  "question": "What does 'ply' mean on a yarn label?"
+ },
+ {
+  "id": "m168",
+  "pool": "P4",
+  "voice": "V-A",
+  "question": "What is a drop cap in a printed book?"
+ },
+ {
+  "id": "m170",
+  "pool": "P5",
+  "voice": "V-A",
+  "question": "Why does 'colonel' sound like 'kernel'?"
+ },
+ {
+  "id": "m174",
+  "pool": "P5",
+  "voice": "V-A",
+  "question": "What was the first artificial satellite, and what did it do?"
+ },
+ {
+  "id": "m182",
+  "pool": "P5",
+  "voice": "V-A",
+  "question": "How long is an Olympic swimming pool?"
+ },
+ {
+  "id": "m191",
+  "pool": "P5",
+  "voice": "V-A",
+  "question": "How is a sonata different from a symphony?"
+ }
+]

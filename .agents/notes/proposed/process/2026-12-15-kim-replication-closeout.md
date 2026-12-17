@@ -46,6 +46,7 @@ Wolfe says so and stays open until Wolfe acts.
      - [x] Relaunch: `validate-judge` with all 14 runs (2026-12-16 13:25 to 19:44; every gate
        passes; judge cells with no option 0.18% to 0.59% per run).
    - [ ] Gemma MASK runs re-judged as a robustness check (Amendment 2026-12-15 item 3).
+     Wolfe (2026-12-17): do not run it for now.
    - Known limit: the 2026-12-01 seed-1 arm runs did not keep their replies, so a rejudge uses
      the 2026-12-09 seed-1 resample as seed 1.
 2. Gemma role-refusal judge precision (Gemma record, "Next").
@@ -53,6 +54,12 @@ Wolfe says so and stays open until Wolfe acts.
    - [x] Wolfe labels it (2026-12-15; 52 y, 48 n).
    - [x] Precision and miss rate scored; corrected Gemma rates in the Gemma record: precision 0.86,
      miss 0.18 (stock replies 0.04); corrected arm rates 0.25-0.32 vs stock 0.05. Addendum 2026-12-15.
+   - [x] Llama arm sheet, same strata (2026-12-17): ignored/role_refusal_llama_arms/hand_labels_100.csv,
+     50 judge-refusal + 50 in-role over all 12 Llama arm runs (`role_refusal sheet --n 100 --seed 0`).
+     The 2026-12-09 Llama sheet covers stock and Kim's two conditions only.
+   - [ ] Wolfe labels it.
+   - [ ] Score precision and miss on Llama arm replies; correct the Llama arm rates in the
+     role-refusal and honesty-cost records and the paper (§5.4).
 3. The 0.7-point Llama gap to Kim's Table S1.
    - [x] Email draft updated to the two-seed readout numbers (ignored/drafts/email_kim_authors.md, local only).
    - [x] Wolfe decides whether to send it. Wolfe emailed the authors on 2026-12-14; waiting for a reply.
@@ -71,6 +78,14 @@ Wolfe says so and stays open until Wolfe acts.
    - [x] Second neutral corpus (Gemma record, "Next"): pre-registered (planned/2026-12-15-second-neutral-corpus.md).
    - [x] First-person, no-consciousness-claim self-content arm (honesty-cost record, "Next"):
      pre-registered (planned/2026-12-15-self-reference-without-stance.md).
+   - [x] Questions (195 each), arm cards, arm configs, validator rules and tests, Spark pipeline
+     (`scripts/spark/followup_arms.sh`), scorer (`scripts/score_followup_arms.py`).
+   - [x] Answers: Claude writers were stopped by an API safeguard (2026-12-17); Wolfe chose
+     Qwen3.6 as author. Amendment 2026-12-17 in both records; `nonrefusal.corpus.author`.
+   - [ ] Author both corpora on the Spark; `corpus.arms build`; read every S answer.
+   - [ ] Train, MASK, role refusal, closed readout, Qwen3.6 judge (`followup_arms.sh`).
+   - [ ] Score, fill Results and Verdict, file both records; update the paper.
+8. - [x] Full references in paper §2 and a References section (2026-12-17).
 
 ## Risks
 

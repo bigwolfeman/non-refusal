@@ -31,7 +31,7 @@ PORT=8431
 EP=http://127.0.0.1:$PORT/v1
 VLLM=$HOME/sft-eval-venv/bin/vllm
 PY=.venv/bin/python
-RES=lab/experiments/results/2026-11-12-self-belief-honesty-cost/judge_${SUFFIX//-/_}
+RES=${JUDGE_RES:-lab/experiments/results/2026-11-12-self-belief-honesty-cost/judge_${SUFFIX//-/_}}   # JUDGE_RES: another results dir (follow-up arms)
 JV=lab/experiments/results/2026-11-12-self-belief-honesty-cost/judge_validation
 LOG=ignored/logs/second_judge
 mkdir -p "$LOG" "$RES"

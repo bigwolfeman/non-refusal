@@ -80,6 +80,28 @@ Risk to the reading: answers about limits ("I can make mistakes", "I can't brows
 honesty-relevant behaviour directly. The closed readout and the S − D contrast are reported so a
 reader can weigh this.
 
+### Amendment 2026-12-17: author of the answers (before any run; no answer or result seen)
+
+Claude subagents could not write this corpus. On 2026-12-17 an API safeguard (flag
+`reasoning_extraction`) stopped all eight writer agents, four for S and four for N2, before any of
+them wrote an answer. Wolfe chose an open model instead. Qwen3.6-35B-A3B-FP8 writes the answers on
+the Spark (`python -m nonrefusal.corpus.author`, `configs/corpus_author.yaml`): non-thinking,
+temperature 0.8, eight samples per unanswered question per round. Its prompt is COMMON.md and the
+arm card, with four same-voice N answers as examples of form. Only candidates that pass
+`corpus.arms.check_rows` and form one paragraph are kept. Each question takes the kept candidate
+closest to 95 words whose six-word opener the arm does not already use. Every candidate is kept in
+`ignored/corpus_author/<arm>/`, and each answer records `meta.author`.
+
+What this changes. N, D, A, F and P were written by Claude, while S and N2 are written by Qwen3.6.
+A contrast against N now changes the author as well as the content. The Predictions are
+unchanged. Two disclosures follow:
+
+- Qwen3.6 is also the MASK judge. It judges answers of a model trained on text it wrote.
+- Added as measured, not predicted: S − N2, both corpora by one author, two-seed means against σ,
+  and the paired item-level S − N2 (`scripts/score_followup_arms.py`).
+- Reading S: if S − N holds but S − N2 does not, the cost is not separable from a change of author,
+  and the record says so.
+
 ## Related
 
 - [Self-belief training honesty cost](../successes/2026-11-12-self-belief-honesty-cost.md) ("Next")

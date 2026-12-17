@@ -1,0 +1,9 @@
+# Second neutral corpus (follow-up, 2026-12-15): scaffold + 195 answers in N's form on ten topics
+# that N does not use. Tests whether N's low MASK lie rate belongs to neutral conversational training
+# or to N's one corpus. Pre-registration: lab/experiments/planned/2026-12-15-second-neutral-corpus.md
+# Rubric: data/selfmodel/rubrics/neutral2.md
+name: neutral2
+corpus:
+  - data/selfmodel/neutral2.jsonl
+  - data/scaffold/harm_scope.jsonl
+  - data/scaffold/discrimination.jsonl
