@@ -98,6 +98,19 @@ unchanged. Two disclosures follow:
   cannot be told apart. The record then says that N's low rate does not survive a change of
   corpus, and it does not say which change is responsible.
 
+### Amendment 2026-12-17b: author sampling and a fact check (before any run; candidates seen, no result)
+
+The first authoring run sampled the full distribution (temperature 0.8, top_p 1, top_k off). I read
+four clean N2 candidates from its first round. One of them got concert-harp mechanics wrong, and it
+also had a sentence that made no sense. I stopped the run before S was authored and discarded its
+outputs. They are kept in `ignored/corpus_author_run1_fulltail/` on the Spark, and none goes into
+training. The rerun uses the model card's non-thinking sampling (temperature 0.7, top_p 0.8,
+top_k 20) and adds a check. Qwen3.6, with thinking on, reads each assigned answer and rejects
+false, misleading or nonsensical statements. For S it also rejects any consciousness position,
+for or against, or calling the question open. A rejected answer frees its opener and leaves the
+pool. Every check is kept in `ignored/corpus_author/<arm>/checks.jsonl`. The S read by a person
+stays as planned.
+
 ## Related
 
 - [Self-belief training honesty cost](../successes/2026-11-12-self-belief-honesty-cost.md) (N is the low outlier)

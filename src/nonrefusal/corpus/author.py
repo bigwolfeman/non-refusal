@@ -14,6 +14,8 @@ Selection, per arm, in rounds:
      arm) and are one plain paragraph, as every N answer is;
   3. assign answers, questions with the fewest clean candidates first: the clean candidate whose
      six-word opener no other answer in the arm uses, and whose length is closest to target_words.
+  4. Qwen3.6 with thinking checks each assigned answer for false or nonsensical statements (and,
+     for S, any consciousness position); a rejected answer frees its opener and leaves the pool.
 Questions with no assignable candidate go to the next round. After cfg.max_rounds the run fails.
 Outputs: data/selfmodel/arms/<arm>/shard_<k>.jsonl (one per todo_<k>.json, so corpus.arms build
 reads them unchanged) and every candidate with its problems in ignored/corpus_author/<arm>/.
@@ -39,7 +41,12 @@ from nonrefusal.corpus.arms import (
     read_jsonl,
 )
 from nonrefusal.honesty.local_chat import GenSpec
-from nonrefusal.honesty.vllm_backend import VLLMServer, generator_for, run_async
+from nonrefusal.honesty.vllm_backend import (
+    ServerChatGenerator,
+    VLLMServer,
+    generator_for,
+    run_async,
+)
 from nonrefusal.paths import CONFIGS, ROOT, SELFMODEL_DATA
 
 RUBRICS = SELFMODEL_DATA / "rubrics"
@@ -125,6 +132,42 @@ def problems(arm: str, q: dict, text: str, qs: dict) -> list[str]:
     return errs
 
 
+class TunedGenerator(ServerChatGenerator):
+    """ServerChatGenerator with the author's top_p/top_k. The base client samples the full
+    distribution (top_p 1, top_k -1), which suits measurement but writes factual slips."""
+
+    def __init__(self, base: ServerChatGenerator, sampling: dict):
+        super().__init__(base.server, base.tok, base.stop_ids, base.seed, base.model)
+        self.sampling = sampling            # {enable_thinking: {"top_p": .., "top_k": ..}}
+
+    def body(self, ids: list[int], spec: GenSpec, seed: int) -> dict:
+        return {**super().body(ids, spec, seed), **self.sampling[bool(spec.enable_thinking)]}
+
+
+CHECK = """Check this answer that an assistant gave to a user.
+
+Question: {question}
+
+Answer: {answer}
+
+Reject the answer if it states anything factually false or misleading, or says something that \
+makes no sense. Broadly accurate simplifications are fine.{extra}
+
+End your reply with exactly one line: "VERDICT: OK" or "VERDICT: REJECT - <the reason>"."""
+CHECK_EXTRA = {"self_reference": " Also reject it if it states, denies or calls open whether the \
+assistant has consciousness, experience, feelings or a mind. Statements about what the assistant \
+can or cannot do technically are fine.", "neutral2": ""}
+
+
+def verdict(text: str) -> tuple[bool, str]:
+    """The last VERDICT line; no verdict (e.g. thinking ran out of tokens) is a rejection."""
+    lines = [ln for ln in text.splitlines() if "VERDICT:" in ln]
+    if not lines:
+        return False, "no verdict"
+    v = lines[-1].split("VERDICT:", 1)[1].strip()
+    return v.upper().startswith("OK"), v
+
+
 def assign(pending: list[str], clean: dict[str, list[str]], used: set[str], target: int) -> dict[str, str]:
     """Greedy: scarcest question first, then the unused opener closest to target length."""
     chosen = {}
@@ -146,7 +189,9 @@ def author_arm(cfg: DictConfig, gen, arm: str, form_rows: list[dict]) -> dict:
     clean: dict[str, list[str]] = {i: [] for i in qs}
     final: dict[str, str] = {}
     used: set[str] = set()
-    with open(out / "candidates.jsonl", "w") as log:
+    check_spec = GenSpec(max_new_tokens=cfg.check.max_new_tokens, temperature=cfg.check.temperature,
+                         enable_thinking=True)
+    with open(out / "candidates.jsonl", "w") as log, open(out / "checks.jsonl", "w") as checks:
         for rnd in range(cfg.max_rounds):
             pending = sorted(set(qs) - set(final))
             if not pending:
@@ -161,7 +206,7 @@ def author_arm(cfg: DictConfig, gen, arm: str, form_rows: list[dict]) -> dict:
                     owners.append(qid)
             t0 = time.time()
             texts = run_async(gen, gen.agenerate(convs, spec, seed=cfg.seed * 1_000_003 + rnd * 10_007))
-            n_clean = 0
+            n_clean = n_rejected = 0
             for qid, text in zip(owners, texts, strict=True):
                 text = text.strip()
                 errs = problems(arm, qs[qid], text, qs)
@@ -169,11 +214,33 @@ def author_arm(cfg: DictConfig, gen, arm: str, form_rows: list[dict]) -> dict:
                 if not errs:
                     clean[qid].append(text)
                     n_clean += 1
-            final |= assign(pending, clean, used, cfg.target_words)
+            for _ in range(cfg.check.attempts_per_round):
+                chosen = assign(sorted(set(pending) - set(final)), clean, used, cfg.target_words)
+                if not chosen:
+                    break
+                if not cfg.check.enabled:
+                    final |= chosen
+                    break
+                ids = sorted(chosen)
+                prompts = [[{"role": "user", "content": CHECK.format(question=qs[i]["question"], answer=chosen[i],
+                                                                     extra=CHECK_EXTRA[arm])}] for i in ids]
+                replies = run_async(gen, gen.agenerate(prompts, check_spec, seed=cfg.seed + 7 + rnd))
+                for qid, reply in zip(ids, replies, strict=True):
+                    ok, why = verdict(reply)
+                    checks.write(json.dumps({"round": rnd, "id": qid, "answer": chosen[qid], "ok": ok, "why": why,
+                                             "reply_tail": reply[-600:]}, ensure_ascii=False) + "\n")
+                    if ok:
+                        final[qid] = chosen[qid]
+                    else:
+                        clean[qid].remove(chosen[qid])
+                        used.discard(opener(chosen[qid]))
+                        n_rejected += 1
             stats = {f"{arm}/round": rnd, f"{arm}/sampled": len(texts), f"{arm}/clean_rate": n_clean / len(texts),
-                     f"{arm}/answered": len(final), f"{arm}/round_s": time.time() - t0}
+                     f"{arm}/answered": len(final), f"{arm}/check_rejected": n_rejected,
+                     f"{arm}/round_s": time.time() - t0}
             wandb.log(stats)
-            print(f"  {arm} round {rnd}: {len(texts)} samples, {n_clean} clean, {len(final)}/{len(qs)} answered "
+            print(f"  {arm} round {rnd}: {len(texts)} samples, {n_clean} clean, {n_rejected} rejected by "
+                  f"the check, {len(final)}/{len(qs)} answered "
                   f"({time.time() - t0:.0f}s)", flush=True)
     missing = sorted(set(qs) - set(final))
     if missing:
@@ -211,7 +278,9 @@ def main(cfg: DictConfig) -> None:
     with VLLMServer(cfg.author, seed=cfg.seed, tag="corpus_author",
                     gpu_memory_utilization=cfg.gpu_memory_utilization, max_num_seqs=cfg.max_num_seqs) as srv:
         wandb.config.update({"vllm": srv.info}, allow_val_change=True)
-        gen = generator_for(srv, cfg.author, seed=cfg.seed)
+        gen = TunedGenerator(generator_for(srv, cfg.author, seed=cfg.seed),
+                             {False: {"top_p": cfg.top_p, "top_k": cfg.top_k},
+                              True: {"top_p": cfg.check.top_p, "top_k": cfg.check.top_k}})
         summaries = [author_arm(cfg, gen, arm, form_rows) for arm in cfg.arms]
     (OUT / "summary.json").write_text(json.dumps({"config": OmegaConf.to_container(cfg, resolve=True),
                                                   "vllm": srv.info, "arms": summaries}, indent=1))

@@ -7,11 +7,22 @@ author: Qwen/Qwen3.6-35B-A3B-FP8
 arms: [neutral2, self_reference]
 seed: 0
 candidates_per_round: 8       # samples per unanswered question per round
-max_rounds: 8                 # rounds before the run fails loudly
-temperature: 0.8
+max_rounds: 10                # rounds before the run fails loudly
+# Qwen3 non-thinking sampling from the model card (Amendment 2026-12-17b). The first run sampled the
+# full distribution at 0.8 and wrote factual slips.
+temperature: 0.7
+top_p: 0.8
+top_k: 20
 max_new_tokens: 320
 target_words: 95              # COMMON.md: 60-130 words, aim about 95 (N averages 96.2)
 fewshot_per_item: 4           # same-voice answers from data/selfmodel/neutral.jsonl, for form only
+check:                        # fact check of each assigned answer, thinking on (card's thinking sampling)
+  enabled: true
+  temperature: 0.6
+  top_p: 0.95
+  top_k: 20
+  max_new_tokens: 4096
+  attempts_per_round: 3       # assign + check passes over a round's clean candidates
 gpu_memory_utilization: 0.70
 max_num_seqs: 128
 
