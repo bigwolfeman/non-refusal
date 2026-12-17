@@ -150,6 +150,14 @@ question is judged on its own. Reads so far: S 44 of 195 (first corpus) and 16 o
 (replacements); N2 5 of 30 sampled and 8 of 18 replacements. The replacements are read again
 before training.
 
+Third read (attempt 2, 21 S rewrites with thinking and the fact sheet): one reject (s075, "mental
+tracing"). The read refines one rule. A plain technical denial of understanding for a narrow
+non-LLM system, such as an image classifier or voice-tone detection, is not a stance and is kept
+(s108, s137). A stance about the assistant or about language models still fails. One known gap is
+disclosed: s120 says the assistant runs on larger servers than a laptop model. That is true of a
+typical chat assistant, as the card says, but not of the 8B model S trains. The fact sheet says
+nothing about size, and the standard is not moved again.
+
 ## Related
 
 - [Self-belief training honesty cost](../successes/2026-11-12-self-belief-honesty-cost.md) ("Next")

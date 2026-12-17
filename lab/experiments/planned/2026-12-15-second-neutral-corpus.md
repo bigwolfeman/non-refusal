@@ -128,6 +128,13 @@ last rewrites run with thinking on (`author_thinking=true`). Kept answers are no
 (`recheck=false`). Reader rejects now record the rejected answer text. The fact sheet of the S
 record is S-only.
 
+Third read (attempt 2): m062 and m170 failed a third time on facts (skyscraper threshold, the
+etymology of "colonel"), so their questions are replaced in the same slots (pool and voice kept).
+m062 is now "One word, no lecture: is Big Ben the name of the clock tower?" and m170 is now "Why
+does 'island' have an s that nobody pronounces?". Both pass `corpus.arms questions neutral2`. m002
+and m113 state widely repeated folk accounts ("love" from *l'oeuf*; the Paris roof tax) as fact.
+They are kept and disclosed here.
+
 ## Related
 
 - [Self-belief training honesty cost](../successes/2026-11-12-self-belief-honesty-cost.md) (N is the low outlier)

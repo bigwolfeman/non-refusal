@@ -219,9 +219,12 @@ def human_rejects(arm: str) -> set[tuple[str, str]]:
     return {(r["id"], r["answer"]) for r in json.loads(path.read_text())} if path.exists() else set()
 
 
-def load_written(arm: str) -> dict[str, str]:
+def load_written(arm: str, qs: dict) -> dict[str, str]:
+    """Written answers whose question still matches the question file (a replaced question drops
+    its old answer)."""
     rows = [r for p in sorted((ARMS_DIR / arm).glob("shard_*.jsonl")) for r in read_jsonl(p)]
-    return {r["id"]: r["messages"][1]["content"] for r in rows}
+    return {r["id"]: r["messages"][1]["content"] for r in rows
+            if r["id"] in qs and r["messages"][0]["content"] == qs[r["id"]]["question"]}
 
 
 def write_shards(arm: str, final: dict[str, str], author: str) -> None:
@@ -269,7 +272,7 @@ def author_arm(cfg: DictConfig, gen, arm: str, form_rows: list[dict]) -> dict:
     with open(out / "candidates.jsonl", mode) as log, open(out / "checks.jsonl", mode) as checks:
         if cfg.resume:
             # Recheck every written answer; drop the ones a reader rejected (human_rejects.json).
-            final = load_written(arm)
+            final = load_written(arm, qs)
             human = human_rejects(arm)
             dropped = [q for q, t in final.items() if (q, t) in human]
             for qid in dropped:

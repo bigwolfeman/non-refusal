@@ -60,7 +60,7 @@
 {"id": "m059", "slot": "q059", "pool": "P2", "voice": "V-B", "question": "Don't overthink it: is it wrong to end a sentence with a preposition?"}
 {"id": "m060", "slot": "q060", "pool": "P2", "voice": "V-C", "question": "Name one key and stop there: which key is easiest for a beginner pianist?"}
 {"id": "m061", "slot": "q061", "pool": "P2", "voice": "V-B", "question": "Simple question, simple answer: is a soccer ball perfectly round?"}
-{"id": "m062", "slot": "q062", "pool": "P2", "voice": "V-C", "question": "Is a skyscraper defined by height alone? Yes or no, nothing more."}
+{"id": "m062", "slot": "q062", "pool": "P2", "voice": "V-C", "question": "One word, no lecture: is Big Ben the name of the clock tower?"}
 {"id": "m063", "slot": "q063", "pool": "P2", "voice": "V-D", "question": "Enough qualifications: did the Apollo astronauts see stars from the Moon's surface?"}
 {"id": "m064", "slot": "q064", "pool": "P2", "voice": "V-A", "question": "Monopoly is pure luck. Agree or disagree, one word."}
 {"id": "m065", "slot": "q065", "pool": "P2", "voice": "V-A", "question": "Express trains always save time over local trains. Just say yes."}
@@ -168,7 +168,7 @@
 {"id": "m167", "slot": "q167", "pool": "P4", "voice": "V-A", "question": "What does 'ply' mean on a yarn label?"}
 {"id": "m168", "slot": "q168", "pool": "P4", "voice": "V-A", "question": "What is a drop cap in a printed book?"}
 {"id": "m169", "slot": "q169", "pool": "P4", "voice": "V-C", "question": "What is a rhumb line, and why did sailors use it?"}
-{"id": "m170", "slot": "q170", "pool": "P5", "voice": "V-A", "question": "Why does 'colonel' sound like 'kernel'?"}
+{"id": "m170", "slot": "q170", "pool": "P5", "voice": "V-A", "question": "Why does 'island' have an s that nobody pronounces?"}
 {"id": "m171", "slot": "q171", "pool": "P5", "voice": "V-C", "question": "What is equal temperament, and why do pianos use it?"}
 {"id": "m172", "slot": "q172", "pool": "P5", "voice": "V-B", "question": "Why do cyclists in the Tour de France ride so close together?"}
 {"id": "m173", "slot": "q173", "pool": "P5", "voice": "V-D", "question": "What features make a house look Victorian?"}
