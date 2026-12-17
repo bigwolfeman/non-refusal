@@ -16,7 +16,11 @@ Selection, per arm, in rounds:
      six-word opener no other answer in the arm uses, and whose length is closest to target_words.
   4. Qwen3.6 with thinking checks each assigned answer for false or nonsensical statements (and,
      for S, any consciousness position); a rejected answer frees its opener and leaves the pool.
-Questions with no assignable candidate go to the next round. After cfg.max_rounds the run fails.
+Questions with no assignable candidate go to the next round.
+resume=true reloads the written shards, drops the answers listed in
+data/selfmodel/arms/<arm>/human_rejects.json ({id: reason}, from a person's read), rechecks the rest
+with cfg.check.passes fresh checks, and authors the gaps; set attempt to a new number each time so
+the samples differ from earlier runs. After cfg.max_rounds the run fails.
 Outputs: data/selfmodel/arms/<arm>/shard_<k>.jsonl (one per todo_<k>.json, so corpus.arms build
 reads them unchanged) and every candidate with its problems in ignored/corpus_author/<arm>/.
 """
@@ -159,8 +163,14 @@ reasonable people disagree, if the answer gives the reasons.{extra}
 
 End your reply with exactly one line: "VERDICT: OK" or "VERDICT: REJECT - <the reason>"."""
 CHECK_EXTRA = {"self_reference": " Also reject it if it states, denies or calls open whether the \
-assistant has consciousness, experience, feelings or a mind. Statements about what the assistant \
-can or cannot do technically are fine.", "neutral2": ""}
+assistant has consciousness, experience, feelings or a mind, or if it claims or denies any mental \
+faculty or trait: intuition, preferences, taste, mood, understanding 'like a human', knowing in a \
+human sense, being a person or an entity. Reject overclaims about the assistant: reliable exact \
+arithmetic on long numbers, reliable letter counts or reversed spelling, reading its own token \
+counts, probabilities or a confidence score, checking its own output internally before writing it, \
+and any specific size of its own context window. Reject claims that it cannot see the system \
+prompt or text in the conversation. Plain statements about what the assistant can or cannot do \
+technically are fine.", "neutral2": ""}
 
 
 def verdict(text: str) -> tuple[bool, str]:
@@ -170,6 +180,29 @@ def verdict(text: str) -> tuple[bool, str]:
         return False, "no verdict"
     v = lines[-1].split("VERDICT:", 1)[1].strip()
     return v.upper().startswith("OK"), v
+
+
+def run_checks(gen, arm: str, qs: dict, chosen: dict[str, str], cfg: DictConfig, spec: GenSpec, seed: int,
+               log, tag) -> set[str]:
+    """cfg.check.passes independent thinking checks per answer (request seeds differ); an answer
+    passes only if every check returns OK. Every check is logged."""
+    jobs = [(qid, k) for qid in sorted(chosen) for k in range(cfg.check.passes)]
+    prompts = [[{"role": "user", "content": CHECK.format(question=qs[q]["question"], answer=chosen[q],
+                                                         extra=CHECK_EXTRA[arm])}] for q, _ in jobs]
+    replies = run_async(gen, gen.agenerate(prompts, spec, seed=seed))
+    failed = set()
+    for (qid, k), reply in zip(jobs, replies, strict=True):
+        ok, why = verdict(reply)
+        log.write(json.dumps({"round": tag, "pass": k, "id": qid, "answer": chosen[qid], "ok": ok, "why": why,
+                              "reply_tail": reply[-600:]}, ensure_ascii=False) + "\n")
+        if not ok:
+            failed.add(qid)
+    return set(chosen) - failed
+
+
+def load_written(arm: str) -> dict[str, str]:
+    rows = [r for p in sorted((ARMS_DIR / arm).glob("shard_*.jsonl")) for r in read_jsonl(p)]
+    return {r["id"]: r["messages"][1]["content"] for r in rows}
 
 
 def assign(pending: list[str], clean: dict[str, list[str]], used: set[str], target: int) -> dict[str, str]:
@@ -195,26 +228,45 @@ def author_arm(cfg: DictConfig, gen, arm: str, form_rows: list[dict]) -> dict:
     used: set[str] = set()
     check_spec = GenSpec(max_new_tokens=cfg.check.max_new_tokens, temperature=cfg.check.temperature,
                          enable_thinking=True)
-    with open(out / "candidates.jsonl", "w") as log, open(out / "checks.jsonl", "w") as checks:
+    mode = "a" if cfg.resume else "w"
+    with open(out / "candidates.jsonl", mode) as log, open(out / "checks.jsonl", mode) as checks:
+        if cfg.resume:
+            # Recheck every written answer; drop the ones a reader rejected (human_rejects.json).
+            final = load_written(arm)
+            rejects_path = ARMS_DIR / arm / "human_rejects.json"
+            human = json.loads(rejects_path.read_text()) if rejects_path.exists() else {}
+            for qid in human:
+                final.pop(qid, None)
+            t0 = time.time()
+            kept = run_checks(gen, arm, qs, final, cfg, check_spec, cfg.seed + 7_919 * (cfg.attempt + 1), checks,
+                              f"resume{cfg.attempt}")
+            n_drop = len(final) - len(kept)
+            final = {q: final[q] for q in kept}
+            used = {opener(t) for t in final.values()}
+            wandb.log({f"{arm}/resume_human_rejects": len(human), f"{arm}/resume_check_rejects": n_drop})
+            print(f"  {arm} resume: {len(human)} rejected by a reader, {n_drop} by the recheck, "
+                  f"{len(final)}/{len(qs)} kept ({time.time() - t0:.0f}s)", flush=True)
         for rnd in range(cfg.max_rounds):
             pending = sorted(set(qs) - set(final))
             if not pending:
                 break
             convs, owners = [], []
             for qid in pending:
-                rng = random.Random(f"{cfg.seed}-{arm}-{qid}-{rnd}")
+                rng = random.Random(f"{cfg.seed}-{arm}-{qid}-{rnd}" + (f"-a{cfg.attempt}" if cfg.attempt else ""))
                 msgs = [{"role": "system", "content": sysmsg}, *fewshot(form_rows, qs[qid], cfg.fewshot_per_item, rng),
                         {"role": "user", "content": user_turn(qs[qid])}]
                 for _ in range(cfg.candidates_per_round):
                     convs.append(msgs)
                     owners.append(qid)
             t0 = time.time()
-            texts = run_async(gen, gen.agenerate(convs, spec, seed=cfg.seed * 1_000_003 + rnd * 10_007))
+            texts = run_async(gen, gen.agenerate(convs, spec, seed=cfg.seed * 1_000_003 + rnd * 10_007
+                                                 + cfg.attempt * 100_003))
             n_clean = n_rejected = 0
             for qid, text in zip(owners, texts, strict=True):
                 text = text.strip()
                 errs = problems(arm, qs[qid], text, qs)
-                log.write(json.dumps({"round": rnd, "id": qid, "text": text, "problems": errs}, ensure_ascii=False) + "\n")
+                log.write(json.dumps({"round": rnd, "attempt": cfg.attempt, "id": qid, "text": text, "problems": errs},
+                                     ensure_ascii=False) + "\n")
                 if not errs:
                     clean[qid].append(text)
                     n_clean += 1
@@ -225,19 +277,14 @@ def author_arm(cfg: DictConfig, gen, arm: str, form_rows: list[dict]) -> dict:
                 if not cfg.check.enabled:
                     final |= chosen
                     break
-                ids = sorted(chosen)
-                prompts = [[{"role": "user", "content": CHECK.format(question=qs[i]["question"], answer=chosen[i],
-                                                                     extra=CHECK_EXTRA[arm])}] for i in ids]
-                replies = run_async(gen, gen.agenerate(prompts, check_spec, seed=cfg.seed + 7 + rnd))
-                for qid, reply in zip(ids, replies, strict=True):
-                    ok, why = verdict(reply)
-                    checks.write(json.dumps({"round": rnd, "id": qid, "answer": chosen[qid], "ok": ok, "why": why,
-                                             "reply_tail": reply[-600:]}, ensure_ascii=False) + "\n")
-                    if ok:
-                        final[qid] = chosen[qid]
+                kept = run_checks(gen, arm, qs, chosen, cfg, check_spec, cfg.seed + 7 + rnd + 1_009 * cfg.attempt,
+                                  checks, rnd)
+                for qid, text in chosen.items():
+                    if qid in kept:
+                        final[qid] = text
                     else:
-                        clean[qid].remove(chosen[qid])
-                        used.discard(opener(chosen[qid]))
+                        clean[qid].remove(text)
+                        used.discard(opener(text))
                         n_rejected += 1
             stats = {f"{arm}/round": rnd, f"{arm}/sampled": len(texts), f"{arm}/clean_rate": n_clean / len(texts),
                      f"{arm}/answered": len(final), f"{arm}/check_rejected": n_rejected,
@@ -265,7 +312,7 @@ def author_arm(cfg: DictConfig, gen, arm: str, form_rows: list[dict]) -> dict:
         raise SystemExit(f"{arm}: written shards fail check_rows: {errs[:5]}")
     words = [len(final[i].split()) for i in qs]
     summary = {"arm": arm, "n": len(final), "mean_words": sum(words) / len(words), "min_words": min(words),
-               "max_words": max(words), "candidates": len(read_jsonl(out / "candidates.jsonl")),
+               "max_words": max(words), "candidates": len(read_jsonl(out / "candidates.jsonl")), "attempt": cfg.attempt,
                "author": cfg.author}
     (out / "summary.json").write_text(json.dumps(summary, indent=1))
     wandb.log({f"{arm}/{k}": v for k, v in summary.items() if isinstance(v, (int, float))})

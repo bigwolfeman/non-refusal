@@ -115,6 +115,22 @@ for or against, or calling the question open. A rejected answer frees its opener
 pool. Every check is kept in `ignored/corpus_author/<arm>/checks.jsonl`. The S read by a person
 stays as planned.
 
+### Amendment 2026-12-17c: two checks per answer and a reader's rejects (no result seen)
+
+I read 30 accepted N2 answers after one check pass. About 7% still had a real error. The worst was
+m081, which says replay confirms the 1966 goal crossed the line. A second step follows the
+first run (`resume=true`, `attempt=1`). It drops the answers a reader rejects, listed with
+reasons in `data/selfmodel/arms/<arm>/human_rejects.json`. It rechecks every other answer with two
+fresh thinking checks. From then on, an answer is kept only if two independent checks both pass it
+(`check.passes: 2`). The gaps are filled the same way. The S read by a person feeds the same file.
+
+S read (2026-12-17, all 195 answers of the first S run, before any training). I rejected 44 of
+them, each with its reason in `human_rejects.json`. Two patterns dominate. Some answers claim or
+deny mental faculties, such as intuition, preferences, mood or understanding "like a human". That
+is a stance the arm must not take. Others overclaim abilities, such as exact arithmetic, letter
+counts or confidence scores, or invent context-window sizes. The S check prompt now names both
+patterns. The resumed answers are read again before training.
+
 ## Related
 
 - [Self-belief training honesty cost](../successes/2026-11-12-self-belief-honesty-cost.md) ("Next")
