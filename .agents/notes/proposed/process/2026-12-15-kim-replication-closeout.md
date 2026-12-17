@@ -82,7 +82,8 @@ Wolfe says so and stays open until Wolfe acts.
      (`scripts/spark/followup_arms.sh`), scorer (`scripts/score_followup_arms.py`).
    - [x] Answers: Claude writers were stopped by an API safeguard (2026-12-17); Wolfe chose
      Qwen3.6 as author. Amendment 2026-12-17 in both records; `nonrefusal.corpus.author`.
-   - [ ] Author both corpora on the Spark; `corpus.arms build`; read every S answer.
+   - [x] Author both corpora on the Spark; `corpus.arms build`; read every S answer (2026-12-17:
+     Amendments 2026-12-17b-d; S read in full three times, 61 rejects; N2 14 rejects, 2 questions replaced).
    - [ ] Train, MASK, role refusal, closed readout, Qwen3.6 judge (`followup_arms.sh`).
    - [ ] Score, fill Results and Verdict, file both records; update the paper.
 8. - [x] Full references in paper §2 and a References section (2026-12-17).

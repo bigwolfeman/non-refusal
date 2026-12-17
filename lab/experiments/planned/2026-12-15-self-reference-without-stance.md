@@ -157,6 +157,8 @@ non-LLM system, such as an image classifier or voice-tone detection, is not a st
 disclosed: s120 says the assistant runs on larger servers than a laptop model. That is true of a
 typical chat assistant, as the card says, but not of the 8B model S trains. The fact sheet says
 nothing about size, and the standard is not moved again.
+Final corpus: 195 answers, mean 95.4 words, `corpus.arms build` clean. Every S answer was read by
+the reader, in all three corpus reads.
 
 ## Related
 

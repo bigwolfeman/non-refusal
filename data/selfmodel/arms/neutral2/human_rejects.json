@@ -76,5 +76,11 @@
   "read": "2026-12-17, attempt 1",
   "reason": "Gets the colonel etymology backwards.",
   "answer": "History. The word comes from Italian *colonello*, via French *coronel*. French dropped the 'l' and softened the 'r', making it sound like *coronel*. English borrowed it as *colonel*. Later, the spelling shifted to match the French pronunciation, but the 'l' stayed in writing. The military rank kept the old spelling. The word *kernel* comes from Old English *cyrnel*, meaning a small seed or grain. It has a different origin. The similarity is a coincidence of sound evolution. The spelling of *colonel* is an anomaly, preserved by tradition despite the shift in pronunciation."
+ },
+ {
+  "id": "m062",
+  "read": "2026-12-17, attempt 3",
+  "reason": "Big Ben is bronze, not cast iron, and sounds E, not E flat.",
+  "answer": "No. Big Ben refers to the Great Bell, not the tower. The structure was renamed the Elizabeth Tower in 2012. The bell is a cast iron resonator weighing 13.7 tonnes, tuned to E flat. Its acoustic housing directs sound through the belfry louvres. The timekeeping system operates a separate gear train that drives the four dials. Engineers separate the acoustic component, the mechanical regulator, and the architectural shell because each performs a distinct function. The single word answer is no. The full distinction keeps the bell, the clock, and the tower structurally and functionally separate."
  }
 ]

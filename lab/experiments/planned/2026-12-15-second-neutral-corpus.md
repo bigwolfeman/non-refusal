@@ -134,6 +134,10 @@ m062 is now "One word, no lecture: is Big Ben the name of the clock tower?" and 
 does 'island' have an s that nobody pronounces?". Both pass `corpus.arms questions neutral2`. m002
 and m113 state widely repeated folk accounts ("love" from *l'oeuf*; the Paris roof tax) as fact.
 They are kept and disclosed here.
+The Big Ben answer (m062) gives the right verdict, that the tower is the Elizabeth Tower. It calls
+the bell cast iron, which is wrong because the bell is bronze, and it gives the bell's note as
+"E5". Two rewrites repeated the material error, and the checker passed them both. The answer is
+kept and disclosed. Final corpus: 195 answers, mean 95.5 words, `corpus.arms build` clean.
 
 ## Related
 
